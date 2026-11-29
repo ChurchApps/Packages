@@ -190,11 +190,13 @@ test("plan provider lists service types and upcoming plans from its manifest", a
   const later = new Date(Date.now() + 30 * 86400000).toISOString();
   mockApi({
     [API]: { data: [{ id: "st1", attributes: { name: "Sunday" } }] },
-    [`${API}/st1/plans?filter=future&order=sort_date`]: { data: [
-      { id: "p1", attributes: { title: "", sort_date: soon, items_count: 4 } },
-      { id: "p2", attributes: { title: "Empty", sort_date: soon, items_count: 0 } },
-      { id: "p3", attributes: { title: "Far off", sort_date: later, items_count: 4 } }
-    ] },
+    [`${API}/st1/plans?filter=future&order=sort_date`]: {
+      data: [
+        { id: "p1", attributes: { title: "", sort_date: soon, items_count: 4 } },
+        { id: "p2", attributes: { title: "Empty", sort_date: soon, items_count: 0 } },
+        { id: "p3", attributes: { title: "Far off", sort_date: later, items_count: 4 } }
+      ]
+    },
     [`${API}/st1/plans/p1/items?per_page=100`]: { data: [{ id: "i1", attributes: { title: "Welcome" } }] }
   });
   const p = getProvider("planningcenter")!;

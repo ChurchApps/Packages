@@ -24,9 +24,7 @@ const makeManifest = (id: string, name: string, extra: Record<string, unknown> =
   requiresAuth: false,
   capabilities: { browse: true, playlist: true, instructions: false, mediaLicensing: false },
   apiBase: "https://cdn.example.com",
-  routes: [
-    { path: "/", browse: `[folder('root', '${name}', '/root')]` }
-  ],
+  routes: [{ path: "/", browse: `[folder('root', '${name}', '/root')]` }],
   ...extra
 });
 

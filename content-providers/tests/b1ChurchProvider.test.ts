@@ -350,9 +350,7 @@ test("B1.Church end-to-end passthrough delegates providerProxy to real Lessons.c
     const body = init?.body ? JSON.parse(String(init.body)) : undefined;
 
     if (u.endsWith("/doing/plans/types/pt1")) {
-      return new Response(JSON.stringify([
-        { id: "p-lc", name: "LC Via Proxy", churchId: "ch1", providerId: "lessonschurch", providerPlanId: "/lessons/prog1/study1/les1/ven2" }
-      ]), { status: 200 });
+      return new Response(JSON.stringify([{ id: "p-lc", name: "LC Via Proxy", churchId: "ch1", providerId: "lessonschurch", providerPlanId: "/lessons/prog1/study1/les1/ven2" }]), { status: 200 });
     }
     if (u.endsWith("/doing/planFeed/presenter/ch1/p-lc")) {
       // Customized plan referencing Lessons.church via providerPath/providerContentPath AND a custom provider section
@@ -389,9 +387,7 @@ test("B1.Church end-to-end passthrough delegates providerProxy to real Lessons.c
       }), { status: 200 });
     }
     if (u.endsWith("/venues/public/actions/ven2")) {
-      return new Response(JSON.stringify({
-        sections: [{ id: "sec0", name: "Bible Story", actions: [{ id: "act0", name: "Story Video", actionType: "play", seconds: 180 }] }]
-      }), { status: 200 });
+      return new Response(JSON.stringify({ sections: [{ id: "sec0", name: "Bible Story", actions: [{ id: "act0", name: "Story Video", actionType: "play", seconds: 180 }] }] }), { status: 200 });
     }
     if (u.endsWith("/venues/public/feed/ven2")) {
       return new Response(JSON.stringify({
@@ -401,9 +397,7 @@ test("B1.Church end-to-end passthrough delegates providerProxy to real Lessons.c
     }
     // Upstream Custom Church endpoint called by the REAL custom ManifestProvider
     if (u === "https://media.example.org/api/series/s1.json") {
-      return new Response(JSON.stringify({
-        videos: [{ id: "custom-vid-1", title: "Outro.mp4", url: "https://media.example.org/outro.mp4", seconds: 30 }]
-      }), { status: 200 });
+      return new Response(JSON.stringify({ videos: [{ id: "custom-vid-1", title: "Outro.mp4", url: "https://media.example.org/outro.mp4", seconds: 30 }] }), { status: 200 });
     }
     return new Response("{}", { status: 404 });
   }) as typeof fetch;

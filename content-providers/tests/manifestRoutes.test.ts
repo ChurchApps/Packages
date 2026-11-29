@@ -107,17 +107,19 @@ test("requests page, share one fetch per call, and only send the token to apiBas
   });
   const p = new ManifestProvider(base({
     hosts: ["api.example.com", "cdn.example.com"],
-    routes: [{
-      path: "/",
-      browse: {
-        steps: [
-          { fetch: { path: "/list", page: { items: "response.items", while: "response.more", next: { path: "/list", query: { page: "'2'" } } } }, as: "all" },
-          { fetch: { path: "/list", page: { items: "response.items", while: "false", next: "/list" } }, as: "again" },
-          { fetch: { url: "'https://cdn.example.com/meta'" }, as: "meta" }
-        ],
-        return: "map(concat(all, [meta.ok]), (x, i) => ({ type: 'folder', id: str(x), title: 't', path: '/' + i }))"
+    routes: [
+      {
+        path: "/",
+        browse: {
+          steps: [
+            { fetch: { path: "/list", page: { items: "response.items", while: "response.more", next: { path: "/list", query: { page: "'2'" } } } }, as: "all" },
+            { fetch: { path: "/list", page: { items: "response.items", while: "false", next: "/list" } }, as: "again" },
+            { fetch: { url: "'https://cdn.example.com/meta'" }, as: "meta" }
+          ],
+          return: "map(concat(all, [meta.ok]), (x, i) => ({ type: 'folder', id: str(x), title: 't', path: '/' + i }))"
+        }
       }
-    }]
+    ]
   }));
   const items = await p.browse("/", auth);
   assert.deepEqual(items.map(i => i.id), ["1", "2", "3", "true"]);
@@ -140,13 +142,15 @@ test("cache steps keep fresh values, retry stale ones, and offer the previous va
   let n = 0;
   serve(() => ({ n: ++n }));
   const p = new ManifestProvider(base({
-    routes: [{
-      path: "/",
-      browse: {
-        steps: [{ cache: { key: "'k'", seconds: 60, keepWhen: "value.n >= 2" }, as: "v", steps: [{ fetch: "/count", as: "r" }], return: "{ n: r.n, before: previous && previous.n }" }],
-        return: "[{ type: 'folder', id: str(v.n), title: str(v.before), path: '/' }]"
+    routes: [
+      {
+        path: "/",
+        browse: {
+          steps: [{ cache: { key: "'k'", seconds: 60, keepWhen: "value.n >= 2" }, as: "v", steps: [{ fetch: "/count", as: "r" }], return: "{ n: r.n, before: previous && previous.n }" }],
+          return: "[{ type: 'folder', id: str(v.n), title: str(v.before), path: '/' }]"
+        }
       }
-    }]
+    ]
   }));
   assert.equal((await p.browse("/", auth))[0].id, "1");
   const second = (await p.browse("/", auth))[0];
@@ -161,12 +165,8 @@ test("hooks, methods, fail steps and secret urls", async () => {
   const p = new ManifestProvider(base({
     secrets: ["feeds"],
     hooks: { setLoader: "loader" },
-    procedures: {
-      load: { params: ["key"], steps: [{ hook: "loader", args: ["key", "auth"], as: "data", else: [{ fetch: { secretUrl: { secret: "feeds", key: "key" } }, as: "feed" }, { return: "feed" }] }], return: "data" }
-    },
-    methods: {
-      getThing: { params: ["key"], steps: [{ call: "load", args: { key: "key" }, as: "d" }, { fail: "'missing ' + key", when: "!d" }], return: "{ d, token: auth && auth.access_token }" }
-    },
+    procedures: { load: { params: ["key"], steps: [{ hook: "loader", args: ["key", "auth"], as: "data", else: [{ fetch: { secretUrl: { secret: "feeds", key: "key" } }, as: "feed" }, { return: "feed" }] }], return: "data" } },
+    methods: { getThing: { params: ["key"], steps: [{ call: "load", args: { key: "key" }, as: "d" }, { fail: "'missing ' + key", when: "!d" }], return: "{ d, token: auth && auth.access_token }" } },
     routes: [{ path: "/", browse: "[]" }]
   })) as any;
 

@@ -85,12 +85,8 @@ test("registerProviderFromConfig accepts a JSON string with inline datasets (sel
     requiresAuth: false,
     capabilities: { browse: true, playlist: true, instructions: false, mediaLicensing: false },
     apiBase: "https://media.example.com",
-    datasets: {
-      videos: [{ id: "v1", title: "Welcome", url: "https://media.example.com/welcome.mp4" }]
-    },
-    routes: [
-      { path: "/", browse: "map(datasets.videos, v => file(v.id, v.title, v.url))" }
-    ]
+    datasets: { videos: [{ id: "v1", title: "Welcome", url: "https://media.example.com/welcome.mp4" }] },
+    routes: [{ path: "/", browse: "map(datasets.videos, v => file(v.id, v.title, v.url))" }]
   });
 
   const provider = registerProviderFromConfig(selfContainedJson);

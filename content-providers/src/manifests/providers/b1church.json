@@ -203,7 +203,7 @@
             {
               "let": {
                 "base": "planItemToInstruction(item, thumbnail)",
-                "canExpandLocal": "isSectionType(item.itemType) && item.relatedId && sectionMap[item.relatedId]",
+                "canExpandLocal": "isSectionType(item.itemType) && !len(item.children) && item.relatedId && sectionMap[item.relatedId]",
                 "directLink": "oneOf(item.itemType, 'providerFile', 'providerPresentation') && !!item.link",
                 "hasLocalChildren": "len(item.children) > 0 && len(keys(sectionMap)) > 0 && some(item.children, c => isSectionType(c.itemType) && c.relatedId && sectionMap[c.relatedId])"
               }
@@ -282,6 +282,123 @@
         }
       ],
       "return": "out"
+    },
+    "collectPlaylistItems": {
+      "params": ["items", "ministryId", "venueFeed", "resolution"],
+      "steps": [
+        {
+          "each": "items || []",
+          "as": "child",
+          "into": "fileGroups",
+          "steps": [
+            {
+              "if": "len(child.children) > 0",
+              "then": [
+                {
+                  "call": "collectPlaylistItems",
+                  "args": {
+                    "items": "child.children",
+                    "ministryId": "ministryId",
+                    "venueFeed": "venueFeed",
+                    "resolution": "resolution"
+                  },
+                  "as": "childFiles"
+                },
+                {
+                  "return": "childFiles"
+                }
+              ]
+            },
+            {
+              "let": {
+                "localFiles": "venueFeed && child.relatedId && (!child.providerId || child.providerId == 'lessonschurch') ? (isSectionType(child.itemType) ? venueFeedFiles(venueFeed, 'section', child.relatedId) : (isActionType(child.itemType) || child.itemType == 'providerPresentation') ? venueFeedFiles(venueFeed, 'action', child.relatedId) : []) : []"
+              }
+            },
+            {
+              "return": "localFiles",
+              "when": "len(localFiles) > 0"
+            },
+            {
+              "if": "isExternalItem(child) && child.providerId && child.providerPath",
+              "then": [
+                {
+                  "if": "child.providerContentPath",
+                  "then": [
+                    {
+                      "call": "cachedProxy",
+                      "args": {
+                        "method": "'getPresentations'",
+                        "ministryId": "ministryId",
+                        "providerId": "child.providerId",
+                        "targetPath": "child.providerPath",
+                        "resolution": "null"
+                      },
+                      "as": "extPlan"
+                    },
+                    {
+                      "call": "cachedProxy",
+                      "args": {
+                        "method": "'getInstructions'",
+                        "ministryId": "ministryId",
+                        "providerId": "child.providerId",
+                        "targetPath": "child.providerPath",
+                        "resolution": "null"
+                      },
+                      "as": "extInstructions"
+                    },
+                    {
+                      "let": {
+                        "matchedItem": "!extPlan && extInstructions ? navigateToPath(extInstructions, child.providerContentPath) : null",
+                        "extFiles": "extPlan ? findPresentationFiles(extPlan, extInstructions, child.providerContentPath) : (matchedItem ? instructionsToPlaylist({ name: matchedItem.label || '', items: [matchedItem] }) : [])"
+                      }
+                    },
+                    {
+                      "return": "extFiles",
+                      "when": "len(extFiles) > 0"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "call": "cachedProxy",
+                      "args": {
+                        "method": "'getPlaylist'",
+                        "ministryId": "ministryId",
+                        "providerId": "child.providerId",
+                        "targetPath": "child.providerPath",
+                        "resolution": "resolution"
+                      },
+                      "as": "extPlaylist"
+                    },
+                    {
+                      "return": "extPlaylist",
+                      "when": "isArray(extPlaylist) && len(extPlaylist) > 0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "if": "oneOf(child.itemType, 'providerFile', 'providerPresentation') && child.link",
+              "then": [
+                {
+                  "let": {
+                    "directFile": "providerFileItem(child)"
+                  }
+                },
+                {
+                  "return": "directFile ? [directFile] : []"
+                }
+              ]
+            },
+            {
+              "return": "venueFeedFiles(venueFeed, child.itemType, child.relatedId)",
+              "when": "venueFeed && isActionType(child.itemType)"
+            }
+          ],
+          "return": "[]"
+        }
+      ],
+      "return": "flat(fileGroups)"
     }
   },
   "methods": {
@@ -311,7 +428,7 @@
         },
         {
           "return": "null",
-          "when": "!plan || !plan.providerId || !plan.providerPlanId || !plan.ministryId"
+          "when": "!plan"
         },
         {
           "fetch": {
@@ -322,22 +439,67 @@
           "when": "plan.churchId && plan.id"
         },
         {
-          "call": "providerProxy",
-          "args": {
-            "method": "'getInstructions'",
-            "ministryId": "plan.ministryId",
-            "providerId": "plan.providerId",
-            "targetPath": "plan.providerPlanId",
-            "resolution": "null"
-          },
-          "as": "instructions"
+          "if": "plan.providerId && plan.providerPlanId && plan.ministryId",
+          "then": [
+            {
+              "call": "providerProxy",
+              "args": {
+                "method": "'getInstructions'",
+                "ministryId": "plan.ministryId",
+                "providerId": "plan.providerId",
+                "targetPath": "plan.providerPlanId",
+                "resolution": "null"
+              },
+              "as": "instructions"
+            },
+            {
+              "return": "{ id: plan.id, title: plan.name || '', serviceDate: plan.serviceDate, thumbnail: findFirstThumbnail(instructions.items), files: orderPlanFiles(instructions, planItems || []) }",
+              "when": "instructions"
+            },
+            {
+              "call": "providerProxy",
+              "args": {
+                "method": "'getPlaylist'",
+                "ministryId": "plan.ministryId",
+                "providerId": "plan.providerId",
+                "targetPath": "plan.providerPlanId",
+                "resolution": "null"
+              },
+              "as": "playlistFiles"
+            },
+            {
+              "return": "{ id: plan.id, title: plan.name || '', serviceDate: plan.serviceDate, thumbnail: playlistFiles[0].thumbnail, files: map(playlistFiles, f => ({ id: f.id, name: f.title || '', url: f.url, fileType: f.mediaType, seconds: f.seconds || 10 })) }",
+              "when": "isArray(playlistFiles) && len(playlistFiles) > 0"
+            }
+          ]
         },
         {
-          "return": "null",
-          "when": "!instructions"
+          "if": "plan.contentId && isLessonsChurch(plan)",
+          "then": [
+            {
+              "fetch": {
+                "url": "settings.lessonsApiBase + '/venues/public/feed/' + plan.contentId",
+                "auth": "none"
+              },
+              "as": "venueFeed"
+            },
+            {
+              "return": "null",
+              "when": "!venueFeed"
+            },
+            {
+              "let": {
+                "venueFiles": "flatMap((venueFeed.sections || []), s => venueFeedFiles(venueFeed, 'section', s.id))"
+              }
+            },
+            {
+              "return": "{ id: plan.id, title: plan.name || '', serviceDate: plan.serviceDate, thumbnail: venueFeed.lessonImage, files: map(venueFiles, f => ({ id: f.id, name: f.title || '', url: f.url, fileType: f.mediaType, seconds: f.seconds || 10 })) }",
+              "when": "len(venueFiles) > 0"
+            }
+          ]
         }
       ],
-      "return": "{ id: plan.id, title: plan.name || '', serviceDate: plan.serviceDate, thumbnail: findFirstThumbnail(instructions.items), files: orderPlanFiles(instructions, planItems || []) }"
+      "return": "null"
     }
   },
   "routes": [
@@ -533,103 +695,14 @@
             "when": "venueId"
           },
           {
-            "let": {
-              "children": "flatMap(planItems, s => len(s.children) ? s.children : [s])"
-            }
-          },
-          {
-            "each": "children",
-            "as": "child",
-            "into": "fileGroups",
-            "steps": [
-              {
-                "return": "venueFeedFiles(venueFeed, child.itemType, child.relatedId)",
-                "when": "isSectionType(child.itemType) && venueFeed && child.relatedId"
-              },
-              {
-                "if": "isExternalItem(child) && child.providerId && child.providerPath",
-                "then": [
-                  {
-                    "if": "child.providerContentPath",
-                    "then": [
-                      {
-                        "call": "cachedProxy",
-                        "args": {
-                          "method": "'getPresentations'",
-                          "ministryId": "params.ministryId",
-                          "providerId": "child.providerId",
-                          "targetPath": "child.providerPath",
-                          "resolution": "null"
-                        },
-                        "as": "extPlan"
-                      },
-                      {
-                        "call": "cachedProxy",
-                        "args": {
-                          "method": "'getInstructions'",
-                          "ministryId": "params.ministryId",
-                          "providerId": "child.providerId",
-                          "targetPath": "child.providerPath",
-                          "resolution": "null"
-                        },
-                        "as": "extInstructions"
-                      },
-                      {
-                        "return": "findPresentationFiles(extPlan, extInstructions, child.providerContentPath)",
-                        "when": "extPlan"
-                      },
-                      {
-                        "let": {
-                          "matchedItem": "extInstructions ? navigateToPath(extInstructions, child.providerContentPath) : null"
-                        }
-                      },
-                      {
-                        "return": "matchedItem ? instructionsToPlaylist({ name: matchedItem.label || '', items: [matchedItem] }) : []"
-                      }
-                    ],
-                    "else": [
-                      {
-                        "call": "cachedProxy",
-                        "args": {
-                          "method": "'getPlaylist'",
-                          "ministryId": "params.ministryId",
-                          "providerId": "child.providerId",
-                          "targetPath": "child.providerPath",
-                          "resolution": "resolution"
-                        },
-                        "as": "extPlaylist"
-                      },
-                      {
-                        "return": "isArray(extPlaylist) ? extPlaylist : []"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "if": "oneOf(child.itemType, 'providerFile', 'providerPresentation') && child.link",
-                "then": [
-                  {
-                    "let": {
-                      "directFile": "providerFileItem(child)"
-                    }
-                  },
-                  {
-                    "return": "directFile ? [directFile] : []"
-                  }
-                ]
-              },
-              {
-                "return": "venueFeedFiles(venueFeed, child.itemType, child.relatedId)",
-                "when": "venueFeed && isActionType(child.itemType)"
-              }
-            ],
-            "return": "[]"
-          },
-          {
-            "let": {
-              "files": "flat(fileGroups)"
-            }
+            "call": "collectPlaylistItems",
+            "args": {
+              "items": "planItems",
+              "ministryId": "params.ministryId",
+              "venueFeed": "venueFeed",
+              "resolution": "resolution"
+            },
+            "as": "files"
           }
         ],
         "return": "len(files) > 0 ? files : null"

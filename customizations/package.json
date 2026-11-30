@@ -1,0 +1,68 @@
+{
+  "name": "@churchapps/customizations",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Declarative, AI-authorable church customization manifests for B1Admin: types, sandboxed expressions, validator, merger and registries (zero runtime deps)",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./starters": {
+      "types": "./dist/starters.d.ts",
+      "import": "./dist/starters.js",
+      "require": "./dist/starters.cjs"
+    },
+    "./schema/customization.v1.schema.json": "./schema/customization.v1.schema.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "churchapps-customizations": "./dist/cli.cjs"
+  },
+  "files": [
+    "dist",
+    "schema",
+    "CUSTOMIZATIONS.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "tsx --test tests/*.test.ts",
+    "validate": "tsx src/cli.ts validate",
+    "lint": "eslint --fix src/",
+    "lint:check": "eslint src/",
+    "schema": "tsx scripts/generate-schema.ts",
+    "prepublishOnly": "yarn build"
+  },
+  "keywords": [
+    "churchapps",
+    "b1admin",
+    "customizations",
+    "custom-fields",
+    "manifest"
+  ],
+  "author": "ChurchApps",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ChurchApps/Packages.git",
+    "directory": "customizations"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.28.0",
+    "@types/node": "^22.0.0",
+    "eslint": "^9.28.0",
+    "eslint-plugin-unused-imports": "^4.4.1",
+    "globals": "^16.2.0",
+    "tsup": "^8.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.35.0"
+  }
+}

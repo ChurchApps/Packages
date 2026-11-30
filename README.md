@@ -10,6 +10,7 @@ Shared `@churchapps/*` npm packages, managed as a single Yarn workspace and rele
 | `@churchapps/apihelper` | 1 — server | Express/Inversify API infrastructure: auth, base controllers, DB pooling, AWS, email, logging, Environment config loading. |
 | `@churchapps/apphelper` | 1 — web UI | React feature blocks with stable contracts (login, donations, forms, markdown editor, website builder) plus the small set of genuinely shared components. |
 | `@churchapps/content-providers` | leaf | Third-party content provider abstraction (zero runtime deps). |
+| `@churchapps/customizations` | leaf | B1Admin church customization manifests: types, sandboxed expressions, validator, merger, registries (zero runtime deps). |
 | `@churchapps/integration-sdk` | leaf | B1.church integration toolkit: webhooks, REST client, OAuth (zero runtime deps). |
 | `@churchapps/texting` | leaf | SMS provider abstraction. |
 

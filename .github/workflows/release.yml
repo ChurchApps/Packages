@@ -95,6 +95,8 @@ jobs:
       # Idempotent: publishes only versions not already on the registry, so a rerun after a partial failure is safe.
       # One package failing (for example ENEEDAUTH when its npmjs.com trusted publisher is not set up) does not
       # stop the others; the step fails at the end and names what did not publish.
+      # customizations is deliberately not in the list yet: add it only after its trusted publisher (pointing at
+      # release.yml) is set up on npmjs.com, otherwise every release run fails with ENEEDAUTH.
       - name: Publish
         if: steps.version.outputs.pending != 'true'
         run: |

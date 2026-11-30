@@ -37,3 +37,6 @@ jobs:
 
       - name: Test content-providers
         run: yarn workspace @churchapps/content-providers test
+
+      - name: Test customizations
+        run: yarn workspace @churchapps/customizations test

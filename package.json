@@ -8,6 +8,7 @@
     "apihelper",
     "apphelper",
     "content-providers",
+    "customizations",
     "integration-sdk",
     "texting"
   ],

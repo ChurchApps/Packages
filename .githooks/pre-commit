@@ -7,7 +7,7 @@
 staged=$(git diff --cached --name-only)
 
 # Publishable surface: package source/assets or a package manifest
-pkg_changes=$(printf '%s\n' "$staged" | grep -E '^(helpers|apihelper|apphelper|content-providers|integration-sdk|texting)/(src/|public/|package\.json)' || true)
+pkg_changes=$(printf '%s\n' "$staged" | grep -E '^(helpers|apihelper|apphelper|content-providers|customizations|integration-sdk|texting)/(src/|public/|package\.json)' || true)
 [ -z "$pkg_changes" ] && exit 0
 
 # A staged .changeset/*.md (added with the change, or consumed by version-packages) satisfies the check

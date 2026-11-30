@@ -1,0 +1,2259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unpkg.com/@churchapps/customizations/schema/customization.v1.schema.json",
+  "title": "ChurchApps B1Admin customization manifest (engine 1)",
+  "description": "Shape of a customization pack. validateCustomizationManifest() from @churchapps/customizations additionally checks expressions, URLs, allowedHosts, field references and cross-references; always run it before publishing.",
+  "type": "object",
+  "required": [
+    "engine",
+    "id",
+    "name"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "engine": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "allowedHosts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$",
+        "description": "Bare host name, no protocol, path or wildcard"
+      }
+    },
+    "objects": {
+      "type": "object",
+      "properties": {
+        "person": {
+          "$ref": "#/$defs/objectCustomization"
+        },
+        "household": {
+          "$ref": "#/$defs/objectCustomization"
+        },
+        "group": {
+          "$ref": "#/$defs/objectCustomization"
+        },
+        "groupMember": {
+          "$ref": "#/$defs/objectCustomization"
+        },
+        "fund": {
+          "$ref": "#/$defs/objectCustomization"
+        },
+        "donation": {
+          "$ref": "#/$defs/objectCustomization"
+        },
+        "donationBatch": {
+          "$ref": "#/$defs/objectCustomization"
+        },
+        "campaign": {
+          "$ref": "#/$defs/objectCustomization"
+        },
+        "event": {
+          "$ref": "#/$defs/objectCustomization"
+        },
+        "plan": {
+          "$ref": "#/$defs/objectCustomization"
+        },
+        "task": {
+          "$ref": "#/$defs/objectCustomization"
+        },
+        "song": {
+          "$ref": "#/$defs/objectCustomization"
+        },
+        "campus": {
+          "$ref": "#/$defs/objectCustomization"
+        }
+      },
+      "additionalProperties": false
+    },
+    "screens": {
+      "type": "object",
+      "properties": {
+        "person.overview": {
+          "description": "Person record (record: person)",
+          "allOf": [
+            {
+              "$ref": "#/$defs/screenCustomization"
+            }
+          ],
+          "properties": {
+            "slots": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "identity.header",
+                  "identity.badges",
+                  "identity.details",
+                  "identity.actions",
+                  "summary.top",
+                  "summary.sections",
+                  "summary.bottom"
+                ]
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/slotBlock"
+                }
+              }
+            },
+            "sections": {
+              "type": "object",
+              "properties": {
+                "order": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "attendance",
+                          "giving",
+                          "groups",
+                          "notes",
+                          "deliveryProblems",
+                          "documents",
+                          "forms",
+                          "requests",
+                          "tasks"
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^custom:"
+                      }
+                    ]
+                  }
+                },
+                "hidden": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "attendance",
+                          "giving",
+                          "groups",
+                          "notes",
+                          "deliveryProblems",
+                          "documents",
+                          "forms",
+                          "requests",
+                          "tasks"
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^custom:"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "person.edit": {
+          "description": "Edit person (record: person); edit screen",
+          "allOf": [
+            {
+              "$ref": "#/$defs/screenCustomization"
+            }
+          ],
+          "properties": {
+            "slots": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "before.name",
+                  "after.contact",
+                  "after.demographics",
+                  "custom.sections",
+                  "actions"
+                ]
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/slotBlock"
+                }
+              }
+            }
+          }
+        },
+        "person.create": {
+          "description": "Add person (record: person); edit screen",
+          "allOf": [
+            {
+              "$ref": "#/$defs/screenCustomization"
+            }
+          ],
+          "properties": {
+            "slots": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "fields.extra"
+                ]
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/slotBlock"
+                }
+              }
+            }
+          }
+        },
+        "person.giving": {
+          "description": "Person giving (record: person)",
+          "allOf": [
+            {
+              "$ref": "#/$defs/screenCustomization"
+            }
+          ],
+          "properties": {
+            "slots": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "header.actions",
+                  "summary.top",
+                  "summary.bottom"
+                ]
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/slotBlock"
+                }
+              }
+            }
+          }
+        },
+        "group.overview": {
+          "description": "Group record (record: group)",
+          "allOf": [
+            {
+              "$ref": "#/$defs/screenCustomization"
+            }
+          ],
+          "properties": {
+            "slots": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "header.badges",
+                  "header.actions",
+                  "overview.top",
+                  "overview.sections",
+                  "overview.bottom"
+                ]
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/slotBlock"
+                }
+              }
+            },
+            "sections": {
+              "type": "object",
+              "properties": {
+                "order": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "members",
+                          "sessions",
+                          "calendar",
+                          "health",
+                          "notes"
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^custom:"
+                      }
+                    ]
+                  }
+                },
+                "hidden": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "members",
+                          "sessions",
+                          "calendar",
+                          "health",
+                          "notes"
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^custom:"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "group.edit": {
+          "description": "Edit group (record: group); edit screen",
+          "allOf": [
+            {
+              "$ref": "#/$defs/screenCustomization"
+            }
+          ],
+          "properties": {
+            "slots": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "fields.extra",
+                  "custom.sections"
+                ]
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/slotBlock"
+                }
+              }
+            }
+          }
+        },
+        "fund.overview": {
+          "description": "Fund record (record: fund)",
+          "allOf": [
+            {
+              "$ref": "#/$defs/screenCustomization"
+            }
+          ],
+          "properties": {
+            "slots": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "header.badges",
+                  "header.actions",
+                  "overview.top",
+                  "overview.details",
+                  "overview.bottom"
+                ]
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/slotBlock"
+                }
+              }
+            }
+          }
+        },
+        "fund.edit": {
+          "description": "Edit fund (record: fund); edit screen",
+          "allOf": [
+            {
+              "$ref": "#/$defs/screenCustomization"
+            }
+          ],
+          "properties": {
+            "slots": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "fields.extra"
+                ]
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/slotBlock"
+                }
+              }
+            }
+          }
+        },
+        "donationBatch.overview": {
+          "description": "Donation batch (record: donationBatch)",
+          "allOf": [
+            {
+              "$ref": "#/$defs/screenCustomization"
+            }
+          ],
+          "properties": {
+            "slots": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "header.actions",
+                  "summary.top",
+                  "summary.bottom"
+                ]
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/slotBlock"
+                }
+              }
+            }
+          }
+        },
+        "donation.edit": {
+          "description": "Edit donation (record: donation); edit screen",
+          "allOf": [
+            {
+              "$ref": "#/$defs/screenCustomization"
+            }
+          ],
+          "properties": {
+            "slots": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "fields.extra"
+                ]
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/slotBlock"
+                }
+              }
+            }
+          }
+        },
+        "campaign.overview": {
+          "description": "Campaign record (record: campaign)",
+          "allOf": [
+            {
+              "$ref": "#/$defs/screenCustomization"
+            }
+          ],
+          "properties": {
+            "slots": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "header.badges",
+                  "header.actions",
+                  "overview.top",
+                  "overview.bottom"
+                ]
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/slotBlock"
+                }
+              }
+            }
+          }
+        },
+        "campaign.edit": {
+          "description": "Edit campaign (record: campaign); edit screen",
+          "allOf": [
+            {
+              "$ref": "#/$defs/screenCustomization"
+            }
+          ],
+          "properties": {
+            "slots": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "fields.extra"
+                ]
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/slotBlock"
+                }
+              }
+            }
+          }
+        },
+        "plan.overview": {
+          "description": "Service plan (record: plan)",
+          "allOf": [
+            {
+              "$ref": "#/$defs/screenCustomization"
+            }
+          ],
+          "properties": {
+            "slots": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "header.badges",
+                  "header.actions",
+                  "overview.top",
+                  "overview.bottom"
+                ]
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/slotBlock"
+                }
+              }
+            }
+          }
+        },
+        "task.overview": {
+          "description": "Task (record: task)",
+          "allOf": [
+            {
+              "$ref": "#/$defs/screenCustomization"
+            }
+          ],
+          "properties": {
+            "slots": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "header.badges",
+                  "header.actions",
+                  "details.extra",
+                  "overview.bottom"
+                ]
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/slotBlock"
+                }
+              }
+            }
+          }
+        },
+        "task.edit": {
+          "description": "Edit task (record: task); edit screen",
+          "allOf": [
+            {
+              "$ref": "#/$defs/screenCustomization"
+            }
+          ],
+          "properties": {
+            "slots": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "fields.extra"
+                ]
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/slotBlock"
+                }
+              }
+            }
+          }
+        },
+        "dashboard": {
+          "description": "Dashboard",
+          "allOf": [
+            {
+              "$ref": "#/$defs/screenCustomization"
+            }
+          ],
+          "properties": {
+            "slots": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "top",
+                  "sections",
+                  "bottom"
+                ]
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/slotBlock"
+                }
+              }
+            },
+            "sections": {
+              "type": "object",
+              "properties": {
+                "order": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "plans",
+                          "tasks",
+                          "groups"
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^custom:"
+                      }
+                    ]
+                  }
+                },
+                "hidden": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "plans",
+                          "tasks",
+                          "groups"
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^custom:"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "event.overview": {
+          "description": "Event (record: event)",
+          "allOf": [
+            {
+              "$ref": "#/$defs/screenCustomization"
+            }
+          ],
+          "properties": {
+            "slots": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "header.actions",
+                  "details.extra",
+                  "overview.bottom"
+                ]
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/slotBlock"
+                }
+              }
+            }
+          }
+        },
+        "registrations.overview": {
+          "description": "Event registrations (record: event)",
+          "allOf": [
+            {
+              "$ref": "#/$defs/screenCustomization"
+            }
+          ],
+          "properties": {
+            "slots": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "header.actions",
+                  "summary.top",
+                  "summary.bottom"
+                ]
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/slotBlock"
+                }
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "tables": {
+      "type": "object",
+      "properties": {
+        "people.directory": {
+          "description": "People directory (rows: person); built-in columns: photo, displayName, lastName, firstName, middleName, address, city, state, zip, email, phone, birthDate, birthDay, age, gender, grade, school, membershipStatus, donorNumber, campus, maritalStatus, anniversary, nametagNotes, dateAdded, deleteOption",
+          "$ref": "#/$defs/tableCustomization"
+        },
+        "groups.list": {
+          "description": "Groups (rows: group); built-in columns: name, memberCount, actions",
+          "$ref": "#/$defs/tableCustomization"
+        },
+        "group.members": {
+          "description": "Group members (rows: groupMember); built-in columns: photo, name, leader, email, phone, actions",
+          "$ref": "#/$defs/tableCustomization"
+        },
+        "funds.list": {
+          "description": "Funds (rows: fund); built-in columns: name, taxDeductible, edit",
+          "$ref": "#/$defs/tableCustomization"
+        },
+        "fund.donations": {
+          "description": "Fund donations (rows: donation); built-in columns: date, donor, batch, amount",
+          "$ref": "#/$defs/tableCustomization"
+        },
+        "donations.batches": {
+          "description": "Donation batches (rows: donationBatch); built-in columns: name, batchDate, donationCount, totalAmount, status, edit",
+          "$ref": "#/$defs/tableCustomization"
+        },
+        "donations.batchItems": {
+          "description": "Batch donations (rows: donation); built-in columns: donor, date, method, memo, notes, amount, edit",
+          "$ref": "#/$defs/tableCustomization"
+        },
+        "person.donations": {
+          "description": "Person donations (rows: donation); built-in columns: date, batch, method, fund, notes, amount",
+          "$ref": "#/$defs/tableCustomization"
+        },
+        "campaigns.list": {
+          "description": "Campaigns (rows: campaign); built-in columns: name, fund, startDate, goal, pledged, given, progress, edit",
+          "$ref": "#/$defs/tableCustomization"
+        },
+        "tasks.list": {
+          "description": "Tasks (rows: task); built-in columns: title, associatedWith, assignedTo, opened, status",
+          "$ref": "#/$defs/tableCustomization"
+        },
+        "plans.list": {
+          "description": "Service plans (rows: plan); built-in columns: name, serviceDate, serviceOrder, actions",
+          "$ref": "#/$defs/tableCustomization"
+        },
+        "registrations.list": {
+          "description": "Event registrations (rows: event); built-in columns: name, email, status, registeredDate, actions",
+          "$ref": "#/$defs/tableCustomization"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "entityType": {
+      "type": "string",
+      "enum": [
+        "person",
+        "household",
+        "group",
+        "groupMember",
+        "fund",
+        "donation",
+        "donationBatch",
+        "campaign",
+        "event",
+        "plan",
+        "task",
+        "song",
+        "campus"
+      ]
+    },
+    "customFieldType": {
+      "type": "string",
+      "enum": [
+        "text",
+        "textarea",
+        "number",
+        "decimal",
+        "currency",
+        "boolean",
+        "date",
+        "dateTime",
+        "select",
+        "multiSelect",
+        "email",
+        "phone",
+        "url",
+        "rating",
+        "personRef",
+        "groupRef",
+        "fundRef",
+        "file"
+      ]
+    },
+    "inputType": {
+      "type": "string",
+      "enum": [
+        "text",
+        "textarea",
+        "number",
+        "decimal",
+        "currency",
+        "email",
+        "phone",
+        "url",
+        "markdown",
+        "select",
+        "multiSelect",
+        "radio",
+        "checkbox",
+        "switch",
+        "yesNo",
+        "consentCheckbox",
+        "date",
+        "dateTime",
+        "rating",
+        "slider",
+        "color",
+        "file",
+        "campusSelect",
+        "personLookup",
+        "groupLookup",
+        "fundLookup",
+        "heading",
+        "divider",
+        "infoText"
+      ]
+    },
+    "displayWidgetType": {
+      "type": "string",
+      "enum": [
+        "text",
+        "badge",
+        "date",
+        "relativeDate",
+        "age",
+        "currency",
+        "number",
+        "percent",
+        "boolean",
+        "email",
+        "phone",
+        "link",
+        "tagList",
+        "rating",
+        "progress",
+        "image",
+        "markdown",
+        "entityLink"
+      ]
+    },
+    "actionType": {
+      "type": "string",
+      "enum": [
+        "openUrl",
+        "navigate",
+        "copyToClipboard",
+        "openModal",
+        "startWorkflow",
+        "triggerWebhook"
+      ]
+    },
+    "color": {
+      "type": "string",
+      "enum": [
+        "default",
+        "primary",
+        "secondary",
+        "success",
+        "warning",
+        "error",
+        "info"
+      ]
+    },
+    "icon": {
+      "type": "string",
+      "enum": [
+        "Add",
+        "Assignment",
+        "AttachMoney",
+        "AutoAwesome",
+        "Badge",
+        "Block",
+        "Bolt",
+        "Bookmark",
+        "Cake",
+        "CalendarMonth",
+        "Call",
+        "Campaign",
+        "CheckCircle",
+        "ChildCare",
+        "Church",
+        "Close",
+        "Cloud",
+        "ContentCopy",
+        "CreditCard",
+        "Delete",
+        "Description",
+        "Download",
+        "Edit",
+        "Email",
+        "Error",
+        "Event",
+        "Favorite",
+        "Flag",
+        "Folder",
+        "Group",
+        "Groups",
+        "Handshake",
+        "Help",
+        "History",
+        "Home",
+        "Info",
+        "Label",
+        "Launch",
+        "Link",
+        "LocalHospital",
+        "LocationOn",
+        "Lock",
+        "MenuBook",
+        "Message",
+        "MusicNote",
+        "Notes",
+        "Notifications",
+        "OpenInNew",
+        "People",
+        "Person",
+        "Phone",
+        "Print",
+        "Receipt",
+        "Schedule",
+        "School",
+        "Search",
+        "Security",
+        "Send",
+        "Settings",
+        "Share",
+        "Shield",
+        "Star",
+        "Sync",
+        "Task",
+        "ThumbUp",
+        "Upload",
+        "VerifiedUser",
+        "Visibility",
+        "VolunteerActivism",
+        "Warning",
+        "Webhook",
+        "Work"
+      ],
+      "description": "MUI icon name"
+    },
+    "target": {
+      "type": "string",
+      "enum": [
+        "_blank",
+        "_self"
+      ]
+    },
+    "expression": {
+      "type": "string",
+      "description": "Sandboxed expression, e.g. \"custom.bg_check_status == 'Cleared'\". Use == and !=, never === or !=="
+    },
+    "template": {
+      "type": "string",
+      "description": "Text with {expression} parts"
+    },
+    "urlTemplate": {
+      "type": "string",
+      "pattern": "^(https://[^{/?#]+|mailto:|tel:|/(?![/\\\\]))",
+      "description": "https://<literal host>, mailto:, tel: or an in-app /path; {expression} parts are URL-encoded"
+    },
+    "bindPath": {
+      "type": "string",
+      "pattern": "^[A-Za-z_$][\\w$]*(\\.[A-Za-z0-9_$]+)*$",
+      "description": "Value path, e.g. custom.bg_check_status or person.contactInfo.email"
+    },
+    "permission": {
+      "type": "string",
+      "pattern": "^[A-Za-z]+Api\\.[A-Za-z][A-Za-z ]*\\.[A-Za-z][A-Za-z ]*$",
+      "description": "<Api>.<ContentType>.<Action>, e.g. MembershipApi.People.Edit"
+    },
+    "permissionList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/permission"
+      }
+    },
+    "gridSpan": {
+      "type": "object",
+      "properties": {
+        "xs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "sm": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "md": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "lg": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        }
+      },
+      "additionalProperties": false
+    },
+    "colorMap": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/color"
+      }
+    },
+    "choice": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string",
+              "minLength": 1
+            },
+            "label": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "color": {
+              "$ref": "#/$defs/color"
+            }
+          },
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "fieldValidation": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "minLength": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxLength": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pattern": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "customFieldDefinition": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "description": "Stable slug; never rename once data exists"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "$ref": "#/$defs/customFieldType"
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/choice"
+          },
+          "minItems": 1
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "helperText": {
+          "type": "string"
+        },
+        "defaultValue": {},
+        "required": {
+          "type": "boolean"
+        },
+        "validation": {
+          "$ref": "#/$defs/fieldValidation"
+        },
+        "permissions": {
+          "type": "object",
+          "properties": {
+            "view": {
+              "$ref": "#/$defs/permission"
+            },
+            "edit": {
+              "$ref": "#/$defs/permission"
+            }
+          },
+          "additionalProperties": false
+        },
+        "sort": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "type"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "select",
+              "multiSelect"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "choices"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "choices"
+          ]
+        }
+      }
+    },
+    "objectCustomization": {
+      "type": "object",
+      "properties": {
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/customFieldDefinition"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "fieldOverride": {
+      "type": "object",
+      "properties": {
+        "hidden": {
+          "type": "boolean"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "readOnly": {
+          "type": "boolean"
+        },
+        "label": {
+          "type": "string"
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "helperText": {
+          "type": "string"
+        },
+        "defaultValue": {},
+        "showIf": {
+          "$ref": "#/$defs/expression"
+        }
+      },
+      "additionalProperties": false
+    },
+    "customView": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "icon": {
+          "$ref": "#/$defs/icon"
+        },
+        "permissions": {
+          "$ref": "#/$defs/permissionList"
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slotBlock"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "blocks"
+      ],
+      "additionalProperties": false
+    },
+    "screenCustomization": {
+      "type": "object",
+      "properties": {
+        "sections": {
+          "type": "object",
+          "properties": {
+            "order": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "hidden": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "labels": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "fieldOverrides": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/fieldOverride"
+          }
+        },
+        "slots": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/slotBlock"
+            }
+          }
+        },
+        "customViews": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/customView"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "displayBlock": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "text",
+            "badge",
+            "date",
+            "relativeDate",
+            "age",
+            "currency",
+            "number",
+            "percent",
+            "boolean",
+            "email",
+            "phone",
+            "link",
+            "tagList",
+            "rating",
+            "progress",
+            "image",
+            "markdown",
+            "entityLink"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][\\w-]*$"
+        },
+        "showIf": {
+          "$ref": "#/$defs/expression"
+        },
+        "permissions": {
+          "$ref": "#/$defs/permissionList"
+        },
+        "grid": {
+          "$ref": "#/$defs/gridSpan"
+        },
+        "bind": {
+          "$ref": "#/$defs/bindPath"
+        },
+        "expr": {
+          "$ref": "#/$defs/expression"
+        },
+        "label": {
+          "type": "string"
+        },
+        "emptyText": {
+          "type": "string"
+        },
+        "copyable": {
+          "type": "boolean"
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "plain",
+            "bold",
+            "muted",
+            "monospace",
+            "filled",
+            "outlined"
+          ]
+        },
+        "colorMap": {
+          "$ref": "#/$defs/colorMap"
+        },
+        "defaultColor": {
+          "$ref": "#/$defs/color"
+        },
+        "trueLabel": {
+          "type": "string"
+        },
+        "falseLabel": {
+          "type": "string"
+        },
+        "url": {
+          "$ref": "#/$defs/urlTemplate"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "max": {
+          "type": "number",
+          "minimum": 1
+        },
+        "entityType": {
+          "$ref": "#/$defs/entityType"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "formField": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "input"
+        },
+        "bind": {
+          "$ref": "#/$defs/bindPath"
+        },
+        "input": {
+          "$ref": "#/$defs/inputType"
+        },
+        "label": {
+          "type": "string"
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "helperText": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "readOnly": {
+          "type": "boolean"
+        },
+        "defaultValue": {},
+        "choices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/choice"
+          },
+          "minItems": 1
+        },
+        "validation": {
+          "$ref": "#/$defs/fieldValidation"
+        },
+        "showIf": {
+          "$ref": "#/$defs/expression"
+        },
+        "permissions": {
+          "$ref": "#/$defs/permissionList"
+        },
+        "grid": {
+          "$ref": "#/$defs/gridSpan"
+        },
+        "text": {
+          "$ref": "#/$defs/template"
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "step": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "input"
+          ]
+        },
+        {
+          "required": [
+            "bind"
+          ]
+        }
+      ]
+    },
+    "inputBlock": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "input"
+        },
+        "bind": {
+          "$ref": "#/$defs/bindPath"
+        },
+        "input": {
+          "$ref": "#/$defs/inputType"
+        },
+        "label": {
+          "type": "string"
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "helperText": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "readOnly": {
+          "type": "boolean"
+        },
+        "defaultValue": {},
+        "choices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/choice"
+          },
+          "minItems": 1
+        },
+        "validation": {
+          "$ref": "#/$defs/fieldValidation"
+        },
+        "showIf": {
+          "$ref": "#/$defs/expression"
+        },
+        "permissions": {
+          "$ref": "#/$defs/permissionList"
+        },
+        "grid": {
+          "$ref": "#/$defs/gridSpan"
+        },
+        "text": {
+          "$ref": "#/$defs/template"
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "step": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "input"
+          ]
+        },
+        {
+          "required": [
+            "bind"
+          ]
+        }
+      ]
+    },
+    "cardBlock": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "card"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][\\w-]*$"
+        },
+        "showIf": {
+          "$ref": "#/$defs/expression"
+        },
+        "permissions": {
+          "$ref": "#/$defs/permissionList"
+        },
+        "grid": {
+          "$ref": "#/$defs/gridSpan"
+        },
+        "title": {
+          "$ref": "#/$defs/template"
+        },
+        "subtitle": {
+          "$ref": "#/$defs/template"
+        },
+        "icon": {
+          "$ref": "#/$defs/icon"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slotBlock"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "type",
+        "children"
+      ],
+      "additionalProperties": false
+    },
+    "gridBlock": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "grid"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][\\w-]*$"
+        },
+        "showIf": {
+          "$ref": "#/$defs/expression"
+        },
+        "permissions": {
+          "$ref": "#/$defs/permissionList"
+        },
+        "grid": {
+          "$ref": "#/$defs/gridSpan"
+        },
+        "spacing": {
+          "type": "number",
+          "minimum": 0
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slotBlock"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "type",
+        "children"
+      ],
+      "additionalProperties": false
+    },
+    "stackBlock": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "stack"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][\\w-]*$"
+        },
+        "showIf": {
+          "$ref": "#/$defs/expression"
+        },
+        "permissions": {
+          "$ref": "#/$defs/permissionList"
+        },
+        "grid": {
+          "$ref": "#/$defs/gridSpan"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "row",
+            "column"
+          ]
+        },
+        "spacing": {
+          "type": "number",
+          "minimum": 0
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slotBlock"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "type",
+        "children"
+      ],
+      "additionalProperties": false
+    },
+    "keyValueGridBlock": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "keyValueGrid"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][\\w-]*$"
+        },
+        "showIf": {
+          "$ref": "#/$defs/expression"
+        },
+        "permissions": {
+          "$ref": "#/$defs/permissionList"
+        },
+        "grid": {
+          "$ref": "#/$defs/gridSpan"
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/displayBlock"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "type",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "statBlock": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "stat"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][\\w-]*$"
+        },
+        "showIf": {
+          "$ref": "#/$defs/expression"
+        },
+        "permissions": {
+          "$ref": "#/$defs/permissionList"
+        },
+        "grid": {
+          "$ref": "#/$defs/gridSpan"
+        },
+        "label": {
+          "type": "string"
+        },
+        "bind": {
+          "$ref": "#/$defs/bindPath"
+        },
+        "expr": {
+          "$ref": "#/$defs/expression"
+        },
+        "display": {
+          "$ref": "#/$defs/displayWidgetType"
+        },
+        "icon": {
+          "$ref": "#/$defs/icon"
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "helperText": {
+          "$ref": "#/$defs/template"
+        }
+      },
+      "required": [
+        "type",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "alertBlock": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "alert"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][\\w-]*$"
+        },
+        "showIf": {
+          "$ref": "#/$defs/expression"
+        },
+        "permissions": {
+          "$ref": "#/$defs/permissionList"
+        },
+        "grid": {
+          "$ref": "#/$defs/gridSpan"
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "success",
+            "info",
+            "warning",
+            "error"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/template"
+        },
+        "text": {
+          "$ref": "#/$defs/template"
+        }
+      },
+      "required": [
+        "type",
+        "severity",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "dividerBlock": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "divider"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][\\w-]*$"
+        },
+        "showIf": {
+          "$ref": "#/$defs/expression"
+        },
+        "permissions": {
+          "$ref": "#/$defs/permissionList"
+        },
+        "grid": {
+          "$ref": "#/$defs/gridSpan"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "actionBlock": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "action"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][\\w-]*$"
+        },
+        "showIf": {
+          "$ref": "#/$defs/expression"
+        },
+        "permissions": {
+          "$ref": "#/$defs/permissionList"
+        },
+        "grid": {
+          "$ref": "#/$defs/gridSpan"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "icon": {
+          "$ref": "#/$defs/icon"
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "contained",
+            "outlined",
+            "text",
+            "link",
+            "icon"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "secondary",
+            "success",
+            "warning",
+            "error",
+            "info",
+            "inherit"
+          ]
+        },
+        "action": {
+          "$ref": "#/$defs/actionType"
+        },
+        "url": {
+          "$ref": "#/$defs/urlTemplate"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^/(?![/\\\\])"
+        },
+        "text": {
+          "$ref": "#/$defs/template"
+        },
+        "modal": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "$ref": "#/$defs/template"
+            },
+            "maxWidth": {
+              "type": "string",
+              "enum": [
+                "xs",
+                "sm",
+                "md",
+                "lg"
+              ]
+            },
+            "blocks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/slotBlock"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "title",
+            "blocks"
+          ],
+          "additionalProperties": false
+        },
+        "workflowId": {
+          "type": "string"
+        },
+        "webhookKey": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][\\w-]*$"
+        },
+        "confirm": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "message": {
+              "$ref": "#/$defs/template"
+            },
+            "confirmLabel": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "type",
+        "label",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "actionGroupBlock": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "actionGroup"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][\\w-]*$"
+        },
+        "showIf": {
+          "$ref": "#/$defs/expression"
+        },
+        "permissions": {
+          "$ref": "#/$defs/permissionList"
+        },
+        "grid": {
+          "$ref": "#/$defs/gridSpan"
+        },
+        "label": {
+          "type": "string"
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "buttons",
+            "menu"
+          ]
+        },
+        "icon": {
+          "$ref": "#/$defs/icon"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/actionBlock"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "type",
+        "actions"
+      ],
+      "additionalProperties": false
+    },
+    "formBlock": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "form"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][\\w-]*$"
+        },
+        "showIf": {
+          "$ref": "#/$defs/expression"
+        },
+        "permissions": {
+          "$ref": "#/$defs/permissionList"
+        },
+        "grid": {
+          "$ref": "#/$defs/gridSpan"
+        },
+        "title": {
+          "$ref": "#/$defs/template"
+        },
+        "submitLabel": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/formField"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "type",
+        "fields"
+      ],
+      "additionalProperties": false
+    },
+    "inlineEditBlock": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "inlineEdit"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][\\w-]*$"
+        },
+        "showIf": {
+          "$ref": "#/$defs/expression"
+        },
+        "permissions": {
+          "$ref": "#/$defs/permissionList"
+        },
+        "grid": {
+          "$ref": "#/$defs/gridSpan"
+        },
+        "bind": {
+          "$ref": "#/$defs/bindPath"
+        },
+        "input": {
+          "$ref": "#/$defs/inputType"
+        },
+        "label": {
+          "type": "string"
+        },
+        "display": {
+          "$ref": "#/$defs/displayWidgetType"
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/choice"
+          },
+          "minItems": 1
+        },
+        "validation": {
+          "$ref": "#/$defs/fieldValidation"
+        },
+        "colorMap": {
+          "$ref": "#/$defs/colorMap"
+        },
+        "defaultColor": {
+          "$ref": "#/$defs/color"
+        },
+        "emptyText": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "bind"
+      ],
+      "additionalProperties": false
+    },
+    "slotBlock": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/displayBlock"
+        },
+        {
+          "$ref": "#/$defs/cardBlock"
+        },
+        {
+          "$ref": "#/$defs/gridBlock"
+        },
+        {
+          "$ref": "#/$defs/stackBlock"
+        },
+        {
+          "$ref": "#/$defs/keyValueGridBlock"
+        },
+        {
+          "$ref": "#/$defs/statBlock"
+        },
+        {
+          "$ref": "#/$defs/alertBlock"
+        },
+        {
+          "$ref": "#/$defs/dividerBlock"
+        },
+        {
+          "$ref": "#/$defs/actionBlock"
+        },
+        {
+          "$ref": "#/$defs/actionGroupBlock"
+        },
+        {
+          "$ref": "#/$defs/formBlock"
+        },
+        {
+          "$ref": "#/$defs/inlineEditBlock"
+        },
+        {
+          "$ref": "#/$defs/formField"
+        }
+      ]
+    },
+    "tableColumn": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][\\w-]*$"
+        },
+        "label": {
+          "type": "string"
+        },
+        "bind": {
+          "$ref": "#/$defs/bindPath"
+        },
+        "expr": {
+          "$ref": "#/$defs/expression"
+        },
+        "display": {
+          "$ref": "#/$defs/displayWidgetType"
+        },
+        "colorMap": {
+          "$ref": "#/$defs/colorMap"
+        },
+        "defaultColor": {
+          "$ref": "#/$defs/color"
+        },
+        "url": {
+          "$ref": "#/$defs/urlTemplate"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "trueLabel": {
+          "type": "string"
+        },
+        "falseLabel": {
+          "type": "string"
+        },
+        "max": {
+          "type": "number",
+          "minimum": 1
+        },
+        "entityType": {
+          "$ref": "#/$defs/entityType"
+        },
+        "width": {
+          "oneOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "string",
+              "pattern": "^\\d+(\\.\\d+)?(px|%|rem|em|ch)$"
+            }
+          ]
+        },
+        "align": {
+          "type": "string",
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "sortable": {
+          "type": "boolean"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "defaultVisible": {
+          "type": "boolean"
+        },
+        "before": {
+          "type": "string"
+        },
+        "after": {
+          "type": "string"
+        },
+        "permissions": {
+          "$ref": "#/$defs/permissionList"
+        },
+        "exportable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "tableCustomization": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "patch",
+            "replace"
+          ]
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tableColumn"
+          }
+        },
+        "defaultSort": {
+          "type": "object",
+          "properties": {
+            "column": {
+              "type": "string"
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          "required": [
+            "column",
+            "direction"
+          ],
+          "additionalProperties": false
+        },
+        "rowActions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/actionBlock"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

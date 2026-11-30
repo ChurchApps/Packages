@@ -17,7 +17,7 @@ import { STARTER_PACKS } from "./starters";
 /**
  * The authoring rules and catalogs as one compact string (no fs), for tools that hand the spec to an AI assistant.
  * The catalogs are generated from the registries, so they always match what the validator accepts.
- * CUSTOMIZATIONS.md is the long-form manual authoring guide with complete examples.
+ * The long-form manual authoring guide, with complete examples, is https://support.churchapps.org/docs/b1-admin/settings/customizations
  */
 
 const FUNCTION_DOCS: Record<string, string> = {

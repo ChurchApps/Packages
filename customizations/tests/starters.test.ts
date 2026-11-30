@@ -231,42 +231,6 @@ describe("CLI", () => {
   });
 });
 
-describe("CUSTOMIZATIONS.md", () => {
-  const doc = readFileSync(`${root}CUSTOMIZATIONS.md`, "utf8");
-  const manifests = [...doc.matchAll(/```json\n([\s\S]*?)```/g)].map(m => m[1]).filter(src => src.trimStart().startsWith("{\n  \"engine\""));
-
-  test("has complete example manifests", () => {
-    assert.ok(manifests.length >= 3);
-  });
-
-  test("leads with the placement rule and covers writing packs with an AI assistant", () => {
-    const intro = doc.slice(0, doc.indexOf("## Example 1"));
-    assert.match(intro, /Fields defined in JSON never appear automatically/);
-    assert.match(doc, /AI assistant/);
-  });
-
-  manifests.forEach((src, i) => {
-    test(`example manifest ${i + 1} places every field it declares`, () => {
-      const manifest = JSON.parse(src) as CustomizationManifest;
-      const { edited, read } = fieldPlacement(manifest);
-      for (const def of Object.values(manifest.objects ?? {})) {
-        for (const field of def?.fields ?? []) assert.ok(edited.has(field.key) && read.has(field.key), field.key);
-      }
-    });
-  });
-
-  manifests.forEach((src, i) => {
-    test(`example manifest ${i + 1} validates with 0 errors and 0 warnings`, () => {
-      const r = validateCustomizationManifest(JSON.parse(src));
-      assert.deepEqual({ errors: r.errors, warnings: r.warnings }, { errors: [], warnings: [] });
-    });
-  });
-
-  test("catalogs list every screen and table", () => {
-    for (const id of [...Object.keys(SCREEN_REGISTRY), ...Object.keys(TABLE_REGISTRY)]) assert.ok(doc.includes(`\`${id}\``), id);
-  });
-});
-
 describe("packaging", () => {
   const pkg = JSON.parse(readFileSync(`${root}package.json`, "utf8"));
 

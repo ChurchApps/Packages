@@ -101,7 +101,7 @@ jobs:
         if: steps.version.outputs.pending != 'true'
         run: |
           failed=""
-          for dir in helpers apihelper apphelper content-providers integration-sdk texting; do
+          for dir in helpers apihelper apphelper content-providers customizations integration-sdk texting; do
             name=$(node -p "require('./$dir/package.json').name")
             version=$(node -p "require('./$dir/package.json').version")
             if npm view "$name@$version" version >/dev/null 2>&1; then

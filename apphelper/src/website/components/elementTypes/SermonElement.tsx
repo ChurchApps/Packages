@@ -68,8 +68,9 @@ export const SermonElement = ({ churchId, appearance, element }: Props) => {
 
   const thumbFor = (item: SermonInterface) => item.thumbnail || AppearanceHelper.getLogo(appearance, "/images/logo.png", "/images/logo.png", "#FFF");
 
-  // Uploaded sermon audio is private in S3, so downloads go through the Api redirect that signs the link.
-  const downloadHref = (item: SermonInterface) => ApiHelper.getConfig("ContentApi")?.url + "/sermons/public/download/" + churchId + "/" + item.id;
+  // The church site's download route signs B1 uploads through the Api and relays audio hosted elsewhere (anchor.fm)
+  // under the sermon title, so Download saves in one click instead of opening the file in a new tab.
+  const downloadHref = (item: SermonInterface) => "/api/sermons/download/" + encodeURIComponent(churchId) + "/" + encodeURIComponent(item.id || "");
 
   const handleShare = async (item: SermonInterface) => {
     const url = window.location.origin + "/sermons/" + item.id;

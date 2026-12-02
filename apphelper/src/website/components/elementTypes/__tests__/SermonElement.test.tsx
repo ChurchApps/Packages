@@ -72,11 +72,11 @@ describe("SermonElement audio actions", () => {
     return el;
   };
 
-  it("downloads an audio sermon through the Api redirect", async () => {
+  it("downloads an audio sermon through the site's sermon download route", async () => {
     const el = await openAudio();
     const download = el.querySelector('[data-testid="sermon-download"]');
     expect(download?.textContent).toBe("Download");
-    expect(download?.getAttribute("href")).toBe("https://api.churchapps.org/content/sermons/public/download/church1/s2");
+    expect(download?.getAttribute("href")).toBe("/api/sermons/download/church1/s2");
   });
 
   it("shares the sermon page link", async () => {

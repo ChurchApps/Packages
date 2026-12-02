@@ -49,10 +49,10 @@ const formatDuration = (seconds: number) => {
 };
 
 // The church's own sermon feed (Api /sermons/rss/<churchId>) uses sermon ids as guids, so its episodes download
-// through the Api redirect. Relaying them through /api/podcast/download hit the website's request time limit.
+// through the site's sermon route, which signs B1 uploads and relays audio hosted elsewhere under the sermon title.
 const downloadHref = (feedUrl: string, guid: string) => {
-  const own = feedUrl.split("?")[0].match(/^(https?:\/\/.+\/sermons)\/rss\/([A-Za-z0-9_-]+)\/?$/i);
-  if (own) return own[1] + "/public/download/" + own[2] + "/" + encodeURIComponent(guid);
+  const own = feedUrl.split("?")[0].match(/^https?:\/\/.+\/sermons\/rss\/([A-Za-z0-9_-]+)\/?$/i);
+  if (own) return "/api/sermons/download/" + own[1] + "/" + encodeURIComponent(guid);
   return "/api/podcast/download?url=" + encodeURIComponent(feedUrl) + "&guid=" + encodeURIComponent(guid);
 };
 

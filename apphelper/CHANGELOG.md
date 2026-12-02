@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.15.5
+
+### Patch Changes
+
+- e7b2f54: The "Open file" chip on note links uses theme colors, so it stays readable in dark mode instead of white text on a near-white background.
+
 ## 1.15.4
 
 ### Patch Changes

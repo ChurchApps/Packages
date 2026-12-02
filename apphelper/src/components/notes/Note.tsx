@@ -70,13 +70,13 @@ export const Note: React.FC<Props> = (props) => {
               mt: 0.5,
               px: 1.25,
               py: 0.75,
-              bgcolor: "grey.100",
+              bgcolor: "action.hover",
               border: "1px solid",
-              borderColor: "grey.300",
+              borderColor: "divider",
               borderRadius: 1,
               textDecoration: "none",
               color: "text.primary",
-              "&:hover": { bgcolor: "grey.200" }
+              "&:hover": { bgcolor: "action.selected" }
             }}
           >
             <Icon sx={{ fontSize: 18 }}>attach_file</Icon>

@@ -108,3 +108,31 @@ describe("Note lists inside a DisplayBox", () => {
   });
 });
 
+
+// ChurchAppsSupport#1738: in dark mode the "Open file" chip kept a near-white background under white text.
+describe("Note file link in dark mode", () => {
+  it("does not draw the Open file chip on a light grey background", async () => {
+    const { ThemeProvider, createTheme } = await import("@mui/material/styles");
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    const message: any = { id: "MSG4", content: "Plan https://example.com/plan.pdf", timeSent: new Date(), personId: "PER2", person: { name: { display: "Donald Clark" } } };
+
+    await act(async () => {
+      root.render(
+        <ThemeProvider theme={createTheme({ palette: { mode: "dark" } })}>
+          <Note message={message} showEditNote={() => {}} context={{ person: { id: "PER1" } } as any} />
+        </ThemeProvider>
+      );
+    });
+    const chip = container.querySelector("a[href='https://example.com/plan.pdf']") as HTMLElement;
+    expect(chip).not.toBeNull();
+    const style = getComputedStyle(chip);
+    expect(style.color).toBe("rgb(255, 255, 255)");
+    expect(style.backgroundColor).not.toBe("rgb(245, 245, 245)");
+    expect(style.borderColor).not.toBe("rgb(224, 224, 224)");
+
+    act(() => root.unmount());
+    container.remove();
+  });
+});

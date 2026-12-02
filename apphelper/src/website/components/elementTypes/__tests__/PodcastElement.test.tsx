@@ -67,11 +67,11 @@ describe("PodcastElement", () => {
   });
 
   // ChurchAppsSupport#1696: the relay was cut off on long sermons, so the church's own feed links to the Api redirect.
-  it("links the church's own sermon feed downloads to the Api redirect", async () => {
+  it("links the church's own sermon feed downloads to the site's sermon download route", async () => {
     vi.spyOn(ApiHelper, "getAnonymous").mockResolvedValue(FEED);
     const el = await mount({ feedUrl: "https://api.churchapps.org/content/sermons/rss/CHU00000001?siteUrl=x" });
     const download = el.querySelector('[data-testid="podcast-download"]');
-    expect(download?.getAttribute("href")).toBe("https://api.churchapps.org/content/sermons/public/download/CHU00000001/ep-2");
+    expect(download?.getAttribute("href")).toBe("/api/sermons/download/CHU00000001/ep-2");
   });
 
   // ChurchAppsSupport#1696: each episode can be shared alongside Download.

@@ -100,6 +100,7 @@
         "email": "Kirjoita sähköpostiosoitteesi.",
         "firstName": "Kirjoita etunimesi.",
         "lastName": "Kirjoita sukunimesi.",
+        "negativeAmount": "Summa ei voi olla negatiivinen.",
         "validEmail": "Syötä kelvollinen sähköpostiosoite."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -148,7 +149,9 @@
       "addBank": "Lisää pankkitili",
       "addCard": "Lisää kortti",
       "confirmDelete": "Haluatko varmasti poistaa tämän maksutavan?",
+      "deleteFailed": "Maksutavan poistaminen epäonnistui. Yritä uudelleen.",
       "deleted": "Maksutapa poistettu.",
+      "inUse": "Tätä maksutapaa käyttää toistuva lahjoitus. Siirrä lahjoitus toiselle maksutavalle ja poista sitten tämä.",
       "noSavedMethods": "Ei tallennettuja maksutapoja.",
       "verify": "Vahvista tili"
     },
@@ -241,6 +244,7 @@
   },
   "formSubmissionEdit": {
     "back": "Takaisin",
+    "captchaRequired": "Suorita reCAPTCHA-vahvistus",
     "confirmDelete": "Haluatko varmasti poistaa nämä lomakkeen tiedot?",
     "continue": "Jatka",
     "editForm": "Muokkaa lomaketta",
@@ -264,6 +268,9 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "Sähköposti",
+    "emailCode": "Lähetä minulle koodi sähköpostiin",
+    "emailCodeInstructions": "Anna sähköpostiosoitteesi, niin lähetämme sinulle 6-numeroisen kirjautumiskoodin.",
+    "emailCodeTitle": "Kirjaudu koodilla",
     "enterCode": "Syötä vahvistuskoodi",
     "enterCodeInstructions": "Syötä 6-numeroinen koodi, jonka lähetimme juuri sähköpostiisi.",
     "expiredLink": "Nykyinen linkki on vanhentunut.",
@@ -286,12 +293,15 @@
     "resetInstructions": "Kirjoita sähköpostiosoitteesi pyytääksesi salasanan nollausta.",
     "resetPassword": "Nollaa salasana",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Lähetä koodi",
     "setPassword": "Aseta salasana",
     "signIn": "Kirjaudu",
     "signInTitle": "Kirjaudu sisään",
+    "usePassword": "Kirjaudu salasanalla",
     "validate": {
       "code": "Syötä 6-numeroinen koodi.",
       "email": "Syötä kelvollinen sähköpostiosoite.",
+      "emailCode": "Koodi ei toiminut tai se on vanhentunut. Yritä uudelleen tai pyydä uusi koodi.",
       "firstName": "Kirjoita etunimesi.",
       "invalid": "Virheellinen kirjautuminen. Tarkista sähköpostiosoitteesi tai salasanasi.",
       "lastName": "Kirjoita sukunimesi.",
@@ -400,7 +410,11 @@
   },
   "sermon": {
     "back": "Takaisin",
-    "playlists": "Soittolistat"
+    "download": "Lataa",
+    "linkCopied": "Linkki kopioitu",
+    "playlists": "Soittolistat",
+    "share": "Jaa",
+    "unableToShare": "Jakaminen epäonnistui"
   },
   "stockPhotos": {
     "photoBy": "Kuva tekijältä:",

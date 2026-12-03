@@ -100,6 +100,7 @@
         "email": "Prosím zadajte svoju e-mailovú adresu.",
         "firstName": "Prosím zadajte svoje krstné meno.",
         "lastName": "Prosím zadajte svoje priezvisko.",
+        "negativeAmount": "Suma nemôže byť záporná.",
         "validEmail": "Prosím zadajte platnú e-mailovú adresu."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -148,7 +149,9 @@
       "addBank": "Pridať bankový účet",
       "addCard": "Pridať kartu",
       "confirmDelete": "Ste si istí, že chcete odstrániť túto spôsob platby?",
+      "deleteFailed": "Platobnú metódu sa nepodarilo odstrániť. Skúste to znova.",
       "deleted": "Spôsob platby odstránený.",
+      "inUse": "Táto platobná metóda sa používa pri opakovanom dare. Presuňte dar na inú platobnú metódu a potom túto odstráňte.",
       "noSavedMethods": "Žiadne uložené platobné metódy.",
       "verify": "Overiť účet"
     },
@@ -241,6 +244,7 @@
   },
   "formSubmissionEdit": {
     "back": "Späť",
+    "captchaRequired": "Dokončite overenie reCAPTCHA",
     "confirmDelete": "Ste si istí, že chcete odstrániť tieto údaje formulára?",
     "continue": "Pokračovať",
     "editForm": "Upraviť formulár",
@@ -264,6 +268,9 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "Email",
+    "emailCode": "Poslať kód e-mailom",
+    "emailCodeInstructions": "Zadajte svoj e-mail a pošleme vám 6-miestny kód na prihlásenie.",
+    "emailCodeTitle": "Prihlásenie pomocou kódu",
     "enterCode": "Zadajte overovací kód",
     "enterCodeInstructions": "Zadajte 6-miestny kód, ktorý sme vám práve poslali e-mailom.",
     "expiredLink": "Aktuálny odkaz vypršal.",
@@ -286,12 +293,15 @@
     "resetInstructions": "Zadajte svoju e-mailovú adresu a požiadajte o resetovanie hesla.",
     "resetPassword": "Resetovať heslo",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Odoslať kód",
     "setPassword": "Nastaviť heslo",
     "signIn": "Prihlásiť sa",
     "signInTitle": "Prosím prihláste sa",
+    "usePassword": "Prihlásiť sa heslom",
     "validate": {
       "code": "Zadajte 6-miestny kód.",
       "email": "Prosím zadajte platnú e-mailovú adresu.",
+      "emailCode": "Tento kód nefungoval alebo vypršal. Skúste to znova alebo si vyžiadajte nový kód.",
       "firstName": "Prosím zadajte svoje krstné meno.",
       "invalid": "Neplatné prihlásenie. Prosím skontrolujte svoj e-mail alebo heslo.",
       "lastName": "Prosím zadajte svoje priezvisko.",
@@ -400,7 +410,11 @@
   },
   "sermon": {
     "back": "Späť",
-    "playlists": "Zoznamy skladieb"
+    "download": "Stiahnuť",
+    "linkCopied": "Odkaz skopírovaný",
+    "playlists": "Zoznamy skladieb",
+    "share": "Zdieľať",
+    "unableToShare": "Zdieľanie zlyhalo"
   },
   "stockPhotos": {
     "photoBy": "Fotografia od:",

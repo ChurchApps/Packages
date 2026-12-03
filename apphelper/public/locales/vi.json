@@ -100,6 +100,7 @@
         "email": "Vui lòng nhập địa chỉ email của bạn.",
         "firstName": "Vui lòng nhập tên của bạn.",
         "lastName": "Vui lòng nhập họ của bạn.",
+        "negativeAmount": "Số tiền không được là số âm.",
         "validEmail": "Vui lòng nhập một địa chỉ email hợp lệ."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -148,7 +149,9 @@
       "addBank": "Thêm tài khoản ngân hàng",
       "addCard": "Thêm thẻ",
       "confirmDelete": "Bạn có chắc chắn muốn xóa phương thức thanh toán này không?",
+      "deleteFailed": "Không thể xóa phương thức thanh toán. Vui lòng thử lại.",
       "deleted": "Đã xóa phương thức thanh toán.",
+      "inUse": "Phương thức thanh toán này đang được dùng cho một khoản dâng định kỳ. Hãy chuyển khoản dâng sang phương thức thanh toán khác, sau đó xóa phương thức này.",
       "noSavedMethods": "Không có phương thức thanh toán đã lưu.",
       "verify": "Xác minh tài khoản"
     },
@@ -241,6 +244,7 @@
   },
   "formSubmissionEdit": {
     "back": "Quay lại",
+    "captchaRequired": "Vui lòng hoàn tất xác minh reCAPTCHA",
     "confirmDelete": "Bạn có chắc chắn muốn xóa dữ liệu biểu mẫu này không?",
     "continue": "Tiếp tục",
     "editForm": "Chỉnh sửa biểu mẫu",
@@ -264,6 +268,9 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "Email",
+    "emailCode": "Gửi mã cho tôi qua email",
+    "emailCodeInstructions": "Nhập email của bạn và chúng tôi sẽ gửi cho bạn mã gồm 6 chữ số để đăng nhập.",
+    "emailCodeTitle": "Đăng nhập bằng mã",
     "enterCode": "Nhập mã xác minh",
     "enterCodeInstructions": "Nhập mã 6 chữ số mà chúng tôi vừa gửi qua email.",
     "expiredLink": "Liên kết hiện tại đã hết hạn.",
@@ -286,12 +293,15 @@
     "resetInstructions": "Nhập địa chỉ email của bạn để yêu cầu đặt lại mật khẩu.",
     "resetPassword": "Đặt lại mật khẩu",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Gửi mã",
     "setPassword": "Đặt mật khẩu",
     "signIn": "Đăng nhập",
     "signInTitle": "Vui lòng đăng nhập",
+    "usePassword": "Đăng nhập bằng mật khẩu",
     "validate": {
       "code": "Vui lòng nhập mã 6 chữ số.",
       "email": "Vui lòng nhập một địa chỉ email hợp lệ.",
+      "emailCode": "Mã đó không hợp lệ hoặc đã hết hạn. Vui lòng thử lại hoặc yêu cầu mã mới.",
       "firstName": "Vui lòng nhập tên của bạn.",
       "invalid": "Đăng nhập không hợp lệ. Vui lòng kiểm tra email hoặc mật khẩu của bạn.",
       "lastName": "Vui lòng nhập họ của bạn.",
@@ -400,7 +410,11 @@
   },
   "sermon": {
     "back": "Quay lại",
-    "playlists": "Danh sách phát"
+    "download": "Tải xuống",
+    "linkCopied": "Đã sao chép liên kết",
+    "playlists": "Danh sách phát",
+    "share": "Chia sẻ",
+    "unableToShare": "Không thể chia sẻ"
   },
   "stockPhotos": {
     "photoBy": "Ảnh của:",

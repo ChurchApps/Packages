@@ -100,6 +100,7 @@
         "email": "Voer uw e-mailadres in.",
         "firstName": "Voer uw voornaam in.",
         "lastName": "Voer uw achternaam in.",
+        "negativeAmount": "Het bedrag kan niet negatief zijn.",
         "validEmail": "Voer een geldig e-mailadres in."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -148,7 +149,9 @@
       "addBank": "Bankrekening toevoegen",
       "addCard": "Kaart toevoegen",
       "confirmDelete": "Weet u zeker dat u deze betaalmethode wilt verwijderen?",
+      "deleteFailed": "Betaalmethode verwijderen is mislukt. Probeer het opnieuw.",
       "deleted": "Betaalmethode verwijderd.",
+      "inUse": "Deze betaalmethode wordt gebruikt door een terugkerende gift. Verplaats de gift naar een andere betaalmethode en verwijder daarna deze.",
       "noSavedMethods": "Geen opgeslagen betaalmethoden.",
       "verify": "Rekening verifiëren"
     },
@@ -241,6 +244,7 @@
   },
   "formSubmissionEdit": {
     "back": "Terug",
+    "captchaRequired": "Voltooi de reCAPTCHA-verificatie",
     "confirmDelete": "Weet u zeker dat u deze formuliergegevens wilt verwijderen?",
     "continue": "Doorgaan",
     "editForm": "Formulier bewerken",
@@ -264,6 +268,9 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "E-mail",
+    "emailCode": "Stuur mij een code per e-mail",
+    "emailCodeInstructions": "Voer je e-mailadres in en we sturen je een 6-cijferige code om in te loggen.",
+    "emailCodeTitle": "Inloggen met een code",
     "enterCode": "Voer verificatiecode in",
     "enterCodeInstructions": "Voer de 6-cijferige code in die we u zojuist per e-mail hebben gestuurd.",
     "expiredLink": "De huidige link is verlopen.",
@@ -286,12 +293,15 @@
     "resetInstructions": "Voer uw e-mailadres in om een wachtwoordreset aan te vragen.",
     "resetPassword": "Wachtwoord resetten",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Code verzenden",
     "setPassword": "Wachtwoord instellen",
     "signIn": "Aanmelden",
     "signInTitle": "Meld u aan",
+    "usePassword": "Inloggen met wachtwoord",
     "validate": {
       "code": "Voer de 6-cijferige code in.",
       "email": "Voer een geldig e-mailadres in.",
+      "emailCode": "Die code werkte niet of is verlopen. Probeer het opnieuw of vraag een nieuwe code aan.",
       "firstName": "Voer uw voornaam in.",
       "invalid": "Ongeldige aanmelding. Controleer uw e-mail of wachtwoord.",
       "lastName": "Voer uw achternaam in.",
@@ -400,7 +410,11 @@
   },
   "sermon": {
     "back": "Terug",
-    "playlists": "Afspeellijsten"
+    "download": "Downloaden",
+    "linkCopied": "Link gekopieerd",
+    "playlists": "Afspeellijsten",
+    "share": "Delen",
+    "unableToShare": "Delen niet mogelijk"
   },
   "stockPhotos": {
     "photoBy": "Foto door:",

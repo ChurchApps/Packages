@@ -100,6 +100,7 @@
         "email": "Inserisci il tuo indirizzo email.",
         "firstName": "Per favore immettere il proprio Nome.",
         "lastName": "Per favore inserisci il tuo cognome.",
+        "negativeAmount": "L'importo non può essere negativo.",
         "validEmail": "Si prega di inserire un indirizzo email valido."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -148,7 +149,9 @@
       "addBank": "Aggiungi conto bancario",
       "addCard": "Aggiungi carta",
       "confirmDelete": "Sei sicuro di voler eliminare questo metodo di pagamento?",
+      "deleteFailed": "Impossibile eliminare il metodo di pagamento. Riprova.",
       "deleted": "Metodo di pagamento eliminato.",
+      "inUse": "Questo metodo di pagamento è utilizzato da una donazione ricorrente. Sposta la donazione su un altro metodo di pagamento, quindi elimina questo.",
       "noSavedMethods": "Nessun metodo di pagamento salvato.",
       "verify": "Verifica Account"
     },
@@ -241,6 +244,7 @@
   },
   "formSubmissionEdit": {
     "back": "Indietro",
+    "captchaRequired": "Completa la verifica reCAPTCHA",
     "confirmDelete": "Sei sicuro di voler eliminare i dati di questo modulo?",
     "continue": "Continua",
     "editForm": "Modifica modulo",
@@ -264,6 +268,9 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "E-mail",
+    "emailCode": "Inviami un codice via email",
+    "emailCodeInstructions": "Inserisci la tua email e ti invieremo un codice a 6 cifre per accedere.",
+    "emailCodeTitle": "Accedi con un codice",
     "enterCode": "Inserisci il codice di verifica",
     "enterCodeInstructions": "Inserisci il codice a 6 cifre che ti abbiamo appena inviato via e-mail.",
     "expiredLink": "Il link attuale è scaduto.",
@@ -286,12 +293,15 @@
     "resetInstructions": "Inserisci il tuo indirizzo email per richiedere la reimpostazione della password.",
     "resetPassword": "Resetta la password",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Invia codice",
     "setPassword": "Impostare la password",
     "signIn": "Registrazione",
     "signInTitle": "Per favore accedi",
+    "usePassword": "Accedi con password",
     "validate": {
       "code": "Inserisci il codice a 6 cifre.",
       "email": "Si prega di inserire un indirizzo email valido.",
+      "emailCode": "Il codice non è valido o è scaduto. Riprova o richiedi un nuovo codice.",
       "firstName": "Per favore immettere il proprio Nome.",
       "invalid": "Login non valido. ",
       "lastName": "Per favore inserisci il tuo cognome.",
@@ -400,7 +410,11 @@
   },
   "sermon": {
     "back": "Indietro",
-    "playlists": "Playlist"
+    "download": "Scarica",
+    "linkCopied": "Link copiato",
+    "playlists": "Playlist",
+    "share": "Condividi",
+    "unableToShare": "Impossibile condividere"
   },
   "stockPhotos": {
     "photoBy": "Fotografato da:",

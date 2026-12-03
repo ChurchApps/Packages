@@ -100,6 +100,7 @@
         "email": "Lütfen e-posta adresinizi girin.",
         "firstName": "Lütfen adınızı girin.",
         "lastName": "Lütfen soyadınızı girin.",
+        "negativeAmount": "Tutar negatif olamaz.",
         "validEmail": "Lütfen geçerli bir e-posta adresi girin."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -148,7 +149,9 @@
       "addBank": "Banka Hesabı Ekle",
       "addCard": "Kart Ekle",
       "confirmDelete": "Bu ödeme yöntemini silmek istediğinizden emin misiniz?",
+      "deleteFailed": "Ödeme yöntemi silinemedi. Lütfen tekrar deneyin.",
       "deleted": "Ödeme yöntemi silindi.",
+      "inUse": "Bu ödeme yöntemi düzenli bir bağış tarafından kullanılıyor. Bağışı başka bir ödeme yöntemine taşıyın, ardından bunu silin.",
       "noSavedMethods": "Kayıtlı ödeme yöntemi yok.",
       "verify": "Hesabı Doğrula"
     },
@@ -241,6 +244,7 @@
   },
   "formSubmissionEdit": {
     "back": "Geri",
+    "captchaRequired": "Lütfen reCAPTCHA doğrulamasını tamamlayın",
     "confirmDelete": "Bu form verilerini silmek istediğinizden emin misiniz?",
     "continue": "Devam",
     "editForm": "Formu Düzenle",
@@ -264,6 +268,9 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "Email",
+    "emailCode": "Bana e-postayla kod gönder",
+    "emailCodeInstructions": "E-posta adresinizi girin, giriş yapmanız için size 6 haneli bir kod gönderelim.",
+    "emailCodeTitle": "Kodla Giriş Yap",
     "enterCode": "Doğrulama Kodunu Girin",
     "enterCodeInstructions": "Size az önce e-postayla gönderdiğimiz 6 haneli kodu girin.",
     "expiredLink": "Mevcut bağlantı süresi dolmuş.",
@@ -286,12 +293,15 @@
     "resetInstructions": "Şifre sıfırlaması istemek için e-posta adresinizi girin.",
     "resetPassword": "Şifreyi Sıfırla",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Kod Gönder",
     "setPassword": "Şifre Belirle",
     "signIn": "Giriş Yap",
     "signInTitle": "Lütfen Giriş Yapın",
+    "usePassword": "Şifreyle giriş yap",
     "validate": {
       "code": "6 haneli kodu girin.",
       "email": "Lütfen geçerli bir e-posta adresi girin.",
+      "emailCode": "Bu kod çalışmadı veya süresi doldu. Lütfen tekrar deneyin ya da yeni bir kod isteyin.",
       "firstName": "Lütfen adınızı girin.",
       "invalid": "Geçersiz giriş. Lütfen e-postanız veya şifrenizi kontrol edin.",
       "lastName": "Lütfen soyadınızı girin.",
@@ -400,7 +410,11 @@
   },
   "sermon": {
     "back": "Geri",
-    "playlists": "Çalma listeleri"
+    "download": "İndir",
+    "linkCopied": "Bağlantı kopyalandı",
+    "playlists": "Çalma listeleri",
+    "share": "Paylaş",
+    "unableToShare": "Paylaşılamadı"
   },
   "stockPhotos": {
     "photoBy": "Fotoğraf:",

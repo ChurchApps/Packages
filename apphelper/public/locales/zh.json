@@ -100,6 +100,7 @@
         "email": "请输入您的电子邮件地址。",
         "firstName": "请输入您的名字。",
         "lastName": "请输入您的姓氏。",
+        "negativeAmount": "金额不能为负数。",
         "validEmail": "请输入有效的电子邮件地址。"
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -148,7 +149,9 @@
       "addBank": "添加银行账户",
       "addCard": "添加卡",
       "confirmDelete": "您确定要删除此付款方式吗？",
+      "deleteFailed": "删除付款方式失败。请重试。",
       "deleted": "付款方式已删除。",
+      "inUse": "此付款方式正被定期奉献使用。请将该奉献转移到其他付款方式，然后再删除此付款方式。",
       "noSavedMethods": "没有已保存的付款方式。",
       "verify": "验证账户"
     },
@@ -241,6 +244,7 @@
   },
   "formSubmissionEdit": {
     "back": "返回",
+    "captchaRequired": "请完成 reCAPTCHA 验证",
     "confirmDelete": "您确定要删除此表单数据吗？",
     "continue": "继续",
     "editForm": "编辑表格",
@@ -264,6 +268,9 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "电子邮件",
+    "emailCode": "通过电子邮件向我发送验证码",
+    "emailCodeInstructions": "输入您的电子邮件，我们将向您发送一个 6 位数验证码用于登录。",
+    "emailCodeTitle": "使用验证码登录",
     "enterCode": "输入验证码",
     "enterCodeInstructions": "输入我们刚刚通过电子邮件发送给您的6位数代码。",
     "expiredLink": "当前链接已过期。",
@@ -286,12 +293,15 @@
     "resetInstructions": "输入您的电子邮件地址以请求重置密码。",
     "resetPassword": "重设密码",
     "resetSent": "Password reset email sent!",
+    "sendCode": "发送验证码",
     "setPassword": "设置密码",
     "signIn": "登入",
     "signInTitle": "请登录",
+    "usePassword": "使用密码登录",
     "validate": {
       "code": "请输入6位数代码。",
       "email": "请输入有效的电子邮件地址。",
+      "emailCode": "该验证码无效或已过期。请重试或申请新的验证码。",
       "firstName": "请输入您的名字。",
       "invalid": "登录无效。",
       "lastName": "请输入您的姓氏。",
@@ -400,7 +410,11 @@
   },
   "sermon": {
     "back": "返回",
-    "playlists": "播放列表"
+    "download": "下载",
+    "linkCopied": "链接已复制",
+    "playlists": "播放列表",
+    "share": "分享",
+    "unableToShare": "无法分享"
   },
   "stockPhotos": {
     "photoBy": "拍摄者：",

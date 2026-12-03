@@ -100,6 +100,7 @@
         "email": "कृपया अपना ईमेल एड्रेस इंटर करें।",
         "firstName": "कृपया अपना पहला नाम दें।",
         "lastName": "कृपया अपना अंतिम नाम दर्ज करें।",
+        "negativeAmount": "राशि ऋणात्मक नहीं हो सकती।",
         "validEmail": "कृपया एक मान्य ईमेल पता प्रविष्ट करें।"
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -148,7 +149,9 @@
       "addBank": "बैंक खाता जोड़ें",
       "addCard": "कार्ड जोड़ें",
       "confirmDelete": "क्या आप वाकई इस भुगतान विधि को हटाना चाहते हैं?",
+      "deleteFailed": "भुगतान विधि हटाई नहीं जा सकी। कृपया पुनः प्रयास करें।",
       "deleted": "भुगतान विधि हटा दी गई.",
+      "inUse": "यह भुगतान विधि एक आवर्ती दान में उपयोग हो रही है। दान को किसी अन्य भुगतान विधि पर ले जाएँ, फिर इसे हटाएँ।",
       "noSavedMethods": "कोई सहेजी गई भुगतान विधि नहीं है।",
       "verify": "खाता सत्यापित करें"
     },
@@ -241,6 +244,7 @@
   },
   "formSubmissionEdit": {
     "back": "वापस",
+    "captchaRequired": "कृपया reCAPTCHA सत्यापन पूरा करें",
     "confirmDelete": "क्या आप वाकई इस फ़ॉर्म डेटा को हटाना चाहते हैं?",
     "continue": "जारी रखें",
     "editForm": "प्रपत्र संपादित करें",
@@ -264,6 +268,9 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "ईमेल",
+    "emailCode": "मुझे ईमेल से कोड भेजें",
+    "emailCodeInstructions": "अपना ईमेल दर्ज करें और हम आपको साइन इन करने के लिए 6 अंकों का कोड भेजेंगे।",
+    "emailCodeTitle": "कोड से साइन इन करें",
     "enterCode": "सत्यापन कोड दर्ज करें",
     "enterCodeInstructions": "6 अंकों का वह कोड दर्ज करें जो हमने आपको अभी ईमेल किया है।",
     "expiredLink": "वर्तमान लिंक की समय सीमा समाप्त हो गई है।",
@@ -286,12 +293,15 @@
     "resetInstructions": "पासवर्ड रीसेट का अनुरोध करने के लिए अपना ईमेल पता दर्ज करें।",
     "resetPassword": "पासवर्ड रीसेट",
     "resetSent": "Password reset email sent!",
+    "sendCode": "कोड भेजें",
     "setPassword": "सांकेतिक शब्द लगना",
     "signIn": "दाखिल करना",
     "signInTitle": "साइन इन करें",
+    "usePassword": "पासवर्ड से साइन इन करें",
     "validate": {
       "code": "कृपया 6 अंकों का कोड दर्ज करें।",
       "email": "कृपया एक मान्य ईमेल पता प्रविष्ट करें।",
+      "emailCode": "वह कोड काम नहीं किया या उसकी समय-सीमा समाप्त हो गई है। कृपया पुनः प्रयास करें या नया कोड मांगें।",
       "firstName": "कृपया अपना पहला नाम दें।",
       "invalid": "अमान्य लॉगिन। ",
       "lastName": "कृपया अपना अंतिम नाम दर्ज करें।",
@@ -400,7 +410,11 @@
   },
   "sermon": {
     "back": "वापस",
-    "playlists": "प्लेलिस्ट"
+    "download": "डाउनलोड करें",
+    "linkCopied": "लिंक कॉपी हो गया",
+    "playlists": "प्लेलिस्ट",
+    "share": "साझा करें",
+    "unableToShare": "साझा नहीं किया जा सका"
   },
   "stockPhotos": {
     "photoBy": "द्वारा तसवीर:",

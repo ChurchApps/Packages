@@ -100,6 +100,7 @@
         "email": "Pakilagay ang iyong email address.",
         "firstName": "Pakilagay ang iyong pangalan.",
         "lastName": "Pakilagay ang iyong apelyido.",
+        "negativeAmount": "Hindi maaaring negatibo ang halaga.",
         "validEmail": "Mangyaring magpasok ng wastong email address."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -148,7 +149,9 @@
       "addBank": "Magdagdag ng Bank Account",
       "addCard": "Magdagdag ng Card",
       "confirmDelete": "Sigurado ka bang gusto mong tanggalin ang paraan ng pagbabayad na ito?",
+      "deleteFailed": "Hindi natanggal ang paraan ng pagbabayad. Pakisubukang muli.",
       "deleted": "Ang paraan ng pagbabayad ay tinanggal.",
+      "inUse": "Ginagamit ang paraan ng pagbabayad na ito ng isang paulit-ulit na kaloob. Ilipat ang kaloob sa ibang paraan ng pagbabayad, pagkatapos ay tanggalin ito.",
       "noSavedMethods": "Walang naka-save na paraan ng pagbabayad.",
       "verify": "I-verify ang Account"
     },
@@ -241,6 +244,7 @@
   },
   "formSubmissionEdit": {
     "back": "Bumalik",
+    "captchaRequired": "Pakikumpleto ang reCAPTCHA verification",
     "confirmDelete": "Sigurado ka bang gusto mong tanggalin ang data ng form na ito?",
     "continue": "Magpatuloy",
     "editForm": "I-edit ang Form",
@@ -264,6 +268,9 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "Email",
+    "emailCode": "I-email sa akin ang code",
+    "emailCodeInstructions": "Ilagay ang iyong email at padadalhan ka namin ng 6-digit na code para mag-sign in.",
+    "emailCodeTitle": "Mag-sign In gamit ang Code",
     "enterCode": "Ipasok ang Verification Code",
     "enterCodeInstructions": "Ipasok ang 6-digit na code na kaka-email lang namin sa iyo.",
     "expiredLink": "Ang kasalukuyang link ay nag-expire na.",
@@ -286,12 +293,15 @@
     "resetInstructions": "Ilagay ang iyong email address upang humiling ng pag-reset ng password.",
     "resetPassword": "I-reset ang Password",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Ipadala ang Code",
     "setPassword": "Itakda ang Password",
     "signIn": "Mag-sign In",
     "signInTitle": "Mangyaring Mag-sign In",
+    "usePassword": "Mag-sign in gamit ang password",
     "validate": {
       "code": "Mangyaring ipasok ang 6-digit na code.",
       "email": "Mangyaring magpasok ng wastong email address.",
+      "emailCode": "Hindi gumana o expired na ang code na iyon. Pakisubukang muli o humiling ng bagong code.",
       "firstName": "Pakilagay ang iyong pangalan.",
       "invalid": "Di-wastong pag-login. ",
       "lastName": "Pakilagay ang iyong apelyido.",
@@ -400,7 +410,11 @@
   },
   "sermon": {
     "back": "Bumalik",
-    "playlists": "Mga Playlist"
+    "download": "I-download",
+    "linkCopied": "Nakopya ang link",
+    "playlists": "Mga Playlist",
+    "share": "Ibahagi",
+    "unableToShare": "Hindi maibahagi"
   },
   "stockPhotos": {
     "photoBy": "Larawan ni:",

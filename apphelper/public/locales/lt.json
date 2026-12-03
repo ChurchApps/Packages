@@ -100,6 +100,7 @@
         "email": "Prašome įvesti savo el. pašto adresą.",
         "firstName": "Prašome įvesti savo vardą.",
         "lastName": "Prašome įvesti savo pavardę.",
+        "negativeAmount": "Suma negali būti neigiama.",
         "validEmail": "Prašome įvesti galiojantį el. pašto adresą."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -148,7 +149,9 @@
       "addBank": "Pridėti banko sąskaitą",
       "addCard": "Pridėti kortelę",
       "confirmDelete": "Ar tikrai norite ištrinti šį mokėjimo būdą?",
+      "deleteFailed": "Nepavyko ištrinti mokėjimo būdo. Bandykite dar kartą.",
       "deleted": "Mokėjimo būdas ištrintas.",
+      "inUse": "Šis mokėjimo būdas naudojamas pasikartojančiai aukai. Perkelkite auką į kitą mokėjimo būdą, tada ištrinkite šį.",
       "noSavedMethods": "Nėra išsaugotų mokėjimo būdų.",
       "verify": "Patvirtinti sąskaitą"
     },
@@ -241,6 +244,7 @@
   },
   "formSubmissionEdit": {
     "back": "Atgal",
+    "captchaRequired": "Užbaikite reCAPTCHA patikrinimą",
     "confirmDelete": "Ar tikrai norite ištrinti šiuos formos duomenis?",
     "continue": "Tęsti",
     "editForm": "Redaguoti formą",
@@ -264,6 +268,9 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "El. paštas",
+    "emailCode": "Atsiųsti kodą el. paštu",
+    "emailCodeInstructions": "Įveskite savo el. pašto adresą ir atsiųsime 6 skaitmenų prisijungimo kodą.",
+    "emailCodeTitle": "Prisijungti su kodu",
     "enterCode": "Enter Verification Code",
     "enterCodeInstructions": "Enter the 6-digit code we just emailed you.",
     "expiredLink": "Dabartinė nuoroda yra pasibaigusi.",
@@ -286,12 +293,15 @@
     "resetInstructions": "Įveskite savo el. pašto adresą, norėdami paprašyti slaptažodžio atstatymo.",
     "resetPassword": "Iš naujo nustatyti slaptažodį",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Siųsti kodą",
     "setPassword": "Nustatyti slaptažodį",
     "signIn": "Prisijungti",
     "signInTitle": "Prašome prisijungti",
+    "usePassword": "Prisijungti su slaptažodžiu",
     "validate": {
       "code": "Please enter the 6-digit code.",
       "email": "Prašome įvesti galiojantį el. pašto adresą.",
+      "emailCode": "Kodas netinka arba jo galiojimas baigėsi. Bandykite dar kartą arba paprašykite naujo kodo.",
       "firstName": "Prašome įvesti savo vardą.",
       "invalid": "Negaliojantis prisijungimas. Patikrinkite savo el. pašto adresą arba slaptažodį.",
       "lastName": "Prašome įvesti savo pavardę.",
@@ -400,7 +410,11 @@
   },
   "sermon": {
     "back": "Atgal",
-    "playlists": "Grojaraščiai"
+    "download": "Atsisiųsti",
+    "linkCopied": "Nuoroda nukopijuota",
+    "playlists": "Grojaraščiai",
+    "share": "Bendrinti",
+    "unableToShare": "Nepavyko bendrinti"
   },
   "stockPhotos": {
     "photoBy": "Nuotrauka iš:",

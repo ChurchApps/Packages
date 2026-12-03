@@ -100,6 +100,7 @@
         "email": "Vennligst skriv inn e-postadressen din.",
         "firstName": "Vennligst skriv inn fornavnet ditt.",
         "lastName": "Vennligst skriv inn etternavnet ditt.",
+        "negativeAmount": "Beløpet kan ikke være negativt.",
         "validEmail": "Vennligst skriv inn en gyldig e-postadresse."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -148,7 +149,9 @@
       "addBank": "Legg til bankkonto",
       "addCard": "Legg til kort",
       "confirmDelete": "Er du sikker på at du vil slette denne betalingsmetoden?",
+      "deleteFailed": "Kunne ikke slette betalingsmetoden. Prøv igjen.",
       "deleted": "Betalingsmetode slettet.",
+      "inUse": "Denne betalingsmetoden brukes av en gjentakende gave. Flytt gaven til en annen betalingsmetode, og slett deretter denne.",
       "noSavedMethods": "Ingen lagrede betalingsmåter.",
       "verify": "Verifiser konto"
     },
@@ -241,6 +244,7 @@
   },
   "formSubmissionEdit": {
     "back": "Tilbake",
+    "captchaRequired": "Fullfør reCAPTCHA-verifiseringen",
     "confirmDelete": "Er du sikker på at du vil slette disse skjemadataene?",
     "continue": "Fortsett",
     "editForm": "Rediger skjema",
@@ -264,6 +268,9 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "E-post",
+    "emailCode": "Send meg en kode på e-post",
+    "emailCodeInstructions": "Skriv inn e-posten din, så sender vi deg en 6-sifret kode for å logge inn.",
+    "emailCodeTitle": "Logg inn med en kode",
     "enterCode": "Skriv inn bekreftelseskode",
     "enterCodeInstructions": "Skriv inn den 6-sifrede koden vi nettopp sendte deg på e-post.",
     "expiredLink": "Den gjeldende lenken er utløpt.",
@@ -286,12 +293,15 @@
     "resetInstructions": "Skriv inn e-postadressen din for å be om tilbakestilling av passord.",
     "resetPassword": "Tilbakestill passord",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Send kode",
     "setPassword": "Lag et passord",
     "signIn": "Logg inn",
     "signInTitle": "Vennligst logg inn",
+    "usePassword": "Logg inn med passord",
     "validate": {
       "code": "Skriv inn den 6-sifrede koden.",
       "email": "Vennligst skriv inn en gyldig e-postadresse.",
+      "emailCode": "Koden fungerte ikke eller har utløpt. Prøv igjen eller be om en ny kode.",
       "firstName": "Vennligst skriv inn fornavnet ditt.",
       "invalid": "Ugyldig innlogging. Sjekk brukernavnet eller passordet.",
       "lastName": "Vennligst skriv inn etternavnet ditt.",
@@ -400,7 +410,11 @@
   },
   "sermon": {
     "back": "Tilbake",
-    "playlists": "Spillelister"
+    "download": "Last ned",
+    "linkCopied": "Lenke kopiert",
+    "playlists": "Spillelister",
+    "share": "Del",
+    "unableToShare": "Kan ikke dele"
   },
   "stockPhotos": {
     "photoBy": "Foto av:",

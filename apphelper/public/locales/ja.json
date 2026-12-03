@@ -100,6 +100,7 @@
         "email": "メールアドレスを入力してください。",
         "firstName": "名を入力してください。",
         "lastName": "姓を入力してください。",
+        "negativeAmount": "金額を負の値にすることはできません。",
         "validEmail": "有効なメール アドレスを入力してください。"
       },
       "walletFailed": "ウォレット決済を完了できませんでした。もう一度お試しください。",
@@ -148,7 +149,9 @@
       "addBank": "銀行口座を追加",
       "addCard": "カードを追加",
       "confirmDelete": "この支払い方法を削除してもよろしいですか?",
+      "deleteFailed": "支払い方法を削除できませんでした。もう一度お試しください。",
       "deleted": "支払い方法が削除されました。",
+      "inUse": "この支払い方法は定期献金で使用されています。献金を別の支払い方法に移してから、この支払い方法を削除してください。",
       "noSavedMethods": "保存された支払い方法はありません。",
       "verify": "アカウントを確認"
     },
@@ -241,6 +244,7 @@
   },
   "formSubmissionEdit": {
     "back": "戻る",
+    "captchaRequired": "reCAPTCHA認証を完了してください",
     "confirmDelete": "このフォームデータを削除してもよろしいですか?",
     "continue": "続ける",
     "editForm": "フォームを編集",
@@ -264,6 +268,9 @@
     "continueMicrosoft": "Microsoft で続行",
     "createAccount": "Create an Account",
     "email": "メール",
+    "emailCode": "メールでコードを受け取る",
+    "emailCodeInstructions": "メールアドレスを入力すると、ログイン用の6桁のコードをお送りします。",
+    "emailCodeTitle": "コードでログイン",
     "enterCode": "認証コードを入力",
     "enterCodeInstructions": "メールでお送りした6桁のコードを入力してください。",
     "expiredLink": "現在のリンクは期限切れです。",
@@ -286,12 +293,15 @@
     "resetInstructions": "メール アドレスを入力して、パスワードのリセットをリクエストしてください。",
     "resetPassword": "パスワードをリセット",
     "resetSent": "Password reset email sent!",
+    "sendCode": "コードを送信",
     "setPassword": "パスワードを設定",
     "signIn": "ログイン",
     "signInTitle": "ログインしてください",
+    "usePassword": "パスワードでログイン",
     "validate": {
       "code": "6桁のコードを入力してください。",
       "email": "有効なメール アドレスを入力してください。",
+      "emailCode": "そのコードは無効か、有効期限が切れています。もう一度お試しいただくか、新しいコードをリクエストしてください。",
       "firstName": "名を入力してください。",
       "invalid": "ログインが無効です。メール アドレスまたはパスワードを確認してください。",
       "lastName": "姓を入力してください。",
@@ -400,7 +410,11 @@
   },
   "sermon": {
     "back": "戻る",
-    "playlists": "プレイリスト"
+    "download": "ダウンロード",
+    "linkCopied": "リンクをコピーしました",
+    "playlists": "プレイリスト",
+    "share": "共有",
+    "unableToShare": "共有できません"
   },
   "stockPhotos": {
     "photoBy": "写真撮影:",

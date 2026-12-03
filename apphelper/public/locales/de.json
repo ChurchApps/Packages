@@ -100,6 +100,7 @@
         "email": "Geben Sie bitte Ihre Email-Adresse ein.",
         "firstName": "Bitte geben Sie Ihren Vornamen ein.",
         "lastName": "Bitte geben Sie ihren Nachnamen ein.",
+        "negativeAmount": "Der Betrag darf nicht negativ sein.",
         "validEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -148,7 +149,9 @@
       "addBank": "Bankkonto hinzufügen",
       "addCard": "Karte hinzufügen",
       "confirmDelete": "Sind Sie sicher, dass Sie diese Zahlungsmethode löschen möchten?",
+      "deleteFailed": "Die Zahlungsmethode konnte nicht gelöscht werden. Bitte versuchen Sie es erneut.",
       "deleted": "Zahlungsmethode gelöscht.",
+      "inUse": "Diese Zahlungsmethode wird von einer wiederkehrenden Spende verwendet. Verschieben Sie die Spende auf eine andere Zahlungsmethode und löschen Sie dann diese.",
       "noSavedMethods": "Keine gespeicherten Zahlungsmethoden.",
       "verify": "Konto überprüfen"
     },
@@ -241,6 +244,7 @@
   },
   "formSubmissionEdit": {
     "back": "Zurück",
+    "captchaRequired": "Bitte schließen Sie die reCAPTCHA-Überprüfung ab",
     "confirmDelete": "Sind Sie sicher, dass Sie diese Formulardaten löschen möchten?",
     "continue": "Weiter",
     "editForm": "Formular bearbeiten",
@@ -264,6 +268,9 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "Email",
+    "emailCode": "Code per E-Mail senden",
+    "emailCodeInstructions": "Geben Sie Ihre E-Mail-Adresse ein und wir senden Ihnen einen 6-stelligen Code zur Anmeldung.",
+    "emailCodeTitle": "Mit einem Code anmelden",
     "enterCode": "Bestätigungscode eingeben",
     "enterCodeInstructions": "Geben Sie den 6-stelligen Code ein, den wir Ihnen gerade per E-Mail gesendet haben.",
     "expiredLink": "Der aktuelle Link ist abgelaufen.",
@@ -286,12 +293,15 @@
     "resetInstructions": "Geben Sie Ihre E-Mail-Adresse ein, um eine Passwortzurücksetzung anzufordern.",
     "resetPassword": "Passwort zurücksetzen",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Code senden",
     "setPassword": "Passwort festlegen",
     "signIn": "Anmelden",
     "signInTitle": "Bitte einloggen",
+    "usePassword": "Mit Passwort anmelden",
     "validate": {
       "code": "Bitte geben Sie den 6-stelligen Code ein.",
       "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+      "emailCode": "Dieser Code ist ungültig oder abgelaufen. Bitte versuchen Sie es erneut oder fordern Sie einen neuen Code an.",
       "firstName": "Bitte geben Sie Ihren Vornamen ein.",
       "invalid": "Ungültiger Login. ",
       "lastName": "Bitte geben Sie ihren Nachnamen ein.",
@@ -400,7 +410,11 @@
   },
   "sermon": {
     "back": "Zurück",
-    "playlists": "Playlists"
+    "download": "Herunterladen",
+    "linkCopied": "Link kopiert",
+    "playlists": "Playlists",
+    "share": "Teilen",
+    "unableToShare": "Teilen nicht möglich"
   },
   "stockPhotos": {
     "photoBy": "Foto von:",

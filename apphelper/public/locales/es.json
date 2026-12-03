@@ -100,6 +100,7 @@
         "email": "Por favor ingrese su dirección de correo electrónico.",
         "firstName": "Por favor ingrese su nombre.",
         "lastName": "Por favor ingrese su apellido.",
+        "negativeAmount": "El monto no puede ser negativo.",
         "validEmail": "Por favor ingrese una dirección de correo electrónico válida."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -148,7 +149,9 @@
       "addBank": "Agregar Cuenta Bancaria",
       "addCard": "Agregar Tarjeta",
       "confirmDelete": "¿Está seguro de que desea eliminar este método de pago?",
+      "deleteFailed": "No se pudo eliminar el método de pago. Por favor intente de nuevo.",
       "deleted": "Método de pago eliminado.",
+      "inUse": "Este método de pago se usa en una donación recurrente. Mueva la donación a otro método de pago y luego elimine este.",
       "noSavedMethods": "No hay métodos de pago guardados.",
       "verify": "Verificar Cuenta"
     },
@@ -241,6 +244,7 @@
   },
   "formSubmissionEdit": {
     "back": "Atrás",
+    "captchaRequired": "Por favor complete la verificación reCAPTCHA",
     "confirmDelete": "¿Está seguro de que desea eliminar estos datos del formulario?",
     "continue": "Continuar",
     "editForm": "Editar Formulario",
@@ -264,6 +268,9 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "Correo Electrónico",
+    "emailCode": "Envíame un código por correo",
+    "emailCodeInstructions": "Ingrese su correo electrónico y le enviaremos un código de 6 dígitos para iniciar sesión.",
+    "emailCodeTitle": "Iniciar sesión con un código",
     "enterCode": "Ingrese el Código de Verificación",
     "enterCodeInstructions": "Ingrese el código de 6 dígitos que acabamos de enviarle por correo electrónico.",
     "expiredLink": "El enlace actual ha expirado.",
@@ -286,12 +293,15 @@
     "resetInstructions": "Ingrese su dirección de correo electrónico para solicitar un restablecimiento de contraseña.",
     "resetPassword": "Restablecer Contraseña",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Enviar código",
     "setPassword": "Establecer Contraseña",
     "signIn": "Iniciar Sesión",
     "signInTitle": "Por favor Inicie Sesión",
+    "usePassword": "Iniciar sesión con contraseña",
     "validate": {
       "code": "Por favor ingrese el código de 6 dígitos.",
       "email": "Por favor ingrese una dirección de correo electrónico válida.",
+      "emailCode": "Ese código no funcionó o ha expirado. Por favor intente de nuevo o solicite un código nuevo.",
       "firstName": "Por favor ingrese su nombre.",
       "invalid": "Inicio de sesión inválido. Por favor verifique su correo electrónico o contraseña.",
       "lastName": "Por favor ingrese su apellido.",
@@ -400,7 +410,11 @@
   },
   "sermon": {
     "back": "Atrás",
-    "playlists": "Listas de reproducción"
+    "download": "Descargar",
+    "linkCopied": "Enlace copiado",
+    "playlists": "Listas de reproducción",
+    "share": "Compartir",
+    "unableToShare": "No se pudo compartir"
   },
   "stockPhotos": {
     "photoBy": "Foto por:",

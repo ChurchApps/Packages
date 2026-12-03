@@ -100,6 +100,7 @@
         "email": "Indtast venligst din e-mailadresse.",
         "firstName": "Indtast venligst dit fornavn.",
         "lastName": "Indtast venligst dit efternavn.",
+        "negativeAmount": "Beløbet kan ikke være negativt.",
         "validEmail": "Indtast venligst en gyldig e-mailadresse."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -148,7 +149,9 @@
       "addBank": "Tilføj bankkonto",
       "addCard": "Tilføj kort",
       "confirmDelete": "Er du sikker på, at du vil slette denne betalingsmetode?",
+      "deleteFailed": "Betalingsmetoden kunne ikke slettes. Prøv igen.",
       "deleted": "Betalingsmetode slettet.",
+      "inUse": "Denne betalingsmetode bruges af en tilbagevendende gave. Flyt gaven til en anden betalingsmetode, og slet derefter denne.",
       "noSavedMethods": "Ingen gemte betalingsmetoder.",
       "verify": "Verificer konto"
     },
@@ -241,6 +244,7 @@
   },
   "formSubmissionEdit": {
     "back": "Tilbage",
+    "captchaRequired": "Gennemfør venligst reCAPTCHA-bekræftelsen",
     "confirmDelete": "Er du sikker på, at du vil slette disse formulardata?",
     "continue": "Fortsæt",
     "editForm": "Rediger formular",
@@ -264,6 +268,9 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "E-mail",
+    "emailCode": "Send mig en kode på e-mail",
+    "emailCodeInstructions": "Indtast din e-mail, så sender vi dig en 6-cifret kode til at logge ind.",
+    "emailCodeTitle": "Log ind med en kode",
     "enterCode": "Indtast bekræftelseskode",
     "enterCodeInstructions": "Indtast den 6-cifrede kode, vi lige har sendt dig på e-mail.",
     "expiredLink": "Det aktuelle link er udløbet.",
@@ -286,12 +293,15 @@
     "resetInstructions": "Indtast din e-mailadresse for at anmode om nulstilling af adgangskode.",
     "resetPassword": "Nulstil adgangskode",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Send kode",
     "setPassword": "Indstil adgangskode",
     "signIn": "Log ind",
     "signInTitle": "Log venligst ind",
+    "usePassword": "Log ind med adgangskode",
     "validate": {
       "code": "Indtast venligst den 6-cifrede kode.",
       "email": "Indtast venligst en gyldig e-mailadresse.",
+      "emailCode": "Koden virkede ikke eller er udløbet. Prøv igen, eller anmod om en ny kode.",
       "firstName": "Indtast venligst dit fornavn.",
       "invalid": "Ugyldigt login. Tjek venligst din e-mail eller adgangskode.",
       "lastName": "Indtast venligst dit efternavn.",
@@ -400,7 +410,11 @@
   },
   "sermon": {
     "back": "Tilbage",
-    "playlists": "Afspilningslister"
+    "download": "Download",
+    "linkCopied": "Link kopieret",
+    "playlists": "Afspilningslister",
+    "share": "Del",
+    "unableToShare": "Kunne ikke dele"
   },
   "stockPhotos": {
     "photoBy": "Foto af:",

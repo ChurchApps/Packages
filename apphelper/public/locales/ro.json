@@ -100,6 +100,7 @@
         "email": "Vă rugăm să introduceți adresa de email.",
         "firstName": "Vă rugăm să introduceți prenumele.",
         "lastName": "Vă rugăm să introduceți numele de familie.",
+        "negativeAmount": "Suma nu poate fi negativă.",
         "validEmail": "Vă rugăm să introduceți o adresă de email validă."
       },
       "walletFailed": "Plata prin portofelul electronic nu a putut fi finalizată. Vă rugăm să încercați din nou.",
@@ -148,7 +149,9 @@
       "addBank": "Adaugă cont bancar",
       "addCard": "Adaugă card",
       "confirmDelete": "Sigur doriți să ștergeți această metodă de plată?",
+      "deleteFailed": "Metoda de plată nu a putut fi ștearsă. Vă rugăm să încercați din nou.",
       "deleted": "Metodă de plată ștearsă.",
+      "inUse": "Această metodă de plată este folosită de o donație recurentă. Mutați donația pe o altă metodă de plată, apoi ștergeți-o pe aceasta.",
       "noSavedMethods": "Nu există metode de plată salvate.",
       "verify": "Verifică contul"
     },
@@ -241,6 +244,7 @@
   },
   "formSubmissionEdit": {
     "back": "Înapoi",
+    "captchaRequired": "Vă rugăm să finalizați verificarea reCAPTCHA",
     "confirmDelete": "Sigur doriți să ștergeți datele acestui formular?",
     "continue": "Continuă",
     "editForm": "Editare formular",
@@ -264,6 +268,9 @@
     "continueMicrosoft": "Continuă cu Microsoft",
     "createAccount": "Creați un cont",
     "email": "E-mail",
+    "emailCode": "Trimite-mi un cod prin e-mail",
+    "emailCodeInstructions": "Introduceți adresa de e-mail și vă vom trimite un cod de 6 cifre pentru autentificare.",
+    "emailCodeTitle": "Autentificare cu un cod",
     "enterCode": "Introduceți codul de verificare",
     "enterCodeInstructions": "Introduceți codul de 6 cifre pe care tocmai vi l-am trimis prin e-mail.",
     "expiredLink": "Linkul curent a expirat.",
@@ -286,12 +293,15 @@
     "resetInstructions": "Introduceți adresa de email pentru a cere o resetare a parolei.",
     "resetPassword": "Resetare parolă",
     "resetSent": "E-mailul pentru resetarea parolei a fost trimis!",
+    "sendCode": "Trimite codul",
     "setPassword": "Stabilire parolă",
     "signIn": "Conectare",
     "signInTitle": "Vă rugăm să conectați-vă",
+    "usePassword": "Autentificare cu parolă",
     "validate": {
       "code": "Introduceți codul de 6 cifre.",
       "email": "Vă rugăm să introduceți o adresă de email validă.",
+      "emailCode": "Codul nu a funcționat sau a expirat. Vă rugăm să încercați din nou sau să solicitați un cod nou.",
       "firstName": "Vă rugăm să introduceți prenumele.",
       "invalid": "Conectare nevalidă. Vă rugăm să verificați email-ul sau parola.",
       "lastName": "Vă rugăm să introduceți numele de familie.",
@@ -400,7 +410,11 @@
   },
   "sermon": {
     "back": "Înapoi",
-    "playlists": "Liste de redare"
+    "download": "Descarcă",
+    "linkCopied": "Link copiat",
+    "playlists": "Liste de redare",
+    "share": "Distribuie",
+    "unableToShare": "Nu se poate distribui"
   },
   "stockPhotos": {
     "photoBy": "Fotografie de:",

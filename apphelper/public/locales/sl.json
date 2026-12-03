@@ -100,6 +100,7 @@
         "email": "Prosim vnesite svoj e-naslov.",
         "firstName": "Prosim vnesite svoje ime.",
         "lastName": "Prosim vnesite svoj priimek.",
+        "negativeAmount": "Znesek ne sme biti negativen.",
         "validEmail": "Prosim vnesite veljaven e-naslov."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -148,7 +149,9 @@
       "addBank": "Dodaj bančni račun",
       "addCard": "Dodaj kartico",
       "confirmDelete": "Ali ste prepričani, da želite izbrisati ta način plačila?",
+      "deleteFailed": "Načina plačila ni bilo mogoče izbrisati. Poskusite znova.",
       "deleted": "Način plačila izbrisan.",
+      "inUse": "Ta način plačila uporablja ponavljajoči se dar. Dar prestavite na drug način plačila in nato izbrišite tega.",
       "noSavedMethods": "Ni shranjenih načinov plačila.",
       "verify": "Preveri račun"
     },
@@ -241,6 +244,7 @@
   },
   "formSubmissionEdit": {
     "back": "Nazaj",
+    "captchaRequired": "Dokončajte preverjanje reCAPTCHA",
     "confirmDelete": "Ali ste prepričani, da želite izbrisati te podatke obrazca?",
     "continue": "Nadaljuj",
     "editForm": "Uredi obrazec",
@@ -264,6 +268,9 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "Email",
+    "emailCode": "Pošlji mi kodo po e-pošti",
+    "emailCodeInstructions": "Vnesite svoj e-poštni naslov in poslali vam bomo 6-mestno kodo za prijavo.",
+    "emailCodeTitle": "Prijava s kodo",
     "enterCode": "Vnesite potrditveno kodo",
     "enterCodeInstructions": "Vnesite 6-mestno kodo, ki smo vam jo pravkar poslali po e-pošti.",
     "expiredLink": "Trenutna povezava je potekla.",
@@ -286,12 +293,15 @@
     "resetInstructions": "Vnesite svoj e-naslov, da zahtevate ponastavitev gesla.",
     "resetPassword": "Ponastaviti geslo",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Pošlji kodo",
     "setPassword": "Nastavi geslo",
     "signIn": "Prijava",
     "signInTitle": "Prosim prijavite se",
+    "usePassword": "Prijava z geslom",
     "validate": {
       "code": "Vnesite 6-mestno kodo.",
       "email": "Prosim vnesite veljaven e-naslov.",
+      "emailCode": "Koda ni delovala ali je potekla. Poskusite znova ali zahtevajte novo kodo.",
       "firstName": "Prosim vnesite svoje ime.",
       "invalid": "Neveljavna prijava. Prosim preverite svojo e-pošto ali geslo.",
       "lastName": "Prosim vnesite svoj priimek.",
@@ -400,7 +410,11 @@
   },
   "sermon": {
     "back": "Nazaj",
-    "playlists": "Seznami predvajanja"
+    "download": "Prenesi",
+    "linkCopied": "Povezava kopirana",
+    "playlists": "Seznami predvajanja",
+    "share": "Deli",
+    "unableToShare": "Deljenje ni mogoče"
   },
   "stockPhotos": {
     "photoBy": "Fotografija od:",

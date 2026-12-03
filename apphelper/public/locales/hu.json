@@ -100,6 +100,7 @@
         "email": "Kérjük, adja meg az e-mail címét.",
         "firstName": "Kérjük, adja meg a keresztnevét.",
         "lastName": "Kérjük, adja meg a vezetéknevét.",
+        "negativeAmount": "Az összeg nem lehet negatív.",
         "validEmail": "Kérjük, adjon meg egy érvényes e-mail címet."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -148,7 +149,9 @@
       "addBank": "Bankszámla hozzáadása",
       "addCard": "Kártya hozzáadása",
       "confirmDelete": "Biztosan szeretné törölni ezt a fizetési módszert?",
+      "deleteFailed": "Nem sikerült törölni a fizetési módot. Kérjük, próbálja újra.",
       "deleted": "Fizetési módszer törlésre.",
+      "inUse": "Ezt a fizetési módot egy ismétlődő adomány használja. Helyezze át az adományt egy másik fizetési módra, majd törölje ezt.",
       "noSavedMethods": "Nincsenek mentett fizetési módok.",
       "verify": "Számla ellenőrzése"
     },
@@ -241,6 +244,7 @@
   },
   "formSubmissionEdit": {
     "back": "Vissza",
+    "captchaRequired": "Kérjük, végezze el a reCAPTCHA-ellenőrzést",
     "confirmDelete": "Biztosan szeretné törölni az adatokat?",
     "continue": "Tovább",
     "editForm": "Nyomtatvány szerkesztése",
@@ -264,6 +268,9 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "E-mail",
+    "emailCode": "Kód küldése e-mailben",
+    "emailCodeInstructions": "Adja meg e-mail-címét, és küldünk egy 6 jegyű kódot a bejelentkezéshez.",
+    "emailCodeTitle": "Bejelentkezés kóddal",
     "enterCode": "Adja meg az ellenőrző kódot",
     "enterCodeInstructions": "Adja meg a 6 jegyű kódot, amelyet most küldtünk e-mailben.",
     "expiredLink": "A jelenlegi link lejárt.",
@@ -286,12 +293,15 @@
     "resetInstructions": "Adja meg az e-mail címét a jelszó alaphelyzetbe állítása kéréséhez.",
     "resetPassword": "Jelszó alaphelyzetbe állítása",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Kód küldése",
     "setPassword": "Jelszó beállítása",
     "signIn": "Bejelentkezés",
     "signInTitle": "Kérjük, jelentkezzen be",
+    "usePassword": "Bejelentkezés jelszóval",
     "validate": {
       "code": "Adja meg a 6 jegyű kódot.",
       "email": "Kérjük, adjon meg egy érvényes e-mail címet.",
+      "emailCode": "A kód nem működött vagy lejárt. Kérjük, próbálja újra, vagy kérjen új kódot.",
       "firstName": "Kérjük, adja meg a keresztnevét.",
       "invalid": "Érvénytelen bejelentkezés. Kérjük, ellenőrizze az e-mail címet vagy a jelszót.",
       "lastName": "Kérjük, adja meg a vezetéknevét.",
@@ -400,7 +410,11 @@
   },
   "sermon": {
     "back": "Vissza",
-    "playlists": "Lejátszási listák"
+    "download": "Letöltés",
+    "linkCopied": "Link másolva",
+    "playlists": "Lejátszási listák",
+    "share": "Megosztás",
+    "unableToShare": "A megosztás nem sikerült"
   },
   "stockPhotos": {
     "photoBy": "Foto által:",

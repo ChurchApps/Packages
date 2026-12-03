@@ -100,6 +100,7 @@
         "email": "당신의 이메일 주소를 입력하십시오.",
         "firstName": "이름을 입력하세요.",
         "lastName": "당신의 성을 입력하세요.",
+        "negativeAmount": "금액은 음수일 수 없습니다.",
         "validEmail": "유효한 이메일 주소를 입력하세요."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -148,7 +149,9 @@
       "addBank": "은행 계좌 추가",
       "addCard": "카드 추가",
       "confirmDelete": "이 결제 수단을 삭제하시겠습니까?",
+      "deleteFailed": "결제 수단을 삭제하지 못했습니다. 다시 시도해 주세요.",
       "deleted": "결제 수단이 삭제되었습니다.",
+      "inUse": "이 결제 수단은 정기 헌금에 사용 중입니다. 헌금을 다른 결제 수단으로 옮긴 후 이 결제 수단을 삭제하세요.",
       "noSavedMethods": "저장된 결제 수단이 없습니다.",
       "verify": "계정 확인"
     },
@@ -241,6 +244,7 @@
   },
   "formSubmissionEdit": {
     "back": "뒤로",
+    "captchaRequired": "reCAPTCHA 인증을 완료해 주세요",
     "confirmDelete": "이 양식 데이터를 삭제하시겠습니까?",
     "continue": "계속",
     "editForm": "양식 편집",
@@ -264,6 +268,9 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "이메일",
+    "emailCode": "이메일로 코드 받기",
+    "emailCodeInstructions": "이메일을 입력하시면 로그인용 6자리 코드를 보내드립니다.",
+    "emailCodeTitle": "코드로 로그인",
     "enterCode": "인증 코드 입력",
     "enterCodeInstructions": "방금 이메일로 보낸 6자리 코드를 입력하세요.",
     "expiredLink": "현재 링크가 만료되었습니다.",
@@ -286,12 +293,15 @@
     "resetInstructions": "비밀번호 재설정을 요청하려면 이메일 주소를 입력하세요.",
     "resetPassword": "암호를 재설정",
     "resetSent": "Password reset email sent!",
+    "sendCode": "코드 보내기",
     "setPassword": "암호를 설정하세요",
     "signIn": "로그인",
     "signInTitle": "로그인 해주세요",
+    "usePassword": "비밀번호로 로그인",
     "validate": {
       "code": "6자리 코드를 입력해 주세요.",
       "email": "유효한 이메일 주소를 입력하세요.",
+      "emailCode": "코드가 올바르지 않거나 만료되었습니다. 다시 시도하거나 새 코드를 요청하세요.",
       "firstName": "이름을 입력하세요.",
       "invalid": "로그인 오류. ",
       "lastName": "당신의 성을 입력하세요.",
@@ -400,7 +410,11 @@
   },
   "sermon": {
     "back": "뒤로",
-    "playlists": "재생 목록"
+    "download": "다운로드",
+    "linkCopied": "링크가 복사되었습니다",
+    "playlists": "재생 목록",
+    "share": "공유",
+    "unableToShare": "공유할 수 없습니다"
   },
   "stockPhotos": {
     "photoBy": "의 사진:",

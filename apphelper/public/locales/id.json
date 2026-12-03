@@ -100,6 +100,7 @@
         "email": "Silakan masukkan alamat email Anda.",
         "firstName": "Silakan masukkan nama depan Anda.",
         "lastName": "Silakan masukkan nama belakang Anda.",
+        "negativeAmount": "Jumlah tidak boleh negatif.",
         "validEmail": "Silakan masukkan alamat email yang valid."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -148,7 +149,9 @@
       "addBank": "Tambah Rekening Bank",
       "addCard": "Tambah Kartu",
       "confirmDelete": "Apakah Anda yakin ingin menghapus metode pembayaran ini?",
+      "deleteFailed": "Gagal menghapus metode pembayaran. Silakan coba lagi.",
       "deleted": "Metode pembayaran dihapus.",
+      "inUse": "Metode pembayaran ini digunakan oleh donasi berulang. Pindahkan donasi ke metode pembayaran lain, lalu hapus metode ini.",
       "noSavedMethods": "Tidak ada metode pembayaran tersimpan.",
       "verify": "Verifikasi Akun"
     },
@@ -241,6 +244,7 @@
   },
   "formSubmissionEdit": {
     "back": "Kembali",
+    "captchaRequired": "Harap selesaikan verifikasi reCAPTCHA",
     "confirmDelete": "Apakah Anda yakin ingin menghapus data formulir ini?",
     "continue": "Lanjutkan",
     "editForm": "Edit Formulir",
@@ -264,6 +268,9 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "Email",
+    "emailCode": "Kirimkan kode lewat email",
+    "emailCodeInstructions": "Masukkan email Anda dan kami akan mengirimkan kode 6 digit untuk masuk.",
+    "emailCodeTitle": "Masuk dengan Kode",
     "enterCode": "Masukkan Kode Verifikasi",
     "enterCodeInstructions": "Masukkan kode 6 digit yang baru saja kami kirim melalui email.",
     "expiredLink": "Tautan saat ini telah kadaluarsa.",
@@ -286,12 +293,15 @@
     "resetInstructions": "Masukkan alamat email Anda untuk meminta pengaturan ulang kata sandi.",
     "resetPassword": "Atur Ulang Kata Sandi",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Kirim Kode",
     "setPassword": "Tetapkan Kata Sandi",
     "signIn": "Masuk",
     "signInTitle": "Silakan Masuk",
+    "usePassword": "Masuk dengan kata sandi",
     "validate": {
       "code": "Masukkan kode 6 digit.",
       "email": "Silakan masukkan alamat email yang valid.",
+      "emailCode": "Kode tersebut tidak berfungsi atau sudah kedaluwarsa. Silakan coba lagi atau minta kode baru.",
       "firstName": "Silakan masukkan nama depan Anda.",
       "invalid": "Masuk tidak valid. Silakan periksa email atau kata sandi Anda.",
       "lastName": "Silakan masukkan nama belakang Anda.",
@@ -400,7 +410,11 @@
   },
   "sermon": {
     "back": "Kembali",
-    "playlists": "Daftar putar"
+    "download": "Unduh",
+    "linkCopied": "Tautan disalin",
+    "playlists": "Daftar putar",
+    "share": "Bagikan",
+    "unableToShare": "Tidak dapat membagikan"
   },
   "stockPhotos": {
     "photoBy": "Foto oleh:",

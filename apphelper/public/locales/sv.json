@@ -100,6 +100,7 @@
         "email": "Vänligen ange din e-postadress.",
         "firstName": "Vänligen ange ditt förnamn.",
         "lastName": "Vänligen ange ditt efternamn.",
+        "negativeAmount": "Beloppet kan inte vara negativt.",
         "validEmail": "Vänligen ange en giltig e-postadress."
       },
       "walletFailed": "Wallet payment could not be completed. Please try again.",
@@ -148,7 +149,9 @@
       "addBank": "Lägg till bankkonto",
       "addCard": "Lägg till kort",
       "confirmDelete": "Är du säker på att du vill radera denna betalningsmetod?",
+      "deleteFailed": "Det gick inte att ta bort betalningsmetoden. Försök igen.",
       "deleted": "Betalningsmetod raderad.",
+      "inUse": "Den här betalningsmetoden används av en återkommande gåva. Flytta gåvan till en annan betalningsmetod och ta sedan bort den här.",
       "noSavedMethods": "Inga sparade betalningsmetoder.",
       "verify": "Verifiera konto"
     },
@@ -241,6 +244,7 @@
   },
   "formSubmissionEdit": {
     "back": "Tillbaka",
+    "captchaRequired": "Slutför reCAPTCHA-verifieringen",
     "confirmDelete": "Är du säker på att du vill radera dessa formulärdata?",
     "continue": "Fortsätt",
     "editForm": "Redigera formulär",
@@ -264,6 +268,9 @@
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
     "email": "E-post",
+    "emailCode": "Skicka en kod till min e-post",
+    "emailCodeInstructions": "Ange din e-postadress så skickar vi en 6-siffrig kod för att logga in.",
+    "emailCodeTitle": "Logga in med en kod",
     "enterCode": "Ange verifieringskod",
     "enterCodeInstructions": "Ange den 6-siffriga koden vi precis skickade till dig via e-post.",
     "expiredLink": "Den aktuella länken har utgått.",
@@ -286,12 +293,15 @@
     "resetInstructions": "Ange din e-postadress för att begära en lösenordsåterställning.",
     "resetPassword": "Återställ lösenord",
     "resetSent": "Password reset email sent!",
+    "sendCode": "Skicka kod",
     "setPassword": "Ange lösenord",
     "signIn": "Logga in",
     "signInTitle": "Vänligen logga in",
+    "usePassword": "Logga in med lösenord",
     "validate": {
       "code": "Ange den 6-siffriga koden.",
       "email": "Vänligen ange en giltig e-postadress.",
+      "emailCode": "Koden fungerade inte eller har gått ut. Försök igen eller begär en ny kod.",
       "firstName": "Vänligen ange ditt förnamn.",
       "invalid": "Ogiltig inloggning. Vänligen kontrollera din e-post eller ditt lösenord.",
       "lastName": "Vänligen ange ditt efternamn.",
@@ -400,7 +410,11 @@
   },
   "sermon": {
     "back": "Tillbaka",
-    "playlists": "Spellistor"
+    "download": "Ladda ner",
+    "linkCopied": "Länk kopierad",
+    "playlists": "Spellistor",
+    "share": "Dela",
+    "unableToShare": "Det gick inte att dela"
   },
   "stockPhotos": {
     "photoBy": "Foto av:",

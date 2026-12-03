@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.15.6
+
+### Patch Changes
+
+- acc5f9d: Translate the email-code login labels, sermon share labels, and the donation and form-submission strings that are already in en.json.
+
 ## 1.15.5
 
 ### Patch Changes

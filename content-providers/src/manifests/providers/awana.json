@@ -19,7 +19,6 @@
   "auth": {
     "oauthBase": "{env.sso}/auth/realms/awana/protocol/openid-connect",
     "clientId": "churchapps",
-    "clientSecret": "secret:awana",
     "scopes": ["openid", "profile", "email"],
     "deviceFlow": { "endpoint": "/auth/device", "encoding": "form" }
   },

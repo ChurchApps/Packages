@@ -132,7 +132,7 @@ test("cache is per access token", async () => {
   assert.equal(calls.filter(c => c.url.endsWith("/library")).length, 2);
 });
 
-test("device flow posts a form body with the runtime client secret", async () => {
+test("device flow posts a form body as a public client, even if a secret is set", async () => {
   setProviderSecret("awana", "test-secret");
   const calls: Call[] = [];
   globalThis.fetch = (async (url: string, init?: RequestInit) => {
@@ -148,7 +148,7 @@ test("device flow posts a form body with the runtime client secret", async () =>
   assert.equal((calls[0].init?.headers as Record<string, string>)["Content-Type"], "application/x-www-form-urlencoded");
   const initBody = new URLSearchParams(calls[0].init?.body as string);
   assert.equal(initBody.get("client_id"), "churchapps");
-  assert.equal(initBody.get("client_secret"), "test-secret");
+  assert.equal(initBody.get("client_secret"), null);
   assert.equal(initBody.get("scope"), "openid profile email");
 
   const token = await p.pollDeviceFlowToken("dc");
@@ -156,7 +156,7 @@ test("device flow posts a form body with the runtime client secret", async () =>
   const pollBody = new URLSearchParams(calls[1].init?.body as string);
   assert.equal(pollBody.get("grant_type"), "urn:ietf:params:oauth:grant-type:device_code");
   assert.equal(pollBody.get("device_code"), "dc");
-  assert.equal(p.config.clientSecret, "test-secret");
+  assert.equal(pollBody.get("client_secret"), null);
 });
 
 test("device flow polling maps Keycloak errors", async () => {

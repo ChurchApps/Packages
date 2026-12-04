@@ -205,7 +205,8 @@ test("DeviceFlowHelper works directly with provider.config for form-encoded prov
     return new Response(JSON.stringify({ device_code: "dc", user_code: "1234", verification_uri: "https://sso/d", expires_in: 600 }));
   }) as typeof fetch;
 
-  const awana = new ManifestProvider(awanaManifest);
+  // Awana is a public client; add a secret reference to cover the confidential-client path.
+  const awana = new ManifestProvider({ ...awanaManifest, auth: { ...awanaManifest.auth!, clientSecret: "secret:awana" } });
   const res = await new DeviceFlowHelper().initiateDeviceFlow(awana.config);
   assert.equal(res?.user_code, "1234");
   assert.equal(calls[0].contentType, "application/x-www-form-urlencoded");

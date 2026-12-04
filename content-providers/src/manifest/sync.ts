@@ -5,8 +5,8 @@ import { validateIndex } from "./validate";
 
 export const DEFAULT_CACHE_KEY = "churchapps:content-providers:cache:v1";
 
-/** Default hosted provider index published automatically from ChurchApps/Packages. */
-export const DEFAULT_MANIFEST_INDEX_URL = "https://churchapps.github.io/Packages/providers/v1/index.json";
+/** Default hosted provider index: FreePlayAdmin serves the manifests bundled in this package at /providers/v1/. */
+export const DEFAULT_MANIFEST_INDEX_URL = "https://admin.freeplay.church/providers/v1/index.json";
 
 /**
  * Minimal key-value storage interface for persisting downloaded provider configs for offline use.

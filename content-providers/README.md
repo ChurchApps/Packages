@@ -46,7 +46,7 @@ All built-in providers (`aplay`, `b1church`, `bibleproject`, `cbn`, `dropbox`, `
 
 > **Want to create your own custom provider (or have an AI agent build one)?** Read [CUSTOM_PROVIDERS.md](./CUSTOM_PROVIDERS.md) for the complete schema, expression language, starter templates, validation commands, and FreePlay "Add Provider" hosting checklist.
 
-Zero TypeScript code and zero app republishing are needed to add or update a provider. The official manifest index is published automatically to `DEFAULT_MANIFEST_INDEX_URL` (`https://churchapps.github.io/Packages/providers/v1/index.json`) whenever `src/manifests/` changes on `main`, or you can host your own `dist/manifests/` folder (`yarn export:manifests`) on any HTTPS web server and call `syncProviders` on app launch:
+Zero TypeScript code and zero app republishing are needed to add or update a provider. The official manifest index is served at `DEFAULT_MANIFEST_INDEX_URL` (`https://admin.freeplay.church/providers/v1/index.json`): FreePlayAdmin copies this package's `dist/manifests/` there on each deploy, so manifest changes go live once a new version is published and FreePlayAdmin picks it up. Or you can host your own `dist/manifests/` folder (`yarn export:manifests`) on any HTTPS web server and call `syncProviders` on app launch:
 
 ```typescript
 import {
@@ -80,8 +80,8 @@ You can also hydrate cached providers explicitly without touching the network (`
 
 ### Publishing Updates
 
-- **Manifest-only updates (new/updated `.json` providers, no app or npm update required):**
-  Edit files in `src/manifests/` (e.g. add a provider to `src/manifests/index.json`) and merge to `main`. `.github/workflows/publish-manifests.yml` automatically validates every manifest, computes SHA-256 digests via `yarn export:manifests`, and publishes `providers/v1/` (you can also trigger it manually from the Actions tab or export locally with `yarn export:manifests`).
+- **Manifest-only updates (new/updated `.json` providers, no app update required):**
+  Edit files in `src/manifests/` (e.g. add a provider to `src/manifests/index.json`), add a changeset, and merge to `main`. Once the new version is published, bumping it in FreePlayAdmin redeploys `admin.freeplay.church/providers/v1/` with the validated, SHA-256-hashed manifests from `yarn export:manifests`.
 - **npm package updates:**
   Run `yarn changeset` at the workspace root, commit the changeset with your edits, merge your PR to `main`, and merge the auto-created `Version packages` PR. `.github/workflows/release.yml` builds (`tsup && yarn export:manifests`) and publishes to npm automatically via trusted publishing (OIDC).
 

@@ -1,5 +1,11 @@
 # @churchapps/content-providers
 
+## 0.18.3
+
+### Patch Changes
+
+- 4bf1a88: The hosted provider index moves to https://admin.freeplay.church/providers/v1/index.json (GitHub Pages was never published)
+
 ## 0.18.2
 
 ### Patch Changes

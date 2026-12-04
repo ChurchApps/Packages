@@ -1,5 +1,11 @@
 # @churchapps/content-providers
 
+## 0.18.2
+
+### Patch Changes
+
+- a3aaa08: Awana signs in as a public Keycloak client, so no client secret is sent
+
 ## 0.18.1
 
 ### Patch Changes

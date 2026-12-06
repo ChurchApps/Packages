@@ -42,7 +42,7 @@
     "axios": "^1.11.0"
   },
   "devDependencies": {
-    "@types/node": "^25.2.3",
+    "@types/node": "^24",
     "tsup": "^8.0.0",
     "tsx": "^4.21.0",
     "typescript": "^6.0.3",

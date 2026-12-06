@@ -39,7 +39,7 @@
         "thumb": "item.thumbnail.src || ''",
         "isVideo": "mt == 'video' && !!item.video",
         "isImage": "!isVideo && (mt == 'image' || !!item.image)",
-        "url": "isVideo ? (item.video.muxPlaybackId ? muxStreamUrl(item.video.muxPlaybackId) : item.video.muxStreamingUrl || item.video.url || '') : isImage ? (item.image.src || item.url || '') : (item.url || item.src || '')",
+        "url": "isVideo ? (item.video.muxPlaybackId ? 'https://stream.mux.com/' + item.video.muxPlaybackId + '.m3u8' : item.video.muxStreamingUrl || item.video.url || '') : isImage ? (item.image.src || item.url || '') : (item.url || item.src || '')",
         "thumbnail": "isVideo ? (thumb || item.video.thumbnailUrl || '') : isImage ? (thumb || item.image.src || '') : (thumb || item.thumbnailUrl || '')",
         "id": "item.mediaId || item.id"
       },

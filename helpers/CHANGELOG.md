@@ -1,5 +1,11 @@
 # @churchapps/helpers
 
+## 2.18.1
+
+### Patch Changes
+
+- 7ee9615: Require Node 24 (`engines.node >=24.0.0`)
+
 ## 2.18.0
 
 ### Minor Changes

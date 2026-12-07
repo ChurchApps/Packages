@@ -16,9 +16,9 @@
     "tsconfig.base.json"
   ],
   "scripts": {
-    "clean": "rimraf dist",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
     "tsc": "tsc",
-    "build": "npm-run-all clean tsc",
+    "build": "yarn clean && yarn tsc",
     "lint": "eslint --fix src/",
     "test": "tsx --test tests/*.test.ts"
   },
@@ -50,8 +50,6 @@
     "@typescript-eslint/parser": "^8.59.2",
     "eslint": "^10.3.0",
     "eslint-plugin-unused-imports": "^4.4.1",
-    "npm-run-all2": "^8.0.4",
-    "rimraf": "^6.1.3",
     "rrule": "^2.8.1",
     "tsx": "^4.0.0",
     "typescript": "^6.0.3"

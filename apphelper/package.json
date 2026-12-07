@@ -1,6 +1,6 @@
 {
   "name": "@churchapps/apphelper",
-  "version": "1.15.6",
+  "version": "1.15.7",
   "description": "Library of helper functions, components, and feature modules (donations/forms/login/markdown/website) for React and NextJS ChurchApps",
   "type": "module",
   "main": "dist/index.js",
@@ -125,7 +125,7 @@
     "slug": "^11.0.0"
   },
   "devDependencies": {
-    "@churchapps/helpers": "^2.18.0",
+    "@churchapps/helpers": "^2.18.2",
     "@eslint/js": "^10.0.1",
     "@stripe/react-stripe-js": "^3.10.0",
     "@stripe/stripe-js": "^7.9.0",

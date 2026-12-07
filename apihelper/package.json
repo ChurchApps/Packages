@@ -14,10 +14,10 @@
     "dist"
   ],
   "scripts": {
-    "clean": "rimraf dist",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
     "copy-assets": "node scripts/copy-assets.js",
     "tsc": "tsc",
-    "build": "npm-run-all clean tsc copy-assets",
+    "build": "yarn clean && yarn tsc && yarn copy-assets",
     "lint": "eslint --fix src/",
     "test": "tsx --test tests/*.test.ts"
   },
@@ -62,8 +62,6 @@
     "@typescript-eslint/parser": "^8.39.0",
     "eslint": "^9.32.0",
     "eslint-plugin-unused-imports": "^4.4.1",
-    "npm-run-all2": "^8.0.4",
-    "rimraf": "^6.0.1",
     "tsx": "^4.0.0",
     "typescript": "^6.0.3"
   }

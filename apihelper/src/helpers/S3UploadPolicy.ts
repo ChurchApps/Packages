@@ -79,22 +79,33 @@ export function resolveMaxUploadBytes(size?: number): number {
   return MAX_UPLOAD_BYTES;
 }
 
-export function s3ObjectAcl(contentType: string | undefined): "public-read" | undefined {
+// Server-side options for the S3 upload, copy and presign helpers.
+// public: true makes the object public-read whatever its type. Only server code that already serves
+// these objects by public URL should set it (e.g. lesson files on a public CDN); never take it from a
+// request. Left unset, the ACL comes from the content-type allowlist and everything else stays private.
+export interface S3ObjectOptions {
+  public?: boolean;
+}
+
+export function s3ObjectAcl(contentType: string | undefined, options?: S3ObjectOptions): "public-read" | undefined {
+  if (options?.public === true) return "public-read";
   return isAllowedContentType(contentType) ? "public-read" : undefined;
 }
 
-export function buildPresignedPostConditions(contentType: string, size?: number): Array<Record<string, string> | (string | number)[]> {
+export function buildPresignedPostConditions(contentType: string, size?: number, options?: S3ObjectOptions): Array<Record<string, string> | (string | number)[]> {
   const conditions: Array<Record<string, string> | (string | number)[]> = [
     ["eq", "$Content-Type", contentType],
     ["content-length-range", 1, resolveMaxUploadBytes(size)]
   ];
-  const acl = s3ObjectAcl(contentType);
+  const acl = s3ObjectAcl(contentType, options);
   if (acl) conditions.push({ acl });
   return conditions;
 }
 
-// input.acl is accepted and ignored on purpose - the ACL is decided from the resolved type.
-export function buildS3UploadPolicy(input: { key: string; contentType?: string; size?: number; acl?: string }) {
+// input.acl is accepted and ignored on purpose - a client-supplied ACL never decides visibility.
+// The ACL comes from the resolved type, or from input.public, which the calling server sets itself.
+export function buildS3UploadPolicy(input: { key: string; contentType?: string; size?: number; acl?: string; public?: boolean }) {
   const contentType = resolveUploadContentType(input.contentType, input.key);
-  return { contentType, conditions: buildPresignedPostConditions(contentType, input.size), acl: s3ObjectAcl(contentType) };
+  const options: S3ObjectOptions = { public: input.public === true };
+  return { contentType, conditions: buildPresignedPostConditions(contentType, input.size, options), acl: s3ObjectAcl(contentType, options) };
 }

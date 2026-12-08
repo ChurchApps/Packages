@@ -3,6 +3,7 @@ import path from "path";
 import { AwsHelper } from "./AwsHelper.js";
 import { EnvironmentBase } from "./EnvironmentBase.js";
 import { IStorageProvider, PresignedPostData, StorageQuota } from "./IStorageProvider.js";
+import type { S3ObjectOptions } from "./S3UploadPolicy.js";
 
 export class ChurchAppsStorageProvider implements IStorageProvider {
   readonly name = "churchapps";
@@ -25,16 +26,16 @@ export class ChurchAppsStorageProvider implements IStorageProvider {
     return resolved;
   }
 
-  async store(key: string, contentType: string, contents: Buffer): Promise<string> {
+  async store(key: string, contentType: string, contents: Buffer, options?: S3ObjectOptions): Promise<string> {
     switch (EnvironmentBase.fileStore) {
-      case "S3": await AwsHelper.S3Upload(key, contentType, contents); break;
+      case "S3": await AwsHelper.S3Upload(key, contentType, contents, options); break;
       default: this.storeLocal(key, contents); break;
     }
     return (EnvironmentBase.contentRoot || "") + key;
   }
 
-  async getUploadUrl(key: string, contentType: string, size: number): Promise<PresignedPostData | null> {
-    if (EnvironmentBase.fileStore === "S3") return await AwsHelper.S3PresignedUrl(key, contentType, size);
+  async getUploadUrl(key: string, contentType: string, size: number, options?: S3ObjectOptions): Promise<PresignedPostData | null> {
+    if (EnvironmentBase.fileStore === "S3") return await AwsHelper.S3PresignedUrl(key, contentType, size, options);
     return null;
   }
 
@@ -63,9 +64,9 @@ export class ChurchAppsStorageProvider implements IStorageProvider {
     }
   }
 
-  async move(oldKey: string, newKey: string): Promise<void> {
+  async move(oldKey: string, newKey: string, options?: S3ObjectOptions): Promise<void> {
     switch (EnvironmentBase.fileStore) {
-      case "S3": await AwsHelper.S3Move(oldKey, newKey); break;
+      case "S3": await AwsHelper.S3Move(oldKey, newKey, options); break;
       default: fs.renameSync(this.safePath(oldKey), this.safePath(newKey)); break;
     }
   }

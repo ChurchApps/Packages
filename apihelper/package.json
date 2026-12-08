@@ -38,6 +38,7 @@
     "@churchapps/helpers": "^2.0.0"
   },
   "dependencies": {
+    "@aws-sdk/client-cloudwatch-logs": "^3.862.0",
     "@aws-sdk/client-s3": "^3.862.0",
     "@aws-sdk/client-ses": "^3.862.0",
     "@aws-sdk/client-ssm": "^3.862.0",

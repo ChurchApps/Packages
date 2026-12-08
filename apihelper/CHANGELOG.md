@@ -1,5 +1,11 @@
 # @churchapps/apihelper
 
+## 1.1.8
+
+### Patch Changes
+
+- 84cce57: Declare `@aws-sdk/client-cloudwatch-logs` as a dependency. LoggingHelper uses winston-cloudwatch, which needs it as a peer, so apps no longer crash at start with "Cannot find module '@aws-sdk/client-cloudwatch-logs'" when they don't list it themselves.
+
 ## 1.1.7
 
 ### Patch Changes

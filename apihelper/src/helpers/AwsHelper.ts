@@ -2,7 +2,7 @@ import { S3Client, S3ClientConfig, GetObjectCommand, PutObjectCommand, DeleteObj
 import { createPresignedPost } from "@aws-sdk/s3-presigned-post";
 import { EnvironmentBase } from "./EnvironmentBase.js";
 import { SSMClient, GetParameterCommand } from "@aws-sdk/client-ssm";
-import { buildS3UploadPolicy, inferContentTypeFromKey, s3ObjectAcl } from "./S3UploadPolicy.js";
+import { buildS3UploadPolicy, inferContentTypeFromKey, s3ObjectAcl, S3ObjectOptions } from "./S3UploadPolicy.js";
 
 export class AwsHelper {
 
@@ -60,9 +60,9 @@ export class AwsHelper {
     return this._client;
   }
 
-  static async S3PresignedUrl(key: string, contentType?: string, size?: number): Promise<{url: string, fields: Record<string, string>, key: string}> {
+  static async S3PresignedUrl(key: string, contentType?: string, size?: number, options?: S3ObjectOptions): Promise<{url: string, fields: Record<string, string>, key: string}> {
     if (key.startsWith("/")) key = key.substring(1);
-    const policy = buildS3UploadPolicy({ key, contentType, size });
+    const policy = buildS3UploadPolicy({ key, contentType, size, public: options?.public });
     const { url, fields } = await createPresignedPost(this.getClient(), {
       Bucket: EnvironmentBase.s3Bucket,
       Key: key,
@@ -73,10 +73,10 @@ export class AwsHelper {
     return { url, fields, key };
   }
 
-  static async S3Upload(key: string, contentType: string, contents: Buffer): Promise<void> {
+  static async S3Upload(key: string, contentType: string, contents: Buffer, options?: S3ObjectOptions): Promise<void> {
     if (key.startsWith("/")) key = key.substring(1);
     const resolvedType = contentType || inferContentTypeFromKey(key);
-    const acl = s3ObjectAcl(resolvedType);
+    const acl = s3ObjectAcl(resolvedType, options);
     const command = new PutObjectCommand({
       Bucket: EnvironmentBase.s3Bucket,
       Key: key,
@@ -96,20 +96,20 @@ export class AwsHelper {
     await this.getClient().send(command);
   }
 
-  static async S3Rename(oldKey: string, newKey: string): Promise<void> {
+  static async S3Rename(oldKey: string, newKey: string, options?: S3ObjectOptions): Promise<void> {
     console.log(`Renaming: ${oldKey} to ${newKey}`);
-    await this.S3Copy(oldKey, newKey);
+    await this.S3Copy(oldKey, newKey, options);
     await this.S3Remove(oldKey);
   }
 
-  static S3Move(oldKey: string, newKey: string): Promise<void> {
-    return this.S3Rename(oldKey, newKey);
+  static S3Move(oldKey: string, newKey: string, options?: S3ObjectOptions): Promise<void> {
+    return this.S3Rename(oldKey, newKey, options);
   }
 
-  static async S3Copy(oldKey: string, newKey: string): Promise<void> {
+  static async S3Copy(oldKey: string, newKey: string, options?: S3ObjectOptions): Promise<void> {
     if (oldKey.startsWith("/")) oldKey = oldKey.substring(1);
     if (newKey.startsWith("/")) newKey = newKey.substring(1);
-    const acl = s3ObjectAcl(inferContentTypeFromKey(newKey));
+    const acl = s3ObjectAcl(inferContentTypeFromKey(newKey), options);
     const command = new CopyObjectCommand({
       Bucket: EnvironmentBase.s3Bucket,
       CopySource: `/${EnvironmentBase.s3Bucket}/${oldKey}`,

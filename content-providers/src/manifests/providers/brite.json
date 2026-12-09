@@ -1,0 +1,77 @@
+{
+  "engine": 1,
+  "id": "brite",
+  "name": "Brite",
+  "logos": {
+    "light": "https://britecurriculum.com/wp-content/themes/genesis-platform-child/assets/images/brand/logo.svg",
+    "dark": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4gPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBpZD0iTG9nby5Ccml0ZSIgd2lkdGg9IjE0Ny45NTkiIGhlaWdodD0iNDkuNDYxIiB2aWV3Qm94PSIwIDAgMTQ3Ljk1OSA0OS40NjEiPjxkZWZzPjxjbGlwUGF0aCBpZD0iY2xpcC1wYXRoIj48cGF0aCBpZD0iUGF0aF8xMCIgZGF0YS1uYW1lPSJQYXRoIDEwIiBkPSJNMC0uNjlIMzQuMjY2Vi00Ny43NTJIMFoiIGZpbGw9IiNmZmYiPjwvcGF0aD48L2NsaXBQYXRoPjxjbGlwUGF0aCBpZD0iY2xpcC1wYXRoLTIiPjxyZWN0IGlkPSJSZWN0YW5nbGVfMSIgZGF0YS1uYW1lPSJSZWN0YW5nbGUgMSIgd2lkdGg9IjM2IiBoZWlnaHQ9IjQ4IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMSAtNDgpIiBmaWxsPSIjZmZmIj48L3JlY3Q+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9ImNsaXAtcGF0aC0zIj48cGF0aCBpZD0iUGF0aF85IiBkYXRhLW5hbWU9IlBhdGggOSIgZD0iTTE2Ljg4My0yNi40NTJjLTQuMzE0LDAtNy4yNTQsMy41MzQtNy4yNTQsOC43czIuOTM5LDguNyw3LjI1NCw4LjcsNy4xOTEtMy41MzQsNy4xOTEtOC43LTIuODc3LTguNy03LjE5MS04LjdNMTkuNjM0LS43Yy0zLjg3OS4wODgtNy4yNjItLjgtOS42LTMuODcyYS4zLjMsMCwwLDAtLjUyOS4xODVsLjAxNCwyLjQzNEExLjA0NiwxLjA0NiwwLDAsMSw4LjQ3OC0uOUgwVi00NS4xOTFhMi41NjIsMi41NjIsMCwwLDEsMi42LTIuNTYxbDcuNC4xMi4xMTIsMTUuNTg2YS42MjMuNjIzLDAsMCwwLDEuMDM2LjQ2NCwxMy4wMDksMTMuMDA5LDAsMCwxLDguNjA3LTMuNDMzYzguODc5LjAwNiwxNC41MDYsNy41NDQsMTQuNTA2LDE3LjRTMjguNTMyLS45LDE5LjYzNC0uNyIgZmlsbD0iI2ZmZiIgY2xpcC1ydWxlPSJldmVub2RkIj48L3BhdGg+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9ImNsaXAtcGF0aC00Ij48cGF0aCBpZD0iUGF0aF84IiBkYXRhLW5hbWU9IlBhdGggOCIgZD0iTTAsMEgzNVYtNDhIMFoiIGZpbGw9IiNmZmYiPjwvcGF0aD48L2NsaXBQYXRoPjxjbGlwUGF0aCBpZD0iY2xpcC1wYXRoLTUiPjxwYXRoIGlkPSJQYXRoXzEyIiBkYXRhLW5hbWU9IlBhdGggMTIiIGQ9Ik01OS4wOTItMjUuNTIxYS44LjgsMCwwLDEtMS4wNDUuNzY0LDEwLjYwOSwxMC42MDksMCwwLDAtMy41ODItLjQ3MSw1LjkzMyw1LjkzMywwLDAsMC00LjYyNywyLjQ0N2MtLjc1LDEuMDg3LTEuNTYzLDMuMjYyLTEuNTYzLDdWLS45aC0xMFYtMzQuNEg0Ny45MWEuNDQ4LjQ0OCwwLDAsMSwuNDQ4LjQ1MWwtLjAxNiwzLjIwOGEuMjY3LjI2NywwLDAsMCwuNS4xMzJjMS43MjUtMywzLjgyOS0zLjc5MSw2LjgzNy0zLjc5MWgzLjQxM1oiIGZpbGw9IiNmZmYiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvY2xpcFBhdGg+PGNsaXBQYXRoIGlkPSJjbGlwLXBhdGgtNiI+PHBhdGggaWQ9IlBhdGhfMTQiIGRhdGEtbmFtZT0iUGF0aCAxNCIgZD0iTTcyLjkyLS45aC0xMFYtMzMuODg3YS41MTYuNTE2LDAsMCwxLC41MTYtLjUxNkg2OS45YTMuMDIxLDMuMDIxLDAsMCwxLDMuMDIxLDMuMDIxWiIgZmlsbD0iI2ZmZiIgY2xpcC1ydWxlPSJldmVub2RkIj48L3BhdGg+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9ImNsaXAtcGF0aC03Ij48cGF0aCBpZD0iUGF0aF8xOCIgZGF0YS1uYW1lPSJQYXRoIDE4IiBkPSJNNzYuNC0uMTQ5aDIxLjI2Vi00My40NDNINzYuNFoiIGZpbGw9IiNmZmYiPjwvcGF0aD48L2NsaXBQYXRoPjxjbGlwUGF0aCBpZD0iY2xpcC1wYXRoLTgiPjxyZWN0IGlkPSJSZWN0YW5nbGVfMiIgZGF0YS1uYW1lPSJSZWN0YW5nbGUgMiIgd2lkdGg9IjIyIiBoZWlnaHQ9IjQ0IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NiAtNDQpIiBmaWxsPSIjZmZmIj48L3JlY3Q+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9ImNsaXAtcGF0aC05Ij48cGF0aCBpZD0iUGF0aF8xNyIgZGF0YS1uYW1lPSJQYXRoIDE3IiBkPSJNOTcuNjY1LTI2LjExMkg5MC44NDl2MTIuMDNjMCwyLjg1NS4zNzUsMy41MzQuODc1LDQuMTQ2LjQzOC41NDMsMS4wNjMuODE1LDIuMzc2LjgxNUE3Ljg3MSw3Ljg3MSwwLDAsMCw5Ni05LjM3N2EuOTM4LjkzOCwwLDAsMSwxLjE3Mi44NTFsLjQyOSw3LjI5QTI1LjA4OCwyNS4wODgsMCwwLDEsOTAuNDc0LS4xNDljLTMuNTY0LDAtNS45NC0xLjE1NS03LjUtMy4xMjdzLTIuMTg4LTQuNzU4LTIuMTg4LTkuODU1Vi0yNS42NjhhLjQ0NC40NDQsMCwwLDAtLjQ0NC0uNDQ0SDc2LjR2LTguMjI0aDMuOTMxYS40NDYuNDQ2LDAsMCwwLC40NDYtLjQ0NnYtOC42NjFIODkuOTZhLjg4OC44ODgsMCwwLDEsLjg4OS44ODh2OC4yMTloNS4yMTlhMS42LDEuNiwwLDAsMSwxLjYsMS42WiIgZmlsbD0iI2ZmZiIgY2xpcC1ydWxlPSJldmVub2RkIj48L3BhdGg+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9ImNsaXAtcGF0aC0xMCI+PHBhdGggaWQ9IlBhdGhfMTYiIGRhdGEtbmFtZT0iUGF0aCAxNiIgZD0iTTc2LDBIOThWLTQ0SDc2WiIgZmlsbD0iI2ZmZiI+PC9wYXRoPjwvY2xpcFBhdGg+PGNsaXBQYXRoIGlkPSJjbGlwLXBhdGgtMTEiPjxwYXRoIGlkPSJQYXRoXzIwIiBkYXRhLW5hbWU9IlBhdGggMjAiIGQ9Ik0xMjIuNTIzLTIxLjIxOGEuMjY2LjI2NiwwLDAsMCwuMjY4LS4yNzljLS4xNzgtMy0yLjI0MS02LjQ1LTYuMy02LjQ1LTQuMTI3LDAtNi4yNTMsMy41MzQtNi4zNzgsNi43MjlabTguNDI3LDYuMTg1aC0yMC45Yy40MzgsNC44MjYsMy44MTQsNyw3Ljg3OCw3YTE2LjIxMywxNi4yMTMsMCwwLDAsOC40NjgtMi42NTQuOTkuOTksMCwwLDEsMS4zNDkuMjY0bDIuOSw0LjE1NGEuOTU4Ljk1OCwwLDAsMS0uMTU2LDEuMjc0LDIxLjQzNCwyMS40MzQsMCwwLDEtMTQsNC44NDZjLTkuNSwwLTE2LjQ0NS02LjM4OS0xNi40NDUtMTcuNDY3czcuNS0xNy40LDE2LjYzMi0xNy40LDE1LjQ0NCw2LjU5MywxNS40NDQsMTYuMzhjMCwuODcxLS4wMzYsMS44MzktLjA2OSwyLjU1MmExLjEsMS4xLDAsMCwxLTEuMSwxLjA1WiIgZmlsbD0iI2ZmZiIgY2xpcC1ydWxlPSJldmVub2RkIj48L3BhdGg+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9ImNsaXAtcGF0aC0xMiI+PHBhdGggaWQ9IlBhdGhfMjQiIGRhdGEtbmFtZT0iUGF0aCAyNCIgZD0iTTYyLjIyNy0zOC4yMjloMTEuMzh2LTExLjM4SDYyLjIyN1oiIGZpbGw9IiNmZmYiPjwvcGF0aD48L2NsaXBQYXRoPjxjbGlwUGF0aCBpZD0iY2xpcC1wYXRoLTEzIj48cmVjdCBpZD0iUmVjdGFuZ2xlXzMiIGRhdGEtbmFtZT0iUmVjdGFuZ2xlIDMiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjIgLTUwKSIgZmlsbD0iI2ZmZiI+PC9yZWN0PjwvY2xpcFBhdGg+PGNsaXBQYXRoIGlkPSJjbGlwLXBhdGgtMTQiPjxwYXRoIGlkPSJQYXRoXzIzIiBkYXRhLW5hbWU9IlBhdGggMjMiIGQ9Ik03My42MDctNDMuOTE5YTUuNjksNS42OSwwLDAsMS01LjY5LDUuNjksNS42OSw1LjY5LDAsMCwxLTUuNjktNS42OSw1LjY5LDUuNjksMCwwLDEsNS42OS01LjY5LDUuNjksNS42OSwwLDAsMSw1LjY5LDUuNjkiIGZpbGw9IiNmZmYiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvY2xpcFBhdGg+PGNsaXBQYXRoIGlkPSJjbGlwLXBhdGgtMTUiPjxwYXRoIGlkPSJQYXRoXzIyIiBkYXRhLW5hbWU9IlBhdGggMjIiIGQ9Ik02Mi0zOEg3NFYtNTBINjJaIiBmaWxsPSIjZmZmIj48L3BhdGg+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9ImNsaXAtcGF0aC0xNiI+PHBhdGggaWQ9IlBhdGhfMjYiIGRhdGEtbmFtZT0iUGF0aCAyNiIgZD0iTTE0Ny4zNTUtMzIuMTUzbC00LjEwOC4yODRhLjE1Ny4xNTcsMCwwLDAtLjExOC4yNDVsMi4zNDEsMy4zODdhLjY0OC42NDgsMCwwLDEtLjE2NS45bC0xLjY5MiwxLjE2OWEuNjQ5LjY0OSwwLDAsMS0uOS0uMTY1bC0yLjM2Ni0zLjQyM2EuMTU3LjE1NywwLDAsMC0uMjcuMDIybC0xLjc4MiwzLjc2YS42NDkuNjQ5LDAsMCwxLS44NjQuMzA5bC0xLjg2MS0uODhhLjY0OS42NDksMCwwLDEtLjMwOS0uODY0bDEuOC0zLjhhLjE1Ny4xNTcsMCwwLDAtLjE1Mi0uMjIzbC00LjIuMjkxYS42NDguNjQ4LDAsMCwxLS42OTItLjZsLS4xNDEtMi4wNWEuNjQ4LjY0OCwwLDAsMSwuNi0uNjkybDQuMTA2LS4yODRhLjE1Ny4xNTcsMCwwLDAsLjExOC0uMjQ1TDEzNC4zNjYtMzguNGEuNjQ5LjY0OSwwLDAsMSwuMTY1LS45bDEuNjk0LTEuMTdhLjY0OS42NDksMCwwLDEsLjkuMTY1bDIuMzY2LDMuNDIzYS4xNTcuMTU3LDAsMCwwLC4yNy0uMDIybDEuNzgyLTMuNzZhLjY0OS42NDksMCwwLDEsLjg2NC0uMzA5bDEuODU5Ljg4YS42NDkuNjQ5LDAsMCwxLC4zMDkuODY0bC0xLjgsMy44YS4xNTcuMTU3LDAsMCwwLC4xNTIuMjIzbDQuMTk1LS4yOTFhLjY0OS42NDksMCwwLDEsLjY5Mi42bC4xNDMsMi4wNTJhLjY0OS42NDksMCwwLDEtLjYuNjkyIiBmaWxsPSIjZmZmIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiPjwvcGF0aD48L2NsaXBQYXRoPjwvZGVmcz48ZyBpZD0iR3JvdXBfNSIgZGF0YS1uYW1lPSJHcm91cCA1IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDQ5LjYwOSkiIGNsaXAtcGF0aD0idXJsKCNjbGlwLXBhdGgpIj48ZyBpZD0iR3JvdXBfNCIgZGF0YS1uYW1lPSJHcm91cCA0IiBzdHlsZT0iaXNvbGF0aW9uOiBpc29sYXRlIj48ZyBpZD0iR3JvdXBfMyIgZGF0YS1uYW1lPSJHcm91cCAzIiBjbGlwLXBhdGg9InVybCgjY2xpcC1wYXRoLTIpIj48ZyBpZD0iR3JvdXBfMiIgZGF0YS1uYW1lPSJHcm91cCAyIiBjbGlwLXBhdGg9InVybCgjY2xpcC1wYXRoLTMpIj48ZyBpZD0iR3JvdXBfMSIgZGF0YS1uYW1lPSJHcm91cCAxIiBjbGlwLXBhdGg9InVybCgjY2xpcC1wYXRoLTQpIj48cGF0aCBpZD0iUGF0aF83IiBkYXRhLW5hbWU9IlBhdGggNyIgZD0iTS01LTUyLjc1MkgzOS4yNjZWNC4zMUgtNVoiIGZpbGw9IiNmZmYiPjwvcGF0aD48L2c+PC9nPjwvZz48L2c+PC9nPjxnIGlkPSJHcm91cF82IiBkYXRhLW5hbWU9Ikdyb3VwIDYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgNDkuNjA5KSIgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtcGF0aC01KSI+PHBhdGggaWQ9IlBhdGhfMTEiIGRhdGEtbmFtZT0iUGF0aCAxMSIgZD0iTTMzLjI2OS0zOS40SDY0LjA5MlY0LjFIMzMuMjY5WiIgZmlsbD0iI2ZmZiI+PC9wYXRoPjwvZz48ZyBpZD0iR3JvdXBfNyIgZGF0YS1uYW1lPSJHcm91cCA3IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDQ5LjYwOSkiIGNsaXAtcGF0aD0idXJsKCNjbGlwLXBhdGgtNikiPjxwYXRoIGlkPSJQYXRoXzEzIiBkYXRhLW5hbWU9IlBhdGggMTMiIGQ9Ik01Ny45MTUtMzkuNGgyMFY0LjFoLTIwWiIgZmlsbD0iI2ZmZiI+PC9wYXRoPjwvZz48ZyBpZD0iR3JvdXBfMTIiIGRhdGEtbmFtZT0iR3JvdXAgMTIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgNDkuNjA5KSIgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtcGF0aC03KSI+PGcgaWQ9Ikdyb3VwXzExIiBkYXRhLW5hbWU9Ikdyb3VwIDExIiBzdHlsZT0iaXNvbGF0aW9uOiBpc29sYXRlIj48ZyBpZD0iR3JvdXBfMTAiIGRhdGEtbmFtZT0iR3JvdXAgMTAiIGNsaXAtcGF0aD0idXJsKCNjbGlwLXBhdGgtOCkiPjxnIGlkPSJHcm91cF85IiBkYXRhLW5hbWU9Ikdyb3VwIDkiIGNsaXAtcGF0aD0idXJsKCNjbGlwLXBhdGgtOSkiPjxnIGlkPSJHcm91cF84IiBkYXRhLW5hbWU9Ikdyb3VwIDgiIGNsaXAtcGF0aD0idXJsKCNjbGlwLXBhdGgtMTApIj48cGF0aCBpZD0iUGF0aF8xNSIgZGF0YS1uYW1lPSJQYXRoIDE1IiBkPSJNNzEuNC00OC40NDNoMzEuMjZWNC44NTFINzEuNFoiIGZpbGw9IiNmZmYiPjwvcGF0aD48L2c+PC9nPjwvZz48L2c+PC9nPjxnIGlkPSJHcm91cF8xMyIgZGF0YS1uYW1lPSJHcm91cCAxMyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCA0OS42MDkpIiBjbGlwLXBhdGg9InVybCgjY2xpcC1wYXRoLTExKSI+PHBhdGggaWQ9IlBhdGhfMTkiIGRhdGEtbmFtZT0iUGF0aCAxOSIgZD0iTTk1LjA0Mi00MC4wMTZoNDIuMDc3VjQuODUxSDk1LjA0MloiIGZpbGw9IiNmZmYiPjwvcGF0aD48L2c+PGcgaWQ9Ikdyb3VwXzE4IiBkYXRhLW5hbWU9Ikdyb3VwIDE4IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDQ5LjYwOSkiIGNsaXAtcGF0aD0idXJsKCNjbGlwLXBhdGgtMTIpIj48ZyBpZD0iR3JvdXBfMTciIGRhdGEtbmFtZT0iR3JvdXAgMTciIHN0eWxlPSJpc29sYXRpb246IGlzb2xhdGUiPjxnIGlkPSJHcm91cF8xNiIgZGF0YS1uYW1lPSJHcm91cCAxNiIgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtcGF0aC0xMykiPjxnIGlkPSJHcm91cF8xNSIgZGF0YS1uYW1lPSJHcm91cCAxNSIgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtcGF0aC0xNCkiPjxnIGlkPSJHcm91cF8xNCIgZGF0YS1uYW1lPSJHcm91cCAxNCIgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtcGF0aC0xNSkiPjxwYXRoIGlkPSJQYXRoXzIxIiBkYXRhLW5hbWU9IlBhdGggMjEiIGQ9Ik01Ny4yMjctNTQuNjA5aDIxLjM4djIxLjM4SDU3LjIyN1oiIGZpbGw9IiNmZmYiPjwvcGF0aD48L2c+PC9nPjwvZz48L2c+PC9nPjxnIGlkPSJHcm91cF8xOSIgZGF0YS1uYW1lPSJHcm91cCAxOSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCA0OS42MDkpIiBjbGlwLXBhdGg9InVybCgjY2xpcC1wYXRoLTE2KSI+PHBhdGggaWQ9IlBhdGhfMjUiIGRhdGEtbmFtZT0iUGF0aCAyNSIgZD0iTTEyNi44NzktNDYuMDRoMjYuMDgxVi0yMC42SDEyNi44NzlaIiBmaWxsPSIjZmZmIj48L3BhdGg+PC9nPjwvc3ZnPiA="
+  },
+  "hosts": ["awanabritedev.wpengine.com", "awanabritestg.wpengine.com", "britecurriculum.com", "sso.awana.org", "login.awana.org"],
+  "requiresAuth": true,
+  "capabilities": { "browse": true, "playlist": true, "instructions": true, "mediaLicensing": false },
+  "environments": {
+    "dev": { "site": "https://awanabritedev.wpengine.com", "sso": "https://sso.awana.org" },
+    "staging": { "site": "https://awanabritestg.wpengine.com", "sso": "https://sso.awana.org" },
+    "prod": { "site": "https://britecurriculum.com", "sso": "https://login.awana.org" }
+  },
+  "defaultEnvironment": "dev",
+  "apiBase": "{env.site}/wp-json/content/v1",
+  "auth": {
+    "oauthBase": "{env.sso}/auth/realms/awana/protocol/openid-connect",
+    "clientId": "churchapps",
+    "scopes": ["openid", "profile", "email"],
+    "deviceFlow": { "endpoint": "/auth/device", "encoding": "form" }
+  },
+  "cache": { "ttlSeconds": 300, "max": 50 },
+  "verifyPaths": true,
+  "tree": [
+    {
+      "request": "/library",
+      "items": "response.courses",
+      "folder": { "id": "str(item.id)", "title": "item.name", "thumbnail": "item.image" },
+      "children": [
+        {
+          "items": "parent.units",
+          "folder": { "id": "str(item.id)", "title": "item.name", "thumbnail": "item.image || parent.image" },
+          "children": [
+            {
+              "when": "parent.has_files",
+              "static": [{ "id": "unit", "title": "Unit Files" }],
+              "thumbnail": "parent.image || parents[0].image",
+              "leaf": {
+                "request": "/units/{parents[1].id}",
+                "from": [{ "list": "response.files", "as": "item" }],
+                "playlist": {
+                  "where": "oneOf(item.type, 'video', 'audio', 'image') && item.url",
+                  "file": { "id": "str(item.id)", "title": "item.name", "url": "item.url", "mediaType": "item.type", "thumbnail": "item.type == 'image' ? item.url : parents[1].image" }
+                },
+                "downloads": {
+                  "where": "item.url",
+                  "file": { "id": "str(item.id)", "title": "item.name", "url": "item.url", "fileType": "item.mime", "bytes": "item.size" }
+                },
+                "title": "response.name + ' - Unit Files'"
+              }
+            },
+            {
+              "items": "parent.lessons",
+              "folder": { "id": "str(item.id)", "title": "item.name", "thumbnail": "parent.image || parents[0].image" },
+              "leaf": {
+                "request": "/lessons/{segments[2]}",
+                "from": [{ "list": "response.files", "as": "item" }],
+                "playlist": {
+                  "where": "oneOf(item.type, 'video', 'audio', 'image') && item.url",
+                  "file": { "id": "str(item.id)", "title": "item.name", "url": "item.url", "mediaType": "item.type", "thumbnail": "item.type == 'image' ? item.url : parents[1].image" }
+                },
+                "downloads": {
+                  "where": "item.url",
+                  "file": { "id": "str(item.id)", "title": "item.name", "url": "item.url", "fileType": "item.mime", "bytes": "item.size" }
+                },
+                "title": "response.name"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

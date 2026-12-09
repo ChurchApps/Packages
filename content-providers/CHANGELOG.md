@@ -1,5 +1,11 @@
 # @churchapps/content-providers
 
+## 0.18.4
+
+### Patch Changes
+
+- 832d9d9: Add an unlisted Brite provider manifest (a copy of Awana with Brite branding). It is not in index.json, so it is not loaded by default.
+
 ## 0.18.3
 
 ### Patch Changes

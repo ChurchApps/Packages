@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "Takaisin",
     "captchaRequired": "Suorita reCAPTCHA-vahvistus",
+    "chooseFile": "Valitse tiedosto",
     "confirmDelete": "Haluatko varmasti poistaa nämä lomakkeen tiedot?",
     "continue": "Jatka",
     "editForm": "Muokkaa lomaketta",
+    "fileHelp": "PDF, JPG tai PNG, enintään 10 Mt.",
+    "fileTooLarge": "Tiedoston koko saa olla enintään 10 Mt.",
+    "fileTypeError": "Valitse PDF-, JPG- tai PNG-tiedosto.",
     "isRequired": "vaaditaan",
+    "removeFile": "Poista",
     "stepProgress": "{current} / {total}",
-    "submit": "Lähetä"
+    "submit": "Lähetä",
+    "uploadFailed": "Tiedoston lataaminen epäonnistui. Yritä uudelleen.",
+    "uploadsUnavailable": "Tiedostojen lataus ei ole tällä hetkellä käytettävissä tässä lomakkeessa."
   },
   "gallery": {
     "aspectRatio": "Kuvasuhde",

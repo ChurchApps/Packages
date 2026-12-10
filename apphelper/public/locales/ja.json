@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "戻る",
     "captchaRequired": "reCAPTCHA認証を完了してください",
+    "chooseFile": "ファイルを選択",
     "confirmDelete": "このフォームデータを削除してもよろしいですか?",
     "continue": "続ける",
     "editForm": "フォームを編集",
+    "fileHelp": "PDF、JPG、PNG（最大10 MB）",
+    "fileTooLarge": "ファイルサイズは10 MB以下にしてください。",
+    "fileTypeError": "PDF、JPG、PNGファイルを選択してください。",
     "isRequired": "必須",
+    "removeFile": "削除",
     "stepProgress": "{total} 中 {current}",
-    "submit": "送信"
+    "submit": "送信",
+    "uploadFailed": "ファイルをアップロードできませんでした。もう一度お試しください。",
+    "uploadsUnavailable": "現在、このフォームではファイルのアップロードを利用できません。"
   },
   "gallery": {
     "aspectRatio": "アスペクト比",

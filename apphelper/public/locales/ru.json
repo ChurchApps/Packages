@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "Назад",
     "captchaRequired": "Пожалуйста, пройдите проверку reCAPTCHA",
+    "chooseFile": "Выбрать файл",
     "confirmDelete": "Вы уверены, что хотите удалить данные этой формы?",
     "continue": "Продолжить",
     "editForm": "Редактировать форму",
+    "fileHelp": "PDF, JPG или PNG, до 10 МБ.",
+    "fileTooLarge": "Размер файла не должен превышать 10 МБ.",
+    "fileTypeError": "Выберите файл PDF, JPG или PNG.",
     "isRequired": "требуется",
+    "removeFile": "Удалить",
     "stepProgress": "{current} из {total}",
-    "submit": "Представлять на рассмотрение"
+    "submit": "Представлять на рассмотрение",
+    "uploadFailed": "Не удалось загрузить файл. Пожалуйста, попробуйте ещё раз.",
+    "uploadsUnavailable": "Загрузка файлов для этой формы сейчас недоступна."
   },
   "gallery": {
     "aspectRatio": "Соотношение сторон",

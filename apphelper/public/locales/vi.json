@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "Quay lại",
     "captchaRequired": "Vui lòng hoàn tất xác minh reCAPTCHA",
+    "chooseFile": "Chọn tệp",
     "confirmDelete": "Bạn có chắc chắn muốn xóa dữ liệu biểu mẫu này không?",
     "continue": "Tiếp tục",
     "editForm": "Chỉnh sửa biểu mẫu",
+    "fileHelp": "PDF, JPG hoặc PNG, tối đa 10 MB.",
+    "fileTooLarge": "Tệp phải có dung lượng 10 MB trở xuống.",
+    "fileTypeError": "Vui lòng chọn tệp PDF, JPG hoặc PNG.",
     "isRequired": "là bắt buộc",
+    "removeFile": "Xóa",
     "stepProgress": "{current} / {total}",
-    "submit": "Gửi"
+    "submit": "Gửi",
+    "uploadFailed": "Không thể tải tệp lên. Vui lòng thử lại.",
+    "uploadsUnavailable": "Hiện không thể tải tệp lên cho biểu mẫu này."
   },
   "gallery": {
     "aspectRatio": "Tỉ lệ khung hình",

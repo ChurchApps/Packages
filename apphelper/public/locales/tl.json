@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "Bumalik",
     "captchaRequired": "Pakikumpleto ang reCAPTCHA verification",
+    "chooseFile": "Pumili ng File",
     "confirmDelete": "Sigurado ka bang gusto mong tanggalin ang data ng form na ito?",
     "continue": "Magpatuloy",
     "editForm": "I-edit ang Form",
+    "fileHelp": "PDF, JPG o PNG, hanggang 10 MB.",
+    "fileTooLarge": "Ang file ay dapat 10 MB o mas maliit.",
+    "fileTypeError": "Pumili ng PDF, JPG o PNG na file.",
     "isRequired": "ay kinakailangan",
+    "removeFile": "Alisin",
     "stepProgress": "{current} ng {total}",
-    "submit": "Ipasa"
+    "submit": "Ipasa",
+    "uploadFailed": "Hindi ma-upload ang file. Pakisubukang muli.",
+    "uploadsUnavailable": "Hindi available ang pag-upload ng file para sa form na ito sa ngayon."
   },
   "gallery": {
     "aspectRatio": "Aspect Ratio",

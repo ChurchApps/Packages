@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "Geri",
     "captchaRequired": "Lütfen reCAPTCHA doğrulamasını tamamlayın",
+    "chooseFile": "Dosya Seç",
     "confirmDelete": "Bu form verilerini silmek istediğinizden emin misiniz?",
     "continue": "Devam",
     "editForm": "Formu Düzenle",
+    "fileHelp": "PDF, JPG veya PNG, en fazla 10 MB.",
+    "fileTooLarge": "Dosya en fazla 10 MB olmalıdır.",
+    "fileTypeError": "Lütfen bir PDF, JPG veya PNG dosyası seçin.",
     "isRequired": "gereklidir",
+    "removeFile": "Kaldır",
     "stepProgress": "{current} / {total}",
-    "submit": "Gönder"
+    "submit": "Gönder",
+    "uploadFailed": "Dosya yüklenemedi. Lütfen tekrar deneyin.",
+    "uploadsUnavailable": "Bu form için dosya yükleme şu anda kullanılamıyor."
   },
   "gallery": {
     "aspectRatio": "En Boy Oranı",

@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "返回",
     "captchaRequired": "请完成 reCAPTCHA 验证",
+    "chooseFile": "选择文件",
     "confirmDelete": "您确定要删除此表单数据吗？",
     "continue": "继续",
     "editForm": "编辑表格",
+    "fileHelp": "PDF、JPG 或 PNG，最大 10 MB。",
+    "fileTooLarge": "文件大小不得超过 10 MB。",
+    "fileTypeError": "请选择 PDF、JPG 或 PNG 文件。",
     "isRequired": "是必须的",
+    "removeFile": "移除",
     "stepProgress": "{current} / {total}",
-    "submit": "提交"
+    "submit": "提交",
+    "uploadFailed": "无法上传文件，请重试。",
+    "uploadsUnavailable": "此表单目前无法上传文件。"
   },
   "gallery": {
     "aspectRatio": "纵横比",

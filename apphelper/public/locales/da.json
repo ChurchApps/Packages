@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "Tilbage",
     "captchaRequired": "Gennemfør venligst reCAPTCHA-bekræftelsen",
+    "chooseFile": "Vælg fil",
     "confirmDelete": "Er du sikker på, at du vil slette disse formulardata?",
     "continue": "Fortsæt",
     "editForm": "Rediger formular",
+    "fileHelp": "PDF, JPG eller PNG, op til 10 MB.",
+    "fileTooLarge": "Filen må højst være 10 MB.",
+    "fileTypeError": "Vælg venligst en PDF-, JPG- eller PNG-fil.",
     "isRequired": "er påkrævet",
+    "removeFile": "Fjern",
     "stepProgress": "{current} af {total}",
-    "submit": "Indsend"
+    "submit": "Indsend",
+    "uploadFailed": "Filen kunne ikke uploades. Prøv venligst igen.",
+    "uploadsUnavailable": "Filupload er ikke tilgængelig for denne formular lige nu."
   },
   "gallery": {
     "aspectRatio": "Billedformat",

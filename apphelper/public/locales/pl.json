@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "Wstecz",
     "captchaRequired": "Ukończ weryfikację reCAPTCHA",
+    "chooseFile": "Wybierz plik",
     "confirmDelete": "Czy na pewno chcesz usunąć te dane formularza?",
     "continue": "Dalej",
     "editForm": "Edytuj formularz",
+    "fileHelp": "PDF, JPG lub PNG, do 10 MB.",
+    "fileTooLarge": "Plik musi mieć rozmiar nie większy niż 10 MB.",
+    "fileTypeError": "Wybierz plik PDF, JPG lub PNG.",
     "isRequired": "jest wymagane",
+    "removeFile": "Usuń",
     "stepProgress": "{current} z {total}",
-    "submit": "Wyślij"
+    "submit": "Wyślij",
+    "uploadFailed": "Nie udało się przesłać pliku. Spróbuj ponownie.",
+    "uploadsUnavailable": "Przesyłanie plików jest obecnie niedostępne dla tego formularza."
   },
   "gallery": {
     "aspectRatio": "Proporcje",

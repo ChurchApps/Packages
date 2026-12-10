@@ -3,8 +3,9 @@
 import React from "react";
 // import { MuiTelInput } from "mui-tel-input"; // Temporarily disabled due to MUI v7 compatibility
 import { AnswerInterface, QuestionInterface } from "@churchapps/helpers";
-import { Checkbox, Select, MenuItem, SelectChangeEvent, FormControl, InputLabel, TextField, FormLabel, FormGroup, FormControlLabel, Box, Typography } from "@mui/material";
+import { Checkbox, Select, MenuItem, SelectChangeEvent, FormControl, InputLabel, TextField, FormLabel, FormGroup, FormControlLabel, Box, Typography, Button, Stack, FormHelperText } from "@mui/material";
 import { MarkdownPreviewLight } from "../../markdown/components/markdownEditor/MarkdownPreviewLight";
+import { FormFileUpload, FORM_FILE_ACCEPT, Locale } from "../helpers";
 
 export const markdownDescriptionSx = { "& p": { my: 0 }, "& p + p, & ul, & ol": { mt: 1, mb: 0 }, "& ul, & ol": { pl: 3 } };
 
@@ -18,8 +19,57 @@ interface Props {
   changeFunction: (questionId: string, value: string) => void,
   churchId?: string,
   ref?: React.ForwardedRef<any>,
-  onPaymentRequired?: (question: QuestionInterface) => React.ReactNode
+  onPaymentRequired?: (question: QuestionInterface) => React.ReactNode,
+  onFileChange?: (questionId: string, file: File | null) => void,
+  pendingFileName?: string
 }
+
+interface FileQuestionProps {
+  question: QuestionInterface,
+  storedFileName?: string,
+  pendingFileName?: string,
+  onFileChange?: (questionId: string, file: File | null) => void
+}
+
+// One PDF, JPG or PNG; the form uploads it to the church's storage when it is submitted.
+const FileUploadQuestion: React.FC<FileQuestionProps> = (props) => {
+  const [error, setError] = React.useState("");
+  const questionId = props.question.id || "";
+  const shownName = props.pendingFileName || props.storedFileName;
+
+  const handlePick = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0] || null;
+    e.target.value = "";
+    if (!file) return;
+    const problem = FormFileUpload.check(file);
+    if (problem) {
+      setError(Locale.label(problem === "type" ? "formSubmissionEdit.fileTypeError" : "formSubmissionEdit.fileTooLarge"));
+      return;
+    }
+    setError("");
+    props.onFileChange?.(questionId, file);
+  };
+
+  const handleRemove = () => {
+    setError("");
+    props.onFileChange?.(questionId, null);
+  };
+
+  return (
+    <FormControl fullWidth sx={{ my: 1 }} data-testid={"file-question-" + questionId}>
+      <FormLabel sx={{ fontWeight: "bold", mb: 1 }}>{props.question.title}</FormLabel>
+      <Stack direction="row" spacing={1} alignItems="center" sx={{ flexWrap: "wrap" }}>
+        <Button variant="outlined" component="label" size="small">
+          {Locale.label("formSubmissionEdit.chooseFile")}
+          <input hidden type="file" accept={FORM_FILE_ACCEPT} onChange={handlePick} aria-label={props.question.title} />
+        </Button>
+        {shownName && <Typography variant="body2" data-testid="file-question-name">{shownName}</Typography>}
+        {props.pendingFileName && <Button size="small" onClick={handleRemove}>{Locale.label("formSubmissionEdit.removeFile")}</Button>}
+      </Stack>
+      <FormHelperText error={!!error}>{error || Locale.label("formSubmissionEdit.fileHelp")}</FormHelperText>
+    </FormControl>
+  );
+};
 
 export const QuestionEdit = React.forwardRef<any, Props>(({ noBackground = false, ...props }, _ref) => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement> | SelectChangeEvent<string>) => {
@@ -96,6 +146,9 @@ export const QuestionEdit = React.forwardRef<any, Props>(({ noBackground = false
       case "Phone Number": input = <TextField fullWidth style={noBackground ? { backgroundColor: "white", borderRadius: "4px" } : {}} type="tel" sx={boldLabelSx} InputLabelProps={{ sx: { fontWeight: "bold" } }} label={q.title} placeholder="(555) 123-4567" value={answerValue} onChange={handleChange} />; break;
       case "Email": input = <TextField fullWidth style={noBackground ? { backgroundColor: "white", borderRadius: "4px" } : {}} type="email" sx={boldLabelSx} InputLabelProps={{ sx: { fontWeight: "bold" } }} label={q.title} placeholder="john@doe.com" value={answerValue} onChange={handleChange} />; break;
       case "Text Area": input = <TextField fullWidth style={noBackground ? { backgroundColor: "white", borderRadius: "4px" } : {}} multiline rows={4} sx={boldLabelSx} InputLabelProps={{ sx: { fontWeight: "bold" } }} label={q.title} placeholder={q.placeholder} value={answerValue} onChange={handleChange} />; break;
+      case "File Upload":
+        input = <FileUploadQuestion question={q} storedFileName={props.pendingFileName ? undefined : answerValue} pendingFileName={props.pendingFileName} onFileChange={props.onFileChange} />;
+        break;
       case "Payment":
         input = props.onPaymentRequired ? props.onPaymentRequired(q) : <Box sx={{ p: 2, border: 1, borderColor: "warning.main", borderRadius: 1 }}>Payment processing requires payment provider integration</Box>;
         break;

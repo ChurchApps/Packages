@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.16.0
+
+### Minor Changes
+
+- 0e330c6: Forms render the new "File Upload" question: the person picks one PDF, JPG or PNG (up to 10 MB), and on submit it is uploaded to the church's connected Google Drive, Dropbox or OneDrive and attached to the answer.
+
 ## 1.15.8
 
 ### Patch Changes

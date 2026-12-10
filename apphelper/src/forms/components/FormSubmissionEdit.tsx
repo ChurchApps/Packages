@@ -11,6 +11,9 @@ import { AnswerInterface, FormSubmissionInterface, QuestionInterface } from "@ch
 import { ApiHelper, UniqueIdHelper } from "../..";
 import { FormPaymentQuestion } from "../../donations/components/FormPaymentQuestion";
 import { GuestCaptcha } from "../../donations/helpers/GuestCaptcha";
+import { FormFileUpload, FILE_UPLOAD_TYPE } from "../helpers/FormFileUpload";
+
+type UploadAnswer = AnswerInterface & { uploadToken?: string };
 
 interface Props {
 	addFormId: string,
@@ -34,6 +37,9 @@ export const FormSubmissionEdit: React.FC<Props> = ({ showHeader = true, noBackg
   const paymentRef = useRef<any>(null);
   const [paymentShown, setPaymentShown] = React.useState(false);
   const setPaymentHandle = useCallback((handle: any) => { paymentRef.current = handle; setPaymentShown(!!handle); }, []);
+  // Files chosen for "File Upload" questions, sent to the church's storage on submit. A finished upload is kept so a retry does not send it again.
+  const [pendingFiles, setPendingFiles] = React.useState<Record<string, File>>({});
+  const uploadedRef = useRef<Record<string, { file: File; uploadToken: string; fileName: string }>>({});
 
   // Signed-out submitters must pass the captcha; a payment question's own captcha stands in for it.
   const bypassRecaptcha = typeof process !== "undefined" && process.env?.NEXT_PUBLIC_BYPASS_RECAPTCHA === "true";
@@ -87,6 +93,38 @@ export const FormSubmissionEdit: React.FC<Props> = ({ showHeader = true, noBackg
     setFormSubmission(fs);
   };
 
+  const handleFileChange = (questionId: string, file: File | null) => {
+    setPendingFiles((prev) => {
+      const next = { ...prev };
+      if (file) next[questionId] = file;
+      else delete next[questionId];
+      return next;
+    });
+    if (file) handleChange(questionId, file.name);
+    else handleChange(questionId, "");
+  };
+
+  const uploadFiles = async (questions: QuestionInterface[], answers: UploadAnswer[], pass: string): Promise<string | null> => {
+    for (const q of questions.filter((x) => x.fieldType === FILE_UPLOAD_TYPE)) {
+      const file = pendingFiles[q.id || ""];
+      const answer = answers.find((a) => a.questionId === q.id);
+      if (!file || !answer) continue;
+      try {
+        let uploaded = uploadedRef.current[q.id || ""];
+        if (uploaded?.file !== file) {
+          const result = await FormFileUpload.upload(formSubmission?.formId || "", q.id || "", file, pass);
+          uploaded = { file, ...result };
+          uploadedRef.current[q.id || ""] = uploaded;
+        }
+        answer.uploadToken = uploaded.uploadToken;
+        answer.value = uploaded.fileName;
+      } catch (e) {
+        return Locale.label(FormFileUpload.isUnavailableError(e) ? "formSubmissionEdit.uploadsUnavailable" : "formSubmissionEdit.uploadFailed");
+      }
+    }
+    return null;
+  };
+
   const renderQuestion = (q: QuestionInterface) => {
     const answer = getAnswer(q.id || "");
     return (
@@ -97,6 +135,8 @@ export const FormSubmissionEdit: React.FC<Props> = ({ showHeader = true, noBackg
         changeFunction={handleChange}
         noBackground={noBackground}
         churchId={props.churchId}
+        onFileChange={handleFileChange}
+        pendingFileName={pendingFiles[q.id || ""]?.name}
         onPaymentRequired={(question) => (
           <FormPaymentQuestion churchId={props.churchId || ""} question={question} ref={setPaymentHandle} />
         )}
@@ -145,6 +185,20 @@ export const FormSubmissionEdit: React.FC<Props> = ({ showHeader = true, noBackg
       let pass = showCaptcha ? captchaPass : "";
 
       const visibleQuestions = getVisibleQuestions();
+      const visibleIds = visibleQuestions.map((q) => q.id);
+      const fs = { ...formSubmission, answers: (formSubmission.answers || []).filter((a) => visibleIds.includes(a.questionId)).map((a) => ({ ...a })) };
+      const sendFiles = async () => {
+        const uploadError = await uploadFiles(visibleQuestions, fs.answers, pass);
+        if (uploadError) {
+          setErrors([uploadError]);
+          setIsSubmitting(false);
+        }
+        return !uploadError;
+      };
+      // Files go first so a failed upload never follows a charge. A signed-out payer's bot check comes from the payment step, so their files wait for it.
+      const filesAfterPayment = paymentShown && !ApiHelper.isAuthenticated;
+      if (!filesAfterPayment && !(await sendFiles())) return;
+
       if (formSubmission.questions) {
         for (let i = 0; i < visibleQuestions.length; i++) {
           const q = visibleQuestions[i];
@@ -160,8 +214,7 @@ export const FormSubmissionEdit: React.FC<Props> = ({ showHeader = true, noBackg
         }
       }
 
-      const visibleIds = visibleQuestions.map((q) => q.id);
-      const fs = { ...formSubmission, answers: (formSubmission.answers || []).filter((a) => visibleIds.includes(a.questionId)) };
+      if (filesAfterPayment && !(await sendFiles())) return;
       (fs as any).submissionDate = new Date();
       promises.push(ApiHelper.post("/formsubmissions", [GuestCaptcha.withPass(fs, pass)], "MembershipApi"));
 

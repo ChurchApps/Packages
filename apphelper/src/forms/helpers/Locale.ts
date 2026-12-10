@@ -60,12 +60,19 @@ export class Locale {
     "formSubmissionEdit": {
       "back": "Back",
       "captchaRequired": "Please complete the reCAPTCHA verification",
+      "chooseFile": "Choose File",
       "confirmDelete": "Are you sure you wish to delete this form data?",
       "continue": "Continue",
       "editForm": "Edit Form",
+      "fileHelp": "PDF, JPG or PNG, up to 10 MB.",
+      "fileTooLarge": "The file must be 10 MB or smaller.",
+      "fileTypeError": "Please choose a PDF, JPG or PNG file.",
       "isRequired": "is required",
+      "removeFile": "Remove",
       "stepProgress": "{current} of {total}",
-      "submit": "Submit"
+      "submit": "Submit",
+      "uploadFailed": "The file could not be uploaded. Please try again.",
+      "uploadsUnavailable": "File uploads are not available for this form right now."
     },
 
     // Question types

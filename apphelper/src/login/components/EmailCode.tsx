@@ -2,7 +2,7 @@
 
 import React, { FormEventHandler } from "react";
 import { ApiHelper } from "@churchapps/helpers";
-import { Locale } from "../helpers";
+import { Locale, AccountHelper } from "../helpers";
 import { TextField, Typography, Card, CardContent, Button } from "@mui/material";
 import { VerificationCodeInput } from "./VerificationCodeInput";
 
@@ -49,6 +49,7 @@ export const EmailCode: React.FC<Props> = (props) => {
     if (!validEmail) { setErrors([Locale.label("login.validate.email")]); return; }
     setIsSending(true);
     try {
+      if (await AccountHelper.hasNoAccount(email)) { setErrors([Locale.label("login.noAccountFound")]); return; }
       const resp: any = await ApiHelper.postAnonymous("/users/requestLoginCode", { email }, "MembershipApi");
       if (resp?.errors?.length) setErrors(resp.errors);
       else {

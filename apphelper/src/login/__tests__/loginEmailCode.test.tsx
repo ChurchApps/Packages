@@ -55,19 +55,22 @@ afterEach(() => {
 describe("LoginPage email code sign-in", () => {
   it("requests a code for the typed email, then signs in with it", async () => {
     const post = vi.spyOn(ApiHelper, "postAnonymous")
+      .mockResolvedValueOnce({ exists: true, peopleMatches: [] } as any)
       .mockResolvedValueOnce({ emailed: true } as any)
       .mockResolvedValueOnce({ user: { id: "u1", email: "member@example.com", firstName: "A", lastName: "B", jwt: "jwt" }, userChurches: [] } as any);
     await mount();
     await requestCode();
-    expect(post).toHaveBeenNthCalledWith(1, "/users/requestLoginCode", { email: "member@example.com" }, "MembershipApi");
+    expect(post).toHaveBeenNthCalledWith(1, "/users/checkEmail", { email: "member@example.com" }, "MembershipApi");
+    expect(post).toHaveBeenNthCalledWith(2, "/users/requestLoginCode", { email: "member@example.com" }, "MembershipApi");
 
     await typeCode("123456");
-    expect(post).toHaveBeenNthCalledWith(2, "/users/loginWithCode", { email: "member@example.com", code: "123456", appName: "B1" }, "MembershipApi");
-    expect(post).toHaveBeenCalledTimes(2);
+    expect(post).toHaveBeenNthCalledWith(3, "/users/loginWithCode", { email: "member@example.com", code: "123456", appName: "B1" }, "MembershipApi");
+    expect(post).toHaveBeenCalledTimes(3);
   });
 
   it("shows a plain error for a wrong code and stays on the code step", async () => {
     vi.spyOn(ApiHelper, "postAnonymous")
+      .mockResolvedValueOnce({ exists: true, peopleMatches: [] } as any)
       .mockResolvedValueOnce({ emailed: true } as any)
       .mockRejectedValueOnce(new Error("Invalid or expired code"));
     await mount();
@@ -80,13 +83,14 @@ describe("LoginPage email code sign-in", () => {
 
   it("goes to the two-factor step when the account has MFA", async () => {
     const post = vi.spyOn(ApiHelper, "postAnonymous")
+      .mockResolvedValueOnce({ exists: true, peopleMatches: [] } as any)
       .mockResolvedValueOnce({ emailed: true } as any)
       .mockResolvedValueOnce({ mfaRequired: true, mfaToken: "challenge" } as any);
     await mount();
     await requestCode();
     await typeCode("123456");
     expect(container!.querySelector("#mfa-code")).not.toBeNull();
-    expect(post).toHaveBeenCalledTimes(2);
+    expect(post).toHaveBeenCalledTimes(3);
   });
 
   it("returns to the password form", async () => {

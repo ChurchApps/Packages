@@ -86,6 +86,7 @@ describe("Forgot", () => {
   it("verifies an auto-completed code only once if the form is submitted immediately too", async () => {
     let finishVerify: ((result: any) => void) | undefined;
     const post = vi.spyOn(ApiHelper, "postAnonymous").mockImplementation(((path: string) => {
+      if (path === "/users/checkEmail") return Promise.resolve({ exists: true, peopleMatches: [] });
       if (path === "/users/forgot") return Promise.resolve({ emailed: true });
       return new Promise((resolve) => { finishVerify = resolve; });
     }) as any);

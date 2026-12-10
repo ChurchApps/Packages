@@ -2,7 +2,7 @@
 
 import React, { FormEventHandler } from "react";
 import { ApiHelper } from "@churchapps/helpers";
-import { Locale } from "../helpers";
+import { Locale, AccountHelper } from "../helpers";
 import { ResetPasswordRequestInterface } from "@churchapps/helpers";
 import { TextField, Typography, Card, CardContent, Button } from "@mui/material";
 import { VerificationCodeInput } from "./VerificationCodeInput";
@@ -44,7 +44,8 @@ export const Forgot: React.FC<Props> = props => {
     return result.length === 0;
   };
 
-  const requestCode = () => {
+  const requestCode = async () => {
+    if (await AccountHelper.hasNoAccount(email)) { setErrors([Locale.label("login.noAccountFound")]); return; }
     const req: ResetPasswordRequestInterface = { userEmail: email };
     return ApiHelper.postAnonymous("/users/forgot", req, "MembershipApi").then((resp: any) => {
       if (resp?.errors?.length && resp.mailConfigured === false) {
@@ -54,7 +55,7 @@ export const Forgot: React.FC<Props> = props => {
         setCodeSent(true);
         setResendCooldown(RESEND_COOLDOWN_SECONDS);
       } else {
-        setErrors(["We could not find an account with this email address"]);
+        setErrors([Locale.label("login.noAccountFound")]);
       }
     });
   };

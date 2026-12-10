@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "Înapoi",
     "captchaRequired": "Vă rugăm să finalizați verificarea reCAPTCHA",
+    "chooseFile": "Alegeți fișierul",
     "confirmDelete": "Sigur doriți să ștergeți datele acestui formular?",
     "continue": "Continuă",
     "editForm": "Editare formular",
+    "fileHelp": "PDF, JPG sau PNG, până la 10 MB.",
+    "fileTooLarge": "Fișierul trebuie să aibă cel mult 10 MB.",
+    "fileTypeError": "Vă rugăm să alegeți un fișier PDF, JPG sau PNG.",
     "isRequired": "este necesar",
+    "removeFile": "Eliminați",
     "stepProgress": "{current} din {total}",
-    "submit": "Trimite"
+    "submit": "Trimite",
+    "uploadFailed": "Fișierul nu a putut fi încărcat. Vă rugăm să încercați din nou.",
+    "uploadsUnavailable": "Încărcarea fișierelor nu este disponibilă momentan pentru acest formular."
   },
   "gallery": {
     "aspectRatio": "Proporție de aspect",

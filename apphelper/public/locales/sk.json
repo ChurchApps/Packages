@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "Späť",
     "captchaRequired": "Dokončite overenie reCAPTCHA",
+    "chooseFile": "Vybrať súbor",
     "confirmDelete": "Ste si istí, že chcete odstrániť tieto údaje formulára?",
     "continue": "Pokračovať",
     "editForm": "Upraviť formulár",
+    "fileHelp": "PDF, JPG alebo PNG, max. 10 MB.",
+    "fileTooLarge": "Súbor môže mať najviac 10 MB.",
+    "fileTypeError": "Vyberte súbor PDF, JPG alebo PNG.",
     "isRequired": "je povinný",
+    "removeFile": "Odstrániť",
     "stepProgress": "{current} z {total}",
-    "submit": "Odoslať"
+    "submit": "Odoslať",
+    "uploadFailed": "Súbor sa nepodarilo nahrať. Skúste to znova.",
+    "uploadsUnavailable": "Nahrávanie súborov nie je pre tento formulár momentálne dostupné."
   },
   "gallery": {
     "aspectRatio": "Pomer strán",

@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "Terug",
     "captchaRequired": "Voltooi de reCAPTCHA-verificatie",
+    "chooseFile": "Bestand kiezen",
     "confirmDelete": "Weet u zeker dat u deze formuliergegevens wilt verwijderen?",
     "continue": "Doorgaan",
     "editForm": "Formulier bewerken",
+    "fileHelp": "PDF, JPG of PNG, maximaal 10 MB.",
+    "fileTooLarge": "Het bestand mag maximaal 10 MB groot zijn.",
+    "fileTypeError": "Kies een PDF-, JPG- of PNG-bestand.",
     "isRequired": "is verplicht",
+    "removeFile": "Verwijderen",
     "stepProgress": "{current} van {total}",
-    "submit": "Verzenden"
+    "submit": "Verzenden",
+    "uploadFailed": "Het bestand kon niet worden geüpload. Probeer het opnieuw.",
+    "uploadsUnavailable": "Bestanden uploaden is momenteel niet beschikbaar voor dit formulier."
   },
   "gallery": {
     "aspectRatio": "Beeldverhouding",

@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "뒤로",
     "captchaRequired": "reCAPTCHA 인증을 완료해 주세요",
+    "chooseFile": "파일 선택",
     "confirmDelete": "이 양식 데이터를 삭제하시겠습니까?",
     "continue": "계속",
     "editForm": "양식 편집",
+    "fileHelp": "PDF, JPG 또는 PNG, 최대 10MB.",
+    "fileTooLarge": "파일은 10MB 이하여야 합니다.",
+    "fileTypeError": "PDF, JPG 또는 PNG 파일을 선택해 주세요.",
     "isRequired": "필수",
+    "removeFile": "제거",
     "stepProgress": "{total} 중 {current}",
-    "submit": "제출하다"
+    "submit": "제출하다",
+    "uploadFailed": "파일을 업로드할 수 없습니다. 다시 시도해 주세요.",
+    "uploadsUnavailable": "현재 이 양식에서는 파일 업로드를 사용할 수 없습니다."
   },
   "gallery": {
     "aspectRatio": "종횡비",

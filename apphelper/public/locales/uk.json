@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "Назад",
     "captchaRequired": "Будь ласка, пройдіть перевірку reCAPTCHA",
+    "chooseFile": "Вибрати файл",
     "confirmDelete": "Ви впевнені, що хочете видалити ці дані форми?",
     "continue": "Продовжити",
     "editForm": "Редагувати форму",
+    "fileHelp": "PDF, JPG або PNG, до 10 МБ.",
+    "fileTooLarge": "Розмір файлу не повинен перевищувати 10 МБ.",
+    "fileTypeError": "Виберіть файл PDF, JPG або PNG.",
     "isRequired": "обов'язково",
+    "removeFile": "Видалити",
     "stepProgress": "{current} з {total}",
-    "submit": "Надіслати"
+    "submit": "Надіслати",
+    "uploadFailed": "Не вдалося завантажити файл. Будь ласка, спробуйте ще раз.",
+    "uploadsUnavailable": "Завантаження файлів для цієї форми зараз недоступне."
   },
   "gallery": {
     "aspectRatio": "Співвідношення сторін",

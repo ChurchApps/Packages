@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "Atgal",
     "captchaRequired": "Užbaikite reCAPTCHA patikrinimą",
+    "chooseFile": "Pasirinkti failą",
     "confirmDelete": "Ar tikrai norite ištrinti šiuos formos duomenis?",
     "continue": "Tęsti",
     "editForm": "Redaguoti formą",
+    "fileHelp": "PDF, JPG arba PNG, iki 10 MB.",
+    "fileTooLarge": "Failas turi būti ne didesnis nei 10 MB.",
+    "fileTypeError": "Pasirinkite PDF, JPG arba PNG failą.",
     "isRequired": "reikalinga",
+    "removeFile": "Pašalinti",
     "stepProgress": "{current} iš {total}",
-    "submit": "Pateikti"
+    "submit": "Pateikti",
+    "uploadFailed": "Nepavyko įkelti failo. Bandykite dar kartą.",
+    "uploadsUnavailable": "Failų įkėlimas šiai formai šiuo metu negalimas."
   },
   "gallery": {
     "aspectRatio": "Vaizdo santykis",

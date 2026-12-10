@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "Zpět",
     "captchaRequired": "Dokončete prosím ověření reCAPTCHA",
+    "chooseFile": "Vybrat soubor",
     "confirmDelete": "Opravdu chcete smazat tyto údaje formuláře?",
     "continue": "Pokračovat",
     "editForm": "Upravit formulář",
+    "fileHelp": "PDF, JPG nebo PNG, max. 10 MB.",
+    "fileTooLarge": "Soubor musí mít nejvýše 10 MB.",
+    "fileTypeError": "Vyberte prosím soubor PDF, JPG nebo PNG.",
     "isRequired": "je povinné",
+    "removeFile": "Odebrat",
     "stepProgress": "{current} z {total}",
-    "submit": "Odeslat"
+    "submit": "Odeslat",
+    "uploadFailed": "Soubor se nepodařilo nahrát. Zkuste to prosím znovu.",
+    "uploadsUnavailable": "Nahrávání souborů není pro tento formulář momentálně k dispozici."
   },
   "gallery": {
     "aspectRatio": "Poměr stran",

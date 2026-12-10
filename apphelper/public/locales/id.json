@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "Kembali",
     "captchaRequired": "Harap selesaikan verifikasi reCAPTCHA",
+    "chooseFile": "Pilih File",
     "confirmDelete": "Apakah Anda yakin ingin menghapus data formulir ini?",
     "continue": "Lanjutkan",
     "editForm": "Edit Formulir",
+    "fileHelp": "PDF, JPG, atau PNG, hingga 10 MB.",
+    "fileTooLarge": "Ukuran file harus 10 MB atau lebih kecil.",
+    "fileTypeError": "Silakan pilih file PDF, JPG, atau PNG.",
     "isRequired": "diperlukan",
+    "removeFile": "Hapus",
     "stepProgress": "{current} dari {total}",
-    "submit": "Kirim"
+    "submit": "Kirim",
+    "uploadFailed": "File tidak dapat diunggah. Silakan coba lagi.",
+    "uploadsUnavailable": "Unggah file saat ini tidak tersedia untuk formulir ini."
   },
   "gallery": {
     "aspectRatio": "Rasio Aspek",

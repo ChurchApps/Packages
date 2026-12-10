@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "Vissza",
     "captchaRequired": "Kérjük, végezze el a reCAPTCHA-ellenőrzést",
+    "chooseFile": "Fájl kiválasztása",
     "confirmDelete": "Biztosan szeretné törölni az adatokat?",
     "continue": "Tovább",
     "editForm": "Nyomtatvány szerkesztése",
+    "fileHelp": "PDF, JPG vagy PNG, legfeljebb 10 MB.",
+    "fileTooLarge": "A fájl legfeljebb 10 MB lehet.",
+    "fileTypeError": "Kérjük, válasszon PDF, JPG vagy PNG fájlt.",
     "isRequired": "szükséges",
+    "removeFile": "Eltávolítás",
     "stepProgress": "{current} / {total}",
-    "submit": "Beküldés"
+    "submit": "Beküldés",
+    "uploadFailed": "A fájlt nem sikerült feltölteni. Kérjük, próbálja újra.",
+    "uploadsUnavailable": "A fájlfeltöltés jelenleg nem érhető el ennél az űrlapnál."
   },
   "gallery": {
     "aspectRatio": "Oldalarány",

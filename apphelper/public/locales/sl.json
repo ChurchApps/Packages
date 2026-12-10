@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "Nazaj",
     "captchaRequired": "Dokončajte preverjanje reCAPTCHA",
+    "chooseFile": "Izberi datoteko",
     "confirmDelete": "Ali ste prepričani, da želite izbrisati te podatke obrazca?",
     "continue": "Nadaljuj",
     "editForm": "Uredi obrazec",
+    "fileHelp": "PDF, JPG ali PNG, do 10 MB.",
+    "fileTooLarge": "Datoteka je lahko velika največ 10 MB.",
+    "fileTypeError": "Izberite datoteko PDF, JPG ali PNG.",
     "isRequired": "je obvezno",
+    "removeFile": "Odstrani",
     "stepProgress": "{current} od {total}",
-    "submit": "Pošlji"
+    "submit": "Pošlji",
+    "uploadFailed": "Datoteke ni bilo mogoče naložiti. Poskusite znova.",
+    "uploadsUnavailable": "Nalaganje datotek za ta obrazec trenutno ni na voljo."
   },
   "gallery": {
     "aspectRatio": "Razmerje stranic",

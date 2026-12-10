@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "Назад",
     "captchaRequired": "Довршите reCAPTCHA верификацију",
+    "chooseFile": "Izaberi datoteku",
     "confirmDelete": "Да ли сте сигурни да желите избрисати ове податке обрасца?",
     "continue": "Настави",
     "editForm": "Уреди образац",
+    "fileHelp": "PDF, JPG ili PNG, do 10 MB.",
+    "fileTooLarge": "Datoteka mora imati najviše 10 MB.",
+    "fileTypeError": "Izaberite PDF, JPG ili PNG datoteku.",
     "isRequired": "је обавезно",
+    "removeFile": "Ukloni",
     "stepProgress": "{current} од {total}",
-    "submit": "Пошаљи"
+    "submit": "Пошаљи",
+    "uploadFailed": "Datoteka nije mogla biti otpremljena. Pokušajte ponovo.",
+    "uploadsUnavailable": "Otpremanje datoteka trenutno nije dostupno za ovaj obrazac."
   },
   "gallery": {
     "aspectRatio": "Однос сторна",

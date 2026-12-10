@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "Tillbaka",
     "captchaRequired": "Slutför reCAPTCHA-verifieringen",
+    "chooseFile": "Välj fil",
     "confirmDelete": "Är du säker på att du vill radera dessa formulärdata?",
     "continue": "Fortsätt",
     "editForm": "Redigera formulär",
+    "fileHelp": "PDF, JPG eller PNG, upp till 10 MB.",
+    "fileTooLarge": "Filen får vara högst 10 MB.",
+    "fileTypeError": "Välj en PDF-, JPG- eller PNG-fil.",
     "isRequired": "är obligatoriskt",
+    "removeFile": "Ta bort",
     "stepProgress": "{current} av {total}",
-    "submit": "Skicka"
+    "submit": "Skicka",
+    "uploadFailed": "Filen kunde inte laddas upp. Försök igen.",
+    "uploadsUnavailable": "Filuppladdning är inte tillgänglig för det här formuläret just nu."
   },
   "gallery": {
     "aspectRatio": "Bildförhållande",

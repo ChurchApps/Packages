@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "رجوع",
     "captchaRequired": "يرجى إكمال التحقق من reCAPTCHA",
+    "chooseFile": "اختر ملفًا",
     "confirmDelete": "هل أنت متأكد من رغبتك في حذف بيانات النموذج هذه؟",
     "continue": "متابعة",
     "editForm": "تعديل النموذج",
+    "fileHelp": "PDF أو JPG أو PNG، بحد أقصى 10 ميغابايت.",
+    "fileTooLarge": "يجب أن يكون حجم الملف 10 ميغابايت أو أقل.",
+    "fileTypeError": "يرجى اختيار ملف PDF أو JPG أو PNG.",
     "isRequired": "مطلوب",
+    "removeFile": "إزالة",
     "stepProgress": "{current} من {total}",
-    "submit": "إرسال"
+    "submit": "إرسال",
+    "uploadFailed": "تعذر رفع الملف. يرجى المحاولة مرة أخرى.",
+    "uploadsUnavailable": "رفع الملفات غير متاح لهذا النموذج حاليًا."
   },
   "gallery": {
     "aspectRatio": "نسبة العرض إلى الارتفاع",

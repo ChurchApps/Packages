@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "वापस",
     "captchaRequired": "कृपया reCAPTCHA सत्यापन पूरा करें",
+    "chooseFile": "फ़ाइल चुनें",
     "confirmDelete": "क्या आप वाकई इस फ़ॉर्म डेटा को हटाना चाहते हैं?",
     "continue": "जारी रखें",
     "editForm": "प्रपत्र संपादित करें",
+    "fileHelp": "PDF, JPG या PNG, अधिकतम 10 MB।",
+    "fileTooLarge": "फ़ाइल 10 MB या उससे छोटी होनी चाहिए।",
+    "fileTypeError": "कृपया PDF, JPG या PNG फ़ाइल चुनें।",
     "isRequired": "आवश्यक है",
+    "removeFile": "हटाएं",
     "stepProgress": "{total} में से {current}",
-    "submit": "जमा करना"
+    "submit": "जमा करना",
+    "uploadFailed": "फ़ाइल अपलोड नहीं हो सकी। कृपया पुनः प्रयास करें।",
+    "uploadsUnavailable": "इस फ़ॉर्म के लिए अभी फ़ाइल अपलोड उपलब्ध नहीं है।"
   },
   "gallery": {
     "aspectRatio": "आस्पेक्ट अनुपात",

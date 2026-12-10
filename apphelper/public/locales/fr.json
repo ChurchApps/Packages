@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "Retour",
     "captchaRequired": "Veuillez compléter la vérification reCAPTCHA",
+    "chooseFile": "Choisir un fichier",
     "confirmDelete": "Êtes-vous sûr de vouloir supprimer les données de ce formulaire ?",
     "continue": "Continuer",
     "editForm": "Modifier le formulaire",
+    "fileHelp": "PDF, JPG ou PNG, jusqu'à 10 Mo.",
+    "fileTooLarge": "Le fichier ne doit pas dépasser 10 Mo.",
+    "fileTypeError": "Veuillez choisir un fichier PDF, JPG ou PNG.",
     "isRequired": "est requis",
+    "removeFile": "Retirer",
     "stepProgress": "{current} sur {total}",
-    "submit": "Soumettre"
+    "submit": "Soumettre",
+    "uploadFailed": "Le fichier n'a pas pu être téléversé. Veuillez réessayer.",
+    "uploadsUnavailable": "Le téléversement de fichiers n'est pas disponible pour ce formulaire pour le moment."
   },
   "gallery": {
     "aspectRatio": "Ratio d'aspect",

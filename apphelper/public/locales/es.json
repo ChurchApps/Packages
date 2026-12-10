@@ -245,12 +245,19 @@
   "formSubmissionEdit": {
     "back": "Atrás",
     "captchaRequired": "Por favor complete la verificación reCAPTCHA",
+    "chooseFile": "Elegir archivo",
     "confirmDelete": "¿Está seguro de que desea eliminar estos datos del formulario?",
     "continue": "Continuar",
     "editForm": "Editar Formulario",
+    "fileHelp": "PDF, JPG o PNG, hasta 10 MB.",
+    "fileTooLarge": "El archivo debe tener 10 MB o menos.",
+    "fileTypeError": "Por favor elija un archivo PDF, JPG o PNG.",
     "isRequired": "es requerido",
+    "removeFile": "Quitar",
     "stepProgress": "{current} de {total}",
-    "submit": "Enviar"
+    "submit": "Enviar",
+    "uploadFailed": "No se pudo subir el archivo. Por favor intente de nuevo.",
+    "uploadsUnavailable": "La carga de archivos no está disponible para este formulario en este momento."
   },
   "gallery": {
     "aspectRatio": "Relación de Aspecto",

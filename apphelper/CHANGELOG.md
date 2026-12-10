@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.16.1
+
+### Patch Changes
+
+- 1ba2b4c: Translate the form file-upload labels.
+
 ## 1.16.0
 
 ### Minor Changes

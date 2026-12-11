@@ -1,23 +1,46 @@
-import { Button } from "@mui/material";
+import { Button, Icon } from "@mui/material";
 import { ElementInterface } from "../../helpers";
 
 interface Props {
   element: ElementInterface;
 }
 
+const SHAPE_RADIUS: Record<string, string | number> = { square: 0, rounded: 8, pill: 999 };
+const ALIGN: Record<string, string> = { left: "flex-start", center: "center", right: "flex-end" };
+
 export function ButtonLink({ element }: Props) {
-  return (
+  const a = element.answers || {};
+  const shape = SHAPE_RADIUS[a.buttonLinkShape];
+  const sx = shape !== undefined ? { borderRadius: shape + (typeof shape === "number" ? "px" : "") } : undefined;
+  const hasSecond = !!(a.button2Text && a.button2Url);
+  const fullWidth = a.fullWidth === "true";
+
+  const renderButton = (key: string, text: string, url: string, variant: string, external: boolean, icon?: string) => (
     <Button
-      href={element.answers?.buttonLinkUrl}
-      variant={element.answers?.buttonLinkVariant || "contained"}
-      color={element.answers?.buttonLinkColor}
-      target={element.answers?.external === "true" ? "_blank" : "_self"}
-      fullWidth={element.answers?.fullWidth === "true"}
-      id={"el-" + element.id}
-      data-testid={`button-link-${element.id}`}
-      aria-label={element.answers?.buttonLinkText || "Button link"}
+      key={key}
+      href={url}
+      variant={(variant || "contained") as "contained" | "outlined" | "text"}
+      color={a.buttonLinkColor}
+      target={external ? "_blank" : "_self"}
+      fullWidth={fullWidth && !hasSecond}
+      startIcon={icon ? <Icon>{icon}</Icon> : undefined}
+      sx={sx}
+      id={key === "primary" ? "el-" + element.id : undefined}
+      data-testid={key === "primary" ? `button-link-${element.id}` : `button-link-2-${element.id}`}
+      aria-label={text || "Button link"}
     >
-      {element.answers?.buttonLinkText}
+      {text}
     </Button>
+  );
+
+  const primary = renderButton("primary", a.buttonLinkText, a.buttonLinkUrl, a.buttonLinkVariant, a.external === "true", a.buttonLinkIcon);
+  const align = ALIGN[a.buttonLinkAlign];
+  if (!hasSecond && !align) return primary;
+
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: align || "flex-start" }}>
+      {primary}
+      {hasSecond && renderButton("secondary", a.button2Text, a.button2Url, a.button2Variant || "outlined", a.button2External === "true", a.button2Icon)}
+    </div>
   );
 }

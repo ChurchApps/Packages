@@ -99,6 +99,9 @@ interface Props {
   parentId?: string;
 }
 
+// Custom CSS class names entered by the site admin; keep only valid identifiers.
+const customClasses = (value: unknown) => (typeof value === "string" ? value : "").split(/\s+/).filter(c => /^-?[_a-zA-Z][_a-zA-Z0-9-]*$/.test(c)).join(" ");
+
 export const Element: React.FC<Props> = props => {
   const handleDrop = (data: any, sort: number) => {
     if (data.data) {
@@ -226,6 +229,6 @@ export const Element: React.FC<Props> = props => {
     */
   }
   // Editor mode keeps hide classes on the inner elementWrapper only, so the editor can dim instead of hide.
-  const outerClasses = ((getAnimationClasses() || "") + (props.onEdit ? "" : getVisibilityClasses())).trim();
+  const outerClasses = [getAnimationClasses() || "", props.onEdit ? "" : getVisibilityClasses(), customClasses(props.element.answers?.cssClass)].join(" ").replace(/\s+/g, " ").trim();
   return <div style={getElementStyles()} className={outerClasses || undefined}>{result}</div>;
 };

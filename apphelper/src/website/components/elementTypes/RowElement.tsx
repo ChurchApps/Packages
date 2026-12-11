@@ -48,12 +48,15 @@ export function RowElement(props: Props) {
     const result: React.ReactElement[] = [];
     const cssRules: string[] = [];
     const elId = "el-" + props.element.id;
+    const equalColumns = props.element.answers?.equalColumns === "true" || props.element.answers?.equalColumns === true;
 
     props.element.elements?.forEach((c:ElementInterface, idx:number) => {
       const hasElements = c.elements && c.elements.length > 0;
       // mobileSize/mobileOrder are hydrated onto each column child by the API (ElementController.checkRow).
       const colSize = c.answers?.size || 6;
-      const desktopPercent = (colSize / 12) * 100;
+      // "Equal widths" splits the row evenly (e.g. five columns), whatever the 12-unit sizes say.
+      const columnCount = props.element.elements?.length || 1;
+      const desktopPercent = equalColumns ? 100 / columnCount : (colSize / 12) * 100;
       const rawMobileSize = Number(c.answers?.mobileSize);
       // Columns with no phone width stack full width on phones.
       const mobileSize = (rawMobileSize && !isNaN(rawMobileSize)) ? rawMobileSize : 12;

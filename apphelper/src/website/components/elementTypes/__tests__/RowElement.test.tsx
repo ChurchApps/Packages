@@ -29,3 +29,13 @@ describe("RowElement phone widths", () => {
     expect(mobileRule(html, 1)).toContain("width:calc(50% - 12px)");
   });
 });
+
+describe("RowElement equal widths", () => {
+  it("splits five columns evenly when equalColumns is set", () => {
+    const sizes = [3, 2, 2, 2, 3];
+    const html = renderToStaticMarkup(
+      <RowElement element={{ id: "row1", elementType: "row", answers: { equalColumns: "true" }, elements: sizes.map((s, i) => column("c" + i, { size: s })) }} churchSettings={{}} textColor="dark" />
+    );
+    for (const idx of [0, 1, 2, 3, 4]) expect(html).toContain(`#el-row1 .rowColumn-${idx}{width:calc(20% - 12px);}`);
+  });
+});

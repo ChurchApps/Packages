@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.17.0
+
+### Minor Changes
+
+- 89f4f91: Website elements: a CSS class can be set on any element; Button Link gains shape, alignment, an optional icon and an optional second button beside the first; rows can split into equal widths (e.g. five columns); section dividers gain a "lines" style with an accent color.
+
 ## 1.16.1
 
 ### Patch Changes

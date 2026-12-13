@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.17.1
+
+### Patch Changes
+
+- 745b1a2: Forms show that they are working after Submit: the button gets a spinner and reads "Submitting…" in both layouts, and each File Upload question shows a progress bar with the percent sent while its file uploads.
+
 ## 1.17.0
 
 ### Minor Changes

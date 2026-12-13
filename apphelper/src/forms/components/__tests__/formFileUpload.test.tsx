@@ -1,5 +1,5 @@
 import { act } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const { get, post, uploadPresignedFile } = vi.hoisted(() => ({ get: vi.fn(), post: vi.fn(), uploadPresignedFile: vi.fn() }));
@@ -19,6 +19,7 @@ const flush = () => act(async () => { await new Promise((r) => setTimeout(r, 0))
 
 describe("FormSubmissionEdit File Upload question", () => {
   let container: HTMLDivElement;
+  let root: Root | null = null;
   beforeEach(() => {
     get.mockReset(); post.mockReset(); uploadPresignedFile.mockReset();
     get.mockResolvedValue([{ id: "Q1", formId: "F1", title: "Blue Card", fieldType: "File Upload", required: true }]);
@@ -27,13 +28,18 @@ describe("FormSubmissionEdit File Upload question", () => {
       : [{ id: "FS1" }]);
     uploadPresignedFile.mockResolvedValue({});
   });
-  afterEach(() => container?.remove());
+  // Unmount so nothing logs after the file ends and vitest closes the worker.
+  afterEach(async () => {
+    if (root) await act(async () => { root!.unmount(); });
+    root = null;
+    container?.remove();
+  });
 
   const render = async () => {
     container = document.createElement("div");
     document.body.appendChild(container);
     await act(async () => {
-      createRoot(container).render(<FormSubmissionEdit churchId="CHU1" unRestrictedFormId="F1" addFormId="" contentType="form" contentId="F1" formSubmissionId="" showHeader={false} updatedFunction={() => { }} />);
+      (root = createRoot(container)).render(<FormSubmissionEdit churchId="CHU1" unRestrictedFormId="F1" addFormId="" contentType="form" contentId="F1" formSubmissionId="" showHeader={false} updatedFunction={() => { }} />);
     });
     await flush();
   };
@@ -129,7 +135,7 @@ describe("FormSubmissionEdit File Upload question", () => {
     container = document.createElement("div");
     document.body.appendChild(container);
     await act(async () => {
-      createRoot(container).render(<FormSubmissionEdit churchId="CHU1" unRestrictedFormId="F1" addFormId="" contentType="form" contentId="F1" formSubmissionId="" showHeader={false} displayMode="conversational" updatedFunction={() => { }} />);
+      (root = createRoot(container)).render(<FormSubmissionEdit churchId="CHU1" unRestrictedFormId="F1" addFormId="" contentType="form" contentId="F1" formSubmissionId="" showHeader={false} displayMode="conversational" updatedFunction={() => { }} />);
     });
     await flush();
     await pick(new File(["%PDF-1.7"], "Blue Card.pdf", { type: "application/pdf" }));

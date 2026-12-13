@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Paper, Box, Typography, Stack, Button, PaperProps } from "@mui/material";
+import { Paper, Box, Typography, Stack, Button, PaperProps, CircularProgress } from "@mui/material";
 import { Icon } from "@mui/material";
 import { HelpIcon } from "./HelpIcon";
 import { Locale } from "../helpers";
@@ -24,6 +24,7 @@ interface Props {
   headerText?: string;
   help?: string;
   saveText?: string;
+  saveTextSubmitting?: string;
   deleteText?: string;
   cancelText?: string;
   headerActionContent?: React.ReactNode;
@@ -62,7 +63,7 @@ export function InputBox({ mainContainerCssProps = {}, ...props }: Props) {
   const buttons = [];
   if (props.cancelFunction) buttons.push(<Button key="cancel" onClick={props.cancelFunction} color="warning" sx={{ "&:focus": { outline: "none" } }}>{props.cancelText || Locale.label("common.cancel")}</Button>);
   if (props.deleteFunction) buttons.push(<Button key="delete" id="delete" variant="outlined" aria-label={props.ariaLabelDelete} onClick={props.deleteFunction} color="error" sx={{ "&:focus": { outline: "none" } }}>{props.deleteText || Locale.label("common.delete")}</Button>);
-  if (props.saveFunction) buttons.push(<Button key="save" type={props.saveButtonType || "button"} variant="contained" disableElevation aria-label={props.ariaLabelSave} onClick={props.saveFunction} disabled={props.isSubmitting} sx={{ "&:focus": { outline: "none" } }}>{props.saveText || Locale.label("common.save")}</Button>);
+  if (props.saveFunction) buttons.push(<Button key="save" type={props.saveButtonType || "button"} variant="contained" disableElevation aria-label={props.ariaLabelSave} onClick={props.saveFunction} disabled={props.isSubmitting} startIcon={props.isSubmitting ? <CircularProgress size={16} color="inherit" /> : undefined} sx={{ "&:focus": { outline: "none" } }}>{(props.isSubmitting && props.saveTextSubmitting) || props.saveText || Locale.label("common.save")}</Button>);
 
   const classNames = ["inputBox"];
   if (props.className) {

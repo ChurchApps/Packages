@@ -40,6 +40,14 @@ export const FormSubmissionEdit: React.FC<Props> = ({ showHeader = true, noBackg
   // Files chosen for "File Upload" questions, sent to the church's storage on submit. A finished upload is kept so a retry does not send it again.
   const [pendingFiles, setPendingFiles] = React.useState<Record<string, File>>({});
   const uploadedRef = useRef<Record<string, { file: File; uploadToken: string; fileName: string }>>({});
+  // Percent sent for each file question while its upload is running; no entry when it is not uploading.
+  const [uploadProgress, setUploadProgress] = React.useState<Record<string, number>>({});
+  const setQuestionProgress = (questionId: string, percent: number | null) => setUploadProgress((prev) => {
+    const next = { ...prev };
+    if (percent === null) delete next[questionId];
+    else next[questionId] = Math.min(100, Math.max(0, Math.round(percent || 0)));
+    return next;
+  });
 
   // Signed-out submitters must pass the captcha; a payment question's own captcha stands in for it.
   const bypassRecaptcha = typeof process !== "undefined" && process.env?.NEXT_PUBLIC_BYPASS_RECAPTCHA === "true";
@@ -112,9 +120,15 @@ export const FormSubmissionEdit: React.FC<Props> = ({ showHeader = true, noBackg
       try {
         let uploaded = uploadedRef.current[q.id || ""];
         if (uploaded?.file !== file) {
-          const result = await FormFileUpload.upload(formSubmission?.formId || "", q.id || "", file, pass);
-          uploaded = { file, ...result };
-          uploadedRef.current[q.id || ""] = uploaded;
+          const questionId = q.id || "";
+          setQuestionProgress(questionId, 0);
+          try {
+            const result = await FormFileUpload.upload(formSubmission?.formId || "", questionId, file, pass, (percent) => setQuestionProgress(questionId, percent));
+            uploaded = { file, ...result };
+            uploadedRef.current[questionId] = uploaded;
+          } finally {
+            setQuestionProgress(questionId, null);
+          }
         }
         answer.uploadToken = uploaded.uploadToken;
         answer.value = uploaded.fileName;
@@ -137,6 +151,7 @@ export const FormSubmissionEdit: React.FC<Props> = ({ showHeader = true, noBackg
         churchId={props.churchId}
         onFileChange={handleFileChange}
         pendingFileName={pendingFiles[q.id || ""]?.name}
+        uploadProgress={uploadProgress[q.id || ""]}
         onPaymentRequired={(question) => (
           <FormPaymentQuestion churchId={props.churchId || ""} question={question} ref={setPaymentHandle} />
         )}
@@ -281,6 +296,7 @@ export const FormSubmissionEdit: React.FC<Props> = ({ showHeader = true, noBackg
       headerText={showHeader ? Locale.label("formSubmissionEdit.editForm") : ""}
       saveFunction={handleSave}
       saveText={Locale.label("formSubmissionEdit.submit")}
+      saveTextSubmitting={Locale.label("formSubmissionEdit.submitting")}
       cancelFunction={props.cancelFunction}
       deleteFunction={getDeleteFunction()}
       isSubmitting={isSubmitting}

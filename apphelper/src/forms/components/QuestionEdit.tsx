@@ -3,7 +3,7 @@
 import React from "react";
 // import { MuiTelInput } from "mui-tel-input"; // Temporarily disabled due to MUI v7 compatibility
 import { AnswerInterface, QuestionInterface } from "@churchapps/helpers";
-import { Checkbox, Select, MenuItem, SelectChangeEvent, FormControl, InputLabel, TextField, FormLabel, FormGroup, FormControlLabel, Box, Typography, Button, Stack, FormHelperText } from "@mui/material";
+import { Checkbox, Select, MenuItem, SelectChangeEvent, FormControl, InputLabel, TextField, FormLabel, FormGroup, FormControlLabel, Box, Typography, Button, Stack, FormHelperText, LinearProgress } from "@mui/material";
 import { MarkdownPreviewLight } from "../../markdown/components/markdownEditor/MarkdownPreviewLight";
 import { FormFileUpload, FORM_FILE_ACCEPT, Locale } from "../helpers";
 
@@ -21,13 +21,15 @@ interface Props {
   ref?: React.ForwardedRef<any>,
   onPaymentRequired?: (question: QuestionInterface) => React.ReactNode,
   onFileChange?: (questionId: string, file: File | null) => void,
-  pendingFileName?: string
+  pendingFileName?: string,
+  uploadProgress?: number
 }
 
 interface FileQuestionProps {
   question: QuestionInterface,
   storedFileName?: string,
   pendingFileName?: string,
+  uploadProgress?: number,
   onFileChange?: (questionId: string, file: File | null) => void
 }
 
@@ -36,6 +38,7 @@ const FileUploadQuestion: React.FC<FileQuestionProps> = (props) => {
   const [error, setError] = React.useState("");
   const questionId = props.question.id || "";
   const shownName = props.pendingFileName || props.storedFileName;
+  const uploading = props.uploadProgress !== undefined;
 
   const handlePick = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] || null;
@@ -59,13 +62,19 @@ const FileUploadQuestion: React.FC<FileQuestionProps> = (props) => {
     <FormControl fullWidth sx={{ my: 1 }} data-testid={"file-question-" + questionId}>
       <FormLabel sx={{ fontWeight: "bold", mb: 1 }}>{props.question.title}</FormLabel>
       <Stack direction="row" spacing={1} alignItems="center" sx={{ flexWrap: "wrap" }}>
-        <Button variant="outlined" component="label" size="small">
+        <Button variant="outlined" component="label" size="small" disabled={uploading}>
           {Locale.label("formSubmissionEdit.chooseFile")}
-          <input hidden type="file" accept={FORM_FILE_ACCEPT} onChange={handlePick} aria-label={props.question.title} />
+          <input hidden type="file" accept={FORM_FILE_ACCEPT} onChange={handlePick} aria-label={props.question.title} disabled={uploading} />
         </Button>
         {shownName && <Typography variant="body2" data-testid="file-question-name">{shownName}</Typography>}
-        {props.pendingFileName && <Button size="small" onClick={handleRemove}>{Locale.label("formSubmissionEdit.removeFile")}</Button>}
+        {props.pendingFileName && !uploading && <Button size="small" onClick={handleRemove}>{Locale.label("formSubmissionEdit.removeFile")}</Button>}
       </Stack>
+      {uploading && (
+        <Box sx={{ mt: 1 }}>
+          <LinearProgress variant="determinate" value={props.uploadProgress} aria-label={props.question.title} data-testid="file-question-progress" />
+          <Typography variant="caption" color="text.secondary" data-testid="file-question-progress-text">{Locale.label("formSubmissionEdit.uploading").replace("{percent}", String(props.uploadProgress))}</Typography>
+        </Box>
+      )}
       <FormHelperText error={!!error}>{error || Locale.label("formSubmissionEdit.fileHelp")}</FormHelperText>
     </FormControl>
   );
@@ -147,7 +156,7 @@ export const QuestionEdit = React.forwardRef<any, Props>(({ noBackground = false
       case "Email": input = <TextField fullWidth style={noBackground ? { backgroundColor: "white", borderRadius: "4px" } : {}} type="email" sx={boldLabelSx} InputLabelProps={{ sx: { fontWeight: "bold" } }} label={q.title} placeholder="john@doe.com" value={answerValue} onChange={handleChange} />; break;
       case "Text Area": input = <TextField fullWidth style={noBackground ? { backgroundColor: "white", borderRadius: "4px" } : {}} multiline rows={4} sx={boldLabelSx} InputLabelProps={{ sx: { fontWeight: "bold" } }} label={q.title} placeholder={q.placeholder} value={answerValue} onChange={handleChange} />; break;
       case "File Upload":
-        input = <FileUploadQuestion question={q} storedFileName={props.pendingFileName ? undefined : answerValue} pendingFileName={props.pendingFileName} onFileChange={props.onFileChange} />;
+        input = <FileUploadQuestion question={q} storedFileName={props.pendingFileName ? undefined : answerValue} pendingFileName={props.pendingFileName} uploadProgress={props.uploadProgress} onFileChange={props.onFileChange} />;
         break;
       case "Payment":
         input = props.onPaymentRequired ? props.onPaymentRequired(q) : <Box sx={{ p: 2, border: 1, borderColor: "warning.main", borderRadius: 1 }}>Payment processing requires payment provider integration</Box>;

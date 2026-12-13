@@ -23,12 +23,13 @@ export class FormFileUpload {
   }
 
   // Asks the Api for an upload link into the church's storage, sends the file there, and returns the token the submission carries.
-  static async upload(formId: string, questionId: string, file: File, captchaPass: string): Promise<FormFileUploadResult> {
+  // onProgress receives the percent sent so far.
+  static async upload(formId: string, questionId: string, file: File, captchaPass: string, onProgress?: (percent: number) => void): Promise<FormFileUploadResult> {
     const body: Record<string, unknown> = { formId, questionId, fileName: file.name, mimeType: this.mimeTypeFor(file.name), size: file.size };
     if (captchaPass) body.captchaPass = captchaPass;
     const result = await ApiHelper.post("/formsubmissions/uploadUrl", body, "MembershipApi");
     if (!result?.upload?.url || !result.uploadToken) throw new Error(result?.error || "upload_failed");
-    await FileHelper.uploadPresignedFile(result.upload, file, () => { });
+    await FileHelper.uploadPresignedFile(result.upload, file, onProgress || (() => { }));
     return { uploadToken: result.uploadToken, fileName: result.fileName };
   }
 

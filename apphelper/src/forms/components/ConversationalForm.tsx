@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Box, Button, LinearProgress, Link, Typography } from "@mui/material";
+import { Box, Button, CircularProgress, LinearProgress, Link, Typography } from "@mui/material";
 import { ErrorMessages } from "./ErrorMessages";
 import { markdownDescriptionSx } from "./QuestionEdit";
 import { MarkdownPreviewLight } from "../../markdown/components/markdownEditor/MarkdownPreviewLight";
@@ -107,8 +107,8 @@ export const ConversationalForm: React.FC<Props> = (props) => {
       <ErrorMessages errors={props.errors} />
 
       <Box sx={{ mt: 3, display: "flex", flexDirection: "column", alignItems: "center", gap: 1.5 }}>
-        <Button fullWidth variant="contained" size="large" disableElevation onClick={handleContinue} disabled={props.isSubmitting} data-testid="conversational-continue">
-          {isLast ? Locale.label("formSubmissionEdit.submit") : Locale.label("formSubmissionEdit.continue")}
+        <Button fullWidth variant="contained" size="large" disableElevation onClick={handleContinue} disabled={props.isSubmitting} startIcon={props.isSubmitting ? <CircularProgress size={16} color="inherit" /> : undefined} data-testid="conversational-continue">
+          {props.isSubmitting ? Locale.label("formSubmissionEdit.submitting") : isLast ? Locale.label("formSubmissionEdit.submit") : Locale.label("formSubmissionEdit.continue")}
         </Button>
         {step > 0 && (
           <Link component="button" type="button" underline="hover" onClick={handleBack} sx={{ color: "text.secondary" }} data-testid="conversational-back">

@@ -71,7 +71,9 @@ export class Locale {
       "removeFile": "Remove",
       "stepProgress": "{current} of {total}",
       "submit": "Submit",
+      "submitting": "Submitting…",
       "uploadFailed": "The file could not be uploaded. Please try again.",
+      "uploading": "Uploading… {percent}%",
       "uploadsUnavailable": "File uploads are not available for this form right now."
     },
 

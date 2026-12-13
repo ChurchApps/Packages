@@ -85,4 +85,63 @@ describe("FormSubmissionEdit File Upload question", () => {
     expect(container.textContent).toContain("File uploads are not available for this form right now.");
     expect(post).toHaveBeenCalledTimes(1);
   });
+
+  it("shows a progress bar under the file while it uploads, then clears it", async () => {
+    let finish: (v: unknown) => void = () => { };
+    uploadPresignedFile.mockImplementation((_u: unknown, _f: File, onProgress: (p: number) => void) => {
+      onProgress(40);
+      return new Promise((r) => { finish = r; });
+    });
+    await render();
+    await pick(new File(["%PDF-1.7"], "Blue Card.pdf", { type: "application/pdf" }));
+    expect(container.querySelector("[data-testid='file-question-progress']")).toBeNull();
+    await submit();
+    const bar = container.querySelector("[data-testid='file-question-progress']");
+    expect(bar).not.toBeNull();
+    expect(bar!.getAttribute("aria-valuenow")).toBe("40");
+    expect(container.textContent).toContain("Uploading… 40%");
+    expect(Array.from(container.querySelectorAll("button")).some((b) => b.textContent === "Remove")).toBe(false);
+    await act(async () => { finish({}); });
+    await flush();
+    expect(container.querySelector("[data-testid='file-question-progress']")).toBeNull();
+    expect(container.textContent).not.toContain("Uploading…");
+  });
+
+  it("shows a spinner and Submitting… on the button until the form is processed", async () => {
+    let finish: (v: unknown) => void = () => { };
+    uploadPresignedFile.mockImplementation(() => new Promise((r) => { finish = r; }));
+    await render();
+    await pick(new File(["%PDF-1.7"], "Blue Card.pdf", { type: "application/pdf" }));
+    await submit();
+    const busy = Array.from(container.querySelectorAll("button")).find((b) => b.textContent === "Submitting…");
+    expect(busy).toBeDefined();
+    expect(busy!.disabled).toBe(true);
+    expect(busy!.querySelector(".MuiCircularProgress-root")).not.toBeNull();
+    await act(async () => { finish({}); });
+    await flush();
+    expect(post.mock.calls[1][0]).toBe("/formsubmissions");
+    expect(Array.from(container.querySelectorAll("button")).some((b) => b.textContent === "Submitting…")).toBe(false);
+  });
+
+  it("shows Submitting… on the one-question-at-a-time Submit button", async () => {
+    let finish: (v: unknown) => void = () => { };
+    uploadPresignedFile.mockImplementation(() => new Promise((r) => { finish = r; }));
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    await act(async () => {
+      createRoot(container).render(<FormSubmissionEdit churchId="CHU1" unRestrictedFormId="F1" addFormId="" contentType="form" contentId="F1" formSubmissionId="" showHeader={false} displayMode="conversational" updatedFunction={() => { }} />);
+    });
+    await flush();
+    await pick(new File(["%PDF-1.7"], "Blue Card.pdf", { type: "application/pdf" }));
+    const button = container.querySelector("[data-testid='conversational-continue']") as HTMLButtonElement;
+    expect(button.textContent).toBe("Submit");
+    await act(async () => { button.click(); });
+    await flush();
+    const busy = container.querySelector("[data-testid='conversational-continue']") as HTMLButtonElement;
+    expect(busy.textContent).toBe("Submitting…");
+    expect(busy.disabled).toBe(true);
+    expect(busy.querySelector(".MuiCircularProgress-root")).not.toBeNull();
+    await act(async () => { finish({}); });
+    await flush();
+  });
 });

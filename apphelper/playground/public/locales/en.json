@@ -163,7 +163,9 @@
     "confirmDelete": "Are you sure you wish to delete this form data?",
     "editForm": "Edit Form",
     "isRequired": "is required",
-    "submit": "Submit"
+    "submit": "Submit",
+    "submitting": "Submitting…",
+    "uploading": "Uploading… {percent}%"
   },
   "gallery": {
     "aspectRatio": "Aspect Ratio",

@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.17.2
+
+### Patch Changes
+
+- 8ffb6ab: Translate the form submit and upload progress labels.
+
 ## 1.17.1
 
 ### Patch Changes

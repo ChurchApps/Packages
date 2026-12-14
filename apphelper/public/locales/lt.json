@@ -256,7 +256,9 @@
     "removeFile": "Pašalinti",
     "stepProgress": "{current} iš {total}",
     "submit": "Pateikti",
+    "submitting": "Siunčiama…",
     "uploadFailed": "Nepavyko įkelti failo. Bandykite dar kartą.",
+    "uploading": "Įkeliama… {percent} %",
     "uploadsUnavailable": "Failų įkėlimas šiai formai šiuo metu negalimas."
   },
   "gallery": {

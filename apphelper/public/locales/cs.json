@@ -256,7 +256,9 @@
     "removeFile": "Odebrat",
     "stepProgress": "{current} z {total}",
     "submit": "Odeslat",
+    "submitting": "Odesílání…",
     "uploadFailed": "Soubor se nepodařilo nahrát. Zkuste to prosím znovu.",
+    "uploading": "Nahrávání… {percent} %",
     "uploadsUnavailable": "Nahrávání souborů není pro tento formulář momentálně k dispozici."
   },
   "gallery": {

@@ -256,7 +256,9 @@
     "removeFile": "Видалити",
     "stepProgress": "{current} з {total}",
     "submit": "Надіслати",
+    "submitting": "Надсилання…",
     "uploadFailed": "Не вдалося завантажити файл. Будь ласка, спробуйте ще раз.",
+    "uploading": "Завантаження… {percent}%",
     "uploadsUnavailable": "Завантаження файлів для цієї форми зараз недоступне."
   },
   "gallery": {

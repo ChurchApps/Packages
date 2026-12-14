@@ -256,7 +256,9 @@
     "removeFile": "Hapus",
     "stepProgress": "{current} dari {total}",
     "submit": "Kirim",
+    "submitting": "Mengirim…",
     "uploadFailed": "File tidak dapat diunggah. Silakan coba lagi.",
+    "uploading": "Mengunggah… {percent}%",
     "uploadsUnavailable": "Unggah file saat ini tidak tersedia untuk formulir ini."
   },
   "gallery": {

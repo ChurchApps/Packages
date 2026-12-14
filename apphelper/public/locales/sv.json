@@ -256,7 +256,9 @@
     "removeFile": "Ta bort",
     "stepProgress": "{current} av {total}",
     "submit": "Skicka",
+    "submitting": "Skickar…",
     "uploadFailed": "Filen kunde inte laddas upp. Försök igen.",
+    "uploading": "Laddar upp… {percent} %",
     "uploadsUnavailable": "Filuppladdning är inte tillgänglig för det här formuläret just nu."
   },
   "gallery": {

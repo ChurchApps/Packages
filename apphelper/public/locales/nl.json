@@ -256,7 +256,9 @@
     "removeFile": "Verwijderen",
     "stepProgress": "{current} van {total}",
     "submit": "Verzenden",
+    "submitting": "Verzenden…",
     "uploadFailed": "Het bestand kon niet worden geüpload. Probeer het opnieuw.",
+    "uploading": "Uploaden… {percent}%",
     "uploadsUnavailable": "Bestanden uploaden is momenteel niet beschikbaar voor dit formulier."
   },
   "gallery": {

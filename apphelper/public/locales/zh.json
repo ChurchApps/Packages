@@ -256,7 +256,9 @@
     "removeFile": "移除",
     "stepProgress": "{current} / {total}",
     "submit": "提交",
+    "submitting": "正在提交…",
     "uploadFailed": "无法上传文件，请重试。",
+    "uploading": "正在上传… {percent}%",
     "uploadsUnavailable": "此表单目前无法上传文件。"
   },
   "gallery": {

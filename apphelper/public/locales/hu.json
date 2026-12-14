@@ -256,7 +256,9 @@
     "removeFile": "Eltávolítás",
     "stepProgress": "{current} / {total}",
     "submit": "Beküldés",
+    "submitting": "Küldés…",
     "uploadFailed": "A fájlt nem sikerült feltölteni. Kérjük, próbálja újra.",
+    "uploading": "Feltöltés… {percent}%",
     "uploadsUnavailable": "A fájlfeltöltés jelenleg nem érhető el ennél az űrlapnál."
   },
   "gallery": {

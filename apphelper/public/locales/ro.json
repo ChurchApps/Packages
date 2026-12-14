@@ -256,7 +256,9 @@
     "removeFile": "Eliminați",
     "stepProgress": "{current} din {total}",
     "submit": "Trimite",
+    "submitting": "Se trimite…",
     "uploadFailed": "Fișierul nu a putut fi încărcat. Vă rugăm să încercați din nou.",
+    "uploading": "Se încarcă… {percent}%",
     "uploadsUnavailable": "Încărcarea fișierelor nu este disponibilă momentan pentru acest formular."
   },
   "gallery": {

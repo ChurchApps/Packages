@@ -256,7 +256,9 @@
     "removeFile": "Odstrániť",
     "stepProgress": "{current} z {total}",
     "submit": "Odoslať",
+    "submitting": "Odosiela sa…",
     "uploadFailed": "Súbor sa nepodarilo nahrať. Skúste to znova.",
+    "uploading": "Nahráva sa… {percent} %",
     "uploadsUnavailable": "Nahrávanie súborov nie je pre tento formulár momentálne dostupné."
   },
   "gallery": {

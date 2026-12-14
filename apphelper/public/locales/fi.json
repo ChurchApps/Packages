@@ -256,7 +256,9 @@
     "removeFile": "Poista",
     "stepProgress": "{current} / {total}",
     "submit": "Lähetä",
+    "submitting": "Lähetetään…",
     "uploadFailed": "Tiedoston lataaminen epäonnistui. Yritä uudelleen.",
+    "uploading": "Ladataan… {percent} %",
     "uploadsUnavailable": "Tiedostojen lataus ei ole tällä hetkellä käytettävissä tässä lomakkeessa."
   },
   "gallery": {

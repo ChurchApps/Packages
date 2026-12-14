@@ -256,7 +256,9 @@
     "removeFile": "Quitar",
     "stepProgress": "{current} de {total}",
     "submit": "Enviar",
+    "submitting": "Enviando…",
     "uploadFailed": "No se pudo subir el archivo. Por favor intente de nuevo.",
+    "uploading": "Subiendo… {percent}%",
     "uploadsUnavailable": "La carga de archivos no está disponible para este formulario en este momento."
   },
   "gallery": {

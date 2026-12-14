@@ -256,7 +256,9 @@
     "removeFile": "Alisin",
     "stepProgress": "{current} ng {total}",
     "submit": "Ipasa",
+    "submitting": "Isinusumite…",
     "uploadFailed": "Hindi ma-upload ang file. Pakisubukang muli.",
+    "uploading": "Ina-upload… {percent}%",
     "uploadsUnavailable": "Hindi available ang pag-upload ng file para sa form na ito sa ngayon."
   },
   "gallery": {

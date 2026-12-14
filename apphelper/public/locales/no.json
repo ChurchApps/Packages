@@ -256,7 +256,9 @@
     "removeFile": "Fjern",
     "stepProgress": "{current} av {total}",
     "submit": "Send inn",
+    "submitting": "Sender…",
     "uploadFailed": "Filen kunne ikke lastes opp. Prøv igjen.",
+    "uploading": "Laster opp… {percent} %",
     "uploadsUnavailable": "Filopplasting er ikke tilgjengelig for dette skjemaet akkurat nå."
   },
   "gallery": {

@@ -256,7 +256,9 @@
     "removeFile": "Ukloni",
     "stepProgress": "{current} од {total}",
     "submit": "Пошаљи",
+    "submitting": "Слање…",
     "uploadFailed": "Datoteka nije mogla biti otpremljena. Pokušajte ponovo.",
+    "uploading": "Отпремање… {percent}%",
     "uploadsUnavailable": "Otpremanje datoteka trenutno nije dostupno za ovaj obrazac."
   },
   "gallery": {

@@ -256,7 +256,9 @@
     "removeFile": "Usuń",
     "stepProgress": "{current} z {total}",
     "submit": "Wyślij",
+    "submitting": "Wysyłanie…",
     "uploadFailed": "Nie udało się przesłać pliku. Spróbuj ponownie.",
+    "uploading": "Przesyłanie… {percent}%",
     "uploadsUnavailable": "Przesyłanie plików jest obecnie niedostępne dla tego formularza."
   },
   "gallery": {

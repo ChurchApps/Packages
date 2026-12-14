@@ -256,7 +256,9 @@
     "removeFile": "हटाएं",
     "stepProgress": "{total} में से {current}",
     "submit": "जमा करना",
+    "submitting": "सबमिट हो रहा है…",
     "uploadFailed": "फ़ाइल अपलोड नहीं हो सकी। कृपया पुनः प्रयास करें।",
+    "uploading": "अपलोड हो रहा है… {percent}%",
     "uploadsUnavailable": "इस फ़ॉर्म के लिए अभी फ़ाइल अपलोड उपलब्ध नहीं है।"
   },
   "gallery": {

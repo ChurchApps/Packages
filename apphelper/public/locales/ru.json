@@ -256,7 +256,9 @@
     "removeFile": "Удалить",
     "stepProgress": "{current} из {total}",
     "submit": "Представлять на рассмотрение",
+    "submitting": "Отправка…",
     "uploadFailed": "Не удалось загрузить файл. Пожалуйста, попробуйте ещё раз.",
+    "uploading": "Загрузка… {percent}%",
     "uploadsUnavailable": "Загрузка файлов для этой формы сейчас недоступна."
   },
   "gallery": {

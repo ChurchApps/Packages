@@ -256,7 +256,9 @@
     "removeFile": "Fjern",
     "stepProgress": "{current} af {total}",
     "submit": "Indsend",
+    "submitting": "Sender…",
     "uploadFailed": "Filen kunne ikke uploades. Prøv venligst igen.",
+    "uploading": "Uploader… {percent} %",
     "uploadsUnavailable": "Filupload er ikke tilgængelig for denne formular lige nu."
   },
   "gallery": {

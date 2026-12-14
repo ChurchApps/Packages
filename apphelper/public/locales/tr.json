@@ -256,7 +256,9 @@
     "removeFile": "Kaldır",
     "stepProgress": "{current} / {total}",
     "submit": "Gönder",
+    "submitting": "Gönderiliyor…",
     "uploadFailed": "Dosya yüklenemedi. Lütfen tekrar deneyin.",
+    "uploading": "Yükleniyor… %{percent}",
     "uploadsUnavailable": "Bu form için dosya yükleme şu anda kullanılamıyor."
   },
   "gallery": {

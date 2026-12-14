@@ -256,7 +256,9 @@
     "removeFile": "Odstrani",
     "stepProgress": "{current} od {total}",
     "submit": "Pošlji",
+    "submitting": "Pošiljanje…",
     "uploadFailed": "Datoteke ni bilo mogoče naložiti. Poskusite znova.",
+    "uploading": "Nalaganje… {percent} %",
     "uploadsUnavailable": "Nalaganje datotek za ta obrazec trenutno ni na voljo."
   },
   "gallery": {

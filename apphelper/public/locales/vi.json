@@ -256,7 +256,9 @@
     "removeFile": "Xóa",
     "stepProgress": "{current} / {total}",
     "submit": "Gửi",
+    "submitting": "Đang gửi…",
     "uploadFailed": "Không thể tải tệp lên. Vui lòng thử lại.",
+    "uploading": "Đang tải lên… {percent}%",
     "uploadsUnavailable": "Hiện không thể tải tệp lên cho biểu mẫu này."
   },
   "gallery": {

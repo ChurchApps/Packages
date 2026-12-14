@@ -256,7 +256,9 @@
     "removeFile": "Rimuovi",
     "stepProgress": "{current} di {total}",
     "submit": "Invia",
+    "submitting": "Invio in corso…",
     "uploadFailed": "Impossibile caricare il file. Riprova.",
+    "uploading": "Caricamento… {percent}%",
     "uploadsUnavailable": "Il caricamento dei file non è al momento disponibile per questo modulo."
   },
   "gallery": {

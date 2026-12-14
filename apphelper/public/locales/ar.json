@@ -256,7 +256,9 @@
     "removeFile": "إزالة",
     "stepProgress": "{current} من {total}",
     "submit": "إرسال",
+    "submitting": "جارٍ الإرسال…",
     "uploadFailed": "تعذر رفع الملف. يرجى المحاولة مرة أخرى.",
+    "uploading": "جارٍ الرفع… {percent}%",
     "uploadsUnavailable": "رفع الملفات غير متاح لهذا النموذج حاليًا."
   },
   "gallery": {

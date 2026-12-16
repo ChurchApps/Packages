@@ -1,5 +1,11 @@
 # @churchapps/helpers
 
+## 2.18.3
+
+### Patch Changes
+
+- f3f5ff3: Load credentials only for the church selected during sign-in, safely refresh deferred church memberships, and preserve church picker logos and ordering.
+
 ## 2.18.2
 
 ### Patch Changes

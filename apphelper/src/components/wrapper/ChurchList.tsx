@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useCookies } from "react-cookie";
 import { LoginUserChurchInterface, UserContextInterface, ArrayHelper } from "@churchapps/helpers";
 import { ApiHelper } from "@churchapps/helpers";
 import { UserHelper } from "@churchapps/helpers";
@@ -10,6 +11,7 @@ import { Locale } from "../../helpers";
 export interface Props { userChurches: LoginUserChurchInterface[], currentUserChurch: LoginUserChurchInterface, context: UserContextInterface, onDelete?: () => void, onChurchChange?: () => void }
 
 export const ChurchList: React.FC<Props> = props => {
+  const [, setCookie] = useCookies(["lastChurchId"]);
   const [userChurches, setUserChurches] = useState(() => {
     try {
       // If we have currentUserChurch, use it as fallback
@@ -126,6 +128,11 @@ export const ChurchList: React.FC<Props> = props => {
       key={userChurch.church.id}
       selected={(uc.church.id === props.currentUserChurch.church.id) && true}
       onClick={async () => {
+			  if (userChurch.deferred) {
+			    setCookie("lastChurchId", userChurch.church.id, { path: "/", maxAge: 32 * 24 * 60 * 60 });
+			    window.location.assign("/login");
+			    return;
+			  }
 			  await UserHelper.selectChurch(props.context, userChurch.church.id, undefined);
 
 			  // Call the onChurchChange callback if provided

@@ -39,6 +39,7 @@ export interface LoginResponseInterface {
   user: UserInterface;
   userChurches: LoginUserChurchInterface[];
   errors: string[];
+  unavailableChurchIds?: string[];
   mfaRequired?: boolean;
   mfaToken?: string;
 }
@@ -48,6 +49,8 @@ export interface LoginUserChurchInterface {
   apis: ApiInterface[];
   jwt: string;
   groups: { id: string; tags: string; name: string; leader: boolean }[];
+  /** Church membership is known, but credentials are loaded on selection. */
+  deferred?: boolean;
 }
 
 export interface PermissionInterface {

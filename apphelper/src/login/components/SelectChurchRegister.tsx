@@ -10,7 +10,7 @@ import { Grid, TextField } from "@mui/material";
 interface Props {
   initialChurchName: string,
   registeredChurchCallback?: (church: ChurchInterface) => void,
-  selectChurch: (churchId: string) => void | Promise<void>,
+  selectChurch: (churchId: string) => void | boolean | Promise<void | boolean>,
   appName: string
 }
 
@@ -51,20 +51,23 @@ export const SelectChurchRegister: React.FC<Props> = (props) => {
     return errors.length === 0;
   };
 
+  const savedChurchId = React.useRef<string | undefined>(undefined);
+
   const handleSave = () => {
     if (validate()) {
       setIsSubmitting(true);
       const c = { ...church };
       if (!c.subDomain) c.subDomain = suggestSubDomain(c.name || "");
-      ApiHelper.post("/churches/add", church, "MembershipApi")
+      (savedChurchId.current ? Promise.resolve({ id: savedChurchId.current }) : ApiHelper.post("/churches/add", church, "MembershipApi"))
         .then(async (resp: any) => {
           if (resp.errors !== undefined) {
             setErrors(resp.errors);
             setIsSubmitting(false);
           } else {
-            if (props.registeredChurchCallback) props.registeredChurchCallback(resp);
+            if (!savedChurchId.current && props.registeredChurchCallback) props.registeredChurchCallback(resp);
             // Stay disabled until navigation; re-enabling mid-selectChurch invites duplicate submissions (issue #957)
-            await props.selectChurch(resp.id);
+            savedChurchId.current = resp.id;
+            if ((await props.selectChurch(resp.id)) === false) setIsSubmitting(false);
           }
         })
         .catch((e: any) => {

@@ -45,7 +45,7 @@ describe("LoginPage two-factor step", () => {
     expect(container!.querySelector("#mfa-code")).not.toBeNull();
 
     await typeCode("123456");
-    expect(post).toHaveBeenLastCalledWith("/users/login", { mfaToken: "challenge", mfaCode: "123456" }, "MembershipApi");
+    expect(post).toHaveBeenLastCalledWith("/users/login", { mfaToken: "challenge", mfaCode: "123456", churchMode: "selected", churchId: undefined }, "MembershipApi");
     expect(container!.textContent).toContain("That code didn't work");
     expect(container!.querySelector("#mfa-code")).not.toBeNull();
   });

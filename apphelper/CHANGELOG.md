@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.18.0
+
+### Minor Changes
+
+- f3f5ff3: Load credentials only for the church selected during sign-in, safely refresh deferred church memberships, and preserve church picker logos and ordering.
+
 ## 1.17.2
 
 ### Patch Changes

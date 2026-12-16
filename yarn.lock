@@ -1154,7 +1154,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@churchapps/apphelper@workspace:apphelper"
   dependencies:
-    "@churchapps/helpers": "npm:^2.18.2"
+    "@churchapps/helpers": "npm:^2.18.3"
     "@emotion/cache": "npm:^11.14.0"
     "@emotion/react": "npm:^11.14.0"
     "@emotion/styled": "npm:^11.14.1"
@@ -1271,7 +1271,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@churchapps/helpers@npm:^2.18.2, @churchapps/helpers@workspace:helpers":
+"@churchapps/helpers@npm:^2.18.2, @churchapps/helpers@npm:^2.18.3, @churchapps/helpers@workspace:helpers":
   version: 0.0.0-use.local
   resolution: "@churchapps/helpers@workspace:helpers"
   dependencies:

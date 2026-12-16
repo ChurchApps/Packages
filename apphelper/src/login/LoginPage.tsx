@@ -141,7 +141,7 @@ const LoginPageContent: React.FC<Props> = ({ showLogo = true, loginContainerCssP
     }
   };
 
-  const handleLoginSuccess = async (resp: LoginResponseInterface) => {
+  const handleLoginSuccess = async (resp: LoginResponseInterface, requestedChurchId?: string) => {
     userJwtBackup = resp.user.jwt || "";
     setUserJwt(userJwtBackup);
     ApiHelper.setDefaultPermissions(resp.user.jwt || "");
@@ -156,15 +156,26 @@ const LoginPageContent: React.FC<Props> = ({ showLogo = true, loginContainerCssP
     const search = new URLSearchParams(location?.search);
     const churchIdInParams = search.get("churchId");
 
-    if (props.keyName) selectChurchByKeyName();
+    // A refresh after joining/switching still has the pre-request cookie snapshot.
+    if (requestedChurchId) {
+      if (!ArrayHelper.getOne(resp.userChurches, "church.id", requestedChurchId)?.jwt) throw new Error(Locale.label("login.validate.selectingChurch"));
+      selectedChurchId = requestedChurchId;
+      await selectChurchById();
+    } else if (props.keyName) await selectChurchByKeyName();
     else if (churchIdInParams) selectChurch(churchIdInParams);
     else if (cookies.lastChurchId && ArrayHelper.getOne(resp.userChurches, "church.id", cookies.lastChurchId)) {
-      selectedChurchId = cookies.lastChurchId;
-      selectChurchById();
+      const rememberedChurch = ArrayHelper.getOne(resp.userChurches, "church.id", cookies.lastChurchId);
+      if (rememberedChurch?.deferred || !rememberedChurch?.jwt) await login({ jwt: userJwtBackup }, "/users/login", cookies.lastChurchId);
+      else {
+        selectedChurchId = cookies.lastChurchId;
+        await selectChurchById();
+      }
     } else setShowSelectModal(true);
   };
 
   const selectChurchById = async () => {
+    const selected = ArrayHelper.getOne(UserHelper.userChurches, "church.id", selectedChurchId);
+    if (!selected || selected.deferred || !selected.jwt) throw new Error(Locale.label("login.validate.selectingChurch"));
     await UserHelper.selectChurch(props.context, selectedChurchId, undefined);
 
     setCookie("lastChurchId", selectedChurchId, { path: "/", maxAge: COOKIE_MAX_AGE });
@@ -181,22 +192,29 @@ const LoginPageContent: React.FC<Props> = ({ showLogo = true, loginContainerCssP
     if (props.churchRegisteredCallback && registeredChurch) {
       await props.churchRegisteredCallback(registeredChurch);
       registeredChurch = null;
-      login({ jwt: userJwt || userJwtBackup });
+      await login({ jwt: userJwt || userJwtBackup }, "/users/login", selectedChurchId);
     } else await continueLoginProcess();
   };
 
   const selectChurchByKeyName = async () => {
-    if (!ArrayHelper.getOne(UserHelper.userChurches, "church.subDomain", props.keyName)) {
+    const listedChurch = ArrayHelper.getOne(UserHelper.userChurches, "church.subDomain", props.keyName);
+    if (listedChurch?.deferred) {
+      await login({ jwt: UserHelper.user.jwt }, "/users/login", listedChurch.church.id);
+      return;
+    }
+    if (!listedChurch) {
       const userChurch: LoginUserChurchInterface = await ApiHelper.post("/churches/select", { subDomain: props.keyName }, "MembershipApi");
+      if (!userChurch?.church?.id || userChurch.deferred || !userChurch.jwt) throw new Error(Locale.label("login.validate.selectingChurch"));
       UserHelper.setupApiHelper(userChurch);
       setCookie("lastChurchId", userChurch.church.id, { path: "/", maxAge: COOKIE_MAX_AGE });
       //create/claim the person record and relogin
       await ApiHelper.get("/people/claim/" + userChurch.church.id, "MembershipApi");
-      login({ jwt: userJwt || userJwtBackup });
+      await login({ jwt: userJwt || userJwtBackup }, "/users/login", userChurch.church.id);
       return;
     }
     await UserHelper.selectChurch(props.context, undefined, props.keyName);
     const selectedChurch = ArrayHelper.getOne(UserHelper.userChurches, "church.subDomain", props.keyName);
+    if (!selectedChurch || selectedChurch.deferred || !selectedChurch.jwt) throw new Error(Locale.label("login.validate.selectingChurch"));
     if (selectedChurch) setCookie("lastChurchId", selectedChurch.church.id, { path: "/", maxAge: COOKIE_MAX_AGE });
     await continueLoginProcess();
     return;
@@ -243,12 +261,17 @@ const LoginPageContent: React.FC<Props> = ({ showLogo = true, loginContainerCssP
       setErrors([]);
       selectedChurchId = churchId;
       setCookie("lastChurchId", churchId, { path: "/", maxAge: COOKIE_MAX_AGE });
-      if (!ArrayHelper.getOne(UserHelper.userChurches, "church.id", churchId)) {
+      const entry = ArrayHelper.getOne(UserHelper.userChurches, "church.id", churchId);
+      if (entry?.deferred) {
+        await login({ jwt: UserHelper.user.jwt }, "/users/login", churchId);
+        return;
+      }
+      if (!entry) {
         const userChurch: LoginUserChurchInterface = await ApiHelper.post("/churches/select", { churchId: churchId }, "MembershipApi");
         UserHelper.setupApiHelper(userChurch);
 
         await ApiHelper.get("/people/claim/" + churchId, "MembershipApi");
-        login({ jwt: userJwt || userJwtBackup });
+        await login({ jwt: userJwt || userJwtBackup }, "/users/login", churchId);
         return;
       }
       await UserHelper.selectChurch(props.context, churchId, undefined);
@@ -257,6 +280,7 @@ const LoginPageContent: React.FC<Props> = ({ showLogo = true, loginContainerCssP
       console.log("Error in selecting church: ", err);
       setErrors([Locale.label("login.validate.selectingChurch")]);
       loginFormRef?.current?.setSubmitting?.(false);
+      return false;
     }
 
   }
@@ -296,11 +320,13 @@ const LoginPageContent: React.FC<Props> = ({ showLogo = true, loginContainerCssP
     }
   };
 
-  const login = async (data: any, path = "/users/login") => {
+  const login = async (data: any, path = "/users/login", requestedChurchId?: string) => {
     setErrors([]);
     setIsSubmitting(true);
     try {
-      const resp: LoginResponseInterface = await ApiHelper.postAnonymous(path, data, "MembershipApi");
+      const churchId = requestedChurchId || new URLSearchParams(location?.search).get("churchId") || (props.keyName ? undefined : cookies.lastChurchId);
+      const resp: LoginResponseInterface = await ApiHelper.postAnonymous(path, { ...data, churchMode: "selected", churchId }, "MembershipApi");
+      if (churchId && resp.unavailableChurchIds?.includes(churchId)) throw new Error(Locale.label("login.validate.selectingChurch"));
       setIsSubmitting(false);
       if (resp.mfaRequired) {
         setPendingAutoLogin(false);
@@ -309,11 +335,16 @@ const LoginPageContent: React.FC<Props> = ({ showLogo = true, loginContainerCssP
         return;
       }
       setMfaToken("");
-      handleLoginSuccess(resp);
+      await handleLoginSuccess(resp, requestedChurchId);
     } catch (e: any) {
       setPendingAutoLogin(false);
       setWelcomeBackName("");
-      if (data.mfaToken) setErrors([e?.message === "Too many requests" ? e.message : Locale.label("login.mfaInvalid")]);
+      if (requestedChurchId) {
+        setIsSubmitting(false);
+        throw e;
+      }
+      if (e?.message === Locale.label("login.validate.selectingChurch")) setErrors([e.message]);
+      else if (data.mfaToken) setErrors([e?.message === "Too many requests" ? e.message : Locale.label("login.mfaInvalid")]);
       else if (data.code) setErrors([e?.message === "Too many requests" ? e.message : Locale.label("login.validate.emailCode")]);
       else if (!data.jwt) handleLoginErrors([e.toString()], data.email);
       setIsSubmitting(false);

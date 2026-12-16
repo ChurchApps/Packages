@@ -2,6 +2,7 @@
 
 import React from "react";
 import { ChurchInterface, LoginUserChurchInterface } from "@churchapps/helpers";
+import { ApiHelper } from "@churchapps/helpers";
 import { SelectChurchSearch } from "./SelectChurchSearch";
 import { SelectableChurch } from "./SelectableChurch";
 import { ErrorMessages } from "../..";
@@ -21,6 +22,34 @@ interface Props {
 
 export const SelectChurchModal: React.FC<Props> = (props) => {
   const [showSearch, setShowSearch] = React.useState(false);
+  const [logos, setLogos] = React.useState<Map<string, string>>(() => new Map());
+  const churches = React.useMemo(() => {
+    const order = new Intl.Collator(undefined, { sensitivity: "base", numeric: true });
+    return [...(props.userChurches || [])].sort((a, b) => order.compare(a.church.name || "", b.church.name || "") || (a.church.id || "").localeCompare(b.church.id || ""));
+  }, [props.userChurches]);
+
+  React.useEffect(() => {
+    if (!props.show || showSearch) return;
+    let stopped = false;
+    const queue = churches.filter(uc => uc.deferred && uc.church.id && !uc.church.settings?.some(s => s.keyName === "logoLight" && s.value));
+    const load = async () => {
+      while (!stopped && queue.length) {
+        const church = queue.shift()!;
+        try {
+          const churchId = church.church.id!;
+          const settings = await ApiHelper.getAnonymous("/settings/public/" + encodeURIComponent(churchId), "MembershipApi");
+          const url = settings?.logoLight || settings?.logoDark;
+          if (!stopped && url) setLogos(previous => new Map(previous).set(churchId, url));
+        } catch { /* Keep the default icon if public settings are unavailable. */ }
+      }
+    };
+    for (let i = Math.min(3, queue.length); i > 0; i--) void load();
+    return () => { stopped = true; };
+  }, [props.show, showSearch, churches]);
+
+  const withLogo = (church: ChurchInterface) => logos.has(church.id || "")
+    ? { ...church, settings: [{ keyName: "logoLight", value: logos.get(church.id || "") }] }
+    : church;
 
   const handleClose = () => {
     window.location.reload();
@@ -30,7 +59,7 @@ export const SelectChurchModal: React.FC<Props> = (props) => {
     if (showSearch || props.userChurches?.length === 0) return <SelectChurchSearch selectChurch={props.selectChurch} registeredChurchCallback={props.registeredChurchCallback} appName={props.appName} />;
     else {
       return (<>
-        {props.userChurches?.map(uc => (<SelectableChurch church={uc.church} selectChurch={props.selectChurch} key={uc.church.id} />))}
+        {churches.map(uc => (<SelectableChurch church={withLogo(uc.church)} selectChurch={props.selectChurch} key={uc.church.id} />))}
         <Box sx={{ textAlign: "center", mt: 3 }}>
           <button
             type="button"

@@ -22,7 +22,9 @@ export class UserHelper {
       });
     } else if (keyName) UserHelper.userChurches.forEach(uc => { if (uc.church.subDomain === keyName) userChurch = uc; });
     else userChurch = UserHelper.userChurches[0];
-    if (!userChurch) return;
+    // Deferred memberships carry public church metadata without credentials.
+    // They must never replace the active credentials or permission set.
+    if (!userChurch || userChurch.deferred || !userChurch.jwt) return;
     else {
       UserHelper.currentUserChurch = userChurch;
       UserHelper.setupApiHelper(UserHelper.currentUserChurch);

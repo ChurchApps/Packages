@@ -47,7 +47,7 @@ describe("LoginPage automatic sign-in with a saved jwt", () => {
   it("never draws the email and password fields while the saved session is checked", async () => {
     vi.spyOn(ApiHelper, "postAnonymous").mockReturnValue(new Promise(() => {}) as any);
     await mount({ jwt: "saved-jwt" });
-    expect(ApiHelper.postAnonymous).toHaveBeenCalledWith("/users/login", { jwt: "saved-jwt" }, "MembershipApi");
+    expect(ApiHelper.postAnonymous).toHaveBeenCalledWith("/users/login", { jwt: "saved-jwt", churchMode: "selected", churchId: undefined }, "MembershipApi");
     expect(sawCredentialField).toBe(false);
     expect(container!.querySelector("#login-email-field")).toBeNull();
   });
@@ -63,5 +63,23 @@ describe("LoginPage automatic sign-in with a saved jwt", () => {
     vi.spyOn(ApiHelper, "postAnonymous").mockRejectedValue(new Error("expired"));
     await mount({ jwt: "expired-jwt" });
     expect(container!.querySelector("#login-email-field")).not.toBeNull();
+  });
+
+  it("refreshes a deferred remembered church before installing its credentials", async () => {
+    window.history.replaceState(null, "", "/login?churchId=selected-church");
+    const user = { id: "u1", email: "member@example.com", firstName: "A", lastName: "B", jwt: "user-jwt" };
+    const deferred = { church: { id: "selected-church", subDomain: "selected" }, person: { id: "p1" }, apis: [], jwt: "", deferred: true };
+    const selected = { ...deferred, apis: [{ keyName: "MembershipApi", jwt: "church-api-jwt", permissions: [{ contentType: "people", action: "view" }] }], jwt: "church-jwt", deferred: false };
+    vi.spyOn(ApiHelper, "postAnonymous")
+      .mockResolvedValueOnce({ user, userChurches: [deferred] } as any)
+      .mockResolvedValueOnce({ user, userChurches: [selected] } as any);
+    vi.spyOn(ApiHelper, "get").mockResolvedValue({ id: "p1", name: "A B" } as any);
+    vi.spyOn(ApiHelper, "patch").mockResolvedValue({} as any);
+    const handleRedirect = vi.fn();
+    await mount({ jwt: "user-jwt", handleRedirect });
+
+    expect(ApiHelper.postAnonymous).toHaveBeenNthCalledWith(2, "/users/login", { jwt: "user-jwt", churchMode: "selected", churchId: "selected-church" }, "MembershipApi");
+    expect(context.setUserChurch).toHaveBeenCalledWith(selected);
+    expect(handleRedirect).toHaveBeenCalled();
   });
 });

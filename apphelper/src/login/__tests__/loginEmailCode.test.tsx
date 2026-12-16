@@ -64,7 +64,7 @@ describe("LoginPage email code sign-in", () => {
     expect(post).toHaveBeenNthCalledWith(2, "/users/requestLoginCode", { email: "member@example.com" }, "MembershipApi");
 
     await typeCode("123456");
-    expect(post).toHaveBeenNthCalledWith(3, "/users/loginWithCode", { email: "member@example.com", code: "123456", appName: "B1" }, "MembershipApi");
+    expect(post).toHaveBeenNthCalledWith(3, "/users/loginWithCode", { email: "member@example.com", code: "123456", appName: "B1", churchMode: "selected", churchId: undefined }, "MembershipApi");
     expect(post).toHaveBeenCalledTimes(3);
   });
 

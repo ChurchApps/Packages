@@ -1,22 +1,27 @@
 import React, { useState, useEffect } from "react";
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
-import { $generateHtmlFromNodes, $generateNodesFromDOM } from "@lexical/html";
-import { $getRoot, $insertNodes } from "lexical";
+import { $generateHtmlFromNodes } from "@lexical/html";
 import { TextField, Box } from "@mui/material";
 import { cleanHtml } from "../utils/cleanHtml";
+import { $importHtml } from "../utils/importHtml";
 
 interface Props {
   isSourceMode: boolean;
+  /** HTML kept outside the visual editor; null when the editor holds the content. */
+  customHtml: string | null;
+  onSourceChange?: (html: string) => void;
 }
 
-export default function HtmlSourcePlugin({ isSourceMode }: Props) {
+export default function HtmlSourcePlugin({ isSourceMode, customHtml, onSourceChange }: Props) {
   const [editor] = useLexicalComposerContext();
   const [htmlSource, setHtmlSource] = useState("");
   const [prevIsSourceMode, setPrevIsSourceMode] = useState(false);
 
   // Get HTML from editor when switching to source mode
   useEffect(() => {
-    if (isSourceMode && !prevIsSourceMode) {
+    if (isSourceMode && !prevIsSourceMode && customHtml !== null) {
+      setHtmlSource(customHtml);
+    } else if (isSourceMode && !prevIsSourceMode) {
       editor.getEditorState().read(() => {
         const rawHtml = $generateHtmlFromNodes(editor);
         const cleanedHtml = cleanHtml(rawHtml);
@@ -24,25 +29,16 @@ export default function HtmlSourcePlugin({ isSourceMode }: Props) {
       });
     }
     setPrevIsSourceMode(isSourceMode);
-  }, [isSourceMode, prevIsSourceMode, editor]);
+  }, [isSourceMode, prevIsSourceMode, customHtml, editor]);
 
   // Update editor when leaving source mode
   useEffect(() => {
-    if (!isSourceMode && prevIsSourceMode && htmlSource !== undefined) {
+    if (!isSourceMode && prevIsSourceMode && customHtml === null) {
       editor.update(() => {
-        const parser = new DOMParser();
-        const dom = parser.parseFromString(htmlSource || "", "text/html");
-        const nodes = $generateNodesFromDOM(editor, dom);
-
-        // Only clear and insert if we got valid nodes
-        if (nodes && nodes.length > 0) {
-          const root = $getRoot();
-          root.clear();
-          $insertNodes(nodes);
-        }
+        $importHtml(editor, htmlSource);
       });
     }
-  }, [isSourceMode, prevIsSourceMode, htmlSource, editor]);
+  }, [isSourceMode, prevIsSourceMode, htmlSource, customHtml, editor]);
 
   // Update HTML on editor changes when not in source mode
   useEffect(() => {
@@ -77,7 +73,10 @@ export default function HtmlSourcePlugin({ isSourceMode }: Props) {
         multiline
         fullWidth
         value={htmlSource}
-        onChange={(e) => setHtmlSource(e.target.value)}
+        onChange={(e) => {
+          setHtmlSource(e.target.value);
+          onSourceChange?.(e.target.value);
+        }}
         placeholder="Enter HTML code..."
         variant="outlined"
         sx={{

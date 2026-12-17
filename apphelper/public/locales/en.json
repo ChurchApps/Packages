@@ -266,6 +266,9 @@
     "confirmDelete": "Are you sure you wish to delete this image from gallery?",
     "freeForm": "Free Form"
   },
+  "htmlEditor": {
+    "customHtml": "This email uses custom HTML. Use HTML Source to edit it."
+  },
   "iconPicker": {
     "iconsAvailable": "icons available",
     "matchingResults": "matching results",

@@ -291,6 +291,7 @@ export class Locale {
       "welcomeBack": "Welcome back",
       "welcomeName": "Welcome back, <b>{}</b>! Please wait while we load your data."
     },
+    "htmlEditor": { "customHtml": "This email uses custom HTML. Use HTML Source to edit it." },
     "markdownEditor": {
       "content": "Content",
       "markdownEditor": "Markdown Editor",

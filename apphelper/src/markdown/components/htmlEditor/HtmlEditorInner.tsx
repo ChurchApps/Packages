@@ -32,6 +32,9 @@ import HtmlSourcePlugin from "./plugins/HtmlSourcePlugin";
 import theme from "./theme";
 import "./editor.css";
 import { cleanHtml } from "./utils/cleanHtml";
+import { isCustomHtml } from "./utils/customHtml";
+import { styledTextImport } from "./utils/importHtml";
+import CustomHtmlPane from "./plugins/CustomHtmlPane";
 import CustomLinkNodePlugin from "./plugins/customLink/CustomLinkNodePlugin";
 import { CustomLinkNode } from "./plugins/customLink/CustomLinkNode";
 
@@ -41,6 +44,7 @@ interface Props {
   style?: React.CSSProperties;
   placeholder?: string;
   readOnly?: boolean;
+  preserveHtml?: boolean;
 }
 
 // Plugin to handle HTML generation on editor changes
@@ -51,6 +55,8 @@ function HtmlOnChangePlugin({ onChange }: { onChange?: (html: string) => void })
     if (!onChange) return;
 
     return editor.registerUpdateListener(({ editorState }) => {
+      // Unmounting commits once more; reporting it would overwrite what the parent has just loaded.
+      if (!editor.getRootElement()) return;
       editor.update(() => {
         const rawHtml = $generateHtmlFromNodes(editor);
         const cleanedHtml = cleanHtml(rawHtml);
@@ -62,10 +68,19 @@ function HtmlOnChangePlugin({ onChange }: { onChange?: (html: string) => void })
   return null;
 }
 
-export default function HtmlEditorInner({ value, onChange, style, placeholder = "Start typing...", readOnly = false }: Props) {
+export default function HtmlEditorInner({ value, onChange, style, placeholder = "Start typing...", readOnly = false, preserveHtml = false }: Props) {
   const [floatingAnchorElem, setFloatingAnchorElem] = useState<HTMLDivElement | null>(null);
   const [isLinkEditMode, setIsLinkEditMode] = useState(false);
   const [isSourceMode, setIsSourceMode] = useState(false);
+  // Set while the HTML can't go through Lexical without losing its design; it is then the source of truth.
+  const [customHtml, setCustomHtml] = useState<string | null>(() => (preserveHtml && isCustomHtml(value) ? value : null));
+  const isCustom = customHtml !== null;
+  const hideVisual = isSourceMode || isCustom;
+
+  const handleSourceChange = (html: string) => {
+    setCustomHtml(isCustomHtml(html) ? html : null);
+    onChange?.(html);
+  };
 
   const onRef = (_floatingAnchorElem: HTMLDivElement) => {
     if (_floatingAnchorElem !== null) {
@@ -99,6 +114,7 @@ export default function HtmlEditorInner({ value, onChange, style, placeholder = 
         withKlass: CustomLinkNode
       }
     ],
+    html: { import: styledTextImport },
     editorState: undefined
   };
 
@@ -110,20 +126,21 @@ export default function HtmlEditorInner({ value, onChange, style, placeholder = 
           setIsLinkEditMode={setIsLinkEditMode}
           isSourceMode={isSourceMode}
           setIsSourceMode={setIsSourceMode}
+          formattingDisabled={isCustom}
         />
-        <div className="editor-inner" style={{ position: "relative", minHeight: "150px" }}>
+        <div className="editor-inner" style={{ position: "relative", minHeight: isCustom ? "300px" : "150px" }}>
           <RichTextPlugin
             contentEditable={
-              <div className="editor-scroller" style={{ display: isSourceMode ? "none" : "block" }}>
+              <div className="editor-scroller" style={{ display: hideVisual ? "none" : "block" }}>
                 <div className="editor" ref={onRef}>
                   <ContentEditable className="editor-input" />
                 </div>
               </div>
             }
-            placeholder={<div className="editor-placeholder" style={{ display: isSourceMode ? "none" : "block" }}>{placeholder}</div>}
+            placeholder={<div className="editor-placeholder" style={{ display: hideVisual ? "none" : "block" }}>{placeholder}</div>}
             ErrorBoundary={LexicalErrorBoundary}
           />
-          <HtmlOnChangePlugin onChange={onChange} />
+          {!isCustom && !(preserveHtml && isSourceMode) && <HtmlOnChangePlugin onChange={onChange} />}
           <HistoryPlugin />
           <AutoFocusPlugin />
           <ListPlugin />
@@ -135,10 +152,11 @@ export default function HtmlEditorInner({ value, onChange, style, placeholder = 
           <AutoLinkPlugin />
           <ListMaxIndentLevelPlugin maxDepth={7} />
           {readOnly && <ReadOnlyPlugin readOnly={readOnly} />}
-          <ControlledEditorPlugin value={value} />
-          <HtmlSourcePlugin isSourceMode={isSourceMode} />
+          <ControlledEditorPlugin value={value} skipImport={isCustom} />
+          <HtmlSourcePlugin isSourceMode={isSourceMode} customHtml={customHtml} onSourceChange={preserveHtml ? handleSourceChange : undefined} />
+          {isCustom && !isSourceMode && <CustomHtmlPane html={customHtml} />}
           <CustomLinkNodePlugin />
-          {floatingAnchorElem && !isSourceMode && (
+          {floatingAnchorElem && !hideVisual && (
             <>
               <FloatingTextFormatToolbarPlugin anchorElem={floatingAnchorElem} />
               <FloatingLinkEditorPlugin

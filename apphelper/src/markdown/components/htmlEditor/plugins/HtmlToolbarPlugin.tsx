@@ -44,13 +44,14 @@ interface Props {
   setIsLinkEditMode: (value: boolean) => void;
   isSourceMode?: boolean;
   setIsSourceMode?: (value: boolean) => void;
+  formattingDisabled?: boolean;
 }
 
 const FONT_SIZES = [
   "12px", "14px", "16px", "18px", "20px", "24px", "28px", "32px", "36px", "48px"
 ];
 
-export default function HtmlToolbarPlugin({ setIsLinkEditMode, isSourceMode = false, setIsSourceMode }: Props) {
+export default function HtmlToolbarPlugin({ setIsLinkEditMode, isSourceMode = false, setIsSourceMode, formattingDisabled = false }: Props) {
   const [editor] = useLexicalComposerContext();
   const [blockType, setBlockType] = useState("paragraph");
   const [isBold, setIsBold] = useState(false);
@@ -286,51 +287,53 @@ export default function HtmlToolbarPlugin({ setIsLinkEditMode, isSourceMode = fa
 
   return (
     <div className="toolbar" style={{ display: "flex", flexWrap: "wrap", gap: "4px", alignItems: "center" }}>
-      <HistoryControls editor={editor} />
+      <div inert={formattingDisabled} style={formattingDisabled ? { display: "flex", flexWrap: "wrap", gap: "4px", alignItems: "center", opacity: 0.4 } : { display: "contents" }}>
+        <HistoryControls editor={editor} />
 
-      <Divider orientation="vertical" flexItem sx={{ mx: 0.5 }} />
+        <Divider orientation="vertical" flexItem sx={{ mx: 0.5 }} />
 
-      <BlockAndFontControls
-        blockType={blockType}
-        onFormatHeading={(tag) => formatHeading(tag as HeadingTagType)}
-        onFormatParagraph={formatParagraph}
-        onFormatCode={formatCode}
-        onApplyFontSize={applyFontSize}
-      />
+        <BlockAndFontControls
+          blockType={blockType}
+          onFormatHeading={(tag) => formatHeading(tag as HeadingTagType)}
+          onFormatParagraph={formatParagraph}
+          onFormatCode={formatCode}
+          onApplyFontSize={applyFontSize}
+        />
 
-      <Divider orientation="vertical" flexItem sx={{ mx: 0.5 }} />
+        <Divider orientation="vertical" flexItem sx={{ mx: 0.5 }} />
 
-      <TextFormattingControls
-        editor={editor}
-        isBold={isBold}
-        isItalic={isItalic}
-        isUnderline={isUnderline}
-        isStrikethrough={isStrikethrough}
-        isSuperscript={isSuperscript}
-        isSubscript={isSubscript}
-        isCode={isCode}
-        onClearFormatting={clearFormatting}
-      />
+        <TextFormattingControls
+          editor={editor}
+          isBold={isBold}
+          isItalic={isItalic}
+          isUnderline={isUnderline}
+          isStrikethrough={isStrikethrough}
+          isSuperscript={isSuperscript}
+          isSubscript={isSubscript}
+          isCode={isCode}
+          onClearFormatting={clearFormatting}
+        />
 
-      <Divider orientation="vertical" flexItem sx={{ mx: 0.5 }} />
+        <Divider orientation="vertical" flexItem sx={{ mx: 0.5 }} />
 
-      <ColorsAndLinkControls
-        textColor={textColor}
-        bgColor={bgColor}
-        isLink={isLink}
-        onOpenPicker={openNativeColorPicker}
-        onApplyTextColor={applyTextColor}
-        onApplyBgColor={applyBgColor}
-        onInsertLink={insertLink}
-      />
+        <ColorsAndLinkControls
+          textColor={textColor}
+          bgColor={bgColor}
+          isLink={isLink}
+          onOpenPicker={openNativeColorPicker}
+          onApplyTextColor={applyTextColor}
+          onApplyBgColor={applyBgColor}
+          onInsertLink={insertLink}
+        />
 
-      <Divider orientation="vertical" flexItem sx={{ mx: 0.5 }} />
+        <Divider orientation="vertical" flexItem sx={{ mx: 0.5 }} />
 
-      <AlignmentControls editor={editor} elementFormat={elementFormat} />
+        <AlignmentControls editor={editor} elementFormat={elementFormat} />
 
-      <Divider orientation="vertical" flexItem sx={{ mx: 0.5 }} />
+        <Divider orientation="vertical" flexItem sx={{ mx: 0.5 }} />
 
-      <ListsAndElementsControls editor={editor} blockType={blockType} />
+        <ListsAndElementsControls editor={editor} blockType={blockType} />
+      </div>
 
       {setIsSourceMode && (
         <>

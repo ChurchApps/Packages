@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.19.0
+
+### Minor Changes
+
+- c453689: HtmlEditor: new `preserveHtml` prop keeps designed HTML (tables, images, styled sections) exactly as written, and text colors, sizes and fonts are no longer dropped when content is reopened.
+
 ## 1.18.0
 
 ### Minor Changes

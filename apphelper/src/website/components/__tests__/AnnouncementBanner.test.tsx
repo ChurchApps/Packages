@@ -126,4 +126,57 @@ describe("AnnouncementBanner", () => {
     expect(onRecoverableError).not.toHaveBeenCalled();
     expect(banner()).toBeNull();
   });
+
+  describe("scroll option", () => {
+    const scrolling: AnnouncementConfig = { ...config, scroll: true };
+    const expectedSeconds = Math.max(12, Math.round((config.text.length + config.linkText!.length) * 0.14));
+
+    it("keeps today's markup when scroll is off or missing", async () => {
+      await mount();
+      expect(banner()?.classList.contains("announcement-banner--scroll")).toBe(false);
+      expect(container!.querySelector(".announcement-banner__track")).toBeNull();
+      expect(container!.querySelector(".announcement-banner__text")?.parentElement).toBe(banner());
+      unmount();
+
+      await mount({ ...config, scroll: false });
+      expect(banner()?.classList.contains("announcement-banner--scroll")).toBe(false);
+      expect(container!.querySelector(".announcement-banner__track")).toBeNull();
+    });
+
+    it("draws a one-line track with a hidden duplicate when scroll is on", async () => {
+      await mount(scrolling);
+      expect(banner()?.classList.contains("announcement-banner--scroll")).toBe(true);
+      const items = container!.querySelectorAll(".announcement-banner__item");
+      expect(items).toHaveLength(2);
+      expect(items[0].getAttribute("aria-hidden")).toBeNull();
+      expect(items[1].getAttribute("aria-hidden")).toBe("true");
+      expect(items[1].querySelector("a")?.getAttribute("tabindex")).toBe("-1");
+      expect(items[0].querySelector("a")?.getAttribute("href")).toBe("/thanksgiving");
+      const track = container!.querySelector(".announcement-banner__track") as HTMLElement;
+      expect(track.style.animationDuration).toBe(`${expectedSeconds}s`);
+    });
+
+    it("uses a minimum duration for short text", async () => {
+      await mount({ text: "Hi", scroll: true });
+      const track = container!.querySelector(".announcement-banner__track") as HTMLElement;
+      expect(track.style.animationDuration).toBe("12s");
+    });
+
+    it("still dismisses a scrolling bar", async () => {
+      await mount(scrolling);
+      await dismiss();
+      expect(banner()).toBeNull();
+    });
+
+    it("hydrates a scrolling bar without a mismatch", async () => {
+      const html = renderToString(<AnnouncementBanner config={scrolling} />);
+      container = document.createElement("div");
+      container.innerHTML = html;
+      document.body.appendChild(container);
+      const onRecoverableError = vi.fn();
+      await act(async () => { root = hydrateRoot(container!, <AnnouncementBanner config={scrolling} />, { onRecoverableError }); });
+      expect(onRecoverableError).not.toHaveBeenCalled();
+      expect(banner()?.classList.contains("announcement-banner--scroll")).toBe(true);
+    });
+  });
 });

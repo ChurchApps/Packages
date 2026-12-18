@@ -964,7 +964,7 @@ code {
 .service-time { padding: 2px 0; opacity: 0.9; }
 
 /* announcement banner */
-/* z-index sits above the site nav bar (1100) but below drawers (1200) and dialogs (1300). flex-wrap gives long text the full width and drops the link to its own line. */
+/* z-index sits above the site nav bar (1100) but below drawers (1200) and dialogs (1300). flex-wrap gives long text the full width and drops the link to its own line. The --scroll variant below keeps it to one line instead. */
 .announcement-banner { position: sticky; top: 0; z-index: 1150; width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 16px; row-gap: 4px; padding: 10px 48px; text-align: center; box-sizing: border-box; }
 .announcement-banner__text { font-weight: 500; }
 .announcement-banner__link { text-decoration: underline; font-weight: 600; white-space: nowrap; }
@@ -973,6 +973,24 @@ code {
 @media (max-width: 599px) {
   .announcement-banner { padding: 10px 44px 10px 16px; font-size: 15px; line-height: 1.35; }
   .announcement-banner__link { white-space: normal; }
+}
+/* scroll variant: one line, text and link loop right to left (the track holds two copies and moves by half its width). Pauses on hover, focus and touch; reduced motion falls back to the wrapped bar. */
+.announcement-banner--scroll { flex-wrap: nowrap; justify-content: flex-start; }
+.announcement-banner__viewport { flex: 1 1 auto; min-width: 0; overflow: hidden; container-type: inline-size; }
+.announcement-banner__track { display: flex; width: max-content; animation: announcement-banner-scroll 20s linear infinite; }
+.announcement-banner__item { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 16px; min-width: 100cqi; padding-right: 48px; box-sizing: border-box; white-space: nowrap; }
+.announcement-banner--scroll .announcement-banner__link { white-space: nowrap; }
+@keyframes announcement-banner-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.announcement-banner--scroll:hover .announcement-banner__track,
+.announcement-banner--scroll:focus-within .announcement-banner__track,
+.announcement-banner--scroll:active .announcement-banner__track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .announcement-banner--scroll { flex-wrap: wrap; justify-content: center; }
+  .announcement-banner__viewport { overflow: visible; }
+  .announcement-banner__track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; }
+  .announcement-banner__item { flex: 1 1 auto; min-width: 0; padding-right: 0; white-space: normal; flex-wrap: wrap; }
+  .announcement-banner--scroll .announcement-banner__link { white-space: normal; }
+  .announcement-banner__item[aria-hidden="true"] { display: none; }
 }
 
 /* launcher (floating action hub) */

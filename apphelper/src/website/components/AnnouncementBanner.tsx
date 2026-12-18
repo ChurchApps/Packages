@@ -10,6 +10,8 @@ export interface AnnouncementConfig {
   textColor?: string;
   startDate?: string;
   endDate?: string;
+  /** Keep the bar on one line and move the text across it. Off by default. */
+  scroll?: boolean;
 }
 
 export interface AnnouncementBannerProps {
@@ -39,6 +41,12 @@ const withinWindow = (start?: string, end?: string) => {
   if (start) { const s = new Date(start).getTime(); if (!isNaN(s) && now < s) return false; }
   if (end) { const e = new Date(end).getTime(); if (!isNaN(e) && now > e) return false; }
   return true;
+};
+
+// Same speed for short and long messages; computed from the content so server and client agree.
+const scrollSeconds = (config: AnnouncementConfig) => {
+  const linkLength = config.linkUrl ? (config.linkText || "Learn more").length : 0;
+  return Math.max(12, Math.round((config.text.length + linkLength) * 0.14));
 };
 
 // A dismissal hides the bar for a day; a changed announcement has a new key and shows at once.
@@ -71,11 +79,33 @@ export const AnnouncementBanner: React.FC<AnnouncementBannerProps> = ({ config, 
     onDismiss?.();
   };
 
-  return (
-    <div className="announcement-banner" role="region" aria-label="Announcement" style={{ backgroundColor: config.backgroundColor || "#1565c0", color: textColor }}>
+  const bannerStyle = { backgroundColor: config.backgroundColor || "#1565c0", color: textColor };
+  const closeButton = <button type="button" className="announcement-banner__close" aria-label="Dismiss announcement" onClick={dismiss} style={{ color: textColor }}>&times;</button>;
+  const content = (hidden: boolean) => (
+    <>
       <span className="announcement-banner__text">{config.text}</span>
-      {config.linkUrl && <a className="announcement-banner__link" href={config.linkUrl} style={{ color: textColor }}>{config.linkText || "Learn more"}</a>}
-      <button type="button" className="announcement-banner__close" aria-label="Dismiss announcement" onClick={dismiss} style={{ color: textColor }}>&times;</button>
+      {config.linkUrl && <a className="announcement-banner__link" href={config.linkUrl} style={{ color: textColor }} tabIndex={hidden ? -1 : undefined}>{config.linkText || "Learn more"}</a>}
+    </>
+  );
+
+  if (config.scroll === true) {
+    return (
+      <div className="announcement-banner announcement-banner--scroll" role="region" aria-label="Announcement" style={bannerStyle}>
+        <div className="announcement-banner__viewport">
+          <div className="announcement-banner__track" style={{ animationDuration: `${scrollSeconds(config)}s` }}>
+            <span className="announcement-banner__item">{content(false)}</span>
+            <span className="announcement-banner__item" aria-hidden="true">{content(true)}</span>
+          </div>
+        </div>
+        {closeButton}
+      </div>
+    );
+  }
+
+  return (
+    <div className="announcement-banner" role="region" aria-label="Announcement" style={bannerStyle}>
+      {content(false)}
+      {closeButton}
     </div>
   );
 };

@@ -100,6 +100,7 @@ export function AddNote({ context, onCancel, ...props }: Props) {
     if (!props.messageId) return;
     if (!window.confirm(Locale.label("notes.confirmDelete", "Delete this note? This cannot be undone."))) return;
     await ApiHelper.delete(`/messages/${props.messageId}`, "MessagingApi");
+    ConversationStore.applyDelete(props.messageId, props.conversationId);
     props.onUpdate();
   }
 

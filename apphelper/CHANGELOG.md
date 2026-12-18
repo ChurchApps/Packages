@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.20.1
+
+### Patch Changes
+
+- 1ada211: HTML Source view in the HTML editor and HTML modal now uses theme background and text colors, so it is readable in Dark Mode.
+
 ## 1.20.0
 
 ### Minor Changes

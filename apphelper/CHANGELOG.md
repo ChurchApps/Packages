@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.20.0
+
+### Minor Changes
+
+- 83d2ebc: The announcement bar has a `scroll` option that keeps it on one line and moves the text across it.
+
 ## 1.19.0
 
 ### Minor Changes

@@ -140,7 +140,8 @@ export function HtmlModal({
                   alignItems: "flex-start",
                   fontFamily: 'Monaco, Consolas, "Courier New", monospace',
                   fontSize: "14px",
-                  bgcolor: "#f5f5f5"
+                  bgcolor: "background.default",
+                  color: "text.primary"
                 },
                 "& .MuiInputBase-input": {
                   height: "100% !important",

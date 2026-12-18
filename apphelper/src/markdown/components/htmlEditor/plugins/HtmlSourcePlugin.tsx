@@ -95,7 +95,8 @@ export default function HtmlSourcePlugin({ isSourceMode, customHtml, onSourceCha
             minHeight: "150px",
             overflow: "auto",
             padding: 0,
-            backgroundColor: "#f5f5f5",
+            backgroundColor: "background.default",
+            color: "text.primary",
             resize: "none"
           }
         }}

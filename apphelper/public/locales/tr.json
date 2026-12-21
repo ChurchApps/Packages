@@ -266,6 +266,9 @@
     "confirmDelete": "Bu resmi galeriden silmek istediğinizden emin misiniz?",
     "freeForm": "Serbest Form"
   },
+  "htmlEditor": {
+    "customHtml": "Bu e-posta özel HTML kullanıyor. Düzenlemek için HTML Source'u kullanın."
+  },
   "iconPicker": {
     "iconsAvailable": "icons available",
     "matchingResults": "matching results",

@@ -266,6 +266,9 @@
     "confirmDelete": "Opravdu chcete smazat tento obrázek z galerie?",
     "freeForm": "Volný formát"
   },
+  "htmlEditor": {
+    "customHtml": "Tento e-mail používá vlastní HTML. K jeho úpravě použijte HTML Source."
+  },
   "iconPicker": {
     "iconsAvailable": "icons available",
     "matchingResults": "matching results",

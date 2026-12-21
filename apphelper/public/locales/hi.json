@@ -266,6 +266,9 @@
     "confirmDelete": "क्या आप वाकई इस छवि को गैलरी से हटाना चाहते हैं?",
     "freeForm": "मुफ्त फॉर्म"
   },
+  "htmlEditor": {
+    "customHtml": "यह ईमेल कस्टम HTML का उपयोग करता है। इसे संपादित करने के लिए HTML Source का उपयोग करें।"
+  },
   "iconPicker": {
     "iconsAvailable": "icons available",
     "matchingResults": "matching results",

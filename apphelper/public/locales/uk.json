@@ -266,6 +266,9 @@
     "confirmDelete": "Ви впевнені, що хочете видалити це зображення з галереї?",
     "freeForm": "Вільна форма"
   },
+  "htmlEditor": {
+    "customHtml": "У цьому листі використовується користувацький HTML. Для редагування скористайтеся HTML Source."
+  },
   "iconPicker": {
     "iconsAvailable": "icons available",
     "matchingResults": "matching results",

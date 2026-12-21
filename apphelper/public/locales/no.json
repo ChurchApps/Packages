@@ -266,6 +266,9 @@
     "confirmDelete": "Er du sikker på at du vil slette dette bildet fra galleriet?",
     "freeForm": "Fri form"
   },
+  "htmlEditor": {
+    "customHtml": "Denne e-posten bruker egendefinert HTML. Bruk HTML Source for å redigere den."
+  },
   "iconPicker": {
     "iconsAvailable": "icons available",
     "matchingResults": "matching results",

@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.20.3
+
+### Patch Changes
+
+- 9f8784f: Help panel has a Report an Issue button that opens the ChurchAppsSupport issues log
+
 ## 1.20.2
 
 ### Patch Changes

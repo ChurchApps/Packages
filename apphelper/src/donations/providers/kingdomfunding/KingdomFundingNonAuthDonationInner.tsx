@@ -272,12 +272,22 @@ export const KingdomFundingNonAuthDonationInner: React.FC<Props> = ({ mainContai
     }
   };
 
-  const getTransactionFee = async (amount: number) => {
+  // Bank (ACH) gifts can carry a different fee than card gifts, so the fee follows the chosen method.
+  const handlePayMethodChange = async (method: "card" | "ach") => {
+    setPayMethod(method);
+    if (fundsTotal > 0) {
+      const fee = await getTransactionFee(fundsTotal, method);
+      setTransactionFee(fee);
+      setTotal(gateway?.payFees === true || coverFees ? fundsTotal + fee : fundsTotal);
+    }
+  };
+
+  const getTransactionFee = async (amount: number, method: "card" | "ach" = payMethod) => {
     if (amount > 0) {
       try {
         const response = await ApiHelper.post(
           "/donate/fee?churchId=" + props.churchId,
-          { amount, provider: "kingdomfunding", gatewayId: gateway?.id },
+          { amount, provider: "kingdomfunding", gatewayId: gateway?.id, ...(method === "ach" ? { type: "ach" } : {}) },
           "GivingApi"
         );
         return response.calculatedFee;
@@ -357,7 +367,7 @@ export const KingdomFundingNonAuthDonationInner: React.FC<Props> = ({ mainContai
                 aria-label="pay-card"
                 fullWidth
                 variant={payMethod === "card" ? "contained" : "outlined"}
-                onClick={() => setPayMethod("card")}
+                onClick={() => handlePayMethodChange("card")}
               >
                 {Locale.label("donation.kingdomFunding.payWithCard")}
               </Button>
@@ -367,7 +377,7 @@ export const KingdomFundingNonAuthDonationInner: React.FC<Props> = ({ mainContai
                 aria-label="pay-bank"
                 fullWidth
                 variant={payMethod === "ach" ? "contained" : "outlined"}
-                onClick={() => setPayMethod("ach")}
+                onClick={() => handlePayMethodChange("ach")}
               >
                 {Locale.label("donation.kingdomFunding.payWithBank")}
               </Button>

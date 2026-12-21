@@ -266,6 +266,9 @@
     "confirmDelete": "Да ли сте сигурни да желите избрисати ову слику из галерије?",
     "freeForm": "Слободна форма"
   },
+  "htmlEditor": {
+    "customHtml": "Овај имејл користи прилагођени HTML. За уређивање користите HTML Source."
+  },
   "iconPicker": {
     "iconsAvailable": "icons available",
     "matchingResults": "matching results",

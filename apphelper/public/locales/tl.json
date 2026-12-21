@@ -266,6 +266,9 @@
     "confirmDelete": "Sigurado ka bang gusto mong tanggalin ang larawang ito mula sa gallery?",
     "freeForm": "Libreng Form"
   },
+  "htmlEditor": {
+    "customHtml": "Gumagamit ang email na ito ng custom na HTML. Gamitin ang HTML Source para i-edit ito."
+  },
   "iconPicker": {
     "iconsAvailable": "icons available",
     "matchingResults": "matching results",

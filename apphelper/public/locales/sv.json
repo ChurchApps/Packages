@@ -266,6 +266,9 @@
     "confirmDelete": "Är du säker på att du vill radera denna bild från galleriet?",
     "freeForm": "Fritt format"
   },
+  "htmlEditor": {
+    "customHtml": "Det här e-postmeddelandet använder anpassad HTML. Använd HTML Source för att redigera det."
+  },
   "iconPicker": {
     "iconsAvailable": "icons available",
     "matchingResults": "matching results",

@@ -266,6 +266,9 @@
     "confirmDelete": "Apakah Anda yakin ingin menghapus gambar ini dari galeri?",
     "freeForm": "Bentuk Bebas"
   },
+  "htmlEditor": {
+    "customHtml": "Email ini menggunakan HTML kustom. Gunakan HTML Source untuk mengeditnya."
+  },
   "iconPicker": {
     "iconsAvailable": "icons available",
     "matchingResults": "matching results",

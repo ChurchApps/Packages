@@ -266,6 +266,9 @@
     "confirmDelete": "Bạn có chắc chắn muốn xóa hình ảnh này khỏi thư viện không?",
     "freeForm": "Hình thức tự do"
   },
+  "htmlEditor": {
+    "customHtml": "Email này sử dụng HTML tùy chỉnh. Hãy dùng HTML Source để chỉnh sửa."
+  },
   "iconPicker": {
     "iconsAvailable": "icons available",
     "matchingResults": "matching results",

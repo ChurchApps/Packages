@@ -266,6 +266,9 @@
     "confirmDelete": "Sigur doriți să ștergeți această imagine din galerie?",
     "freeForm": "Formă liberă"
   },
+  "htmlEditor": {
+    "customHtml": "Acest e-mail folosește HTML personalizat. Folosiți HTML Source pentru a-l edita."
+  },
   "iconPicker": {
     "iconsAvailable": "pictograme disponibile",
     "matchingResults": "rezultate potrivite",

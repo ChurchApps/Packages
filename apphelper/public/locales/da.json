@@ -266,6 +266,9 @@
     "confirmDelete": "Er du sikker på, at du vil slette dette billede fra galleriet?",
     "freeForm": "Fri form"
   },
+  "htmlEditor": {
+    "customHtml": "Denne e-mail bruger brugerdefineret HTML. Brug HTML Source til at redigere den."
+  },
   "iconPicker": {
     "iconsAvailable": "icons available",
     "matchingResults": "matching results",

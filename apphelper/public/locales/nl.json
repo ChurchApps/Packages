@@ -266,6 +266,9 @@
     "confirmDelete": "Weet u zeker dat u deze afbeelding uit de galerij wilt verwijderen?",
     "freeForm": "Vrije vorm"
   },
+  "htmlEditor": {
+    "customHtml": "Deze e-mail gebruikt aangepaste HTML. Gebruik HTML Source om deze te bewerken."
+  },
   "iconPicker": {
     "iconsAvailable": "icons available",
     "matchingResults": "matching results",

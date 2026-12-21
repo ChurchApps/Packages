@@ -266,6 +266,9 @@
     "confirmDelete": "Biztosan szeretné törölni ezt a képet a katalógusból?",
     "freeForm": "Szabad forma"
   },
+  "htmlEditor": {
+    "customHtml": "Ez az e-mail egyéni HTML-t használ. A szerkesztéshez használja a HTML Source nézetet."
+  },
   "iconPicker": {
     "iconsAvailable": "icons available",
     "matchingResults": "matching results",

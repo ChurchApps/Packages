@@ -266,6 +266,9 @@
     "confirmDelete": "Ali ste prepričani, da želite izbrisati to sliko iz galerije?",
     "freeForm": "Prosta oblika"
   },
+  "htmlEditor": {
+    "customHtml": "To e-poštno sporočilo uporablja prilagojen HTML. Za urejanje uporabite HTML Source."
+  },
   "iconPicker": {
     "iconsAvailable": "icons available",
     "matchingResults": "matching results",

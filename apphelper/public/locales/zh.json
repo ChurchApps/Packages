@@ -266,6 +266,9 @@
     "confirmDelete": "您确定要从图库中删除此图片吗？",
     "freeForm": "自由形式"
   },
+  "htmlEditor": {
+    "customHtml": "此电子邮件使用自定义 HTML。请使用 HTML Source 进行编辑。"
+  },
   "iconPicker": {
     "iconsAvailable": "icons available",
     "matchingResults": "matching results",

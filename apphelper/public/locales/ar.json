@@ -266,6 +266,9 @@
     "confirmDelete": "هل أنت متأكد من رغبتك في حذف هذه الصورة من المعرض؟",
     "freeForm": "نموذج حر"
   },
+  "htmlEditor": {
+    "customHtml": "يستخدم هذا البريد الإلكتروني HTML مخصصًا. استخدم HTML Source لتعديله."
+  },
   "iconPicker": {
     "iconsAvailable": "icons available",
     "matchingResults": "matching results",

@@ -266,6 +266,9 @@
     "confirmDelete": "Haluatko varmasti poistaa tämän kuvan galleriasta?",
     "freeForm": "Vapaa muoto"
   },
+  "htmlEditor": {
+    "customHtml": "Tämä sähköposti käyttää mukautettua HTML:ää. Muokkaa sitä HTML Source -näkymässä."
+  },
   "iconPicker": {
     "iconsAvailable": "icons available",
     "matchingResults": "matching results",

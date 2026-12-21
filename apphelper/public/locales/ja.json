@@ -266,6 +266,9 @@
     "confirmDelete": "ギャラリーからこの画像を削除してもよろしいですか?",
     "freeForm": "自由形式"
   },
+  "htmlEditor": {
+    "customHtml": "このメールはカスタム HTML を使用しています。編集するには HTML Source を使用してください。"
+  },
   "iconPicker": {
     "iconsAvailable": "icons available",
     "matchingResults": "matching results",

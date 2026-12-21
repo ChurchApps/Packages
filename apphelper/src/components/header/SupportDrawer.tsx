@@ -111,6 +111,7 @@ export const SupportDrawer = (props: Props) => {
               <Button variant="contained" size="small" startIcon={<Icon fontSize="small">mail</Icon>} fullWidth sx={{ backgroundColor: "#568bda" }} href="mailto:support@churchapps.org">Support</Button>
               <Button variant="contained" size="small" startIcon={<Icon fontSize="small">forum</Icon>} fullWidth sx={{ backgroundColor: "#568bda" }} href="https://github.com/orgs/ChurchApps/discussions" target="_blank" rel="noopener noreferrer">Forum</Button>
             </Box>
+            <Button variant="contained" size="small" startIcon={<Icon fontSize="small">bug_report</Icon>} fullWidth sx={{ backgroundColor: "#568bda", marginBottom: 1 }} href="https://github.com/ChurchApps/ChurchAppsSupport/issues" target="_blank" rel="noopener noreferrer" data-testid="support-report-issue-button">Report an Issue</Button>
           </Box>
         </Box>
       </Drawer>

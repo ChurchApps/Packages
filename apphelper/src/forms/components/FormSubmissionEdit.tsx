@@ -133,6 +133,8 @@ export const FormSubmissionEdit: React.FC<Props> = ({ showHeader = true, noBackg
         answer.uploadToken = uploaded.uploadToken;
         answer.value = uploaded.fileName;
       } catch (e) {
+        // The message on screen is generic; the console says which step failed.
+        console.error("Form file upload failed:", e);
         return Locale.label(FormFileUpload.isUnavailableError(e) ? "formSubmissionEdit.uploadsUnavailable" : "formSubmissionEdit.uploadFailed");
       }
     }

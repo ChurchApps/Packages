@@ -92,6 +92,19 @@ describe("FormSubmissionEdit File Upload question", () => {
     expect(post).toHaveBeenCalledTimes(1);
   });
 
+  it("logs the real reason when the upload to storage fails and does not submit", async () => {
+    const logged = vi.spyOn(console, "error").mockImplementation(() => { });
+    const reason = new Error("Network error occurred");
+    uploadPresignedFile.mockRejectedValue(reason);
+    await render();
+    await pick(new File(["%PDF-1.7"], "Blue Card.pdf", { type: "application/pdf" }));
+    await submit();
+    expect(container.textContent).toContain("The file could not be uploaded. Please try again.");
+    expect(logged).toHaveBeenCalledWith("Form file upload failed:", reason);
+    expect(post).toHaveBeenCalledTimes(1);
+    logged.mockRestore();
+  });
+
   it("shows a progress bar under the file while it uploads, then clears it", async () => {
     let finish: (v: unknown) => void = () => { };
     uploadPresignedFile.mockImplementation((_u: unknown, _f: File, onProgress: (p: number) => void) => {

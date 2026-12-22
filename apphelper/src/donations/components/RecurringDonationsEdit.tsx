@@ -18,14 +18,6 @@ export const RecurringDonationsEdit: React.FC<Props> = (props) => {
   const handleCancel = () => { props.subscriptionUpdated(); };
   const handleSave = () => {
     const sub = { ...editSubscription } as SubscriptionInterface;
-    const pmFound = props.paymentMethods.find((pm: SavedPaymentMethod) => pm.id === sub.id);
-    if (!pmFound) {
-      const pm = props.paymentMethods[0];
-      if (pm) {
-        sub.default_payment_method = pm.type === "card" ? (pm.id || "") : "";
-        sub.default_source = pm.type === "bank" ? (pm.id || "") : "";
-      }
-    }
     ApiHelper.post("/subscriptions", [sub], "GivingApi").then(() => props.subscriptionUpdated(Locale.label("donation.donationForm.recurringUpdated")));
   };
 
@@ -45,8 +37,9 @@ export const RecurringDonationsEdit: React.FC<Props> = (props) => {
       case "method": {
         const pm = props.paymentMethods.find((pm: SavedPaymentMethod) => pm.id === value);
         if (pm) {
-          sub.default_payment_method = pm.type === "card" ? (value || "") : "";
-          sub.default_source = pm.type === "bank" ? (value || "") : "";
+          // The Api only applies default_payment_method; it takes saved bank accounts as well as cards.
+          sub.default_payment_method = value;
+          sub.default_source = "";
           sub.gatewayId = pm.gatewayId || sub.gatewayId;
         }
         break;

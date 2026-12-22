@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.20.4
+
+### Patch Changes
+
+- 1e7d29f: Conditional form questions can chain: a question hides when the question it depends on is hidden.
+
 ## 1.20.3
 
 ### Patch Changes

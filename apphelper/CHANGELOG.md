@@ -1,5 +1,13 @@
 # @churchapps/apphelper
 
+## 1.20.5
+
+### Patch Changes
+
+- 4d01e55: A deleted note leaves the open conversation right away, even when the socket update is missed.
+- 1c96427: Log the real reason to the console when a form file upload fails.
+- 45cef5a: Editing a recurring gift keeps its payment method unless the donor picks another one, and moving a gift to a saved bank account now takes effect. The HTML modal preview no longer runs scripts in the content.
+
 ## 1.20.4
 
 ### Patch Changes

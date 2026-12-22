@@ -1,39 +1,39 @@
 {
   "b1Share": {
-    "comment": "Comment",
-    "commentPlaceholder": "Include a comment with your post.",
-    "contentShared": "Content Shared",
-    "group": "Group",
-    "sharingToGroup": "Sharing {} to B1 Group",
+    "comment": "Opmerking",
+    "commentPlaceholder": "Voeg een opmerking toe aan uw bericht.",
+    "contentShared": "Inhoud gedeeld",
+    "group": "Groep",
+    "sharingToGroup": "{} delen met B1-groep",
     "validate": {
-      "addComment": "Please add a comment.",
-      "loginFirst": "Please login first.",
-      "notMember": "You are not currently a member of any groups on B1.",
-      "selectGroup": "Please select a group."
+      "addComment": "Voeg een opmerking toe.",
+      "loginFirst": "Log eerst in.",
+      "notMember": "U bent momenteel geen lid van een groep op B1.",
+      "selectGroup": "Selecteer een groep."
     }
   },
   "common": {
-    "add": "Add",
+    "add": "Toevoegen",
     "cancel": "Annuleren",
     "close": "Sluiten",
-    "date": "Date",
+    "date": "Datum",
     "delete": "Verwijderen",
-    "edit": "Edit",
-    "error": "Error",
+    "edit": "Bewerken",
+    "error": "Fout",
     "optional": "Optioneel",
     "pleaseWait": "Even geduld...",
     "remove": "Verwijderen",
     "required": "Verplicht",
     "save": "Opslaan",
     "search": "Zoeken",
-    "submit": "Submit",
+    "submit": "Verzenden",
     "update": "Bijwerken"
   },
   "createPerson": {
-    "addNewPerson": "Add a New Person",
-    "email": "Email",
-    "firstName": "First Name",
-    "lastName": "Last Name"
+    "addNewPerson": "Nieuwe persoon toevoegen",
+    "email": "E-mail",
+    "firstName": "Voornaam",
+    "lastName": "Achternaam"
   },
   "donation": {
     "bankForm": {
@@ -41,7 +41,7 @@
       "added": "Bankrekening toegevoegd. Verifieer uw bankrekening om een donatie te doen.",
       "company": "Bedrijf",
       "firstDeposit": "Eerste storting",
-      "holderName": "Account holder name is required.",
+      "holderName": "Naam van rekeninghouder is verplicht.",
       "individual": "Individueel",
       "name": "Naam van rekeninghouder",
       "needVerified": "Bankrekeningen moeten geverifieerd worden voordat u een donatie kunt doen. Uw rekening ontvangt twee kleine stortingen binnen ongeveer 1-3 werkdagen. U moet deze stortingsbedragen invoeren om uw rekening te verifiëren via de verificatielink naast uw bankrekening onder de sectie betaalmethoden.",
@@ -63,12 +63,12 @@
       "updated": "Kaart succesvol bijgewerkt."
     },
     "common": {
-      "cancel": "Cancel",
-      "error": "Error"
+      "cancel": "Annuleren",
+      "error": "Fout"
     },
     "donationForm": {
       "annually": "Jaarlijks",
-      "anonymous": "Give anonymously (one-time gifts only)",
+      "anonymous": "Anoniem geven (alleen eenmalige giften)",
       "biWeekly": "Tweewekelijks",
       "cancelled": "Terugkerende donatie geannuleerd.",
       "confirmDelete": "Weet u zeker dat u deze terugkerende donatie wilt verwijderen?",
@@ -85,8 +85,8 @@
       "makeRecurring": "Een terugkerende donatie doen",
       "method": "Methode",
       "monthly": "Maandelijks",
-      "notes": "Notes",
-      "orPayWith": "Or pay with",
+      "notes": "Notities",
+      "orPayWith": "Of betaal met",
       "preview": "Donatie voorbeeld",
       "quarterly": "Per kwartaal",
       "recurringUpdated": "Terugkerende donatie bijgewerkt.",
@@ -103,7 +103,7 @@
         "negativeAmount": "Het bedrag kan niet negatief zijn.",
         "validEmail": "Voer een geldig e-mailadres in."
       },
-      "walletFailed": "Wallet payment could not be completed. Please try again.",
+      "walletFailed": "De walletbetaling kon niet worden voltooid. Probeer het opnieuw.",
       "weekly": "Wekelijks"
     },
     "fundDonations": {
@@ -112,38 +112,38 @@
       "fund": "Fonds"
     },
     "kingdomFunding": {
-      "enterBankDetails": "Enter your bank account details",
-      "enterCardDetails": "Enter card details",
-      "errorProcessingDonation": "Error processing donation",
-      "failedToInitPaymentForm": "Failed to initialize payment form",
-      "failedToLoadPaymentForm": "Failed to load payment form",
-      "failedToProcessCard": "Failed to process card. Please check your card details and try again.",
-      "failedToTokenizeCard": "Failed to tokenize card",
-      "gatewayConfigMissing": "Payment form not available. Gateway configuration missing.",
-      "loadingPaymentForm": "Loading payment form...",
-      "memo": "Memo (optional)",
-      "missingTokenizationKey": "Missing tokenization key",
+      "enterBankDetails": "Voer uw bankrekeninggegevens in",
+      "enterCardDetails": "Voer kaartgegevens in",
+      "errorProcessingDonation": "Fout bij het verwerken van de donatie",
+      "failedToInitPaymentForm": "Betaalformulier initialiseren mislukt",
+      "failedToLoadPaymentForm": "Betaalformulier laden mislukt",
+      "failedToProcessCard": "Kaart verwerken mislukt. Controleer uw kaartgegevens en probeer het opnieuw.",
+      "failedToTokenizeCard": "Kaart tokeniseren mislukt",
+      "gatewayConfigMissing": "Betaalformulier niet beschikbaar. De gatewayconfiguratie ontbreekt.",
+      "loadingPaymentForm": "Betaalformulier laden...",
+      "memo": "Memo (optioneel)",
+      "missingTokenizationKey": "Tokenisatiesleutel ontbreekt",
       "payWithBank": "Bank (ACH)",
-      "payWithCard": "Card",
-      "paymentFormNotAvailable": "Payment form not available",
-      "paymentFormNotInitialized": "Payment form not initialized",
+      "payWithCard": "Kaart",
+      "paymentFormNotAvailable": "Betaalformulier niet beschikbaar",
+      "paymentFormNotInitialized": "Betaalformulier niet geïnitialiseerd",
       "paymentProvider": "Betalingsprovider",
       "providerName": "Kingdom Funding",
-      "unexpectedError": "An unexpected error occurred. Please try again.",
+      "unexpectedError": "Er is een onverwachte fout opgetreden. Probeer het opnieuw.",
       "validate": {
         "accountNumber": "Voer een geldig rekeningnummer in",
-        "captchaFailed": "reCAPTCHA verification failed. Please try again.",
-        "captchaRequired": "Please complete the reCAPTCHA verification",
+        "captchaFailed": "reCAPTCHA-verificatie mislukt. Probeer het opnieuw.",
+        "captchaRequired": "Voltooi de reCAPTCHA-verificatie",
         "routingNumber": "Voer een geldig bankroutenummer in"
       }
     },
     "page": {
-      "amount": "Amount",
+      "amount": "Bedrag",
       "batch": "Batch",
-      "date": "Date",
-      "fund": "Fund",
-      "method": "Method",
-      "willAppear": "Donations will appear once a donation has been entered."
+      "date": "Datum",
+      "fund": "Fonds",
+      "method": "Methode",
+      "willAppear": "Donaties verschijnen zodra er een donatie is ingevoerd."
     },
     "paymentMethods": {
       "addBank": "Bankrekening toevoegen",
@@ -156,14 +156,14 @@
       "verify": "Rekening verifiëren"
     },
     "paypal": {
-      "approved": "PayPal payment approved. Choose Donate to finish your gift.",
-      "captchaRequired": "Please complete the reCAPTCHA verification"
+      "approved": "PayPal-betaling goedgekeurd. Kies Doneren om uw gift af te ronden.",
+      "captchaRequired": "Voltooi de reCAPTCHA-verificatie"
     },
     "paystack": {
-      "emailRequired": "An email address is required to pay with Paystack.",
-      "paymentFailed": "Payment was not completed.",
-      "popupHint": "You'll complete payment in a secure Paystack window. Card, mobile money and bank transfer are accepted.",
-      "saveOnlyWithGift": "Payment methods are saved when you give — check \"Save this card\" while making a gift."
+      "emailRequired": "Een e-mailadres is verplicht om met Paystack te betalen.",
+      "paymentFailed": "De betaling is niet voltooid.",
+      "popupHint": "U rondt de betaling af in een beveiligd Paystack-venster. Kaart, mobiel geld en bankoverschrijving worden geaccepteerd.",
+      "saveOnlyWithGift": "Betaalmethoden worden opgeslagen wanneer u geeft: vink \"Deze kaart opslaan\" aan tijdens het doen van een gift."
     },
     "preview": {
       "date": "Donatiedatum",
@@ -176,14 +176,14 @@
       "startingOn": "Vanaf",
       "total": "Totaal",
       "type": "Donatietype",
-      "weekly": "Weekly"
+      "weekly": "Wekelijks"
     },
     "recurring": {
       "amount": "Bedrag",
       "confirmPause": "Weet u zeker dat u deze terugkerende donatie wilt pauzeren?",
       "every": "Elke",
       "interval": "Interval",
-      "noSubscriptions": "No Subscriptions",
+      "noSubscriptions": "Geen abonnementen",
       "notFound": "Betaalmethode niet gevonden.",
       "pauseFailed": "Terugkerende donatie pauzeren mislukt. Probeer het opnieuw.",
       "pauseTooltip": "Terugkerende donatie pauzeren",
@@ -238,9 +238,9 @@
     }
   },
   "fileUpload": {
-    "file": "File",
-    "quotaExceeded": "Storage quota exceeded. Delete unused files or upgrade your storage plan.",
-    "uploadFailed": "Upload failed. Please try again."
+    "file": "Bestand",
+    "quotaExceeded": "Opslaglimiet overschreden. Verwijder ongebruikte bestanden of upgrade uw opslagabonnement.",
+    "uploadFailed": "Uploaden mislukt. Probeer het opnieuw."
   },
   "formSubmissionEdit": {
     "back": "Terug",
@@ -270,15 +270,15 @@
     "customHtml": "Deze e-mail gebruikt aangepaste HTML. Gebruik HTML Source om deze te bewerken."
   },
   "iconPicker": {
-    "iconsAvailable": "icons available",
-    "matchingResults": "matching results",
-    "search": "Search icons..."
+    "iconsAvailable": "pictogrammen beschikbaar",
+    "matchingResults": "overeenkomende resultaten",
+    "search": "Pictogrammen zoeken..."
   },
   "login": {
     "accountExists": "U hebt al een ChurchApps-account. Log in plaats daarvan daarmee in.",
-    "continueGoogle": "Continue with Google",
-    "continueMicrosoft": "Continue with Microsoft",
-    "createAccount": "Create an Account",
+    "continueGoogle": "Doorgaan met Google",
+    "continueMicrosoft": "Doorgaan met Microsoft",
+    "createAccount": "Account aanmaken",
     "email": "E-mail",
     "emailCode": "Stuur mij een code per e-mail",
     "emailCodeInstructions": "Voer je e-mailadres in en we sturen je een 6-cijferige code om in te loggen.",
@@ -287,7 +287,7 @@
     "enterCodeInstructions": "Voer de 6-cijferige code in die we u zojuist per e-mail hebben gestuurd.",
     "expiredLink": "De huidige link is verlopen.",
     "forgot": "Wachtwoord vergeten",
-    "goLogin": "Go to Login",
+    "goLogin": "Naar inloggen",
     "login": "Inloggen",
     "mfaCode": "Code",
     "mfaInstructions": "Voer de 6-cijferige code uit je authenticator-app in, of een van je back-upcodes.",
@@ -295,7 +295,7 @@
     "mfaTitle": "Inloggen in twee stappen",
     "noAcc": "Heeft u geen account?",
     "noAccountFound": "Er is geen account gevonden met dat e-mailadres. Registreer om door te gaan.",
-    "or": "or",
+    "or": "of",
     "password": "Wachtwoord",
     "register": "Registreren",
     "registerThankYou": "Bedankt voor uw registratie! Controleer uw e-mail om uw account te verifiëren.",
@@ -304,7 +304,7 @@
     "reset": "Resetten",
     "resetInstructions": "Voer uw e-mailadres in om een wachtwoordreset aan te vragen.",
     "resetPassword": "Wachtwoord resetten",
-    "resetSent": "Password reset email sent!",
+    "resetSent": "E-mail voor wachtwoordherstel verzonden!",
     "sendCode": "Code verzenden",
     "setPassword": "Wachtwoord instellen",
     "signIn": "Aanmelden",
@@ -329,21 +329,21 @@
   },
   "markdownEditor": {
     "content": "Inhoud",
-    "markdownEditor": "Markdown Editor",
+    "markdownEditor": "Markdown-editor",
     "markdownGuide": "Markdown-gids"
   },
   "month": {
     "april": "April",
-    "august": "August",
+    "august": "Augustus",
     "december": "December",
-    "february": "February",
-    "january": "January",
-    "july": "July",
-    "june": "June",
-    "march": "March",
-    "may": "May",
+    "february": "Februari",
+    "january": "Januari",
+    "july": "Juli",
+    "june": "Juni",
+    "march": "Maart",
+    "may": "Mei",
     "november": "November",
-    "october": "October",
+    "october": "Oktober",
     "september": "September"
   },
   "notes": {
@@ -358,14 +358,14 @@
     "formatItalic": "Cursief",
     "formatNumbered": "Genummerde lijst",
     "notes": "Notities",
-    "notifyOff": "Notify Off",
-    "notifyOn": "Notify On",
-    "openFile": "Open file",
-    "startConversation": "Start a conversation",
+    "notifyOff": "Meldingen uit",
+    "notifyOn": "Meldingen aan",
+    "openFile": "Bestand openen",
+    "startConversation": "Start een gesprek",
     "validate": {
       "content": "Voer een notitie in."
     },
-    "viewAll": "View all",
+    "viewAll": "Alles bekijken",
     "viewHistory": "Geschiedenis bekijken"
   },
   "person": {
@@ -373,9 +373,9 @@
     "firstName": "Voornaam",
     "lastName": "Achternaam",
     "name": "Naam",
-    "noRec": "Don't have a person record?",
-    "person": "Person",
-    "years": "years"
+    "noRec": "Hebt u geen persoonsrecord?",
+    "person": "Persoon",
+    "years": "jaar"
   },
   "question": {
     "checkbox": "Selectievakje",
@@ -390,13 +390,13 @@
     "textbox": "Tekstvak"
   },
   "reporting": {
-    "detailed": "Detailed Report",
-    "downloadOptions": "Download Options",
-    "noData": "There is no data to display.",
-    "runReport": "Run Report",
-    "sampleTemplate": "Sample Word Template",
-    "summary": "Summary",
-    "useFilter": "Use the filter to run the report."
+    "detailed": "Gedetailleerd rapport",
+    "downloadOptions": "Downloadopties",
+    "noData": "Er zijn geen gegevens om weer te geven.",
+    "runReport": "Rapport uitvoeren",
+    "sampleTemplate": "Voorbeeld Word-sjabloon",
+    "summary": "Samenvatting",
+    "useFilter": "Gebruik het filter om het rapport uit te voeren."
   },
   "selectChurch": {
     "address1": "Adresregel 1",
@@ -449,29 +449,29 @@
   },
   "wrapper": {
     "allCaughtUp": "Je bent helemaal bij!",
-    "chatWith": "Chat with",
+    "chatWith": "Chatten met",
     "clearAll": "Alles wissen",
     "clearAllNotificationsConfirm": "Alle meldingen wissen?",
     "currentChurch": "Huidige kerk",
-    "deleteChurch": "Delete",
+    "deleteChurch": "Verwijderen",
     "deleteNotification": "Melding verwijderen",
     "editAccount": "Account bewerken",
     "editChurchProfile": "Kerkprofiel bewerken",
     "editProfile": "Profiel bewerken",
-    "logout": "Logout",
-    "messages": "Messages",
+    "logout": "Uitloggen",
+    "messages": "Berichten",
     "newBadge": "Nieuw",
     "newPrivateMessage": "Nieuw privébericht",
     "noNotifications": "Geen meldingen",
-    "notifications": "Notifications",
-    "privateConversation": "Private Conversation",
+    "notifications": "Meldingen",
+    "privateConversation": "Privégesprek",
     "privateMessage": "Privébericht",
-    "profile": "Profile",
+    "profile": "Profiel",
     "searchForPerson": "Zoek naar een persoon",
-    "support": "Support",
-    "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
-    "switchApp": "Switch App",
-    "switchChurch": "Switch Church",
+    "support": "Ondersteuning",
+    "sureRemoveChurch": "Weet u zeker dat u deze kerk wilt verwijderen? U bent dan geen lid meer van {}.",
+    "switchApp": "Van app wisselen",
+    "switchChurch": "Van kerk wisselen",
     "viewDetails": "Details bekijken"
   }
 }

@@ -1,3 +1,4 @@
+import DOMPurify from "isomorphic-dompurify";
 import React, { useState, useEffect } from "react";
 import {
   Dialog,
@@ -124,7 +125,7 @@ export function HtmlModal({
           ) : activeTab === 1 ? (
             <Box
               sx={{ p: 2, height: "100%", overflow: "auto" }}
-              dangerouslySetInnerHTML={{ __html: currentValue }}
+              dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(currentValue, { FORCE_BODY: true, ADD_TAGS: ["iframe"], ADD_ATTR: ["target", "allow", "allowfullscreen", "frameborder", "scrolling"] }) }}
             />
           ) : (
             <TextField

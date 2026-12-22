@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.20.6
+
+### Patch Changes
+
+- 02abf51: Dutch (`nl`) is a supported language and `nl.json` is filled in.
+
 ## 1.20.5
 
 ### Patch Changes

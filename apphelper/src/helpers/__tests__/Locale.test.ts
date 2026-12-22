@@ -44,6 +44,10 @@ describe("Locale.supportedLanguages", () => {
     expect(supported).toContain(map("hu-HU"));
   });
 
+  it("includes Dutch so nl browsers get the nl locale files", () => {
+    expect(supported).toContain(map("nl-NL"));
+  });
+
   it("includes Polish so pl browsers get the pl locale files", () => {
     expect(supported).toContain(map("pl-PL"));
   });

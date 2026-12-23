@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Typography, Breadcrumbs, Button, Grid, Card, CardContent, Box } from "@mui/material";
 import FolderCopyIcon from "@mui/icons-material/FolderCopy";
 import TopicIcon from "@mui/icons-material/Topic";
@@ -101,6 +101,17 @@ export const SermonElement = ({ churchId, appearance, element }: Props) => {
     setIsActive("video");
   };
 
+  // Each card links to the sermon's own page, so it works from the keyboard, opens in a new tab and can be followed by
+  // search engines. A plain click still plays it in place.
+  const sermonLink = (item: SermonInterface) => ({
+    href: "/sermons/" + encodeURIComponent(item.id || ""),
+    onClick: (e: MouseEvent) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      playVideo(item);
+    }
+  });
+
   if (isLoading) return <Loading />;
 
   if (layout !== "browse") {
@@ -127,14 +138,14 @@ export const SermonElement = ({ churchId, appearance, element }: Props) => {
       const featured = items[0];
       if (!featured) return null;
       return (
-        <div className="sermonFeatured" onClick={() => playVideo(featured)} data-testid="sermon-featured">
+        <a className="sermonFeatured" {...sermonLink(featured)} data-testid="sermon-featured">
           <div className="sermonThumb sermonThumbFeatured">
             <img src={thumbFor(featured)} alt={featured.title} loading="lazy" />
             <PlayCircleOutlineIcon className="sermonPlayIcon" sx={{ fontSize: 96 }} />
           </div>
           {showTitles && <h2 className="sermonFeaturedTitle">{featured.title}</h2>}
           {showDates && featured.publishDate && <div className="sermonCardDate">{formatDate(featured.publishDate)}</div>}
-        </div>
+        </a>
       );
     }
 
@@ -145,7 +156,7 @@ export const SermonElement = ({ churchId, appearance, element }: Props) => {
       return (
         <div className="sermonList" data-testid="sermon-list">
           {shown.map((item) => (
-            <div className="sermonListItem" key={item.id} onClick={() => playVideo(item)}>
+            <a className="sermonListItem" key={item.id} {...sermonLink(item)}>
               <div className="sermonThumb sermonThumbList">
                 <img src={thumbFor(item)} alt={item.title} loading="lazy" />
                 <PlayCircleOutlineIcon className="sermonPlayIcon" sx={{ fontSize: 48 }} />
@@ -155,7 +166,7 @@ export const SermonElement = ({ churchId, appearance, element }: Props) => {
                 {showDates && item.publishDate && <div className="sermonCardDate">{formatDate(item.publishDate)}</div>}
                 {item.description && <p className="sermonListDesc">{item.description}</p>}
               </div>
-            </div>
+            </a>
           ))}
         </div>
       );
@@ -164,14 +175,14 @@ export const SermonElement = ({ churchId, appearance, element }: Props) => {
     return (
       <div className="sermonGrid" data-testid="sermon-grid">
         {shown.map((item) => (
-          <div className="sermonCard" key={item.id} onClick={() => playVideo(item)}>
+          <a className="sermonCard" key={item.id} {...sermonLink(item)}>
             <div className="sermonThumb">
               <img src={thumbFor(item)} alt={item.title} loading="lazy" />
               <PlayCircleOutlineIcon className="sermonPlayIcon" sx={{ fontSize: 56 }} />
             </div>
             {showTitles && <h3 className="sermonCardTitle">{item.title}</h3>}
             {showDates && item.publishDate && <div className="sermonCardDate">{formatDate(item.publishDate)}</div>}
-          </div>
+          </a>
         ))}
       </div>
     );
@@ -265,11 +276,9 @@ export const SermonElement = ({ churchId, appearance, element }: Props) => {
               <Grid size={{ md: 4, xs: 12 }} key={item.id}>
                 <Card
                   key={item.id}
-                  sx={{ maxWidth: 635, borderRadius: 0, boxShadow: 5, cursor: "pointer" }}
-                  onClick={() => {
-                    setIsActive("video");
-                    setActiveVideo(item);
-                  }}
+                  component="a"
+                  {...sermonLink(item)}
+                  sx={{ display: "block", textDecoration: "none", maxWidth: 635, borderRadius: 0, boxShadow: 5, cursor: "pointer" }}
                 >
                   <CardContent>
                     <Box

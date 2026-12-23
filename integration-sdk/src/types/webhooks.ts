@@ -4,7 +4,8 @@ export type B1WebhookEventName =
   | "group.created" | "group.updated" | "group.destroyed"
   | "group.member.added" | "group.member.removed"
   | "household.created" | "household.updated" | "household.destroyed"
-  | "donation.created" | "donation.updated"
+  | "donation.created" | "donation.updated" | "donation.completed" | "donation.refunded"
+  | "subscription.created" | "subscription.cancelled"
   | "attendance.recorded"
   | "session.created"
   | "form.submission.created"
@@ -68,6 +69,23 @@ export interface DonationWebhookData {
   status?: string;
 }
 
+export interface DonationRefundedWebhookData extends DonationWebhookData {
+  /** What this refund sent back. `amount` is what is left of the gift, or once `status` is "refunded", what was given. */
+  refundAmount?: number;
+}
+
+/** A recurring gift. `amount` and `interval` are only sent with `subscription.created`. */
+export interface SubscriptionWebhookData {
+  id: string;
+  churchId: string;
+  personId?: string;
+  customerId?: string;
+  currency?: string;
+  amount?: number;
+  interval?: { interval_count?: number | string; interval?: string };
+  subscriptionFunds?: { fundId?: string; amount?: number }[];
+}
+
 export interface AttendanceWebhookData {
   id: string;
   churchId: string;
@@ -110,7 +128,9 @@ export type B1Webhook =
   | B1WebhookEnvelope<GroupWebhookData> & { event: "group.created" | "group.updated" | "group.destroyed" }
   | B1WebhookEnvelope<GroupMemberWebhookData> & { event: "group.member.added" | "group.member.removed" }
   | B1WebhookEnvelope<HouseholdWebhookData> & { event: "household.created" | "household.updated" | "household.destroyed" }
-  | B1WebhookEnvelope<DonationWebhookData> & { event: "donation.created" | "donation.updated" }
+  | B1WebhookEnvelope<DonationWebhookData> & { event: "donation.created" | "donation.updated" | "donation.completed" }
+  | B1WebhookEnvelope<DonationRefundedWebhookData> & { event: "donation.refunded" }
+  | B1WebhookEnvelope<SubscriptionWebhookData> & { event: "subscription.created" | "subscription.cancelled" }
   | B1WebhookEnvelope<AttendanceWebhookData> & { event: "attendance.recorded" }
   | B1WebhookEnvelope<SessionWebhookData> & { event: "session.created" }
   | B1WebhookEnvelope<FormSubmissionWebhookData> & { event: "form.submission.created" }

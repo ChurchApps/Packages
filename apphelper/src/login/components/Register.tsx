@@ -141,7 +141,7 @@ export const Register: React.FC<Props> = (props) => {
       setErrors([]);
       setResendCooldown(RESEND_COOLDOWN_SECONDS);
     } catch (err: any) {
-      setErrors([err?.toString() || "Failed to resend code"]);
+      setErrors([err?.toString() || Locale.label("login.resendCodeFailed", "Failed to resend code")]);
     } finally {
       setIsSubmitting(false);
     }
@@ -157,13 +157,13 @@ export const Register: React.FC<Props> = (props) => {
     try {
       const resp: any = await ApiHelper.postAnonymous("/users/verifyCode", { email: user.email, code: submittedCode }, "MembershipApi");
       if (resp.errors) {
-        setErrors(resp.errors.map((err: any) => typeof err === "string" ? err : err.msg || "Invalid code"));
+        setErrors(resp.errors.map((err: any) => typeof err === "string" ? err : err.msg || Locale.label("login.invalidCode", "Invalid code")));
       } else if (resp.authGuid && props.onVerified) {
         AnalyticsHelper.logEvent("User", "EmailVerified");
         props.onVerified(resp.authGuid, user.email || "");
       }
     } catch (err: any) {
-      setErrors([err?.toString() || "Invalid code"]);
+      setErrors([err?.toString() || Locale.label("login.invalidCode", "Invalid code")]);
     } finally {
       setIsSubmitting(false);
     }
@@ -173,6 +173,9 @@ export const Register: React.FC<Props> = (props) => {
     e.preventDefault();
     verify(code);
   };
+
+  const [sentBefore, sentAfter] = Locale.label("login.codeSentTo", "We emailed a 6-digit code to {}.").split("{}");
+  const [foundBefore, foundAfter] = Locale.label("login.recordFound", "We found your record at {}. Complete registration to link your account.").split("{}");
 
   if (registered) {
     return (
@@ -187,7 +190,7 @@ export const Register: React.FC<Props> = (props) => {
           <div style={{ marginBottom: "32px" }}>
             <img
               src="/images/logo-login.png"
-              alt="Church Logo"
+              alt={Locale.label("login.churchLogo", "Church Logo")}
               style={{ maxWidth: "100%", width: "auto", height: "auto", maxHeight: "80px", marginBottom: "16px", objectFit: "contain" }}
             />
           </div>
@@ -198,7 +201,7 @@ export const Register: React.FC<Props> = (props) => {
             {Locale.label("login.enterCode")}
           </Typography>
           <Typography sx={{ color: "#6b7280", marginBottom: "24px" }}>
-              We emailed a 6-digit code to <b>{user.email}</b>.
+              {sentBefore}<b>{user.email}</b>{sentAfter}
           </Typography>
 
           {errors.length > 0 && (
@@ -259,7 +262,7 @@ export const Register: React.FC<Props> = (props) => {
                   textDecoration: "none"
                 }}
               >
-                {resendCooldown > 0 ? `Resend code in ${resendCooldown}s` : Locale.label("login.resendCode")}
+                {resendCooldown > 0 ? Locale.label("login.resendCodeIn", "Resend code in {}s").replace("{}", String(resendCooldown)) : Locale.label("login.resendCode")}
               </button>
               <span style={{ fontSize: "14px", color: "#6b7280" }}>|</span>
               <button
@@ -267,7 +270,7 @@ export const Register: React.FC<Props> = (props) => {
                 onClick={(e) => { e.preventDefault(); if (props.loginCallback) props.loginCallback(); }}
                 style={{ background: "none", border: "none", color: "#3b82f6", fontSize: "14px", cursor: "pointer", textDecoration: "none" }}
               >
-                  Back to sign in
+                  {Locale.label("login.backToSignIn", "Back to sign in")}
               </button>
             </div>
           </form>
@@ -288,7 +291,7 @@ export const Register: React.FC<Props> = (props) => {
         <div style={{ marginBottom: "32px" }}>
           <img
             src="/images/logo-login.png"
-            alt="Church Logo"
+            alt={Locale.label("login.churchLogo", "Church Logo")}
             style={{ maxWidth: "100%", width: "auto", height: "auto", maxHeight: "80px", marginBottom: "16px", objectFit: "contain" }}
           />
         </div>
@@ -296,16 +299,16 @@ export const Register: React.FC<Props> = (props) => {
           component="h1"
           sx={{ fontSize: "24px", fontWeight: "bold", color: "#111827", marginBottom: "8px" }}
         >
-            Create Account
+            {Locale.label("login.createAccountTitle", "Create Account")}
         </Typography>
         <Typography sx={{ color: "#6b7280", marginBottom: "32px" }}>
-            Create a new account to access your church
+            {Locale.label("login.createAccountIntro", "Create a new account to access your church")}
         </Typography>
 
         <form onSubmit={register} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           {matchedChurchName && (
             <Alert severity="info" sx={{ textAlign: "left" }}>
-                We found your record at <b>{matchedChurchName}</b>. Complete registration to link your account.
+                {foundBefore}<b>{matchedChurchName}</b>{foundAfter}
             </Alert>
           )}
           {errors.length > 0 && (
@@ -325,13 +328,13 @@ export const Register: React.FC<Props> = (props) => {
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
               <label htmlFor="firstName" style={{ fontSize: "14px", fontWeight: 500, color: "#374151", textAlign: "left" }}>
-                  First Name
+                  {Locale.label("person.firstName", "First Name")}
               </label>
               <TextField
                 id="firstName"
                 name="firstName"
                 type="text"
-                placeholder="First Name"
+                placeholder={Locale.label("person.firstName", "First Name")}
                 value={user.firstName}
                 onChange={handleChange}
                 required
@@ -353,13 +356,13 @@ export const Register: React.FC<Props> = (props) => {
 
             <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
               <label htmlFor="lastName" style={{ fontSize: "14px", fontWeight: 500, color: "#374151", textAlign: "left" }}>
-                  Last Name
+                  {Locale.label("person.lastName", "Last Name")}
               </label>
               <TextField
                 id="lastName"
                 name="lastName"
                 type="text"
-                placeholder="Last Name"
+                placeholder={Locale.label("person.lastName", "Last Name")}
                 value={user.lastName}
                 onChange={handleChange}
                 required
@@ -382,13 +385,13 @@ export const Register: React.FC<Props> = (props) => {
 
           <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
             <label htmlFor="email" style={{ fontSize: "14px", fontWeight: 500, color: "#374151", textAlign: "left" }}>
-                Email
+                {Locale.label("person.email", "Email")}
             </label>
             <TextField
               id="email"
               name="email"
               type="email"
-              placeholder="Email"
+              placeholder={Locale.label("person.email", "Email")}
               value={user.email}
               onChange={handleChange}
               onBlur={(e) => checkEmailForMatch(e.target.value)}
@@ -426,20 +429,20 @@ export const Register: React.FC<Props> = (props) => {
               "&:disabled": { backgroundColor: "#9ca3af" }
             }}
           >
-            {isSubmitting ? "Please wait..." : "Register"}
+            {isSubmitting ? Locale.label("common.pleaseWait", "Please wait...") : Locale.label("login.register", "Register")}
           </Button>
 
           <SsoButtons />
 
           <div style={{ textAlign: "center" }}>
             <div style={{ fontSize: "14px", color: "#6b7280" }}>
-                Already have an account?{" "}
+                {Locale.label("login.alreadyHaveAccount", "Already have an account?")}{" "}
               <button
                 type="button"
                 onClick={(e) => { e.preventDefault(); if (props.loginCallback) props.loginCallback(); }}
                 style={{ background: "none", border: "none", color: "#3b82f6", fontSize: "14px", cursor: "pointer", textDecoration: "none" }}
               >
-                  Sign in
+                  {Locale.label("login.signInLink", "Sign in")}
               </button>
             </div>
           </div>

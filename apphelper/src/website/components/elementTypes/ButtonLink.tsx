@@ -1,5 +1,6 @@
 import { Button, Icon } from "@mui/material";
 import { ElementInterface } from "../../helpers";
+import { Locale } from "../../../helpers/Locale";
 
 interface Props {
   element: ElementInterface;
@@ -27,7 +28,7 @@ export function ButtonLink({ element }: Props) {
       sx={sx}
       id={key === "primary" ? "el-" + element.id : undefined}
       data-testid={key === "primary" ? `button-link-${element.id}` : `button-link-2-${element.id}`}
-      aria-label={text || "Button link"}
+      aria-label={text || Locale.label("websiteElement.button.label", "Button link")}
     >
       {text}
     </Button>

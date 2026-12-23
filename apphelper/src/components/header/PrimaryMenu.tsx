@@ -2,6 +2,7 @@
 import React, { useState, useRef } from "react";
 import { Box, Button, Icon, Paper, Popper, Grow, ClickAwayListener } from "@mui/material";
 import { NavItem } from "../wrapper/NavItem";
+import { Locale } from "../../helpers/Locale";
 
 interface Props {
   label: string;
@@ -57,7 +58,7 @@ export const PrimaryMenu = (props: Props) => {
         endIcon={<Icon>expand_more</Icon>}
         id="primaryNavButton"
       >
-        <img src="/images/logo-icon.png" alt="Primary Menu" />
+        <img src="/images/logo-icon.png" alt={Locale.label("wrapper.primaryMenu", "Primary Menu")} />
         <h2>{props.label}</h2>
       </Button>
 

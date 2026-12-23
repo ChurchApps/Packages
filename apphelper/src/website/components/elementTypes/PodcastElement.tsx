@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { ApiHelper, DateHelper } from "../../..";
 import { ElementInterface, SectionInterface } from "../../helpers";
 import { shareLink } from "../../helpers/shareLink";
+import { Locale } from "../../../helpers/Locale";
 
 interface PodcastEpisode {
   guid: string;
@@ -44,7 +45,7 @@ const formatDuration = (seconds: number) => {
   const total = Math.floor(seconds);
   const h = Math.floor(total / 3600);
   const m = Math.floor((total % 3600) / 60);
-  if (h > 0) return h + " hr " + m + " min";
+  if (h > 0) return Locale.label("websiteElement.podcast.durationHours", "{hours} hr {minutes} min").replace("{hours}", String(h)).replace("{minutes}", String(m));
   return m + " min";
 };
 
@@ -75,8 +76,8 @@ export const PodcastElement = ({ element, onEdit }: Props) => {
   // Shares the episode's page when the feed has one (the church's own feed links to the sermon page), else its audio file.
   const handleShare = async (ep: PodcastEpisode) => {
     const url = ep.link || ep.audioUrl;
-    const result = await shareLink({ title: ep.title, text: `Check out this episode: "${ep.title}" ${url}`, url });
-    const text = result === "copied" ? "Link copied" : result === "failed" ? "Unable to share" : "";
+    const result = await shareLink({ title: ep.title, text: Locale.label("websiteElement.podcast.shareText", "Check out this episode: \"{title}\" {url}").replace("{title}", ep.title).replace("{url}", url), url });
+    const text = result === "copied" ? Locale.label("sermon.linkCopied", "Link copied") : result === "failed" ? Locale.label("sermon.unableToShare", "Unable to share") : "";
     if (!text) return;
     setShareStatus({ guid: ep.guid, text });
     if (shareTimer.current) clearTimeout(shareTimer.current);
@@ -91,19 +92,19 @@ export const PodcastElement = ({ element, onEdit }: Props) => {
       .then((data: any) => {
         if (!active) return;
         if (data && Array.isArray(data.episodes)) setFeed(data);
-        else { setFeed(null); setError((data && data.error) || "Unable to load the podcast feed"); }
+        else { setFeed(null); setError((data && data.error) || Locale.label("websiteElement.podcast.loadError", "Unable to load the podcast feed")); }
       })
-      .catch(() => { if (active) { setFeed(null); setError("Unable to load the podcast feed"); } });
+      .catch(() => { if (active) { setFeed(null); setError(Locale.label("websiteElement.podcast.loadError", "Unable to load the podcast feed")); } });
     return () => { active = false; };
   }, [feedUrl]);
 
   if (!feedUrl) {
-    if (onEdit) return <div className="podcastEmpty" data-testid="podcast-empty">Podcast: enter a podcast RSS feed URL to show episodes</div>;
+    if (onEdit) return <div className="podcastEmpty" data-testid="podcast-empty">{Locale.label("websiteElement.podcast.empty", "Podcast: enter a podcast RSS feed URL to show episodes")}</div>;
     return null;
   }
 
   if (error) {
-    return <div className="podcastEmpty" data-testid="podcast-error">{onEdit ? "Podcast: " + error : "This podcast is unavailable right now."}</div>;
+    return <div className="podcastEmpty" data-testid="podcast-error">{onEdit ? "Podcast: " + error : Locale.label("websiteElement.podcast.unavailable", "This podcast is unavailable right now.")}</div>;
   }
 
   if (!feed) return null;
@@ -114,19 +115,19 @@ export const PodcastElement = ({ element, onEdit }: Props) => {
     <div id={"el-" + element.id} className="podcast" data-testid="podcast">
       {(feed.title || feed.image) && (
         <div className="podcastHeader">
-          {feed.image && <img className="podcastArtwork" src={feed.image} alt={feed.title || "Podcast artwork"} loading="lazy" />}
+          {feed.image && <img className="podcastArtwork" src={feed.image} alt={feed.title || Locale.label("websiteElement.podcast.artwork", "Podcast artwork")} loading="lazy" />}
           <div>
             {feed.title && <h2 className="podcastTitle">{feed.title}</h2>}
             {showDescriptions && feed.description && <p className="podcastDesc">{feed.description}</p>}
           </div>
         </div>
       )}
-      {episodes.length === 0 && <div className="podcastEmpty">No episodes yet.</div>}
+      {episodes.length === 0 && <div className="podcastEmpty">{Locale.label("websiteElement.podcast.noEpisodes", "No episodes yet.")}</div>}
       <div className="sermonList podcastList" data-testid="podcast-list">
         {episodes.map((ep, index) => {
           const number = ep.episodeNumber ?? (episodes.length - index);
           const meta: React.ReactNode[] = [];
-          if (ep.episodeNumber !== null) meta.push("Episode " + ep.episodeNumber);
+          if (ep.episodeNumber !== null) meta.push(Locale.label("websiteElement.podcast.episodeNumber", "Episode {}").replace("{}", String(ep.episodeNumber)));
           if (showDates && ep.pubDate) meta.push(<span className="sermonCardDate">{formatDate(ep.pubDate)}</span>);
           if (ep.duration > 0) meta.push(formatDuration(ep.duration));
           return (
@@ -154,8 +155,8 @@ export const PodcastElement = ({ element, onEdit }: Props) => {
                     <audio className="podcastAudio" controls preload="none" src={ep.audioUrl} data-testid="podcast-audio">{ep.audioType ? <source src={ep.audioUrl} type={ep.audioType} /> : null}</audio>
                     {!onEdit && ep.guid && (
                       <div className="podcastActions">
-                        <a className="podcastDownload" data-testid="podcast-download" href={downloadHref(feedUrl, ep.guid)} aria-label={"Download " + (ep.title || "episode")}>Download</a>
-                        <button type="button" className="podcastShare" data-testid="podcast-share" aria-label={"Share " + (ep.title || "episode")} onClick={() => handleShare(ep)}>Share</button>
+                        <a className="podcastDownload" data-testid="podcast-download" href={downloadHref(feedUrl, ep.guid)} aria-label={Locale.label("websiteElement.podcast.downloadEpisode", "Download {}").replace("{}", ep.title || Locale.label("websiteElement.podcast.episode", "episode"))}>{Locale.label("sermon.download", "Download")}</a>
+                        <button type="button" className="podcastShare" data-testid="podcast-share" aria-label={Locale.label("websiteElement.podcast.shareEpisode", "Share {}").replace("{}", ep.title || Locale.label("websiteElement.podcast.episode", "episode"))} onClick={() => handleShare(ep)}>{Locale.label("sermon.share", "Share")}</button>
                         {shareStatus?.guid === ep.guid && <span className="podcastShareStatus" role="status" data-testid="podcast-share-status">{shareStatus.text}</span>}
                       </div>
                     )}

@@ -7,6 +7,7 @@ import { Loading, UserHelper } from "../../..";
 import { FormSubmissionEdit } from "../../../forms";
 import { ApiHelper } from "../../..";
 import type { ChurchInterface } from "@churchapps/helpers";
+import { Locale } from "../../../helpers/Locale";
 
 interface Props {
   element: ElementInterface;
@@ -50,14 +51,14 @@ export const FormElement = (props: Props) => {
   if (isFormSubmitted) {
     return (
       <p>
-        {form?.thankYouMessage ? form.thankYouMessage : "Your form has been successfully submitted."}
+        {form?.thankYouMessage ? form.thankYouMessage : Locale.label("websiteElement.form.submitted", "Your form has been successfully submitted.")}
         <Button
           variant="text"
           size="small"
           onClick={() => setIsFormSubmitted(false)}
           data-testid="form-fill-again-button"
         >
-          Fill Again
+          {Locale.label("websiteElement.form.fillAgain", "Fill Again")}
         </Button>
       </p>
     );

@@ -1,3 +1,4 @@
+import { Locale } from "../../helpers/Locale";
 const INLINE_JS_URL = "https://js.paystack.co/v2/inline.js";
 
 export interface PaystackChargeParams {
@@ -28,7 +29,7 @@ export function loadPaystack(): Promise<void> {
     script.src = INLINE_JS_URL;
     script.async = true;
     script.onload = () => resolve();
-    script.onerror = () => { loading = null; reject(new Error("Failed to load Paystack")); };
+    script.onerror = () => { loading = null; reject(new Error(Locale.label("donation.paystack.loadFailed", "Failed to load Paystack"))); };
     document.head.appendChild(script);
   });
   return loading;
@@ -47,14 +48,14 @@ export async function openPaystackPopup(params: PaystackChargeParams): Promise<P
       currency: params.currency.toUpperCase(),
       onSuccess: (t: any) => resolve({ reference: t?.reference || t?.trxref || "", status: t?.status }),
       onCancel: () => reject(new Error("cancelled")),
-      onError: (e: any) => reject(new Error(e?.message || "Payment failed"))
+      onError: (e: any) => reject(new Error(e?.message || Locale.label("donation.payment.failed", "Payment failed")))
     };
     if (params.channels?.length) tx.channels = params.channels;
     if (params.metadata) tx.metadata = params.metadata;
     try {
       new PaystackPop().newTransaction(tx);
     } catch (e: any) {
-      reject(new Error(e?.message || "Payment failed"));
+      reject(new Error(e?.message || Locale.label("donation.payment.failed", "Payment failed")));
     }
   });
 }

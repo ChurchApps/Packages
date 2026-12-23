@@ -97,6 +97,8 @@ export const Forgot: React.FC<Props> = props => {
     verify(code);
   };
 
+  const [sentBefore, sentAfter] = Locale.label("login.codeSentTo", "We emailed a 6-digit code to {}.").split("{}");
+
   return (
     <Card sx={{
       width: "100%",
@@ -109,7 +111,7 @@ export const Forgot: React.FC<Props> = props => {
         <div style={{ marginBottom: "32px" }}>
           <img
             src="/images/logo-login.png"
-            alt="Church Logo"
+            alt={Locale.label("login.churchLogo", "Church Logo")}
             style={{
               maxWidth: "100%",
               width: "auto",
@@ -127,7 +129,7 @@ export const Forgot: React.FC<Props> = props => {
           {Locale.label("login.resetPassword")}
         </Typography>
         <Typography sx={{ color: "#6b7280", marginBottom: "32px" }}>
-          {codeSent ? Locale.label("login.enterCodeInstructions") : "Enter your email to receive a verification code"}
+          {codeSent ? Locale.label("login.enterCodeInstructions") : Locale.label("login.emailForCode", "Enter your email to receive a verification code")}
         </Typography>
 
         {errors.length > 0 && (
@@ -197,7 +199,7 @@ export const Forgot: React.FC<Props> = props => {
                 "&:disabled": { backgroundColor: "#9ca3af" }
               }}
             >
-              {isSubmitting ? "Sending..." : Locale.label("login.reset")}
+              {isSubmitting ? Locale.label("login.sending", "Sending...") : Locale.label("login.reset")}
             </Button>
 
             <div style={{ textAlign: "center", display: "flex", justifyContent: "center", alignItems: "center", gap: "8px" }}>
@@ -225,7 +227,7 @@ export const Forgot: React.FC<Props> = props => {
         ) : (
           <form onSubmit={submitCode} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
             <Typography variant="body2" sx={{ color: "#6b7280", fontSize: "14px", textAlign: "center" }}>
-                We emailed a 6-digit code to <b>{email}</b>.
+                {sentBefore}<b>{email}</b>{sentAfter}
             </Typography>
 
             <VerificationCodeInput
@@ -270,7 +272,7 @@ export const Forgot: React.FC<Props> = props => {
                   textDecoration: "none"
                 }}
               >
-                {resendCooldown > 0 ? `Resend code in ${resendCooldown}s` : Locale.label("login.resendCode")}
+                {resendCooldown > 0 ? Locale.label("login.resendCodeIn", "Resend code in {}s").replace("{}", String(resendCooldown)) : Locale.label("login.resendCode")}
               </button>
               <span style={{ fontSize: "14px", color: "#6b7280" }}>|</span>
               <button

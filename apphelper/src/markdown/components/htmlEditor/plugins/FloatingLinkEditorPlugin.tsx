@@ -7,6 +7,7 @@ import { createPortal } from "react-dom";
 import { Box, TextField, FormControl, InputLabel, Select, MenuItem, Button, Checkbox, FormControlLabel, Typography, Divider } from "@mui/material";
 import { Check, Link as LinkIcon } from "@mui/icons-material";
 import { TOGGLE_CUSTOM_LINK_NODE_COMMAND } from "./customLink/CustomLinkNode";
+import { Locale } from "../../../../helpers/Locale";
 
 interface Props {
   anchorElem: HTMLElement;
@@ -240,7 +241,7 @@ export default function FloatingLinkEditorPlugin({ anchorElem, isLinkEditMode, s
     variants.forEach((variant: string, idx: number) => {
       result.push(
         <MenuItem key={appearance + " btn-" + getVariantKeyName(variant)} value={"btn-" + getVariantKeyName(variant)}>
-          {variant}
+          {Locale.label("htmlEditor.variants." + getVariantKeyName(variant), variant)}
         </MenuItem>
       );
       if (idx === 4 || idx === 9) result.push(<MenuItem disabled>──────────</MenuItem>);
@@ -285,13 +286,13 @@ export default function FloatingLinkEditorPlugin({ anchorElem, isLinkEditMode, s
           <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 2 }}>
             <LinkIcon color="primary" />
             <Typography variant="h6" component="h2" sx={{ fontWeight: 600 }}>
-              Edit Link
+              {Locale.label("htmlEditor.editLink", "Edit Link")}
             </Typography>
           </Box>
 
           <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
             <TextField
-              label="URL"
+              label={Locale.label("htmlEditor.url", "URL")}
               value={linkUrl}
               onChange={(e) => setLinkUrl(e.target.value)}
               size="small"
@@ -300,11 +301,11 @@ export default function FloatingLinkEditorPlugin({ anchorElem, isLinkEditMode, s
             />
 
             <FormControl fullWidth size="small">
-              <InputLabel>Appearance</InputLabel>
+              <InputLabel>{Locale.label("htmlEditor.appearance", "Appearance")}</InputLabel>
               <Select
                 name="classNames"
                 fullWidth
-                label="Appearance"
+                label={Locale.label("htmlEditor.appearance", "Appearance")}
                 size="small"
                 value={appearance}
                 onChange={(e) => {
@@ -320,20 +321,20 @@ export default function FloatingLinkEditorPlugin({ anchorElem, isLinkEditMode, s
                   style: { zIndex: 9999 }
                 }}
               >
-                <MenuItem value="link">Standard Link</MenuItem>
-                <MenuItem value="btn">Button</MenuItem>
-                <MenuItem value="btn btn-block">Full Width Button</MenuItem>
+                <MenuItem value="link">{Locale.label("htmlEditor.standardLink", "Standard Link")}</MenuItem>
+                <MenuItem value="btn">{Locale.label("htmlEditor.button", "Button")}</MenuItem>
+                <MenuItem value="btn btn-block">{Locale.label("htmlEditor.fullWidthButton", "Full Width Button")}</MenuItem>
               </Select>
             </FormControl>
 
             {appearance !== "link" && (
               <>
                 <FormControl fullWidth size="small">
-                  <InputLabel>Variant</InputLabel>
+                  <InputLabel>{Locale.label("htmlEditor.variant", "Variant")}</InputLabel>
                   <Select
                     name="classNames"
                     fullWidth
-                    label="Variant"
+                    label={Locale.label("htmlEditor.variant", "Variant")}
                     size="small"
                     value={classNamesList[1]}
                     onChange={(e) => {
@@ -362,11 +363,11 @@ export default function FloatingLinkEditorPlugin({ anchorElem, isLinkEditMode, s
                 </FormControl>
 
                 <FormControl fullWidth size="small">
-                  <InputLabel>Size</InputLabel>
+                  <InputLabel>{Locale.label("htmlEditor.size", "Size")}</InputLabel>
                   <Select
                     name="classNames"
                     fullWidth
-                    label="Size"
+                    label={Locale.label("htmlEditor.size", "Size")}
                     size="small"
                     value={classNamesList[2]}
                     onChange={(e) => {
@@ -392,7 +393,7 @@ export default function FloatingLinkEditorPlugin({ anchorElem, isLinkEditMode, s
                   >
                     {sizes.map((optionValue: string) => (
                       <MenuItem key={appearance + " btn-" + optionValue.toLowerCase()} value={"btn-" + optionValue.toLowerCase()}>
-                        {optionValue}
+                        {Locale.label("htmlEditor.sizes." + optionValue.toLowerCase(), optionValue)}
                       </MenuItem>
                     ))}
                   </Select>
@@ -408,7 +409,7 @@ export default function FloatingLinkEditorPlugin({ anchorElem, isLinkEditMode, s
                   size="small"
                 />
               }
-              label="Open in new window"
+              label={Locale.label("htmlEditor.openNewWindow", "Open in new window")}
               sx={{ mt: -0.5 }}
             />
           </Box>
@@ -418,10 +419,10 @@ export default function FloatingLinkEditorPlugin({ anchorElem, isLinkEditMode, s
 
         <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 1.5, p: 2 }}>
           <Button onClick={handleCancel} variant="outlined" size="medium">
-            Cancel
+            {Locale.label("common.cancel", "Cancel")}
           </Button>
           <Button onClick={handleLinkSubmit} variant="contained" color="primary" size="medium" startIcon={<Check />}>
-            Save
+            {Locale.label("common.save", "Save")}
           </Button>
         </Box>
       </Box>

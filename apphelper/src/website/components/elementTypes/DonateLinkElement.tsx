@@ -1,5 +1,6 @@
 import { Box, Button } from "@mui/material";
 import { ElementInterface } from "../../helpers";
+import { Locale } from "../../../helpers/Locale";
 
 interface Props {
   element: ElementInterface;
@@ -16,10 +17,10 @@ export function DonateLinkElement({ element }: Props) {
   }
 
   return (
-    <div id={"el-" + element.id} data-testid={`donate-link-element-${element.id}`} aria-label="Donation options">
+    <div id={"el-" + element.id} data-testid={`donate-link-element-${element.id}`} aria-label={Locale.label("websiteElement.donateLink.options", "Donation options")}>
       <Box sx={{ backgroundColor: "white", padding: "20px", borderRadius: "15px", marginBottom: "15px" }}>
         <h4 style={{ marginTop: 10, marginBottom: 15 }}>
-          {element.answers?.text?.toUpperCase() || "DONATE NOW"}
+          {element.answers?.text?.toUpperCase() || Locale.label("websiteElement.donateLink.donateNow", "DONATE NOW")}
         </h4>
         {amounts?.map((a: number) => (
           <Button
@@ -30,7 +31,7 @@ export function DonateLinkElement({ element }: Props) {
             href={`${element.answers?.url}?amount=${a}&fundId=${element.answers?.fundId}`}
             target="_blank"
             data-testid={`donate-amount-${a}-button`}
-            aria-label={`Donate $${a}`}
+            aria-label={Locale.label("websiteElement.donateLink.donateAmount", "Donate ${}").replace("{}", String(a))}
           >
             $ {a}
           </Button>
@@ -42,9 +43,9 @@ export function DonateLinkElement({ element }: Props) {
           href={`${element.answers?.url}?fundId=${element.answers?.fundId}`}
           target="_blank"
           data-testid="donate-other-amount-button"
-          aria-label="Donate custom amount"
+          aria-label={Locale.label("websiteElement.donateLink.custom", "Donate custom amount")}
         >
-          Other
+          {Locale.label("websiteElement.donateLink.other", "Other")}
         </Button>
       </Box>
     </div>

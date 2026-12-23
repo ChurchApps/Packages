@@ -92,6 +92,8 @@ export class Locale {
         "updated": "Card updated successfully."
       },
       "donationForm": {
+        "orPayWith": "Or pay with",
+        "walletFailed": "Wallet payment could not be completed. Please try again.",
         "annually": "Annually",
         "anonymous": "Give anonymously (one-time gifts only)",
         "biWeekly": "Bi-Weekly",
@@ -118,6 +120,7 @@ export class Locale {
         "total": "Total Donation Amount",
         "validate": {
           "amount": "Amount cannot be $0.",
+          "negativeAmount": "Amount cannot be negative.",
           "email": "Please enter your email address.",
           "firstName": "Please enter your first name.",
           "lastName": "Please enter your last name.",
@@ -139,6 +142,16 @@ export class Locale {
         "inUse": "This payment method is used by a recurring gift. Move the gift to another payment method, then delete this one.",
         "noSavedMethods": "No saved payment methods.",
         "verify": "Verify Account"
+      },
+      "paypal": {
+        "approved": "PayPal payment approved. Choose Donate to finish your gift.",
+        "captchaRequired": "Please complete the reCAPTCHA verification"
+      },
+      "paystack": {
+        "emailRequired": "An email address is required to pay with Paystack.",
+        "paymentFailed": "Payment was not completed.",
+        "popupHint": "You'll complete payment in a secure Paystack window. Card, mobile money and bank transfer are accepted.",
+        "saveOnlyWithGift": "Payment methods are saved when you give — check \"Save this card\" while making a gift."
       },
       "preview": {
         "date": "Donation Date",

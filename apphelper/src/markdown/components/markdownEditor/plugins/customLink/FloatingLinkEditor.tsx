@@ -7,6 +7,7 @@ import { TOGGLE_CUSTOM_LINK_NODE_COMMAND } from "./CustomLinkNode";
 import { FloatingLinkEditorProps } from "./FloatingLinkEditor.types";
 import { getSelectedNode } from "../ToolbarPlugin";
 import { FormControl, InputLabel, Select, MenuItem, TextField, Button, SelectChangeEvent } from "@mui/material";
+import { Locale } from "../../../../../helpers/Locale";
 
 const positionEditorElement = (editor: HTMLElement, rect: DOMRect | null) => {
   if (rect === null) {
@@ -205,7 +206,7 @@ const FloatingLinkEditor: FC<FloatingLinkEditorProps> = ({
   const getVariantItems = () => {
     const result: React.ReactElement[] = [];
     variants.forEach((variant: string, idx:number) => {
-      result.push(<MenuItem key={appearance + " btn-" + getVariantKeyName(variant)} value={"btn-" + getVariantKeyName(variant)}>{variant}</MenuItem>);
+      result.push(<MenuItem key={appearance + " btn-" + getVariantKeyName(variant)} value={"btn-" + getVariantKeyName(variant)}>{Locale.label("htmlEditor.variants." + getVariantKeyName(variant), variant)}</MenuItem>);
       if (idx === 4 || idx === 9) result.push(<MenuItem disabled>──────────</MenuItem>);
     });
     return result;
@@ -214,32 +215,32 @@ const FloatingLinkEditor: FC<FloatingLinkEditorProps> = ({
   return (
     <div ref={editorRef} className="link-editor">
 
-      <TextField label="Url" value={linkUrl} onChange={e => { setLinkUrl(e.target.value); }} fullWidth size="small" />
+      <TextField label={Locale.label("markdownEditor.url", "Url")} value={linkUrl} onChange={e => { setLinkUrl(e.target.value); }} fullWidth size="small" />
 
       <FormControl fullWidth>
-        <InputLabel>Appearance</InputLabel>
-        <Select name="classNames" fullWidth label="Appearance" size="small" value={appearance} MenuProps={menuProps} onChange={(e) => {
+        <InputLabel>{Locale.label("htmlEditor.appearance", "Appearance")}</InputLabel>
+        <Select name="classNames" fullWidth label={Locale.label("htmlEditor.appearance", "Appearance")} size="small" value={appearance} MenuProps={menuProps} onChange={(e) => {
           let className = "";
           if (e.target.value.toString() !== "link") className = e.target.value.toString();
           setClassNamesList([className, "btn-primary", "btn-medium"]);
         }}>
-          <MenuItem value="link">Standard Link</MenuItem>
-          <MenuItem value="btn">Button</MenuItem>
-          <MenuItem value="btn btn-block">Full Width Button</MenuItem>
+          <MenuItem value="link">{Locale.label("htmlEditor.standardLink", "Standard Link")}</MenuItem>
+          <MenuItem value="btn">{Locale.label("htmlEditor.button", "Button")}</MenuItem>
+          <MenuItem value="btn btn-block">{Locale.label("htmlEditor.fullWidthButton", "Full Width Button")}</MenuItem>
         </Select>
       </FormControl>
 
       {appearance !== "link"
       && <div>
         <FormControl fullWidth>
-          <InputLabel>Variant</InputLabel>
-          <Select name="classNames" fullWidth label="Variant" size="small" value={ classNamesList[1] } MenuProps={menuProps} onChange={handleVariantChange}>
+          <InputLabel>{Locale.label("htmlEditor.variant", "Variant")}</InputLabel>
+          <Select name="classNames" fullWidth label={Locale.label("htmlEditor.variant", "Variant")} size="small" value={ classNamesList[1] } MenuProps={menuProps} onChange={handleVariantChange}>
             {getVariantItems()}
           </Select>
         </FormControl>
         <FormControl fullWidth>
-          <InputLabel>Size</InputLabel>
-          <Select name="classNames" fullWidth label="Size" size="small" value={ classNamesList[2] } MenuProps={menuProps} onChange={(e) => {
+          <InputLabel>{Locale.label("htmlEditor.size", "Size")}</InputLabel>
+          <Select name="classNames" fullWidth label={Locale.label("htmlEditor.size", "Size")} size="small" value={ classNamesList[2] } MenuProps={menuProps} onChange={(e) => {
             const newArray = [...classNamesList];
             let index = 0;
             newArray.forEach((item, i) => {
@@ -253,7 +254,7 @@ const FloatingLinkEditor: FC<FloatingLinkEditorProps> = ({
             setClassNamesList(newArray);
           }}>
             {sizes.map((optionValue: string) => (
-              <MenuItem key={appearance + " btn-" + optionValue.toLowerCase()} value={"btn-" + optionValue.toLowerCase()}>{optionValue}</MenuItem>
+              <MenuItem key={appearance + " btn-" + optionValue.toLowerCase()} value={"btn-" + optionValue.toLowerCase()}>{Locale.label("htmlEditor.sizes." + optionValue.toLowerCase(), optionValue)}</MenuItem>
             ))}
           </Select>
         </FormControl>
@@ -264,10 +265,10 @@ const FloatingLinkEditor: FC<FloatingLinkEditorProps> = ({
         <input type="checkbox" checked={targetAttribute === "_blank"} onChange={(e) => {
           setTargetAttribute((currentValue: string) => currentValue === "_blank" ? "_self" : "_blank" );
         }} />
-        - Open in new window
+        {Locale.label("markdownEditor.openNewWindow", "- Open in new window")}
       </div><br />
 
-      <Button fullWidth={true} variant="contained" onClick={handleSave}>Save</Button>
+      <Button fullWidth={true} variant="contained" onClick={handleSave}>{Locale.label("common.save", "Save")}</Button>
     </div>
   );
 };

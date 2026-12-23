@@ -2,6 +2,7 @@ import type { EventInterface } from "@churchapps/helpers";
 import { ElementInterface } from "../../helpers";
 import { GroupCalendar } from "../eventCalendar/GroupCalendar";
 import { CuratedCalendar } from "../admin/calendar/CuratedCalendar";
+import { Locale } from "../../../helpers/Locale";
 
 interface Props {
   element: ElementInterface;
@@ -23,7 +24,7 @@ export const CalendarElement = ({ element, churchId, canEdit = false, firstDayOf
     if (!calendarId) {
       return (
         <div style={{ textAlign: "center", padding: "20px" }}>
-          <p>No calendar selected. Please configure this element.</p>
+          <p>{Locale.label("websiteElement.calendar.notSelected", "No calendar selected. Please configure this element.")}</p>
         </div>
       );
     }
@@ -36,7 +37,7 @@ export const CalendarElement = ({ element, churchId, canEdit = false, firstDayOf
 
     return (
       <div style={{ textAlign: "center", padding: "20px" }}>
-        <p>Unknown calendar type: {calendarType}</p>
+        <p>{Locale.label("websiteElement.calendar.unknownType", "Unknown calendar type: {}").replace("{}", String(calendarType))}</p>
       </div>
     );
   };

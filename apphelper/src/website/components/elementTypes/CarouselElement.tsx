@@ -5,6 +5,7 @@ import { ElementInterface, SectionInterface } from "../../helpers";
 import { ApiHelper } from "../../..";
 import { DroppableArea } from "../admin/DroppableArea";
 import { Element } from "../Element";
+import { Locale } from "../../../helpers/Locale";
 
 interface Props {
   element: ElementInterface;
@@ -51,7 +52,7 @@ export const CarouselElement = ({ element, churchSettings, textColor, onEdit, on
   const getAddElement = (column: ElementInterface, s: number) => {
     const sort = s;
     return (
-      <DroppableArea key={"add" + column.id} accept={["element", "elementBlock"]} text="Drop here to add slide" onDrop={(data) => handleDrop(data, sort, column)} dndDeps={column} />
+      <DroppableArea key={"add" + column.id} accept={["element", "elementBlock"]} text={Locale.label("websiteElement.carousel.drop", "Drop here to add slide")} onDrop={(data) => handleDrop(data, sort, column)} dndDeps={column} />
     );
   };
 

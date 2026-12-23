@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { ElementInterface, SectionInterface } from "../../helpers";
+import { Locale } from "../../../helpers/Locale";
 
 interface StatItem { value: number; prefix?: string; suffix?: string; label: string; }
 
@@ -57,7 +58,7 @@ export const StatsElement = ({ element, onEdit }: Props) => {
   }, []);
 
   if (items.length === 0) {
-    if (onEdit) return <div className="stats-empty">Stats: add items to get started</div>;
+    if (onEdit) return <div className="stats-empty">{Locale.label("websiteElement.stats.empty", "Stats: add items to get started")}</div>;
     return null;
   }
 

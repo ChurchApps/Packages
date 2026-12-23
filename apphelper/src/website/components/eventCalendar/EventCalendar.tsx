@@ -9,6 +9,8 @@ import type { EventInterface } from "@churchapps/helpers";
 import { useState, useEffect } from "react";
 import { EditEventModal } from "./EditEventModal";
 import { DisplayEventModal } from "./DisplayEventModal";
+import { Locale } from "../../../helpers/Locale";
+import { getCalendarFormats, getCalendarMessages } from "./calendarLocale";
 
 interface Props {
   events: EventInterface[];
@@ -108,14 +110,14 @@ export function EventCalendar(props: Props) {
     <div>
       {props.editGroupId
         && <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ marginBottom: 2 }}>
-          <SmallButton icon="link" text="Subscribe" onClick={(e: React.MouseEvent) => { e.preventDefault(); handleSubscribe(); }} toolTip="Copy the URL and add this to your Google Calendar (or other)" />
-          <SmallButton icon="event_note" text="Add Event" onClick={() => { handleAddEvent({ start: new Date(), end: new Date() }); }} />
+          <SmallButton icon="link" text={Locale.label("eventCalendar.subscribe", "Subscribe")} onClick={(e: React.MouseEvent) => { e.preventDefault(); handleSubscribe(); }} toolTip={Locale.label("eventCalendar.subscribeTooltip", "Copy the URL and add this to your Google Calendar (or other)")} />
+          <SmallButton icon="event_note" text={Locale.label("eventCalendar.addEvent", "Add Event")} onClick={() => { handleAddEvent({ start: new Date(), end: new Date() }); }} />
         </Stack>
       }
-      <Calendar localizer={localizer} events={expandedEvents} startAccessor="start" endAccessor="end" style={{ height: 500 }} onSelectEvent={handleEventClick} onSelectSlot={handleAddEvent} eventPropGetter={eventStyle} selectable={props.editGroupId !== null} />
+      <Calendar localizer={localizer} messages={getCalendarMessages()} formats={getCalendarFormats()} events={expandedEvents} startAccessor="start" endAccessor="end" style={{ height: 500 }} onSelectEvent={handleEventClick} onSelectSlot={handleAddEvent} eventPropGetter={eventStyle} selectable={props.editGroupId !== null} />
       {editEvent && props.editGroupId && <EditEventModal event={editEvent} onDone={handleDone} />}
       {displayEvent && <DisplayEventModal event={displayEvent} onDone={handleDone} canEdit={props.editGroupId !== ""} onEdit={() => { setEditEvent(displayEvent); setDisplayEvent(null); }} />}
-      <Snackbar open={open} onClose={() => setOpen(false)} autoHideDuration={2000} message={"Copied to clipboard!"} anchorOrigin={{ vertical: "bottom", horizontal: "center" }} ContentProps={{ sx: { background: "green" } }} />
+      <Snackbar open={open} onClose={() => setOpen(false)} autoHideDuration={2000} message={Locale.label("eventCalendar.copied", "Copied to clipboard!")} anchorOrigin={{ vertical: "bottom", horizontal: "center" }} ContentProps={{ sx: { background: "green" } }} />
     </div>
   );
 }

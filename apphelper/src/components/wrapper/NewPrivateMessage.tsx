@@ -123,7 +123,7 @@ export const NewPrivateMessage: React.FC<Props> = (props) => {
               </Typography>
               <TextField
                 fullWidth
-                placeholder="Search by name..."
+                placeholder={Locale.label("wrapper.searchByName", "Search by name...")}
                 id="searchText"
                 data-testid="search-input"
                 value={searchText}
@@ -169,7 +169,7 @@ export const NewPrivateMessage: React.FC<Props> = (props) => {
             {!isSearching && searchResults.length > 0 && (
               <Box>
                 <Typography variant="subtitle2" color="textSecondary" gutterBottom>
-                  {searchResults.length} {searchResults.length === 1 ? "person" : "people"} found
+                  {(searchResults.length === 1 ? Locale.label("wrapper.personFound", "{} person found") : Locale.label("wrapper.peopleFound", "{} people found")).replace("{}", String(searchResults.length))}
                 </Typography>
                 <List sx={{ bgcolor: "background.paper", borderRadius: 1 }}>
                   {searchResults.map((person, index) => (
@@ -197,10 +197,10 @@ export const NewPrivateMessage: React.FC<Props> = (props) => {
               <Box sx={{ textAlign: "center", py: 4 }}>
                 <PersonSearchIcon sx={{ fontSize: 48, color: "grey.400", mb: 2 }} />
                 <Typography variant="h6" color="textSecondary">
-                No people found
+                {Locale.label("wrapper.noPeopleFound", "No people found")}
                 </Typography>
                 <Typography variant="body2" color="textSecondary">
-                Try searching with a different name
+                {Locale.label("wrapper.tryDifferentName", "Try searching with a different name")}
                 </Typography>
               </Box>
             )}

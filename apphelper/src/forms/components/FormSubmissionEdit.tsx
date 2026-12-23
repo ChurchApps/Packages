@@ -170,7 +170,7 @@ export const FormSubmissionEdit: React.FC<Props> = ({ showHeader = true, noBackg
     getVisibleQuestions().forEach((q) => {
       const answer = getAnswer(q.id || "");
       if (q.required && q.fieldType !== "Heading") {
-        if (answer === null || answer.value === null || answer.value === "") errors.push((q.title || "Field") + " " + Locale.label("formSubmissionEdit.isRequired"));
+        if (answer === null || answer.value === null || answer.value === "") errors.push((q.title || Locale.label("formSubmissionEdit.field", "Field")) + " " + Locale.label("formSubmissionEdit.isRequired"));
       }
     });
     setErrors(errors);
@@ -222,7 +222,7 @@ export const FormSubmissionEdit: React.FC<Props> = ({ showHeader = true, noBackg
           if (q.fieldType === "Payment" && paymentRef.current) {
             const paymentResult = await paymentRef.current.handlePayment();
             if (!paymentResult.paymentSuccessful) {
-              setErrors(paymentResult.errors || ["Payment failed"]);
+              setErrors(paymentResult.errors || [Locale.label("donation.payment.failed", "Payment failed")]);
               setIsSubmitting(false);
               return;
             }

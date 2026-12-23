@@ -74,7 +74,7 @@ export const SermonElement = ({ churchId, appearance, element }: Props) => {
 
   const handleShare = async (item: SermonInterface) => {
     const url = window.location.origin + "/sermons/" + item.id;
-    const result = await shareLink({ title: item.title || "", text: `Check out this sermon: "${item.title}" ${url}`, url });
+    const result = await shareLink({ title: item.title || "", text: Locale.label("sermon.shareText", "Check out this sermon: \"{title}\" {url}").replace("{title}", item.title || "").replace("{url}", url), url });
     const text = result === "copied" ? Locale.label("sermon.linkCopied", "Link copied") : result === "failed" ? Locale.label("sermon.unableToShare", "Unable to share") : "";
     if (!text) return;
     setShareStatus(text);

@@ -7,6 +7,7 @@ import { Loading } from "../../..";
 import type { GroupInterface } from "@churchapps/helpers";
 import GroupCard from "./GroupCard";
 import { EnvironmentHelper } from "../../helpers";
+import { Locale } from "../../../helpers/Locale";
 
 interface Props {
   churchId: string,
@@ -32,7 +33,7 @@ export const GroupList = (props: Props) => {
         {
           groups?.length > 0
             ? (groups.map((group) => (<Grid key={group.id} size={{ xs: 4 }}><GroupCard group={group} /></Grid>)))
-            : (<p>No groups found</p>)
+            : (<p>{Locale.label("websiteElement.groups.noGroups", "No groups found")}</p>)
         }
       </Grid>
     );

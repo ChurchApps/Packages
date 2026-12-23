@@ -63,7 +63,7 @@ const FormCardPaymentInner = forwardRef<FormPaymentHandle, FormPaymentProps>((pr
 
   const handlePayment = async () => {
     if (customAmount && amt === 0) {
-      if (isGuest && captchaResponse !== "success") return { paymentSuccessful: false, name: "", errors: ["Please complete the reCAPTCHA verification"] };
+      if (isGuest && captchaResponse !== "success") return { paymentSuccessful: false, name: "", errors: [Locale.label("donation.kingdomFunding.validate.captchaRequired", "Please complete the reCAPTCHA verification")] };
       return { paymentSuccessful: true, name: "", errors: [] as string[], captchaPass: captchaPass.current };
     }
     const validateErrors = validate();
@@ -86,7 +86,7 @@ const FormCardPaymentInner = forwardRef<FormPaymentHandle, FormPaymentProps>((pr
       return { paymentSuccessful: true, name: person?.name?.display || "", errors: [] as string[], captchaPass: captchaPass.current };
     } catch (err) {
       if (isGuest) resetCaptcha();
-      const errorMessage = "An error occurred while processing your payment.";
+      const errorMessage = Locale.label("donation.payment.processError", "An error occurred while processing your payment.");
       return { paymentSuccessful: false, name: "", errors: [errorMessage] as string[] };
     }
   };
@@ -95,11 +95,11 @@ const FormCardPaymentInner = forwardRef<FormPaymentHandle, FormPaymentProps>((pr
     const cardData = elements?.getElement(CardElement);
     try {
       if (!stripe || !cardData) {
-        return { success: false, errors: ["Payment processing unavailable"] };
+        return { success: false, errors: [Locale.label("donation.payment.unavailable", "Payment processing unavailable")] };
       }
       const stripePM = await stripe.createPaymentMethod({ type: "card", card: cardData });
       if (stripePM.error) {
-        return { success: false, errors: [stripePM.error.message || "Payment method error"] };
+        return { success: false, errors: [stripePM.error.message || Locale.label("donation.payment.methodError", "Payment method error")] };
       } else {
         const pm = {
           id: stripePM.paymentMethod?.id || "",
@@ -122,11 +122,11 @@ const FormCardPaymentInner = forwardRef<FormPaymentHandle, FormPaymentProps>((pr
             return { success: true, errors: [] };
           }
         } catch (apiError) {
-          return { success: false, errors: ["An error occurred while saving the card."] };
+          return { success: false, errors: [Locale.label("donation.payment.cardSaveError", "An error occurred while saving the card.")] };
         }
       }
     } catch (stripeError) {
-      return { success: false, errors: ["An error occurred while processing your payment method."] };
+      return { success: false, errors: [Locale.label("donation.payment.methodProcessError", "An error occurred while processing your payment method.")] };
     }
   };
 
@@ -169,9 +169,9 @@ const FormCardPaymentInner = forwardRef<FormPaymentHandle, FormPaymentProps>((pr
         return { success: false, errors: [result.raw.message] };
       }
 
-      return { success: false, errors: ["Payment was not successful."] };
+      return { success: false, errors: [Locale.label("donation.payment.notSuccessful", "Payment was not successful.")] };
     } catch (err: any) {
-      return { success: false, errors: [err?.message || "An error occurred while saving your payment."] };
+      return { success: false, errors: [err?.message || Locale.label("donation.payment.saveError", "An error occurred while saving your payment.")] };
     }
 
   };
@@ -184,7 +184,7 @@ const FormCardPaymentInner = forwardRef<FormPaymentHandle, FormPaymentProps>((pr
     if (result.length === 0) {
       if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) result.push(Locale.label("donation.donationForm.validate.validEmail"));
     }
-    if (result.length === 0 && isGuest && captchaResponse !== "success") result.push("Please complete the reCAPTCHA verification");
+    if (result.length === 0 && isGuest && captchaResponse !== "success") result.push(Locale.label("donation.kingdomFunding.validate.captchaRequired", "Please complete the reCAPTCHA verification"));
     if (customAmount) {
       if (isNaN(amt) || amt < 0) result.push(Locale.label("donation.donationForm.validate.negativeAmount"));
       else if (amt < 0.5) result.push(Locale.label("donation.donationForm.tooLow"));

@@ -20,6 +20,8 @@
     "delete": "Delete",
     "edit": "Edit",
     "error": "Error",
+    "loading": "Loading",
+    "no": "No",
     "optional": "Optional",
     "pleaseWait": "Please wait...",
     "remove": "Remove",
@@ -27,7 +29,8 @@
     "save": "Save",
     "search": "Search",
     "submit": "Submit",
-    "update": "Update"
+    "update": "Update",
+    "yes": "Yes"
   },
   "createPerson": {
     "addNewPerson": "Add a New Person",
@@ -39,28 +42,58 @@
     "bankForm": {
       "accountNumber": "Account Number",
       "added": "Bank account added. Verify your bank account to make a donation.",
+      "addNew": "Add New Bank Account",
+      "bothDepositsRequired": "Both deposit amounts are required.",
       "company": "Company",
+      "confirmFailed": "Failed to confirm bank account",
+      "connect": "Connect Bank Account",
+      "connectError": "Error connecting bank account",
+      "connecting": "Connecting to your bank...",
+      "connectSecurely": "Securely connect your bank account using Stripe Financial Connections.",
+      "connectSecurelyNote": "You'll be redirected to log in to your bank and authorize the connection. Your bank credentials are never shared with us.",
       "firstDeposit": "First Deposit",
+      "guestConnectNote": "You'll log in to your bank to authorize the connection. Your credentials are never shared.",
       "holderName": "Account holder name is required.",
       "individual": "Individual",
+      "microDeposits": "Bank account added. Please check your bank statement for micro-deposits to verify.",
       "name": "Account Holder Name",
       "needVerified": "Bank accounts will need to be verified before making any donations. Your account will receive two small deposits in approximately 1-3 business days. You will need to enter those deposit amounts to finish verifying your account by selecting the verify account link next to your bank account under the payment methods section.",
+      "notCompleted": "Bank account connection was not completed. Please try again.",
+      "notVerifiedInstantly": "This bank account couldn't be verified instantly. Please give by card, or sign in and add the bank account under your giving profile.",
+      "padConnect": "Securely add your Canadian bank account for pre-authorized debit.",
+      "padConnectNote": "You'll enter your institution, transit and account numbers and accept a debit mandate. Your details are handled by Stripe.",
       "routingNumber": "Routing Number",
       "secondDeposit": "Second Deposit",
+      "tokenError": "Error creating bank token",
+      "tokenFailed": "Failed to create token",
       "twoDeposits": "Enter the two deposits you received in your account to finish verifying your bank account.",
+      "unexpectedStatus": "Unexpected status: {}",
       "updated": "Bank account updated.",
+      "updateError": "Error updating bank account",
       "validate": {
         "accountNumber": "Routing and account number are required.",
         "holderName": "Account holder name is required."
       },
-      "verified": "Bank account verified."
+      "verified": "Bank account verified.",
+      "verifyError": "Error verifying bank account"
+    },
+    "captcha": {
+      "error": "reCAPTCHA verification error. Please try again.",
+      "robot": "reCAPTCHA verification failed - detected as robot. Please try again.",
+      "unexpected": "reCAPTCHA verification unexpected response: {}"
     },
     "cardForm": {
       "addNew": "Add New Card",
       "added": "Card added successfully.",
+      "createError": "Error creating card",
+      "createFailed": "Card creation failed",
+      "elementNotFound": "Card element not found",
       "expirationMonth": "Expiration Month:",
+      "expirationRequired": "Expiration month and year cannot be blank.",
       "expirationYear": "Expiration Year:",
-      "updated": "Card updated successfully."
+      "methodFailed": "Failed to create payment method",
+      "updated": "Card updated successfully.",
+      "updateError": "Error updating card"
     },
     "common": {
       "cancel": "Cancel",
@@ -80,11 +113,14 @@
       "frequency": "Frequency",
       "fund": "Fund",
       "funds": "Funds",
+      "loadingSettings": "Loading donation settings…",
       "loginToManage": "Login to manage existing donations",
       "make": "Make a Donation",
       "makeRecurring": "Make a Recurring Donation",
       "method": "Method",
       "monthly": "Monthly",
+      "newCard": "New card",
+      "noFunds": "No donation funds have been configured for this church. Please contact your administrator.",
       "notes": "Notes",
       "orPayWith": "Or pay with",
       "preview": "Preview Donation",
@@ -95,6 +131,7 @@
       "thankYou": "Thank you for your donation!",
       "tooLow": "Donation amount must be greater than $0.50",
       "total": "Total Donation Amount",
+      "useSaved": "Use a saved payment method instead",
       "validate": {
         "amount": "Ammount cannot be $0.",
         "email": "Please enter your email address.",
@@ -111,6 +148,16 @@
       "amount": "Amount",
       "fund": "Fund"
     },
+    "interval": {
+      "day": "{} day",
+      "days": "{} days",
+      "month": "{} month",
+      "months": "{} months",
+      "week": "{} week",
+      "weeks": "{} weeks",
+      "year": "{} year",
+      "years": "{} years"
+    },
     "kingdomFunding": {
       "enterBankDetails": "Enter your bank account details",
       "enterCardDetails": "Enter card details",
@@ -123,6 +170,7 @@
       "loadingPaymentForm": "Loading payment form...",
       "memo": "Memo (optional)",
       "missingTokenizationKey": "Missing tokenization key",
+      "nameOnAccount": "Name on Account",
       "payWithBank": "Bank (ACH)",
       "payWithCard": "Card",
       "paymentFormNotAvailable": "Payment form not available",
@@ -145,22 +193,74 @@
       "method": "Method",
       "willAppear": "Donations will appear once a donation has been entered."
     },
+    "payment": {
+      "authError": "An error occurred during authentication.",
+      "authFailed": "Authentication failed.",
+      "authFailedRetry": "Authentication failed. Please try again.",
+      "authNotCompleted": "Payment authentication was not completed.",
+      "bankError": "Error processing bank donation",
+      "cardSaveError": "An error occurred while saving the card.",
+      "failed": "Payment failed",
+      "gatewayUnsupported": "Stripe payment processing not available for this gateway",
+      "loadingOptions": "Loading payment options...",
+      "methodError": "Payment method error",
+      "methodProcessError": "An error occurred while processing your payment method.",
+      "noGateways": "No payment gateways available for this church.",
+      "notSuccessful": "Payment was not successful.",
+      "onlineUnavailable": "Online payment is not available for this church.",
+      "processError": "An error occurred while processing your payment.",
+      "processingFailed": "Payment processing failed",
+      "processorUnavailable": "Payment processor not available. Please try again.",
+      "saveError": "An error occurred while saving your payment.",
+      "stripeUnavailable": "Stripe is not available",
+      "unavailable": "Payment processing unavailable",
+      "unexpectedErrorShort": "An unexpected error occurred",
+      "unknownError": "Unknown error"
+    },
     "paymentMethods": {
       "addBank": "Add Bank Account",
       "addCard": "Add Card",
+      "addMethod": "Add Payment Method",
+      "bank": "Bank",
+      "bankAccount": "Bank Account",
+      "bankAccountAch": "Bank Account (ACH)",
+      "bankAccountPad": "Bank Account (PAD)",
+      "card": "Card",
+      "cardSaved": "Card saved successfully.",
       "confirmDelete": "Are you sure you wish to delete this payment method?",
+      "creditDebitCard": "Credit/Debit Card",
       "deleted": "Payment method deleted.",
       "deleteFailed": "Failed to delete payment method. Please try again.",
+      "formNotReady": "Card form not ready.",
+      "formNotReadyRetry": "Card form not ready. Please wait and try again.",
+      "gatewayNotConfigured": "Gateway not configured for adding payment methods.",
       "inUse": "This payment method is used by a recurring gift. Move the gift to another payment method, then delete this one.",
       "noSavedMethods": "No saved payment methods.",
+      "saveCard": "Save Card",
+      "saveFailed": "Failed to save payment method",
+      "title": "Payment Methods",
+      "type": "Type: {}",
       "verify": "Verify Account"
     },
     "paypal": {
       "approved": "PayPal payment approved. Choose Donate to finish your gift.",
-      "captchaRequired": "Please complete the reCAPTCHA verification"
+      "captchaRequired": "Please complete the reCAPTCHA verification",
+      "cardFieldsUnavailable": "PayPal card fields are unavailable. This requires HTTPS and an enabled PayPal merchant.",
+      "cardFieldsUnavailableRetry": "PayPal card fields are unavailable. Ensure HTTPS and that PayPal Hosted Fields are enabled.",
+      "cardNumber": "Card Number",
+      "checkoutFailed": "PayPal checkout failed",
+      "checkoutUnavailable": "PayPal checkout unavailable",
+      "cvv": "CVV",
+      "donateWithPayPal": "Donate with PayPal",
+      "enterCard": "Enter full card details to continue.",
+      "expiry": "Expiry",
+      "fieldsNotAvailable": "PayPal Hosted Fields not available",
+      "invalidCard": "Please provide valid card information",
+      "loadingFields": "Loading PayPal secure card fields…"
     },
     "paystack": {
       "emailRequired": "An email address is required to pay with Paystack.",
+      "loadFailed": "Failed to load Paystack",
       "paymentFailed": "Payment was not completed.",
       "popupHint": "You'll complete payment in a secure Paystack window. Card, mobile money and bank transfer are accepted.",
       "saveOnlyWithGift": "Payment methods are saved when you give — check \"Save this card\" while making a gift."
@@ -173,13 +273,21 @@
       "funds": "Funds",
       "method": "Donation Method",
       "notes": "Notes",
+      "oneTimeDonation": "One-time Donation",
+      "recurringCreated": "Recurring donation created. Thank you for your donation.",
+      "recurringDonation": "Recurring Donation",
       "startingOn": "Starting On",
+      "thankYou": "Thank you for your donation.",
+      "title": "Donation Preview",
       "total": "Total",
       "type": "Donation Type",
       "weekly": "Weekly"
     },
     "recurring": {
       "amount": "Amount",
+      "cancelFailed": "Failed to cancel recurring donation. Please try again.",
+      "cancelTooltip": "Cancel recurring donation",
+      "confirmCancel": "Are you sure you want to cancel this recurring donation?",
       "confirmPause": "Are you sure you want to pause this recurring donation?",
       "every": "Every",
       "interval": "Interval",
@@ -193,10 +301,37 @@
       "resumeFailed": "Failed to resume recurring donation. Please try again.",
       "resumeTooltip": "Resume recurring donation",
       "resumedMessage": "Recurring donation resumed.",
-      "startDate": "Start Date"
+      "startDate": "Start Date",
+      "title": "Recurring Donations"
     }
   },
   "eventCalendar": {
+    "addAllGroupEvents": "Add all the events of the group",
+    "addEvent": "Add Event",
+    "addGroup": "Add a Group",
+    "addSpecificEvents": "Add specific events",
+    "allDates": "All dates",
+    "allDay": "All Day",
+    "allDayAria": "Mark event as all day",
+    "cancelLower": "cancel",
+    "clickEventToAdd": "*Click on an event to add it to the Curated Calendar.*",
+    "confirmDelete": "Are you sure you wish to delete this event?",
+    "copied": "Copied to clipboard!",
+    "copyIcsLink": "Copy ICS Link",
+    "deleteEvent": "Delete event",
+    "deleteRecurringEvent": "Delete Recurring Event",
+    "downloadIcsFile": "Download ICS File",
+    "editEvent": "Edit Event",
+    "editRecurringEvent": "Edit Recurring Event",
+    "endDateAria": "Event end date",
+    "endDateTimeAria": "Event end date and time",
+    "endTime": "End Time",
+    "followingDates": "This and all following dates",
+    "justThisDate": "Just this date",
+    "noEventsToAdd": "*No events found. Please add events to the individual group before adding to the Curated Calendar.*",
+    "noGroups": "No groups found.",
+    "private": "Private: ",
+    "privateAria": "Toggle event privacy",
     "recurring": {
       "day": {
         "friday": "Friday",
@@ -235,7 +370,36 @@
         "third": "third"
       },
       "toggleWeekday": "Toggle {} for weekly recurrence"
-    }
+    },
+    "recurringAria": "Mark event as recurring",
+    "recurringLabel": "Recurring",
+    "saveEvent": "Save event",
+    "selectGroup": "Select a Group",
+    "startDateAria": "Event start date",
+    "startDateTimeAria": "Event start date and time",
+    "startTime": "Start Time",
+    "subscribe": "Subscribe",
+    "subscribeTitle": "Subscribe to calendar",
+    "subscribeTooltip": "Copy the URL and add this to your Google Calendar (or other)",
+    "title": "Title",
+    "titleAria": "Event title",
+    "titleRequired": "Please enter a title",
+    "toolbar": {
+      "agenda": "Agenda",
+      "allDay": "All Day",
+      "back": "Back",
+      "date": "Date",
+      "day": "Day",
+      "event": "Event",
+      "month": "Month",
+      "more": "+{} more",
+      "next": "Next",
+      "noEvents": "There are no events in this range.",
+      "time": "Time",
+      "today": "Today",
+      "week": "Week"
+    },
+    "viewEvent": "View Event"
   },
   "fileUpload": {
     "file": "File",
@@ -249,10 +413,12 @@
     "confirmDelete": "Are you sure you wish to delete this form data?",
     "continue": "Continue",
     "editForm": "Edit Form",
+    "field": "Field",
     "fileHelp": "PDF, JPG or PNG, up to 10 MB.",
     "fileTooLarge": "The file must be 10 MB or smaller.",
     "fileTypeError": "Please choose a PDF, JPG or PNG file.",
     "isRequired": "is required",
+    "paymentUnsupported": "Payment processing requires payment provider integration",
     "removeFile": "Remove",
     "stepProgress": "{current} of {total}",
     "submit": "Submit",
@@ -264,10 +430,96 @@
   "gallery": {
     "aspectRatio": "Aspect Ratio",
     "confirmDelete": "Are you sure you wish to delete this image from gallery?",
-    "freeForm": "Free Form"
+    "deleteImage": "Delete image",
+    "freeForm": "Free Form",
+    "gallery": "Gallery",
+    "selectImage": "Select image",
+    "selectPhoto": "Select a Photo",
+    "stockPhotos": "Stock Photos",
+    "upload": "Upload",
+    "uploadFailed": "Image processing completed, but upload failed. API may not be available in this environment."
   },
   "htmlEditor": {
-    "customHtml": "This email uses custom HTML. Use HTML Source to edit it."
+    "alignCenter": "Align Center",
+    "alignLeft": "Align Left",
+    "alignRight": "Align Right",
+    "appearance": "Appearance",
+    "backgroundColor": "Background Color",
+    "bold": "Bold",
+    "bulletedList": "Bulleted List",
+    "bulletList": "Bullet List",
+    "button": "Button",
+    "clearFormatting": "Clear Formatting",
+    "code": "Code",
+    "codeBlock": "Code Block",
+    "customHtml": "This email uses custom HTML. Use HTML Source to edit it.",
+    "customHtmlTitle": "Custom HTML",
+    "editLink": "Edit Link",
+    "enterHtml": "Enter HTML code...",
+    "fontSize": "Font Size",
+    "formatBold": "Format text as bold",
+    "formatItalic": "Format text as italic",
+    "formatStrikethrough": "Format text with strikethrough",
+    "formatSubscript": "Format text as subscript",
+    "formatSuperscript": "Format text as superscript",
+    "formatUnderline": "Format text as underline",
+    "fullWidthButton": "Full Width Button",
+    "heading": "Heading",
+    "heading1": "Heading 1",
+    "heading2": "Heading 2",
+    "heading3": "Heading 3",
+    "heading4": "Heading 4",
+    "heading5": "Heading 5",
+    "heading6": "Heading 6",
+    "horizontalRule": "Horizontal Rule",
+    "htmlEditor": "HTML Editor",
+    "htmlSource": "HTML Source",
+    "insertCodeBlock": "Insert code block",
+    "insertLink": "Insert Link",
+    "italic": "Italic",
+    "justify": "Justify",
+    "normal": "Normal",
+    "numberedList": "Numbered List",
+    "openNewWindow": "Open in new window",
+    "preview": "Preview",
+    "quote": "Quote",
+    "redo": "Redo",
+    "size": "Size",
+    "sizes": {
+      "large": "Large",
+      "medium": "Medium",
+      "small": "Small"
+    },
+    "standardLink": "Standard Link",
+    "startTyping": "Start typing...",
+    "startTypingHtml": "Start typing your HTML content...",
+    "strikethrough": "Strikethrough",
+    "subscript": "Subscript",
+    "superscript": "Superscript",
+    "textColor": "Text Color",
+    "underline": "Underline",
+    "undo": "Undo",
+    "url": "URL",
+    "variant": "Variant",
+    "variants": {
+      "accent": "Accent",
+      "danger": "Danger",
+      "dark": "Dark",
+      "darkAccent": "Dark Accent",
+      "info": "Info",
+      "light": "Light",
+      "lightAccent": "Light Accent",
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "success": "Success",
+      "transparentAccent": "Transparent Accent",
+      "transparentDark": "Transparent Dark",
+      "transparentDarkAccent": "Transparent Dark Accent",
+      "transparentLight": "Transparent Light",
+      "transparentLightAccent": "Transparent Light Accent",
+      "warning": "Warning"
+    },
+    "visualEditor": "Visual Editor"
   },
   "iconPicker": {
     "iconsAvailable": "icons available",
@@ -275,19 +527,32 @@
     "search": "Search icons..."
   },
   "login": {
+    "accessChurch": "Enter your email and password to access your church",
     "accountExists": "You already have a ChurchApps account. Please sign in with it instead.",
+    "alreadyHaveAccount": "Already have an account?",
+    "backToSignIn": "Back to sign in",
+    "churchLogo": "Church Logo",
+    "churchNameLogo": "{} logo",
+    "codeSentTo": "We emailed a 6-digit code to {}.",
     "continueGoogle": "Continue with Google",
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
+    "createAccountIntro": "Create a new account to access your church",
+    "createAccountTitle": "Create Account",
+    "donate": "Donate",
     "email": "Email",
     "emailCode": "Email me a code",
     "emailCodeInstructions": "Enter your email and we'll send you a 6-digit code to sign in.",
     "emailCodeTitle": "Sign In with a Code",
+    "emailForCode": "Enter your email to receive a verification code",
     "enterCode": "Enter Verification Code",
     "enterCodeInstructions": "Enter the 6-digit code we just emailed you.",
     "expiredLink": "The current link is expired.",
     "forgot": "Forgot Password",
     "goLogin": "Go to Login",
+    "invalidCode": "Invalid code",
+    "linkExpired": "Your link has expired",
+    "loggedOut": "You have been successfully logged out.",
     "login": "Login",
     "mfaCode": "Code",
     "mfaInstructions": "Enter the 6-digit code from your authenticator app, or one of your backup codes.",
@@ -297,18 +562,30 @@
     "noAccountFound": "No account was found with that email. Please register to continue.",
     "or": "or",
     "password": "Password",
+    "recordFound": "We found your record at {}. Complete registration to link your account.",
     "register": "Register",
     "registerThankYou": "Thank you for registering! Please check your email to verify your account.",
+    "reportBug": "Report Bug",
     "requestLink": "Request a new reset link",
     "resendCode": "Resend code",
+    "resendCodeFailed": "Failed to resend code",
+    "resendCodeIn": "Resend code in {}s",
     "reset": "Reset",
+    "resetFailed": "We couldn't reset your password. Please check your connection and try again.",
     "resetInstructions": "Enter your email address to request a password reset.",
     "resetPassword": "Reset Password",
     "resetSent": "Password reset email sent!",
     "sendCode": "Send Code",
+    "sending": "Sending...",
     "setPassword": "Set Password",
+    "setPasswordPrompt": "Please set your password.",
+    "setPasswordWelcome": "Welcome back {}. Please set your password.",
     "signIn": "Sign In",
+    "signInLink": "Sign in",
     "signInTitle": "Please Sign In",
+    "tagline": "Ministry that's supported, not sold",
+    "togglePassword": "toggle password visibility",
+    "tooManyRequests": "Too many requests",
     "usePassword": "Sign in with password",
     "validate": {
       "code": "Please enter the 6-digit code.",
@@ -329,8 +606,21 @@
   },
   "markdownEditor": {
     "content": "Content",
+    "enterText": "Enter some text...",
+    "formatBold": "Format Bold",
+    "formatCode": "Format Code",
+    "formatItalics": "Format Italics",
+    "formattingOptions": "Formatting Options",
+    "formatUnderline": "Format Underline",
+    "fullScreen": "Full Screen",
+    "insertImage": "Insert Image",
+    "largeHeading": "Large Heading",
     "markdownEditor": "Markdown Editor",
-    "markdownGuide": "Markdown Guide"
+    "markdownGuide": "Markdown Guide",
+    "openNewWindow": "- Open in new window",
+    "smallHeading": "Small Heading",
+    "textFormat": "Text format",
+    "url": "Url"
   },
   "month": {
     "april": "April",
@@ -347,21 +637,36 @@
     "september": "September"
   },
   "notes": {
+    "addNote": "Add a note",
+    "cantEditOthers": "You can't edit the message sent by others.",
     "comment": "comment",
     "comments": "comments",
     "confirmDelete": "Delete this note? This cannot be undone.",
     "deletedNote": "Deleted note",
     "deletedNoteBy": "Note by {name}, {posted} · deleted {deleted}",
+    "edited": "(edited)",
     "editedViewHistory": "(edited · view history)",
+    "editMessage": "Edit your message...",
+    "editNote": "Edit note",
+    "emoji": {
+      "gestures": "Gestures",
+      "hearts": "Hearts & Symbols",
+      "objects": "Objects",
+      "smileys": "Smileys"
+    },
+    "enableNotifications": "Enable notifications",
     "formatBold": "Bold",
     "formatBullets": "Bulleted list",
     "formatItalic": "Italic",
     "formatNumbered": "Numbered list",
+    "muteNotifications": "Mute notifications",
     "notes": "Notes",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
     "openFile": "Open file",
+    "saveFailed": "Failed to save message. Please try again.",
     "startConversation": "Start a conversation",
+    "typeMessage": "Type a message...",
     "validate": {
       "content": "Please enter a note."
     },
@@ -369,6 +674,7 @@
     "viewHistory": "View history"
   },
   "person": {
+    "avatar": "User avatar",
     "email": "Email",
     "firstName": "First Name",
     "lastName": "Last Name",
@@ -426,15 +732,23 @@
     "linkCopied": "Link copied",
     "playlists": "Playlists",
     "share": "Share",
+    "shareText": "Check out this sermon: \"{title}\" {url}",
     "unableToShare": "Unable to share"
   },
   "stockPhotos": {
     "photoBy": "Photo by:",
-    "providedBy": "Stock photos provided by"
+    "providedBy": "Stock photos provided by",
+    "searchTerm": "Search Term"
   },
   "support": {
     "discussions": "Support Forum",
-    "documentation": "Documentation"
+    "documentation": "Documentation",
+    "featuresTour": "Features Tour",
+    "forum": "Forum",
+    "getSupport": "Get Support",
+    "openHelp": "Open support help",
+    "reportIssue": "Report an Issue",
+    "viewDocumentation": "View Documentation"
   },
   "validation": {
     "date": "Please enter a valid date",
@@ -447,31 +761,169 @@
     "phone": "Please enter a valid phone number",
     "required": "This field is required"
   },
+  "websiteElement": {
+    "announcement": {
+      "dismiss": "Dismiss announcement",
+      "label": "Announcement",
+      "learnMore": "Learn more"
+    },
+    "box": {
+      "drop": "Drop here to add to box",
+      "empty": "Box: Add elements"
+    },
+    "button": {
+      "label": "Button link"
+    },
+    "calendar": {
+      "notSelected": "No calendar selected. Please configure this element.",
+      "unknownType": "Unknown calendar type: {}"
+    },
+    "campaign": {
+      "donation": "{} donation",
+      "donations": "{} donations",
+      "empty": "Campaign Progress: select a fund and set a goal",
+      "give": "Give",
+      "raised": "{raised} raised of {goal} goal"
+    },
+    "carousel": {
+      "drop": "Drop here to add slide"
+    },
+    "countdown": {
+      "days": "Days",
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "seconds": "Seconds",
+      "starting": "Starting now!"
+    },
+    "donateLink": {
+      "custom": "Donate custom amount",
+      "donateAmount": "Donate ${}",
+      "donateNow": "DONATE NOW",
+      "options": "Donation options",
+      "other": "Other"
+    },
+    "donation": {
+      "form": "Donation form",
+      "missingCaptchaKey": "Unable to load donation form: reCAPTCHA site key is missing",
+      "previewNote": "Preview available on the published page"
+    },
+    "dropHere": "Drop here to add",
+    "dropZone": "Drop zone: {}",
+    "form": {
+      "fillAgain": "Fill Again",
+      "submitted": "Your form has been successfully submitted."
+    },
+    "gallery": {
+      "empty": "Gallery: add photos to get started",
+      "next": "Next",
+      "previous": "Previous"
+    },
+    "groups": {
+      "allCategories": "All categories",
+      "category": "Category",
+      "noDescription": "No Description Provided.",
+      "noGroups": "No groups found",
+      "noMatches": "No groups match your filters.",
+      "search": "Search groups by name or description"
+    },
+    "image": {
+      "closeLightbox": "Close lightbox",
+      "lightbox": "Image lightbox"
+    },
+    "launcher": {
+      "close": "Close menu",
+      "open": "Open menu"
+    },
+    "podcast": {
+      "artwork": "Podcast artwork",
+      "downloadEpisode": "Download {}",
+      "durationHours": "{hours} hr {minutes} min",
+      "empty": "Podcast: enter a podcast RSS feed URL to show episodes",
+      "episode": "episode",
+      "episodeNumber": "Episode {}",
+      "loadError": "Unable to load the podcast feed",
+      "noEpisodes": "No episodes yet.",
+      "shareEpisode": "Share {}",
+      "shareText": "Check out this episode: \"{title}\" {url}",
+      "unavailable": "This podcast is unavailable right now."
+    },
+    "row": {
+      "drop": "Drop here to add to row"
+    },
+    "serviceTimes": {
+      "empty": "Service Times: no published services found",
+      "title": "Service Times"
+    },
+    "socialIcons": {
+      "empty": "Social Icons: add at least one profile URL"
+    },
+    "staffGrid": {
+      "empty": "Staff Grid: select a group with a public roster"
+    },
+    "stats": {
+      "empty": "Stats: add items to get started"
+    },
+    "stream": {
+      "offline": "Offline Video Placeholder"
+    },
+    "testimonial": {
+      "empty": "Testimonial: add quotes to get started"
+    },
+    "unknownType": "Unknown element type: {}",
+    "video": {
+      "ended": "The current service has ended.",
+      "nextService": "Next Service Time",
+      "sermonVideo": "Sermon Video"
+    }
+  },
   "wrapper": {
     "allCaughtUp": "You're all caught up!",
+    "back": "Back",
     "chatWith": "Chat with",
     "clearAll": "Clear All",
     "clearAllNotificationsConfirm": "Clear all notifications?",
+    "confirmDeleteConversation": "Delete this conversation?",
+    "conversationCount": "{} conversation",
+    "conversationsCount": "{} conversations",
+    "conversationsIntro": "Start meaningful conversations with your community members. Your messages will appear here.",
     "currentChurch": "Current church",
     "deleteChurch": "Delete",
+    "deleteConversation": "Delete conversation",
+    "deleteItem": "Delete item",
     "deleteNotification": "Delete notification",
     "editAccount": "Edit Account",
     "editChurchProfile": "Edit Church Profile",
     "editProfile": "Edit Profile",
+    "invalidChurchData": "Error: Invalid church data format",
+    "loadingChurches": "Loading churches...",
     "logout": "Logout",
     "messages": "Messages",
     "newBadge": "New",
+    "newConversationHint": "Click the + button above to start your first conversation",
     "newPrivateMessage": "New Private Message",
+    "noChurches": "No churches available",
+    "noConversations": "No conversations",
+    "noConversationsYet": "No conversations yet",
+    "noMessagePreview": "No message preview available",
     "noNotifications": "No notifications",
+    "noPeopleFound": "No people found",
     "notifications": "Notifications",
+    "peopleFound": "{} people found",
+    "personFound": "{} person found",
+    "primaryMenu": "Primary Menu",
     "privateConversation": "Private Conversation",
     "privateMessage": "Private Message",
     "profile": "Profile",
+    "searchByName": "Search by name...",
     "searchForPerson": "Search for a person",
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
     "switchChurch": "Switch Church",
-    "viewDetails": "View Details"
+    "tryDifferentName": "Try searching with a different name",
+    "unknown": "Unknown",
+    "unknownUser": "Unknown User",
+    "viewDetails": "View Details",
+    "you": "You:"
   }
 }

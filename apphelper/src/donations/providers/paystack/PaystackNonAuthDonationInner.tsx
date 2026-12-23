@@ -275,7 +275,7 @@ export const PaystackNonAuthDonationInner: React.FC<Props> = ({ mainContainerCss
           <Grid size={{ xs: 12, md: 6 }}>
             <FormControl fullWidth>
               <InputLabel>{Locale.label("donation.donationForm.frequency")}</InputLabel>
-              <Select label="Frequency" name="interval" aria-label="interval" value={interval} onChange={(e) => setInterval(e.target.value)}>
+              <Select label={Locale.label("donation.donationForm.frequency", "Frequency")} name="interval" aria-label="interval" value={interval} onChange={(e) => setInterval(e.target.value)}>
                 <MenuItem value="one_week">{Locale.label("donation.donationForm.weekly")}</MenuItem>
                 <MenuItem value="one_month">{Locale.label("donation.donationForm.monthly")}</MenuItem>
                 <MenuItem value="three_month">{Locale.label("donation.donationForm.quarterly")}</MenuItem>

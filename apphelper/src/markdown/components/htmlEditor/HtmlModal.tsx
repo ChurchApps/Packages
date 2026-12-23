@@ -14,6 +14,7 @@ import {
 } from "@mui/material";
 import { Close, Visibility, Edit, Code } from "@mui/icons-material";
 import { HtmlEditor } from "./HtmlEditor";
+import { Locale } from "../../../helpers/Locale";
 
 interface Props {
   open: boolean;
@@ -30,11 +31,11 @@ interface Props {
 export function HtmlModal({
   open,
   onClose,
-  title = "HTML Editor",
+  title = Locale.label("htmlEditor.htmlEditor", "HTML Editor"),
   value = "",
   onChange,
   onSave,
-  saveButtonText = "Save",
+  saveButtonText = Locale.label("common.save", "Save"),
   maxWidth = "lg",
   fullWidth = true
 }: Props) {
@@ -109,9 +110,9 @@ export function HtmlModal({
           onChange={handleTabChange}
           sx={{ borderBottom: 1, borderColor: "divider", px: 2 }}
         >
-          <Tab icon={<Edit />} label="Edit" />
-          <Tab icon={<Visibility />} label="Preview" />
-          <Tab icon={<Code />} label="HTML Source" />
+          <Tab icon={<Edit />} label={Locale.label("common.edit", "Edit")} />
+          <Tab icon={<Visibility />} label={Locale.label("htmlEditor.preview", "Preview")} />
+          <Tab icon={<Code />} label={Locale.label("htmlEditor.htmlSource", "HTML Source")} />
         </Tabs>
 
         <Box sx={{ height: "calc(100% - 48px)", overflow: "hidden" }}>
@@ -120,7 +121,7 @@ export function HtmlModal({
               value={currentValue}
               onChange={handleChange}
               style={{ height: "100%", border: "none" }}
-              placeholder="Start typing your HTML content..."
+              placeholder={Locale.label("htmlEditor.startTypingHtml", "Start typing your HTML content...")}
             />
           ) : activeTab === 1 ? (
             <Box
@@ -133,7 +134,7 @@ export function HtmlModal({
               fullWidth
               value={htmlSourceValue}
               onChange={handleHtmlSourceChange}
-              placeholder="Enter HTML code..."
+              placeholder={Locale.label("htmlEditor.enterHtml", "Enter HTML code...")}
               sx={{
                 height: "100%",
                 "& .MuiInputBase-root": {
@@ -162,7 +163,7 @@ export function HtmlModal({
       </DialogContent>
 
       <DialogActions>
-        <Button onClick={handleClose}>Cancel</Button>
+        <Button onClick={handleClose}>{Locale.label("common.cancel", "Cancel")}</Button>
         <Button onClick={handleSave} variant="contained">
           {saveButtonText}
         </Button>

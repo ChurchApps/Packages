@@ -1,6 +1,7 @@
 import React, { CSSProperties, useCallback, useEffect, useState } from "react";
 import ReactDOM from "react-dom";
 import { ElementInterface, SectionInterface, responsiveImgProps } from "../../helpers";
+import { Locale } from "../../../helpers/Locale";
 
 const IMG_SIZES = "(max-width:768px) 100vw, 66vw";
 
@@ -94,8 +95,8 @@ export const ImageElement = ({ element }: Props) => {
 
   const lightboxModal = lightboxOpen && imageUrl
     ? ReactDOM.createPortal(
-      <div className="b1-lightbox" onClick={closeLightbox} role="dialog" aria-modal="true" aria-label="Image lightbox">
-        <button className="b1-lightbox__close" onClick={closeLightbox} aria-label="Close lightbox">&times;</button>
+      <div className="b1-lightbox" onClick={closeLightbox} role="dialog" aria-modal="true" aria-label={Locale.label("websiteElement.image.lightbox", "Image lightbox")}>
+        <button className="b1-lightbox__close" onClick={closeLightbox} aria-label={Locale.label("websiteElement.image.closeLightbox", "Close lightbox")}>&times;</button>
         <img src={imageUrl} alt={element.answers?.photoAlt || ""} onClick={(e) => e.stopPropagation()} />
       </div>,
       document.body

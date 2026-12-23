@@ -65,14 +65,14 @@ export const CardForm: React.FC<Props> = (props) => {
 
   const createCard = async () => {
     if (!stripe || !elements) {
-      setErrorMessage("Stripe is not available");
+      setErrorMessage(Locale.label("donation.payment.stripeUnavailable", "Stripe is not available"));
       setShowSave(true);
       return;
     }
 
     const cardData = elements.getElement(CardElement);
     if (!cardData) {
-      setErrorMessage("Card element not found");
+      setErrorMessage(Locale.label("donation.cardForm.elementNotFound", "Card element not found"));
       setShowSave(true);
       return;
     }
@@ -84,7 +84,7 @@ export const CardForm: React.FC<Props> = (props) => {
       });
 
       if (stripePM.error) {
-        setErrorMessage(stripePM.error.message || "Card creation failed");
+        setErrorMessage(stripePM.error.message || Locale.label("donation.cardForm.createFailed", "Card creation failed"));
         setShowSave(true);
       } else if (stripePM.paymentMethod?.id) {
         const pm: PaymentMethodInterface = {
@@ -102,11 +102,11 @@ export const CardForm: React.FC<Props> = (props) => {
           props.setMode("display");
         }
       } else {
-        setErrorMessage("Failed to create payment method");
+        setErrorMessage(Locale.label("donation.cardForm.methodFailed", "Failed to create payment method"));
         setShowSave(true);
       }
     } catch (error) {
-      setErrorMessage("Error creating card");
+      setErrorMessage(Locale.label("donation.cardForm.createError", "Error creating card"));
       console.error(error);
       setShowSave(true);
     }
@@ -114,7 +114,7 @@ export const CardForm: React.FC<Props> = (props) => {
 
   const updateCard = async () => {
     if (!cardUpdate.cardData.card.exp_month || !cardUpdate.cardData.card.exp_year) {
-      setErrorMessage("Expiration month and year cannot be blank.");
+      setErrorMessage(Locale.label("donation.cardForm.expirationRequired", "Expiration month and year cannot be blank."));
     } else {
       try {
         const result = await ApiHelper.post(
@@ -130,7 +130,7 @@ export const CardForm: React.FC<Props> = (props) => {
           props.setMode("display");
         }
       } catch (error) {
-        setErrorMessage("Error updating card");
+        setErrorMessage(Locale.label("donation.cardForm.updateError", "Error updating card"));
         console.error(error);
         setShowSave(true);
       }
@@ -138,7 +138,7 @@ export const CardForm: React.FC<Props> = (props) => {
   };
 
   const getHeaderText = () => props.card.id
-    ? `${props.card.name?.toUpperCase() || "CARD"} ****${props.card.last4 || ""}`
+    ? `${props.card.name?.toUpperCase() || Locale.label("donation.paymentMethods.card", "Card").toUpperCase()} ****${props.card.last4 || ""}`
     : Locale.label("donation.cardForm.addNew");
 
   return (

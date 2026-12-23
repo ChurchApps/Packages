@@ -37,6 +37,7 @@ import { styledTextImport } from "./utils/importHtml";
 import CustomHtmlPane from "./plugins/CustomHtmlPane";
 import CustomLinkNodePlugin from "./plugins/customLink/CustomLinkNodePlugin";
 import { CustomLinkNode } from "./plugins/customLink/CustomLinkNode";
+import { Locale } from "../../../helpers/Locale";
 
 interface Props {
   value: string;
@@ -68,7 +69,7 @@ function HtmlOnChangePlugin({ onChange }: { onChange?: (html: string) => void })
   return null;
 }
 
-export default function HtmlEditorInner({ value, onChange, style, placeholder = "Start typing...", readOnly = false, preserveHtml = false }: Props) {
+export default function HtmlEditorInner({ value, onChange, style, placeholder = Locale.label("htmlEditor.startTyping", "Start typing..."), readOnly = false, preserveHtml = false }: Props) {
   const [floatingAnchorElem, setFloatingAnchorElem] = useState<HTMLDivElement | null>(null);
   const [isLinkEditMode, setIsLinkEditMode] = useState(false);
   const [isSourceMode, setIsSourceMode] = useState(false);

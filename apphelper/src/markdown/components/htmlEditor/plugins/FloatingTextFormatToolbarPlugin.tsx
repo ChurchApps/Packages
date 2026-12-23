@@ -14,6 +14,7 @@ import {
   Superscript,
   Subscript
 } from "@mui/icons-material";
+import { Locale } from "../../../../helpers/Locale";
 
 const FloatingDivContainer = styled(Box)({
   display: "flex",
@@ -118,7 +119,7 @@ function TextFormatFloatingToolbar({
         onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "bold")}
         className={isBold ? "active" : ""}
         size="small"
-        aria-label="Format text as bold"
+        aria-label={Locale.label("htmlEditor.formatBold", "Format text as bold")}
       >
         <FormatBold fontSize="small" />
       </IconButton>
@@ -126,7 +127,7 @@ function TextFormatFloatingToolbar({
         onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "italic")}
         className={isItalic ? "active" : ""}
         size="small"
-        aria-label="Format text as italic"
+        aria-label={Locale.label("htmlEditor.formatItalic", "Format text as italic")}
       >
         <FormatItalic fontSize="small" />
       </IconButton>
@@ -134,7 +135,7 @@ function TextFormatFloatingToolbar({
         onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "underline")}
         className={isUnderline ? "active" : ""}
         size="small"
-        aria-label="Format text as underline"
+        aria-label={Locale.label("htmlEditor.formatUnderline", "Format text as underline")}
       >
         <FormatUnderlined fontSize="small" />
       </IconButton>
@@ -142,7 +143,7 @@ function TextFormatFloatingToolbar({
         onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "strikethrough")}
         className={isStrikethrough ? "active" : ""}
         size="small"
-        aria-label="Format text with strikethrough"
+        aria-label={Locale.label("htmlEditor.formatStrikethrough", "Format text with strikethrough")}
       >
         <StrikethroughS fontSize="small" />
       </IconButton>
@@ -150,7 +151,7 @@ function TextFormatFloatingToolbar({
         onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "superscript")}
         className={isSuperscript ? "active" : ""}
         size="small"
-        aria-label="Format text as superscript"
+        aria-label={Locale.label("htmlEditor.formatSuperscript", "Format text as superscript")}
       >
         <Superscript fontSize="small" />
       </IconButton>
@@ -158,7 +159,7 @@ function TextFormatFloatingToolbar({
         onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "subscript")}
         className={isSubscript ? "active" : ""}
         size="small"
-        aria-label="Format text as subscript"
+        aria-label={Locale.label("htmlEditor.formatSubscript", "Format text as subscript")}
       >
         <Subscript fontSize="small" />
       </IconButton>
@@ -166,7 +167,7 @@ function TextFormatFloatingToolbar({
         onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "code")}
         className={isCode ? "active" : ""}
         size="small"
-        aria-label="Insert code block"
+        aria-label={Locale.label("htmlEditor.insertCodeBlock", "Insert code block")}
       >
         <Code fontSize="small" />
       </IconButton>

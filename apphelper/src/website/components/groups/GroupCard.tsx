@@ -3,6 +3,7 @@
 import { MarkdownPreviewLight } from "../../../markdown";
 import type { GroupInterface } from "@churchapps/helpers";
 import { useState } from "react";
+import { Locale } from "../../../helpers/Locale";
 
 interface Props {
   group: GroupInterface;
@@ -78,7 +79,7 @@ export default function GroupCard(props: Props) {
         <div style={{ fontSize: "14px", color: "#757575", padding: "0 16px 16px 16px" }}>
           {!props.group.about || props.group.about === ""
             ? (
-              <p style={{ fontStyle: "italic" }}>No Description Provided.</p>
+              <p style={{ fontStyle: "italic" }}>{Locale.label("websiteElement.groups.noDescription", "No Description Provided.")}</p>
             )
             : (
               <div style={{ display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden", textOverflow: "ellipsis" }}>

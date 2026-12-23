@@ -4,6 +4,7 @@ import { Dialog, DialogContent, DialogActions, Typography, Box, Button } from "@
 import { DateHelper, ApiHelper } from "../../../..";
 import { MarkdownPreviewLight } from "../../../../markdown";
 import type { CuratedEventWithEventInterface } from "@churchapps/helpers";
+import { Locale } from "../../../../helpers/Locale";
 
 interface Props {
   event: CuratedEventWithEventInterface;
@@ -25,8 +26,8 @@ export function DisplayCalendarEventModal(props: Props) {
       const prettyStart = DateHelper.prettyDateTime(props.event.start);
       const prettyEnd = DateHelper.prettyDateTime(props.event.end);
       const prettyEndTime = DateHelper.prettyTime(props.event.end);
-      const startDate = DateHelper.prettyDate(new Date(prettyStart));
-      const endDate = DateHelper.prettyDate(new Date(prettyEnd));
+      const startDate = DateHelper.prettyDate(props.event.start);
+      const endDate = DateHelper.prettyDate(props.event.end);
       if (startDate === endDate) result = `${prettyStart} - ${prettyEndTime}`;
       else result = `${prettyStart} - ${prettyEnd}`;
     }
@@ -34,7 +35,7 @@ export function DisplayCalendarEventModal(props: Props) {
   };
 
   const handleDelete = () => {
-    if (confirm("Are you sure you wish to delete this event?")) {
+    if (confirm(Locale.label("eventCalendar.confirmDelete", "Are you sure you wish to delete this event?"))) {
       ApiHelper.delete("/curatedEvents/calendar/" + props.curatedCalendarId + "/event/" + props.event.id, "ContentApi").then(() => {
         if (props.onDone) props.onDone();
       });
@@ -51,8 +52,8 @@ export function DisplayCalendarEventModal(props: Props) {
         </Box>
       </DialogContent>
       <DialogActions>
-        <Button variant="text" onClick={props.onDone} data-testid="calendar-event-cancel-button">Cancel</Button>
-        {props.event.eventId && props.mode === "edit" && <Button variant="contained" onClick={handleDelete} data-testid="calendar-event-delete-button">Delete</Button>}
+        <Button variant="text" onClick={props.onDone} data-testid="calendar-event-cancel-button">{Locale.label("common.cancel", "Cancel")}</Button>
+        {props.event.eventId && props.mode === "edit" && <Button variant="contained" onClick={handleDelete} data-testid="calendar-event-delete-button">{Locale.label("common.delete", "Delete")}</Button>}
       </DialogActions>
     </Dialog>
   );

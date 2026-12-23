@@ -78,7 +78,7 @@ export const Login: React.FC<Props> = ({ mainContainerCssProps = {}, ...props })
             <img
               id="login-logo-image"
               src="/images/logo-login.png"
-              alt="Church Logo"
+              alt={Locale.label("login.churchLogo", "Church Logo")}
               style={{
 							  maxWidth: "100%",
 							  width: "auto",
@@ -107,7 +107,7 @@ export const Login: React.FC<Props> = ({ mainContainerCssProps = {}, ...props })
 						  marginBottom: "32px"
             }}
           >
-						Enter your email and password to access your church
+						{Locale.label("login.accessChurch", "Enter your email and password to access your church")}
           </Typography>
 
           <form id="login-form" onSubmit={(e) => { e.preventDefault(); submitLogin(); }} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
@@ -163,7 +163,7 @@ export const Login: React.FC<Props> = ({ mainContainerCssProps = {}, ...props })
                     <InputAdornment position="end">
                       <IconButton
                         id="password-visibility-toggle"
-                        aria-label="toggle password visibility"
+                        aria-label={Locale.label("login.togglePassword", "toggle password visibility")}
                         onClick={() => setShowPassword(!showPassword)}
                         edge="end"
                         sx={{ color: "#6b7280" }}
@@ -291,7 +291,7 @@ export const Login: React.FC<Props> = ({ mainContainerCssProps = {}, ...props })
 				  fontSize: "14px",
 				  color: "#6b7280"
         }}>
-          <span>Ministry that's supported, not sold</span>
+          <span>{Locale.label("login.tagline", "Ministry that's supported, not sold")}</span>
           <a
             href="https://churchapps.org/partner"
             target="_blank"
@@ -303,7 +303,7 @@ export const Login: React.FC<Props> = ({ mainContainerCssProps = {}, ...props })
 						  alignItems: "center",
 						  gap: "4px"
             }}>
-            <span>💙</span> Donate
+            <span>💙</span> {Locale.label("login.donate", "Donate")}
           </a>
           <a
             href="https://github.com/ChurchApps/ChurchAppsSupport/issues"
@@ -317,7 +317,7 @@ export const Login: React.FC<Props> = ({ mainContainerCssProps = {}, ...props })
 						  gap: "4px"
             }}
           >
-            <span>🐛</span> Report Bug
+            <span>🐛</span> {Locale.label("login.reportBug", "Report Bug")}
           </a>
         </div>
       )}

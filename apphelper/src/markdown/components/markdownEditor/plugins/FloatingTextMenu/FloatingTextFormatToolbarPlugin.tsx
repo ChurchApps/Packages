@@ -16,6 +16,7 @@ import { getSelectedNode } from "./getSelectNode";
 import { setFloatingElemPosition } from "./setFloatingElemPosition";
 import { PLAYGROUND_TRANSFORMERS } from "../MarkdownTransformers";
 import { ApiHelper } from "@churchapps/helpers";
+import { Locale } from "../../../../../helpers/Locale";
 
 export const FloatingDivContainer = styled(Box)({
   display: "flex",
@@ -162,20 +163,20 @@ function TextFormatFloatingToolbar({ editor, anchorElem, isLink, isBold, isItali
             borderRadius: 2,
             marginRight: 0.3
           }}
-          aria-label="Text format"
+          aria-label={Locale.label("markdownEditor.textFormat", "Text format")}
         >
-          <MenuItem value="paragraph">Normal</MenuItem>
-          <MenuItem value="h1">Heading 1</MenuItem>
-          <MenuItem value="h2">Heading 2</MenuItem>
-          <MenuItem value="h3">Heading 3</MenuItem>
-          <MenuItem value="h4">Heading 4</MenuItem>
+          <MenuItem value="paragraph">{Locale.label("htmlEditor.normal", "Normal")}</MenuItem>
+          <MenuItem value="h1">{Locale.label("htmlEditor.heading1", "Heading 1")}</MenuItem>
+          <MenuItem value="h2">{Locale.label("htmlEditor.heading2", "Heading 2")}</MenuItem>
+          <MenuItem value="h3">{Locale.label("htmlEditor.heading3", "Heading 3")}</MenuItem>
+          <MenuItem value="h4">{Locale.label("htmlEditor.heading4", "Heading 4")}</MenuItem>
         </Select>
         <IconButton
           onClick={() => {
             applyFormatting("bold");
           }}
           sx={{ backgroundColor: isBold ? "#e0e0e0" : undefined, borderRadius: 2, marginRight: 0.3 }}
-          aria-label="Bold"
+          aria-label={Locale.label("htmlEditor.bold", "Bold")}
         >
           <Icon>format_bold_outline</Icon>
         </IconButton>
@@ -185,7 +186,7 @@ function TextFormatFloatingToolbar({ editor, anchorElem, isLink, isBold, isItali
             applyFormatting("italic");
           }}
           sx={{ backgroundColor: isItalic ? "#e0e0e0" : undefined, borderRadius: 2, marginRight: 0.3 }}
-          aria-label="Italic"
+          aria-label={Locale.label("htmlEditor.italic", "Italic")}
         >
           <Icon>format_italic_outline</Icon>
         </IconButton>
@@ -195,7 +196,7 @@ function TextFormatFloatingToolbar({ editor, anchorElem, isLink, isBold, isItali
             applyFormatting("underline");
           }}
           sx={{ backgroundColor: isUnderline ? "#e0e0e0" : undefined, borderRadius: 2, marginRight: 0.3 }}
-          aria-label="Underline"
+          aria-label={Locale.label("htmlEditor.underline", "Underline")}
         >
           <Icon>format_underlined_outline</Icon>
         </IconButton>
@@ -214,7 +215,7 @@ function TextFormatFloatingToolbar({ editor, anchorElem, isLink, isBold, isItali
             applyFormatting("code");
           }}
           sx={{ backgroundColor: isCode ? "#e0e0e0" : undefined, borderRadius: 2, marginRight: 0.3 }}
-          aria-label="Code"
+          aria-label={Locale.label("htmlEditor.code", "Code")}
         >
           <Icon>code</Icon>
         </IconButton>

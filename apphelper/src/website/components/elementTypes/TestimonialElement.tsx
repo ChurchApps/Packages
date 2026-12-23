@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { ElementInterface, SectionInterface } from "../../helpers";
+import { Locale } from "../../../helpers/Locale";
 
 interface Quote { text: string; author: string; role?: string; photoUrl?: string; }
 
@@ -43,7 +44,7 @@ export const TestimonialElement = ({ element, onEdit }: Props) => {
   }, [rotate, quotes.length]);
 
   if (quotes.length === 0) {
-    if (onEdit) return <div className="testimonial-empty">Testimonial: add quotes to get started</div>;
+    if (onEdit) return <div className="testimonial-empty">{Locale.label("websiteElement.testimonial.empty", "Testimonial: add quotes to get started")}</div>;
     return null;
   }
 

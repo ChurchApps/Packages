@@ -7,6 +7,7 @@ import type { PaymentGateway } from "../helpers";
 import { getPaymentProvider, hasPaymentProvider, pickDefaultGateway } from "../providers";
 import type { FormPaymentHandle, PaymentProvider } from "../providers";
 import { ProviderFormPayment } from "../providers/ProviderFormPayment";
+import { Locale } from "../helpers/Locale";
 
 interface Props {
   churchId: string;
@@ -31,7 +32,7 @@ export const FormPaymentQuestion = forwardRef<FormPaymentHandle, Props>((props, 
   }, [props.churchId]);
 
   if (!loaded) return null;
-  if (!gateway) return <Alert severity="warning">Online payment is not available for this church.</Alert>;
+  if (!gateway) return <Alert severity="warning">{Locale.label("donation.payment.onlineUnavailable", "Online payment is not available for this church.")}</Alert>;
 
   const provider = getPaymentProvider(gateway.provider);
   if (provider.FormPayment) {

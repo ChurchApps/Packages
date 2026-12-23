@@ -6,6 +6,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { ElementInterface, SectionInterface } from "../../helpers";
+import { Locale } from "../../../helpers/Locale";
 
 interface Photo { url: string; alt?: string; caption?: string; }
 
@@ -39,7 +40,7 @@ export const GalleryElement = ({ element, onEdit }: Props) => {
   }, [openIndex, move]);
 
   if (photos.length === 0) {
-    if (onEdit) return <div className="gallery-empty">Gallery: add photos to get started</div>;
+    if (onEdit) return <div className="gallery-empty">{Locale.label("websiteElement.gallery.empty", "Gallery: add photos to get started")}</div>;
     return null;
   }
 
@@ -75,9 +76,9 @@ export const GalleryElement = ({ element, onEdit }: Props) => {
       <Dialog open={openIndex !== null} onClose={close} maxWidth="lg" PaperProps={{ sx: { background: "transparent", boxShadow: "none", overflow: "visible" } }}>
         {current && (
           <div className="gallery-lightbox">
-            <IconButton className="gallery-lightbox__close" onClick={close} aria-label="Close" sx={{ color: "#fff" }}><CloseIcon /></IconButton>
-            {photos.length > 1 && <IconButton className="gallery-lightbox__prev" onClick={() => move(-1)} aria-label="Previous" sx={{ color: "#fff" }}><ChevronLeftIcon fontSize="large" /></IconButton>}
-            {photos.length > 1 && <IconButton className="gallery-lightbox__next" onClick={() => move(1)} aria-label="Next" sx={{ color: "#fff" }}><ChevronRightIcon fontSize="large" /></IconButton>}
+            <IconButton className="gallery-lightbox__close" onClick={close} aria-label={Locale.label("common.close", "Close")} sx={{ color: "#fff" }}><CloseIcon /></IconButton>
+            {photos.length > 1 && <IconButton className="gallery-lightbox__prev" onClick={() => move(-1)} aria-label={Locale.label("websiteElement.gallery.previous", "Previous")} sx={{ color: "#fff" }}><ChevronLeftIcon fontSize="large" /></IconButton>}
+            {photos.length > 1 && <IconButton className="gallery-lightbox__next" onClick={() => move(1)} aria-label={Locale.label("websiteElement.gallery.next", "Next")} sx={{ color: "#fff" }}><ChevronRightIcon fontSize="large" /></IconButton>}
             <img src={current.url} alt={current.alt || ""} className="gallery-lightbox__img" />
             {current.caption && <div className="gallery-lightbox__caption">{current.caption}</div>}
           </div>

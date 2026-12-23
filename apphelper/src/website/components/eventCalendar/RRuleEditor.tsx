@@ -57,9 +57,9 @@ export function RRuleEditor(props: Props) {
     setRRuleOptions(options);
   };
 
-  const getDayButton = (value:Weekday, label:string) => {
+  const getDayButton = (value:Weekday, letter:string, dayName:string) => {
     const selected = rRuleOptions.byweekday?.includes(value.weekday);
-    return <Button key={value.toString()} variant={selected ? "contained" : "outlined"} onClick={() => { handleWeekDayClick(value); }} data-testid={`weekday-${label.toLowerCase()}-button`} aria-label={Locale.label("eventCalendar.recurring.toggleWeekday").replace("{}", value.toString())}>{label}</Button>;
+    return <Button key={value.toString()} variant={selected ? "contained" : "outlined"} onClick={() => { handleWeekDayClick(value); }} data-testid={`weekday-${letter.toLowerCase()}-button`} aria-label={Locale.label("eventCalendar.recurring.toggleWeekday").replace("{}", value.toString())}>{dayName.charAt(0).toUpperCase()}</Button>;
   };
 
   const handleMonthOptionChange = (mode:string, monthDay:number, nthWeekday:number, weekday:number) => {
@@ -84,13 +84,13 @@ export function RRuleEditor(props: Props) {
       case RRule.WEEKLY.toString():
         result = (<>
           <ButtonGroup size="small" fullWidth sx={{ "& .MuiButtonGroup-grouped": { minWidth: 0, px: 0 } }}>
-            {getDayButton(RRule.SU, "S")}
-            {getDayButton(RRule.MO, "M")}
-            {getDayButton(RRule.TU, "T")}
-            {getDayButton(RRule.WE, "W")}
-            {getDayButton(RRule.TH, "T")}
-            {getDayButton(RRule.FR, "F")}
-            {getDayButton(RRule.SA, "S")}
+            {getDayButton(RRule.SU, "S", Locale.label("eventCalendar.recurring.day.sunday"))}
+            {getDayButton(RRule.MO, "M", Locale.label("eventCalendar.recurring.day.monday"))}
+            {getDayButton(RRule.TU, "T", Locale.label("eventCalendar.recurring.day.tuesday"))}
+            {getDayButton(RRule.WE, "W", Locale.label("eventCalendar.recurring.day.wednesday"))}
+            {getDayButton(RRule.TH, "T", Locale.label("eventCalendar.recurring.day.thursday"))}
+            {getDayButton(RRule.FR, "F", Locale.label("eventCalendar.recurring.day.friday"))}
+            {getDayButton(RRule.SA, "S", Locale.label("eventCalendar.recurring.day.saturday"))}
           </ButtonGroup>
         </>);
         break;

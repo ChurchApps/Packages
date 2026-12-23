@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { ElementInterface } from "../../helpers";
+import { Locale } from "../../../helpers/Locale";
 
 interface Props {
   element: ElementInterface;
@@ -57,7 +58,7 @@ export const CountdownElement = ({ element }: Props) => {
     return (
       <div id={"el-" + element.id} className="countdown">
         {title && <div className="countdown-title">{title}</div>}
-        <div className="countdown-complete">{answers.completedText || "Starting now!"}</div>
+        <div className="countdown-complete">{answers.completedText || Locale.label("websiteElement.countdown.starting", "Starting now!")}</div>
       </div>
     );
   }
@@ -74,10 +75,10 @@ export const CountdownElement = ({ element }: Props) => {
     <div id={"el-" + element.id} className="countdown">
       {title && <div className="countdown-title">{title}</div>}
       <div className="countdown-tiles">
-        {showDays && <Tile value={days} label="Days" />}
-        {showHours && <Tile value={hours} label="Hours" />}
-        <Tile value={minutes} label="Minutes" />
-        <Tile value={seconds} label="Seconds" />
+        {showDays && <Tile value={days} label={Locale.label("websiteElement.countdown.days", "Days")} />}
+        {showHours && <Tile value={hours} label={Locale.label("websiteElement.countdown.hours", "Hours")} />}
+        <Tile value={minutes} label={Locale.label("websiteElement.countdown.minutes", "Minutes")} />
+        <Tile value={seconds} label={Locale.label("websiteElement.countdown.seconds", "Seconds")} />
       </div>
     </div>
   );

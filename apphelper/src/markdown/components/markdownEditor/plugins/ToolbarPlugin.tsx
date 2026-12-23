@@ -11,6 +11,7 @@ import { Icon } from "@mui/material";
 import FloatingLinkEditor from "./customLink/FloatingLinkEditor";
 import { TOGGLE_CUSTOM_LINK_NODE_COMMAND, $isCustomLinkNode } from "./customLink/CustomLinkNode";
 import { $createImageNode } from "./image/ImageNode";
+import { Locale } from "../../../../helpers/Locale";
 
 const GalleryModal = lazy(() => import("../../../../components/gallery/GalleryModal").then(m => ({ default: m.GalleryModal })));
 
@@ -20,18 +21,18 @@ const supportedBlockTypes = new Set([
   "paragraph", "quote", "code", "h1", "h2", "h3", "h4", "ul", "ol"
 ]);
 
-const blockTypeToBlockName: any = {
-  code: "Code Block",
-  h1: "Large Heading",
-  h2: "Small Heading",
-  h3: "Heading",
-  h4: "Heading",
-  h5: "Heading",
-  ol: "Numbered List",
-  paragraph: "Normal",
-  quote: "Quote",
-  ul: "Bulleted List"
-};
+const getBlockTypeNames = (): any => ({
+  code: Locale.label("htmlEditor.codeBlock", "Code Block"),
+  h1: Locale.label("markdownEditor.largeHeading", "Large Heading"),
+  h2: Locale.label("markdownEditor.smallHeading", "Small Heading"),
+  h3: Locale.label("htmlEditor.heading", "Heading"),
+  h4: Locale.label("htmlEditor.heading", "Heading"),
+  h5: Locale.label("htmlEditor.heading", "Heading"),
+  ol: Locale.label("htmlEditor.numberedList", "Numbered List"),
+  paragraph: Locale.label("htmlEditor.normal", "Normal"),
+  quote: Locale.label("htmlEditor.quote", "Quote"),
+  ul: Locale.label("htmlEditor.bulletedList", "Bulleted List")
+});
 
 function Divider() {
   return <div className="divider" />;
@@ -219,47 +220,47 @@ function BlockOptionsDropdownList({ editor, blockType, toolbarRef, setShowBlockO
     <div className="dropdown" ref={dropDownRef}>
       <button className="item" onClick={formatParagraph}>
         <span className="icon paragraph" />
-        <span className="text">Normal</span>
+        <span className="text">{Locale.label("htmlEditor.normal", "Normal")}</span>
         {blockType === "paragraph" && <span className="active" />}
       </button>
       <button className="item" onClick={formatLargeHeading}>
         <span className="icon large-heading" />
-        <span className="text">Large Heading</span>
+        <span className="text">{Locale.label("markdownEditor.largeHeading", "Large Heading")}</span>
         {blockType === "h1" && <span className="active" />}
       </button>
       <button className="item" onClick={formatSmallHeading}>
         <span className="icon small-heading" />
-        <span className="text">Small Heading</span>
+        <span className="text">{Locale.label("markdownEditor.smallHeading", "Small Heading")}</span>
         {blockType === "h2" && <span className="active" />}
       </button>
       <button className="item" onClick={formatHeading3}>
         <span className="icon h3" />
-        <span className="text">Heading 3</span>
+        <span className="text">{Locale.label("htmlEditor.heading3", "Heading 3")}</span>
         {blockType === "h3" && <span className="active" />}
       </button>
       <button className="item" onClick={formatHeading4}>
         <span className="icon h4" />
-        <span className="text">Heading 4</span>
+        <span className="text">{Locale.label("htmlEditor.heading4", "Heading 4")}</span>
         {blockType === "h4" && <span className="active" />}
       </button>
       <button className="item" onClick={formatBulletList}>
         <span className="icon bullet-list" />
-        <span className="text">Bullet List</span>
+        <span className="text">{Locale.label("htmlEditor.bulletList", "Bullet List")}</span>
         {blockType === "ul" && <span className="active" />}
       </button>
       <button className="item" onClick={formatNumberedList}>
         <span className="icon numbered-list" />
-        <span className="text">Numbered List</span>
+        <span className="text">{Locale.label("htmlEditor.numberedList", "Numbered List")}</span>
         {blockType === "ol" && <span className="active" />}
       </button>
       <button className="item" onClick={formatQuote}>
         <span className="icon quote" />
-        <span className="text">Quote</span>
+        <span className="text">{Locale.label("htmlEditor.quote", "Quote")}</span>
         {blockType === "quote" && <span className="active" />}
       </button>
       <button className="item" onClick={formatCodeBlock}>
         <span className="icon code" />
-        <span className="text">Code</span>
+        <span className="text">{Locale.label("htmlEditor.code", "Code")}</span>
         {blockType === "code" && <span className="active" />}
       </button>
     </div>
@@ -375,11 +376,11 @@ export function ToolbarPlugin(props: Props) {
           <button
             className="toolbar-item block-controls"
             onClick={() => setShowBlockOptionsDropDown(!showBlockOptionsDropDown)}
-            aria-label="Formatting Options"
+            aria-label={Locale.label("markdownEditor.formattingOptions", "Formatting Options")}
           >
             <span className={"icon block-type " + blockType} />
             <span className="text">{
-              blockTypeToBlockName[blockType]
+              getBlockTypeNames()[blockType]
             }</span>
             <i className="chevron-down" />
           </button>
@@ -402,22 +403,22 @@ export function ToolbarPlugin(props: Props) {
           <i className="chevron-down inside" />
         </>)
         : (<>
-          <button onClick={() => { editor.dispatchCommand(FORMAT_TEXT_COMMAND, "bold"); }} className={"toolbar-item spaced " + (isBold ? "active" : "")} aria-label="Format Bold">
+          <button onClick={() => { editor.dispatchCommand(FORMAT_TEXT_COMMAND, "bold"); }} className={"toolbar-item spaced " + (isBold ? "active" : "")} aria-label={Locale.label("markdownEditor.formatBold", "Format Bold")}>
             <i className="format bold" />
           </button>
-          <button onClick={() => { editor.dispatchCommand(FORMAT_TEXT_COMMAND, "italic"); }} className={"toolbar-item spaced " + (isItalic ? "active" : "")} aria-label="Format Italics">
+          <button onClick={() => { editor.dispatchCommand(FORMAT_TEXT_COMMAND, "italic"); }} className={"toolbar-item spaced " + (isItalic ? "active" : "")} aria-label={Locale.label("markdownEditor.formatItalics", "Format Italics")}>
             <i className="format italic" />
           </button>
-          <button onClick={() => { editor.dispatchCommand(FORMAT_TEXT_COMMAND, "underline"); }} className={"toolbar-item spaced " + (isUnderline ? "active" : "")} aria-label="Format Underline">
+          <button onClick={() => { editor.dispatchCommand(FORMAT_TEXT_COMMAND, "underline"); }} className={"toolbar-item spaced " + (isUnderline ? "active" : "")} aria-label={Locale.label("markdownEditor.formatUnderline", "Format Underline")}>
             <i className="format underline" />
           </button>
-          <button onClick={insertLink} className={"toolbar-item spaced " + (isLink ? "active" : "")} aria-label="Insert Link">
+          <button onClick={insertLink} className={"toolbar-item spaced " + (isLink ? "active" : "")} aria-label={Locale.label("htmlEditor.insertLink", "Insert Link")}>
             <i className="format link" />
           </button>
-          <button onClick={() => { setShowGallery(true); }} className={"toolbar-item spaced"} aria-label="Insert Image">
+          <button onClick={() => { setShowGallery(true); }} className={"toolbar-item spaced"} aria-label={Locale.label("markdownEditor.insertImage", "Insert Image")}>
             <Icon sx={{ fontSize: 18, opacity: 0.6 }}>image</Icon>
           </button>
-          <button onClick={() => { editor.dispatchCommand(FORMAT_TEXT_COMMAND, "code"); }} className={"toolbar-item spaced " + (isCode ? "active" : "")} aria-label="Format Code">
+          <button onClick={() => { editor.dispatchCommand(FORMAT_TEXT_COMMAND, "code"); }} className={"toolbar-item spaced " + (isCode ? "active" : "")} aria-label={Locale.label("markdownEditor.formatCode", "Format Code")}>
             <i className="format code" />
           </button>
           {isLink && createPortal(<FloatingLinkEditor selectedElementKey={selectedElementKey} linkUrl={linkUrl} setLinkUrl={setLinkUrl} classNamesList={classNamesList} setClassNamesList={setClassNamesList} targetAttribute={targetAttribute} setTargetAttribute={setTargetAttribute} />, portalKey)}
@@ -438,7 +439,7 @@ export function ToolbarPlugin(props: Props) {
           }} /></Suspense>, portalKey)}
         </>)}
       <Divider />
-      <button onClick={() => { props.goFullScreen(); }} className="toolbar-item spaced" aria-label="Full Screen">
+      <button onClick={() => { props.goFullScreen(); }} className="toolbar-item spaced" aria-label={Locale.label("markdownEditor.fullScreen", "Full Screen")}>
         <Icon>fullscreen</Icon>
       </button>
     </div>

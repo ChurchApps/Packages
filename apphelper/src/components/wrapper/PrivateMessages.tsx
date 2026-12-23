@@ -196,7 +196,7 @@ export const PrivateMessages: React.FC<Props> = React.memo((props) => {
 
   const handleDeleteConversation = async (pm: PrivateMessageInterface, e: React.MouseEvent) => {
     e.stopPropagation();
-    if (!window.confirm("Delete this conversation?")) return;
+    if (!window.confirm(Locale.label("wrapper.confirmDeleteConversation", "Delete this conversation?"))) return;
     setPrivateMessages((prev) => prev.filter((p) => p.id !== pm.id));
     try {
       await ApiHelper.delete(`/privateMessages/${pm.id}`, "MessagingApi");
@@ -266,7 +266,7 @@ export const PrivateMessages: React.FC<Props> = React.memo((props) => {
             mb: 1.5,
             letterSpacing: "-0.02em"
           }}>
-            No conversations yet
+            {Locale.label("wrapper.noConversationsYet", "No conversations yet")}
           </Typography>
           <Typography variant="body1" sx={{
             color: "text.secondary",
@@ -274,7 +274,7 @@ export const PrivateMessages: React.FC<Props> = React.memo((props) => {
             lineHeight: 1.6,
             mb: 3
           }}>
-            Start meaningful conversations with your community members. Your messages will appear here.
+            {Locale.label("wrapper.conversationsIntro", "Start meaningful conversations with your community members. Your messages will appear here.")}
           </Typography>
           <Box sx={{
             p: 2,
@@ -290,7 +290,7 @@ export const PrivateMessages: React.FC<Props> = React.memo((props) => {
               color: "primary.main",
               fontWeight: 500
             }}>
-              Click the + button above to start your first conversation
+              {Locale.label("wrapper.newConversationHint", "Click the + button above to start your first conversation")}
             </Typography>
           </Box>
         </Box>
@@ -381,7 +381,7 @@ export const PrivateMessages: React.FC<Props> = React.memo((props) => {
               >
                 <ListItemAvatar sx={{ mr: 2 }}>
                   <Box sx={{ position: "relative" }}>
-                    <PersonAvatar person={person || { name: { display: "Unknown User" } } as any} size="medium" />
+                    <PersonAvatar person={person || { name: { display: Locale.label("wrapper.unknownUser", "Unknown User") } } as any} size="medium" />
                     {isUnread && (
                       <Box
                         sx={{
@@ -413,7 +413,7 @@ export const PrivateMessages: React.FC<Props> = React.memo((props) => {
                           lineHeight: 1.3
                         }}
                       >
-                        {person?.name?.display || "Unknown User"}
+                        {person?.name?.display || Locale.label("wrapper.unknownUser", "Unknown User")}
                       </Typography>
                       <Typography
                         variant="caption"
@@ -456,10 +456,10 @@ export const PrivateMessages: React.FC<Props> = React.memo((props) => {
                             opacity: 0.8
                           }}
                         >
-                          You:{" "}
+                          {Locale.label("wrapper.you", "You:")}{" "}
                         </Typography>
                       )}
-                      {contents || "No message preview available"}
+                      {contents || Locale.label("wrapper.noMessagePreview", "No message preview available")}
                     </Typography>
                   }
                 />
@@ -468,7 +468,7 @@ export const PrivateMessages: React.FC<Props> = React.memo((props) => {
                   <Box sx={{ ml: 1, display: "flex", alignItems: "flex-start", pt: 0.5 }}>
                     <Chip
                       size="small"
-                      label="New"
+                      label={Locale.label("wrapper.newBadge", "New")}
                       sx={{
                         height: 22,
                         fontSize: "0.7rem",
@@ -482,10 +482,10 @@ export const PrivateMessages: React.FC<Props> = React.memo((props) => {
                 )}
               </ListItemButton>
               <Box sx={{ pr: 2, pt: 3.25, display: "flex", alignItems: "flex-start", flexShrink: 0 }}>
-                <Tooltip title="Delete conversation">
+                <Tooltip title={Locale.label("wrapper.deleteConversation", "Delete conversation")}>
                   <IconButton
                     size="small"
-                    aria-label="Delete conversation"
+                    aria-label={Locale.label("wrapper.deleteConversation", "Delete conversation")}
                     data-testid={`conversation-delete-${pm.id}`}
                     onClick={(e) => handleDeleteConversation(pm, e)}
                     sx={{ p: 0.5 }}
@@ -540,8 +540,8 @@ export const PrivateMessages: React.FC<Props> = React.memo((props) => {
               fontWeight: 500
             }}>
               {privateMessages.length === 0
-                ? "No conversations"
-                : `${privateMessages.length} conversation${privateMessages.length === 1 ? "" : "s"}`
+                ? Locale.label("wrapper.noConversations", "No conversations")
+                : (privateMessages.length === 1 ? Locale.label("wrapper.conversationCount", "{} conversation") : Locale.label("wrapper.conversationsCount", "{} conversations")).replace("{}", String(privateMessages.length))
               }
             </Typography>
           </Box>

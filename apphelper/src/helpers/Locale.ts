@@ -231,6 +231,7 @@ export class Locale {
         "toggleWeekday": "Toggle {} for weekly recurrence"
       }
     },
+    "fileUpload": { "file": "File" },
     "formSubmissionEdit": {
       "back": "Back",
       "chooseFile": "Choose File",

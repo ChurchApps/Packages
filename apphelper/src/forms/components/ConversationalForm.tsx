@@ -43,7 +43,7 @@ export const ConversationalForm: React.FC<Props> = (props) => {
 
   const handleContinue = () => {
     if (!isAnswered()) {
-      props.setErrors([(question.title || "Field") + " " + Locale.label("formSubmissionEdit.isRequired")]);
+      props.setErrors([(question.title || Locale.label("formSubmissionEdit.field", "Field")) + " " + Locale.label("formSubmissionEdit.isRequired")]);
       return;
     }
     props.setErrors([]);

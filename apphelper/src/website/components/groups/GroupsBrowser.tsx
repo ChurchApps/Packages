@@ -6,6 +6,7 @@ import { ApiHelper } from "../../..";
 import { Loading } from "../../..";
 import type { GroupInterface } from "@churchapps/helpers";
 import GroupCard from "./GroupCard";
+import { Locale } from "../../../helpers/Locale";
 
 interface Props {
   churchId: string;
@@ -77,7 +78,7 @@ export const GroupsBrowser = (props: Props) => {
             <Grid size={{ xs: 12, md: showCategory ? 8 : 12 }}>
               <TextField
                 fullWidth
-                placeholder="Search groups by name or description"
+                placeholder={Locale.label("websiteElement.groups.search", "Search groups by name or description")}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 size="small"
@@ -88,13 +89,13 @@ export const GroupsBrowser = (props: Props) => {
           {showCategory && (
             <Grid size={{ xs: 12, md: 4 }}>
               <FormControl fullWidth size="small">
-                <InputLabel>Category</InputLabel>
+                <InputLabel>{Locale.label("websiteElement.groups.category", "Category")}</InputLabel>
                 <Select
-                  label="Category"
+                  label={Locale.label("websiteElement.groups.category", "Category")}
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
                   inputProps={{ "data-testid": "groups-browser-category" }}>
-                  <MenuItem value="">All categories</MenuItem>
+                  <MenuItem value="">{Locale.label("websiteElement.groups.allCategories", "All categories")}</MenuItem>
                   {categories.map((c) => (
                     <MenuItem key={c} value={c}>{c}</MenuItem>
                   ))}
@@ -114,7 +115,7 @@ export const GroupsBrowser = (props: Props) => {
         ) : (
           <Grid size={{ xs: 12 }}>
             <Box data-testid="groups-browser-empty" sx={{ textAlign: "center", py: 4, color: "text.secondary" }}>
-              No groups match your filters.
+              {Locale.label("websiteElement.groups.noMatches", "No groups match your filters.")}
             </Box>
           </Grid>
         )}

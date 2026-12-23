@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ApiHelper } from "../../..";
 import { ElementInterface, SectionInterface } from "../../helpers";
+import { Locale } from "../../../helpers/Locale";
 
 interface FundTotal { fundId: string; totalAmount: number; donationCount: number; }
 
@@ -46,7 +47,7 @@ export const CampaignProgressElement = ({ element, churchId, onEdit }: Props) =>
   }, [percent]);
 
   if (!fundId) {
-    if (onEdit) return <div className="campaign-empty">Campaign Progress: select a fund and set a goal</div>;
+    if (onEdit) return <div className="campaign-empty">{Locale.label("websiteElement.campaign.empty", "Campaign Progress: select a fund and set a goal")}</div>;
     return null;
   }
 
@@ -57,9 +58,9 @@ export const CampaignProgressElement = ({ element, churchId, onEdit }: Props) =>
         <div className="campaign-bar-fill" style={{ width: barWidth + "%" }} />
       </div>
       <div className="campaign-percent">{percent}%</div>
-      {showAmounts && goal > 0 && <div className="campaign-amounts">{money(total)} raised of {money(goal)} goal</div>}
-      {showAmounts && data && <div className="campaign-count">{data.donationCount.toLocaleString("en-US")} {data.donationCount === 1 ? "donation" : "donations"}</div>}
-      {donateUrl && <a className="campaign-give" href={donateUrl}>Give</a>}
+      {showAmounts && goal > 0 && <div className="campaign-amounts">{Locale.label("websiteElement.campaign.raised", "{raised} raised of {goal} goal").replace("{raised}", money(total)).replace("{goal}", money(goal))}</div>}
+      {showAmounts && data && <div className="campaign-count">{(data.donationCount === 1 ? Locale.label("websiteElement.campaign.donation", "{} donation") : Locale.label("websiteElement.campaign.donations", "{} donations")).replace("{}", data.donationCount.toLocaleString("en-US"))}</div>}
+      {donateUrl && <a className="campaign-give" href={donateUrl}>{Locale.label("websiteElement.campaign.give", "Give")}</a>}
     </div>
   );
 };

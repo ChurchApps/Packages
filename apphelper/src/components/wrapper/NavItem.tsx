@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Badge, Icon, IconButton, ListItemButton, ListItemIcon, ListItemText, Tooltip } from "@mui/material";
+import { Locale } from "../../helpers/Locale";
 
 interface Props {
 	badgeCount?: number;
@@ -33,7 +34,7 @@ export const NavItem: React.FC<Props> = (props) => {
     {props?.deleteIcon
 		  ? (
         <Tooltip title={props.deleteLabel || ""} arrow placement="left">
-          <IconButton onClick={props.deleteFunction ? (e) => { e.stopPropagation(); e.preventDefault(); props.deleteFunction?.(); } : undefined} sx={{ color: "#f7a9a9" }} size="small" aria-label={props.deleteLabel || "Delete item"} data-testid="nav-item-delete">
+          <IconButton onClick={props.deleteFunction ? (e) => { e.stopPropagation(); e.preventDefault(); props.deleteFunction?.(); } : undefined} sx={{ color: "#f7a9a9" }} size="small" aria-label={props.deleteLabel || Locale.label("wrapper.deleteItem", "Delete item")} data-testid="nav-item-delete">
             <Icon sx={{ fontSize: 19 }}>delete</Icon>
           </IconButton>
         </Tooltip>

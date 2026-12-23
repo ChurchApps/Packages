@@ -178,7 +178,7 @@ export const PaymentMethods: React.FC<Props> = (props) => {
     setAddError(undefined);
     try {
       if (!entryRef.current) {
-        setAddError("Card form not ready.");
+        setAddError(Locale.label("donation.paymentMethods.formNotReady", "Card form not ready."));
         setSaving(false);
         return;
       }
@@ -199,9 +199,9 @@ export const PaymentMethods: React.FC<Props> = (props) => {
       }, "GivingApi");
       resetAddDialog();
       setMode("display");
-      props.dataUpdate("Card saved successfully.");
+      props.dataUpdate(Locale.label("donation.paymentMethods.cardSaved", "Card saved successfully."));
     } catch (e: any) {
-      setAddError(e.message || "Failed to save payment method");
+      setAddError(e.message || Locale.label("donation.paymentMethods.saveFailed", "Failed to save payment method"));
     } finally {
       setSaving(false);
     }
@@ -209,7 +209,7 @@ export const PaymentMethods: React.FC<Props> = (props) => {
 
   const tokenAddCardDialog = (
     <Dialog open={showAddCardDialog} onClose={resetAddDialog} maxWidth="sm" fullWidth>
-      <DialogTitle>Add Payment Method</DialogTitle>
+      <DialogTitle>{Locale.label("donation.paymentMethods.addMethod", "Add Payment Method")}</DialogTitle>
       <DialogContent>
         {gateway?.publicKey && showAddCardDialog && TokenEntry ? (
           <>
@@ -217,14 +217,14 @@ export const PaymentMethods: React.FC<Props> = (props) => {
             {addError && <Alert severity="error" sx={{ mt: 1 }}>{addError}</Alert>}
           </>
         ) : !showAddCardDialog ? null : (
-          <Alert severity="warning">Gateway not configured for adding payment methods.</Alert>
+          <Alert severity="warning">{Locale.label("donation.paymentMethods.gatewayNotConfigured", "Gateway not configured for adding payment methods.")}</Alert>
         )}
       </DialogContent>
       <DialogActions>
-        <Button onClick={resetAddDialog}>Cancel</Button>
+        <Button onClick={resetAddDialog}>{Locale.label("common.cancel", "Cancel")}</Button>
         {gateway?.publicKey && TokenEntry && (
           <Button variant="contained" onClick={handleTokenAddCard} disabled={saving}>
-            {saving ? <CircularProgress size={20} /> : "Save Card"}
+            {saving ? <CircularProgress size={20} /> : Locale.label("donation.paymentMethods.saveCard", "Save Card")}
           </Button>
         )}
       </DialogActions>
@@ -250,22 +250,22 @@ export const PaymentMethods: React.FC<Props> = (props) => {
     // Token-entry providers: delete only (no in-place updates); add via dialog.
     if (editPaymentMethod.id) {
       return (
-        <DisplayBox headerIcon="credit_card" headerText={`${editPaymentMethod.name || "Card"} ****${editPaymentMethod.last4 || ""}`}>
+        <DisplayBox headerIcon="credit_card" headerText={`${editPaymentMethod.name || Locale.label("donation.paymentMethods.card", "Card")} ****${editPaymentMethod.last4 || ""}`}>
           <div style={{ padding: 16 }}>
-            <p>Type: {editPaymentMethod.type === "card" ? "Credit/Debit Card" : "Bank Account"}</p>
+            <p>{Locale.label("donation.paymentMethods.type", "Type: {}").replace("{}", editPaymentMethod.type === "card" ? Locale.label("donation.paymentMethods.creditDebitCard", "Credit/Debit Card") : Locale.label("donation.paymentMethods.bankAccount", "Bank Account"))}</p>
             <button
               type="button"
               onClick={handleDelete}
               style={{ background: "#dc3545", color: "white", border: "none", padding: "8px 16px", borderRadius: 4, cursor: "pointer", marginRight: 8 }}
             >
-              Delete
+              {Locale.label("common.delete", "Delete")}
             </button>
             <button
               type="button"
               onClick={() => setMode("display")}
               style={{ background: "#6c757d", color: "white", border: "none", padding: "8px 16px", borderRadius: 4, cursor: "pointer" }}
             >
-              Cancel
+              {Locale.label("common.cancel", "Cancel")}
             </button>
           </div>
         </DisplayBox>
@@ -278,7 +278,7 @@ export const PaymentMethods: React.FC<Props> = (props) => {
   const PaymentMethodsComponent = () => {
     if (mode === "display") {
       return (
-        <DisplayBox aria-label="payment-methods-box" headerIcon="credit_card" headerText="Payment Methods" editContent={getNewContent()}>
+        <DisplayBox aria-label="payment-methods-box" headerIcon="credit_card" headerText={Locale.label("donation.paymentMethods.title", "Payment Methods")} editContent={getNewContent()}>
           <PaymentMethodsTable></PaymentMethodsTable>
         </DisplayBox>
       );

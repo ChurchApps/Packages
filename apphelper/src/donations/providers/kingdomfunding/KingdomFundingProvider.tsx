@@ -16,7 +16,7 @@ const KingdomFundingMemberEntry = forwardRef<MemberEntryHandle, MemberEntryProps
 
   useImperativeHandle(ref, () => ({
     tokenize: async (): Promise<PaymentToken> => {
-      if (!kfRef.current) throw new Error("Card form not ready. Please wait and try again.");
+      if (!kfRef.current) throw new Error(Locale.label("donation.paymentMethods.formNotReadyRetry", "Card form not ready. Please wait and try again."));
       const r = await kfRef.current.getNonce();
       const type: "card" | "bank" = r.paymentType === "ach" ? "bank" : "card";
       return {

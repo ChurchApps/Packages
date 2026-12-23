@@ -9,6 +9,8 @@ import useMediaQuery from "@mui/material/useMediaQuery";
 import { useTheme } from "@mui/material/styles";
 import { Loading, ApiHelper, EventHelper } from "../../../..";
 import type { GroupInterface, EventInterface } from "@churchapps/helpers";
+import { Locale } from "../../../../helpers/Locale";
+import { getCalendarFormats, getCalendarMessages } from "../../eventCalendar/calendarLocale";
 
 interface Props {
   churchId: string;
@@ -114,7 +116,7 @@ export function EditCalendarEventModal(props: Props) {
 
   return (
     <Dialog open={true} onClose={handleDone} fullWidth scroll="body" fullScreen={fullScreen}>
-      <DialogTitle>Add a Group</DialogTitle>
+      <DialogTitle>{Locale.label("eventCalendar.addGroup", "Add a Group")}</DialogTitle>
       <DialogContent>
         {isLoadingGroups
           ? (
@@ -125,14 +127,14 @@ export function EditCalendarEventModal(props: Props) {
               {groups?.length > 0
                 ? (
                   <FormControl fullWidth>
-                    <InputLabel>Select a Group</InputLabel>
-                    <Select fullWidth label="Select a Group" value={selectedGroupId} onChange={(e: SelectChangeEvent) => setSelectedGroupId(e.target.value as string)} data-testid="calendar-group-select">
+                    <InputLabel>{Locale.label("eventCalendar.selectGroup", "Select a Group")}</InputLabel>
+                    <Select fullWidth label={Locale.label("eventCalendar.selectGroup", "Select a Group")} value={selectedGroupId} onChange={(e: SelectChangeEvent) => setSelectedGroupId(e.target.value as string)} data-testid="calendar-group-select">
                       {groups.map((group) => <MenuItem key={group.id} value={group.id}>{group.name}</MenuItem>)}
                     </Select>
                   </FormControl>
                 )
                 : (
-                  <Typography>No groups found.</Typography>
+                  <Typography>{Locale.label("eventCalendar.noGroups", "No groups found.")}</Typography>
                 )}
             </>
           )}
@@ -140,27 +142,27 @@ export function EditCalendarEventModal(props: Props) {
           <FormControl fullWidth>
             <RadioGroup value={addType} onChange={(e) => { setAddType(e.target.value); }}>
               <Stack direction={{ xs: "column", sm: "row" }}>
-                <FormControlLabel control={<Radio size="small" />} value="group" label="Add all the events of the group" />
-                <FormControlLabel control={<Radio size="small" />} value="events" label="Add specific events" />
+                <FormControlLabel control={<Radio size="small" />} value="group" label={Locale.label("eventCalendar.addAllGroupEvents", "Add all the events of the group")} />
+                <FormControlLabel control={<Radio size="small" />} value="events" label={Locale.label("eventCalendar.addSpecificEvents", "Add specific events")} />
               </Stack>
             </RadioGroup>
           </FormControl>
         )}
         {addType === "events" && groupEvents.length > 0 && (
           <div style={{ marginTop: 11 }}>
-            <Typography align="center" fontSize="15px" fontStyle="italic" marginBottom={3} color="#757575">*Click on an event to add it to the Curated Calendar.*</Typography>
-            <Calendar localizer={localizer} views={["month", "week", "day"]} events={expandedGroupEvents} startAccessor="start" endAccessor="end" style={{ height: 500 }} onSelectEvent={handleEventsListChange} eventPropGetter={selectedEventStyle} />
+            <Typography align="center" fontSize="15px" fontStyle="italic" marginBottom={3} color="#757575">{Locale.label("eventCalendar.clickEventToAdd", "*Click on an event to add it to the Curated Calendar.*")}</Typography>
+            <Calendar localizer={localizer} messages={getCalendarMessages()} formats={getCalendarFormats()} views={["month", "week", "day"]} events={expandedGroupEvents} startAccessor="start" endAccessor="end" style={{ height: 500 }} onSelectEvent={handleEventsListChange} eventPropGetter={selectedEventStyle} />
           </div>
         )}
         {addType === "events" && groupEvents.length <= 0 && (
           <div style={{ marginTop: 11 }}>
-            <Alert sx={{ align: "center", fontSize: "15px", fontStyle: "italic", marginBottom: "3" }} severity="error">*No events found. Please add events to the individual group before adding to the Curated Calendar.*</Alert>
+            <Alert sx={{ align: "center", fontSize: "15px", fontStyle: "italic", marginBottom: "3" }} severity="error">{Locale.label("eventCalendar.noEventsToAdd", "*No events found. Please add events to the individual group before adding to the Curated Calendar.*")}</Alert>
           </div>
         )}
       </DialogContent>
       <DialogActions>
-        <Button variant="text" onClick={handleDone} data-testid="calendar-edit-cancel-button">cancel</Button>
-        <Button variant="contained" onClick={handleSave} disabled={!selectedGroupId || (addType === "events" && eventIdsList.length === 0)} data-testid="calendar-edit-save-button">Save</Button>
+        <Button variant="text" onClick={handleDone} data-testid="calendar-edit-cancel-button">{Locale.label("eventCalendar.cancelLower", "cancel")}</Button>
+        <Button variant="contained" onClick={handleSave} disabled={!selectedGroupId || (addType === "events" && eventIdsList.length === 0)} data-testid="calendar-edit-save-button">{Locale.label("common.save", "Save")}</Button>
       </DialogActions>
     </Dialog>
   );

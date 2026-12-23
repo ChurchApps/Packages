@@ -1,5 +1,12 @@
 # @churchapps/apphelper
 
+## 1.20.7
+
+### Patch Changes
+
+- af7dcf8: Donation forms send a key with each gift, so pressing Give again after a lost connection cannot charge the donor twice.
+- 5164bb9: Sermon cards are real links to the sermon page; a plain click still plays the sermon in place.
+
 ## 1.20.6
 
 ### Patch Changes

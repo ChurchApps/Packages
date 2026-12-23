@@ -38,7 +38,8 @@ export function ImageEditor(props: Props) {
   }, []);
 
   const handleSave = () => {
-    props.onUpdate(croppedImageDataUrl);
+    // Update can be clicked before the debounced crop has run.
+    props.onUpdate(croppedImageDataUrl || renderCrop());
   };
 
   const handleDelete = () => props.onUpdate("");
@@ -80,6 +81,23 @@ export function ImageEditor(props: Props) {
 
   };
 
+  const renderCrop = (): string => {
+    const imageElement: any = cropperRef.current;
+    const cropper: any = imageElement?.cropper;
+    if (!cropper) return "";
+
+    //Do not enlarge if less
+    const imageData = cropper.getImageData();
+    let width = props.outputWidth || 400;
+    let height = props.outputHeight || 300;
+    if (imageData.naturalWidth < width && imageData.naturalHeight < height) {
+      width = imageData.naturalWidth;
+      height = imageData.naturalHeight;
+    }
+
+    return cropper.getCroppedCanvas({ width, height })?.toDataURL("image/png", 0.4) || "";
+  };
+
   const handleCrop = () => {
     if (timeoutRef.current !== null) {
       window.clearTimeout(timeoutRef.current);
@@ -87,24 +105,8 @@ export function ImageEditor(props: Props) {
     }
 
     timeoutRef.current = window.setTimeout(() => {
-      if (cropperRef.current !== null) {
-        const imageElement: any = cropperRef?.current;
-        const cropper: any = imageElement?.cropper;
-
-        //Do not enlarge if less
-        const imageData = cropper.getImageData();
-        let width = props.outputWidth || 400;
-        let height = props.outputHeight || 300;
-        if (imageData.naturalWidth < width && imageData.naturalHeight < height) {
-          width = imageData.naturalWidth;
-          height = imageData.naturalHeight;
-        }
-
-        const canvas = cropper.getCroppedCanvas({ width, height });
-        if (!canvas) return;
-        const url = canvas.toDataURL("image/png", 0.4);
-        setCroppedImageDataUrl(url);
-      }
+      const url = renderCrop();
+      if (url) setCroppedImageDataUrl(url);
     }, 200);
   };
 

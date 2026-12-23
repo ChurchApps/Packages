@@ -1,5 +1,6 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next/initReactI18next";
+import { isPageLeaving } from "./pageLeaving";
 
 interface TranslationResources {
 	[key: string]: {
@@ -419,7 +420,7 @@ export class Locale {
           );
         } catch (error) {
           // If fetching fails, we'll rely on the hard-coded fallbacks
-          console.warn(`Failed to load translations from ${url}:`, error);
+          if (!isPageLeaving()) console.warn(`Failed to load translations from ${url}:`, error);
         }
       }
     }

@@ -1,4 +1,5 @@
 import { ConnectionInterface, SocketActionHandlerInterface, SocketPayloadInterface, ApiHelper, ArrayHelper, CommonEnvironmentHelper } from "@churchapps/helpers";
+import { isPageLeaving } from "./pageLeaving";
 
 const HANDSHAKE_TIMEOUT_MS = 5000;
 const PROBE_TIMEOUT_MS = 3000;
@@ -71,7 +72,7 @@ export class SocketHelper {
       const post = ApiHelper.getConfig("MessagingApi")?.jwt
         ? ApiHelper.post("/connections", [connection], "MessagingApi")
         : ApiHelper.postAnonymous("/connections", [connection], "MessagingApi");
-      post.catch((err: unknown) => console.warn("SocketHelper.createAlertConnection failed:", err));
+      post.catch((err: unknown) => { if (!isPageLeaving()) console.warn("SocketHelper.createAlertConnection failed:", err); });
     }
   };
 

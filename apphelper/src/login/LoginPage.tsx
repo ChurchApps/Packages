@@ -182,6 +182,8 @@ const LoginPageContent: React.FC<Props> = ({ showLogo = true, loginContainerCssP
 
     if (registeredChurch) {
       AnalyticsHelper.logEvent("Church", "Register", UserHelper.currentUserChurch.church.name);
+      // GA4 reports by action, so "Register" alone can't tell new churches from new accounts.
+      AnalyticsHelper.logEvent("Church", "ChurchCreated");
       try {
         if (CommonEnvironmentHelper.GoogleAnalyticsTag && typeof (window) !== "undefined") {
           ga4.gtag("event", "conversion", { send_to: "AW-427967381/Ba2qCLrXgJoYEJWHicwB" });

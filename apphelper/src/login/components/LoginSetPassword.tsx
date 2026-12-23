@@ -5,7 +5,7 @@ import { IconButton, InputAdornment, TextField, Typography, Card, CardContent, B
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 import { LoginResponseInterface, UserInterface } from "@churchapps/helpers";
 import { ApiHelper } from "@churchapps/helpers";
-import { Locale } from "../helpers";
+import { AnalyticsHelper, Locale } from "../helpers";
 
 interface Props {
   appName: string,
@@ -61,6 +61,7 @@ export const LoginSetPassword: React.FC<Props> = props => {
     try {
       const resp = await ApiHelper.postAnonymous("/users/setPasswordGuid", { authGuid: props.auth, newPassword: password, appName: props.appName, appUrl: props.appUrl }, "MembershipApi");
       const emailForLogin = user?.email || resp.email || props.email;
+      if (resp.success) AnalyticsHelper.logEvent("User", "PasswordSet");
       if (resp.success && emailForLogin) props.login({ email: emailForLogin, password });
       else if (resp.success) props.setShowForgot(true);
       else setLinkExpired(true);

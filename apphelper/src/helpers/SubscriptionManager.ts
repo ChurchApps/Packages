@@ -1,5 +1,6 @@
 import { ApiHelper, ConnectionInterface } from "@churchapps/helpers";
 import { SocketHelper } from "./SocketHelper";
+import { isPageLeaving } from "./pageLeaving";
 
 interface RoomState { count: number; personId?: string; displayName?: string; }
 
@@ -100,6 +101,7 @@ export class SubscriptionManager {
       if (ApiHelper.getConfig("MessagingApi")?.jwt) await ApiHelper.post("/connections", [connection], "MessagingApi");
       else await ApiHelper.postAnonymous("/connections", [connection], "MessagingApi");
     } catch (err) {
+      if (isPageLeaving()) return;
       const msg = String((err as { message?: string })?.message || err);
       if (/unauthorized/i.test(msg)) return;
       console.warn(`SubscriptionManager.postConnection(${conversationId}) failed:`, err);

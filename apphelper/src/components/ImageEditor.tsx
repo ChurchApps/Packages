@@ -26,6 +26,7 @@ interface Props {
 export function ImageEditor(props: Props) {
   const [photoSrc, setPhotoSrc] = useState<string>("");
   const [croppedImageDataUrl, setCroppedImageDataUrl] = useState<string>("");
+  const [cropperReady, setCropperReady] = useState<boolean>(false);
   const cropperRef = useRef<HTMLImageElement>(null);
   const timeoutRef = useRef<number | null>(null);
 
@@ -38,7 +39,11 @@ export function ImageEditor(props: Props) {
   }, []);
 
   const handleSave = () => {
-    props.onUpdate(croppedImageDataUrl);
+    // The live crop comes first: the debounced one can be 200 ms old.
+    const crop = renderCrop() || croppedImageDataUrl;
+    // An empty value deletes the photo, so never send one for a photo that has not loaded.
+    if (photoSrc && !crop) return;
+    props.onUpdate(crop);
   };
 
   const handleDelete = () => props.onUpdate("");
@@ -66,6 +71,7 @@ export function ImageEditor(props: Props) {
   const selectDefaultCropZone = () => {
     const imageElement: any = cropperRef?.current;
     const cropper: any = imageElement?.cropper;
+    if (!cropper) return; // The editor was closed right after the photo loaded.
     if (props.aspectRatio === 0) {
       const containerData = cropper.getContainerData();
       const imgWidth = cropper.getImageData().width;
@@ -80,6 +86,23 @@ export function ImageEditor(props: Props) {
 
   };
 
+  const renderCrop = (): string => {
+    const imageElement: any = cropperRef.current;
+    const cropper: any = imageElement?.cropper;
+    if (!cropper) return "";
+
+    //Do not enlarge if less
+    const imageData = cropper.getImageData();
+    let width = props.outputWidth || 400;
+    let height = props.outputHeight || 300;
+    if (imageData.naturalWidth < width && imageData.naturalHeight < height) {
+      width = imageData.naturalWidth;
+      height = imageData.naturalHeight;
+    }
+
+    return cropper.getCroppedCanvas({ width, height })?.toDataURL("image/png", 0.4) || "";
+  };
+
   const handleCrop = () => {
     if (timeoutRef.current !== null) {
       window.clearTimeout(timeoutRef.current);
@@ -87,28 +110,13 @@ export function ImageEditor(props: Props) {
     }
 
     timeoutRef.current = window.setTimeout(() => {
-      if (cropperRef.current !== null) {
-        const imageElement: any = cropperRef?.current;
-        const cropper: any = imageElement?.cropper;
-
-        //Do not enlarge if less
-        const imageData = cropper.getImageData();
-        let width = props.outputWidth || 400;
-        let height = props.outputHeight || 300;
-        if (imageData.naturalWidth < width && imageData.naturalHeight < height) {
-          width = imageData.naturalWidth;
-          height = imageData.naturalHeight;
-        }
-
-        const canvas = cropper.getCroppedCanvas({ width, height });
-        if (!canvas) return;
-        const url = canvas.toDataURL("image/png", 0.4);
-        setCroppedImageDataUrl(url);
-      }
+      const url = renderCrop();
+      if (url) setCroppedImageDataUrl(url);
     }, 200);
   };
 
   useEffect(() => { setPhotoSrc(props.photoUrl); }, [props.photoUrl]);
+  useEffect(() => { setCropperReady(false); }, [photoSrc]);
 
   return (
     <InputBox
@@ -118,6 +126,7 @@ export function ImageEditor(props: Props) {
       ariaLabelDelete="deletePhoto"
       saveText={Locale.label("common.update")}
       saveFunction={handleSave}
+      isSubmitting={!!photoSrc && !cropperReady}
       cancelFunction={props.onCancel}
       deleteFunction={(!props.hideDelete) ? handleDelete : undefined}
       headerActionContent={
@@ -149,6 +158,7 @@ export function ImageEditor(props: Props) {
           checkOrientation={false}
           background={false}
           ready={() => {
+            setCropperReady(true);
             setTimeout(selectDefaultCropZone, 100);
           }}
         /> : null}

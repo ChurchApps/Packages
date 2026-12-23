@@ -2,6 +2,7 @@ import { SocketHelper } from "./SocketHelper";
 import { SubscriptionManager } from "./SubscriptionManager";
 import { ConversationStore } from "./ConversationStore";
 import { PresenceStore } from "./PresenceStore";
+import { isPageLeaving } from "./pageLeaving";
 import { ApiHelper, UserContextInterface } from "@churchapps/helpers";
 
 export interface NotificationCounts {
@@ -150,6 +151,7 @@ export class NotificationService {
       this.updateCounts(newCounts);
 
     } catch (error: any) {
+      if (isPageLeaving()) return;
       console.error("❌ Failed to load notification counts:", error);
       console.error("❌ Error details:", {
         message: error.message,

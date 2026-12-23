@@ -68,7 +68,7 @@ export const ExportLink: React.FC<Props> = (props) => {
     const items = [];
     if (props.spaceBefore) items.push(" ");
     items.push(
-      <Suspense key={props.filename} fallback={<Button><Icon sx={{ marginRight: props.text ? 1 : 0 }}>{props.icon || "file_download"}</Icon>{props.text || ""}</Button>}>
+      <Suspense key={props.filename} fallback={<Button disabled><Icon sx={{ marginRight: props.text ? 1 : 0 }}>{props.icon || "file_download"}</Icon>{props.text || ""}</Button>}>
         <CSVLink data={people} headers={props.customHeaders || getHeaders()} filename={props.filename || "export.csv"}>
           <Button><Icon sx={{ marginRight: props.text ? 1 : 0 }}>{props.icon || "file_download"}</Icon>{props.text || ""}</Button>
         </CSVLink>

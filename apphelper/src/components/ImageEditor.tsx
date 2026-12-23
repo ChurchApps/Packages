@@ -26,6 +26,7 @@ interface Props {
 export function ImageEditor(props: Props) {
   const [photoSrc, setPhotoSrc] = useState<string>("");
   const [croppedImageDataUrl, setCroppedImageDataUrl] = useState<string>("");
+  const [cropperReady, setCropperReady] = useState<boolean>(false);
   const cropperRef = useRef<HTMLImageElement>(null);
   const timeoutRef = useRef<number | null>(null);
 
@@ -38,8 +39,11 @@ export function ImageEditor(props: Props) {
   }, []);
 
   const handleSave = () => {
-    // Update can be clicked before the debounced crop has run.
-    props.onUpdate(croppedImageDataUrl || renderCrop());
+    // The live crop comes first: the debounced one can be 200 ms old.
+    const crop = renderCrop() || croppedImageDataUrl;
+    // An empty value deletes the photo, so never send one for a photo that has not loaded.
+    if (photoSrc && !crop) return;
+    props.onUpdate(crop);
   };
 
   const handleDelete = () => props.onUpdate("");
@@ -67,6 +71,7 @@ export function ImageEditor(props: Props) {
   const selectDefaultCropZone = () => {
     const imageElement: any = cropperRef?.current;
     const cropper: any = imageElement?.cropper;
+    if (!cropper) return; // The editor was closed right after the photo loaded.
     if (props.aspectRatio === 0) {
       const containerData = cropper.getContainerData();
       const imgWidth = cropper.getImageData().width;
@@ -111,6 +116,7 @@ export function ImageEditor(props: Props) {
   };
 
   useEffect(() => { setPhotoSrc(props.photoUrl); }, [props.photoUrl]);
+  useEffect(() => { setCropperReady(false); }, [photoSrc]);
 
   return (
     <InputBox
@@ -120,6 +126,7 @@ export function ImageEditor(props: Props) {
       ariaLabelDelete="deletePhoto"
       saveText={Locale.label("common.update")}
       saveFunction={handleSave}
+      isSubmitting={!!photoSrc && !cropperReady}
       cancelFunction={props.onCancel}
       deleteFunction={(!props.hideDelete) ? handleDelete : undefined}
       headerActionContent={
@@ -151,6 +158,7 @@ export function ImageEditor(props: Props) {
           checkOrientation={false}
           background={false}
           ready={() => {
+            setCropperReady(true);
             setTimeout(selectDefaultCropZone, 100);
           }}
         /> : null}

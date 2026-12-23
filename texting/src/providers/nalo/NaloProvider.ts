@@ -19,7 +19,7 @@ export class NaloProvider implements ITextingProvider {
       const response = await axios.post(
         `${config.baseUrl || DEFAULT_BASE_URL}/Resl_Nalo/send-message/`,
         { key: config.apiKey, msisdn: recipients.map(NaloProvider.normalizeNumber).join(","), message, sender_id: config.fromNumber || "" },
-        { headers: { "Content-Type": "application/json" } }
+        { timeout: 30000, headers: { "Content-Type": "application/json" } }
       );
       if (String(response.data?.status) === SUCCESS) return { success: true, providerMessageId: response.data?.job_id };
       return { success: false, error: this.errorText(response.data) };

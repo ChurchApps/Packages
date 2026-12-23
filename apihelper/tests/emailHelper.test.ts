@@ -28,3 +28,29 @@ test("sendTemplatedEmail still escapes HTML in the app name and drops unsafe log
   assert.ok(!body.includes("javascript:"));
   assert.ok(!body.includes("<img"));
 });
+
+test("extra headers go out on a raw SES message", async (t) => {
+  const { SESClient } = await import("@aws-sdk/client-ses");
+  const { EnvironmentBase } = await import("../src/helpers/EnvironmentBase");
+  const commands: any[] = [];
+  t.mock.method(SESClient.prototype, "send", async (command: any) => { commands.push(command); });
+  const mailSystem = EnvironmentBase.mailSystem;
+  EnvironmentBase.mailSystem = "SES";
+  try {
+    const url = "https://api.example.com/messaging/unsubscribe/CHURCH00001/PERSON00001/" + "a".repeat(43);
+    const mail = { from: "\"=?UTF-8?B?SWdsZXNpYSBkZSBKZXPDunM=?=\" <support@example.com>", to: "a@example.com", subject: "Olá", body: "<p>Hi</p>", replyTo: "pastor@example.com" };
+    await EmailHelper.sendEmail({ ...mail, headers: { "List-Unsubscribe": `<${url}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } });
+    await EmailHelper.sendEmail(mail);
+    const raw = commands[0].input.RawMessage.Data.toString();
+    const unfolded = raw.replace(/\r\n[ \t]+/g, " ");
+    assert.deepEqual(commands[0].input.Destinations, ["a@example.com"]);
+    assert.match(unfolded, new RegExp(`List-Unsubscribe: ?<${url}>\r\n`));
+    assert.match(unfolded, /List-Unsubscribe-Post: List-Unsubscribe=One-Click\r\n/);
+    assert.match(unfolded, /Reply-To: pastor@example.com\r\n/);
+    assert.match(unfolded, /From: .*<support@example.com>\r\n/);
+    assert.doesNotMatch(unfolded, /From: .*\?=\?=/);
+    assert.equal(commands[1].constructor.name, "SendEmailCommand");
+  } finally {
+    EnvironmentBase.mailSystem = mailSystem;
+  }
+});

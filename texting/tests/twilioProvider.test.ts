@@ -29,6 +29,7 @@ test("sendMessage posts form data with basic auth and From", async (t) => {
   const [url, body, opts] = post.mock.calls[0].arguments as any[];
   assert.equal(url, "https://api.twilio.com/2010-04-01/Accounts/AC123/Messages.json");
   assert.equal(body.toString(), "To=%2B12175552502&Body=hi&From=%2B12175550000");
+  assert.ok(opts.timeout > 0);
   assert.deepEqual(opts.auth, { username: "AC123", password: "token" });
 });
 

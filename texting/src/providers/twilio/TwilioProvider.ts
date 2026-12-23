@@ -1,6 +1,7 @@
 import axios from "axios";
 import { ITextingProvider, TextingProviderConfig, TextingSendResult, ProviderCapabilities, SubscriberResult, ListsResult } from "../../interfaces.js";
 
+const TIMEOUT_MS = 15000;
 const DEFAULT_BASE_URL = "https://api.twilio.com/2010-04-01";
 
 // The church brings its own account: apiKey is the Account SID, apiSecret the Auth Token, fromNumber a number or Messaging Service SID.
@@ -35,6 +36,7 @@ export class TwilioProvider implements ITextingProvider {
     else body.append("From", from);
     try {
       const response = await axios.post(`${this.baseUrl(config)}/Accounts/${config.apiKey}/Messages.json`, body, {
+        timeout: TIMEOUT_MS,
         auth: this.auth(config),
         headers: { "Content-Type": "application/x-www-form-urlencoded" }
       });
@@ -54,7 +56,7 @@ export class TwilioProvider implements ITextingProvider {
   async validateCredentials(config: TextingProviderConfig): Promise<boolean> {
     if (!config.apiKey || !config.apiSecret || !config.fromNumber) return false;
     try {
-      const response = await axios.get(`${this.baseUrl(config)}/Accounts/${config.apiKey}.json`, { auth: this.auth(config) });
+      const response = await axios.get(`${this.baseUrl(config)}/Accounts/${config.apiKey}.json`, { timeout: TIMEOUT_MS, auth: this.auth(config) });
       return response.status === 200;
     } catch {
       return false;

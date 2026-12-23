@@ -1,6 +1,7 @@
 import axios from "axios";
 import { ITextingProvider, TextingProviderConfig, TextingSendResult, ProviderCapabilities, AddSubscriberOptions, SubscriberResult, ListsResult } from "../../interfaces.js";
 
+const TIMEOUT_MS = 30000;
 const DEFAULT_BASE_URL = "https://api.getclearstream.com/v1";
 
 export class ClearstreamProvider implements ITextingProvider {
@@ -31,7 +32,7 @@ export class ClearstreamProvider implements ITextingProvider {
       const response = await axios.post(
         `${this.getBaseUrl(config)}/messages`,
         this.buildMessageBody(to, message, config.fromNumber),
-        { headers: this.getHeaders(config) }
+        { timeout: TIMEOUT_MS, headers: this.getHeaders(config) }
       );
 
       return {
@@ -52,7 +53,7 @@ export class ClearstreamProvider implements ITextingProvider {
       const response = await axios.post(
         `${this.getBaseUrl(config)}/messages`,
         this.buildMessageBody(recipients.join(","), message, config.fromNumber),
-        { headers: this.getHeaders(config) }
+        { timeout: TIMEOUT_MS, headers: this.getHeaders(config) }
       );
 
       const sent = response.data?.data?.sent_count || recipients.length;
@@ -74,6 +75,7 @@ export class ClearstreamProvider implements ITextingProvider {
       if (options?.lastName) body.last = options.lastName;
 
       const response = await axios.post(`${this.getBaseUrl(config)}/subscribers`, body, {
+        timeout: TIMEOUT_MS,
         headers: this.getHeaders(config)
       });
       return { success: true, data: response.data?.data };
@@ -85,6 +87,7 @@ export class ClearstreamProvider implements ITextingProvider {
   async getLists(config: TextingProviderConfig): Promise<ListsResult> {
     try {
       const response = await axios.get(`${this.getBaseUrl(config)}/lists`, {
+        timeout: TIMEOUT_MS,
         headers: this.getHeaders(config),
         params: { limit: 100 }
       });
@@ -98,6 +101,7 @@ export class ClearstreamProvider implements ITextingProvider {
   async validateCredentials(config: TextingProviderConfig): Promise<boolean> {
     try {
       const response = await axios.get(`${this.getBaseUrl(config)}/subscribers`, {
+        timeout: TIMEOUT_MS,
         headers: this.getHeaders(config),
         params: { limit: 1 }
       });

@@ -1,4 +1,4 @@
-import { SESClient, SendEmailCommand } from "@aws-sdk/client-ses";
+import { SESClient, SendEmailCommand, SendRawEmailCommand } from "@aws-sdk/client-ses";
 import nodemailer from "nodemailer";
 // Removed nodemailer-direct-transport due to security vulnerabilities
 import { EnvironmentBase } from "./EnvironmentBase.js";
@@ -42,7 +42,7 @@ export class EmailHelper {
     return new SESClient({ region: "us-east-2" });
   }
 
-  public static async sendTemplatedEmail(from: string, to: string, appName: string, appUrl: string, subject: string, contents: string, emailTemplate: "EmailTemplate.html" | "ChurchEmailTemplate.html" = "EmailTemplate.html", replyTo?: string, logoUrl?: string) {
+  public static async sendTemplatedEmail(from: string, to: string, appName: string, appUrl: string, subject: string, contents: string, emailTemplate: "EmailTemplate.html" | "ChurchEmailTemplate.html" = "EmailTemplate.html", replyTo?: string, logoUrl?: string, headers?: Record<string, string>) {
     if (!appName) appName = "B1";
     if (!appUrl) appUrl = "https://b1.church";
     appName = EmailHelper.escapeHtml(appName);
@@ -54,7 +54,7 @@ export class EmailHelper {
     const emailBody = template
       .replace("{appLink}", "<a target='_blank' rel='noreferrer noopener' href=\"" + appUrl + "/\">" + logo + appName + "</a>")
       .replace("{contents}", contents);
-    await EmailHelper.sendEmail({ from, to, subject, body: emailBody, replyTo });
+    await EmailHelper.sendEmail({ from, to, subject, body: emailBody, replyTo, ...(headers ? { headers } : {}) });
   }
 
   public static readTemplate(templateFile?: string) {
@@ -68,8 +68,20 @@ export class EmailHelper {
     return contents;
   }
 
-  private static async sendSes({ from, to, subject, body, replyTo }: IEmailPayload) {
+  // SES takes extra headers (List-Unsubscribe) only on a complete MIME message.
+  private static async buildRaw({ from, to, subject, body, replyTo, headers }: IEmailPayload): Promise<Buffer> {
+    const composer = nodemailer.createTransport({ streamTransport: true, buffer: true, newline: "windows" });
+    const { message } = await composer.sendMail({ from, to, subject, html: body, replyTo, headers });
+    return message as Buffer;
+  }
+
+  private static async sendSes({ from, to, subject, body, replyTo, headers }: IEmailPayload) {
     const sesClient = this.getSESClient();
+    if (headers) {
+      const raw = await this.buildRaw({ from, to, subject, body, replyTo, headers });
+      await sesClient.send(new SendRawEmailCommand({ Source: from, Destinations: [to], RawMessage: { Data: raw } }));
+      return;
+    }
     const sendCommand = new SendEmailCommand({
       Destination: { ToAddresses: [to] },
       Message: {
@@ -90,7 +102,7 @@ export class EmailHelper {
     await sesClient.send(sendCommand);
   }
 
-  public static async sendEmail({ from, to, subject, body, replyTo }: IEmailPayload): Promise<void> {
+  public static async sendEmail({ from, to, subject, body, replyTo, headers }: IEmailPayload): Promise<void> {
     try {
       // Use a safer fallback - streamline transport (for testing/dev) or require proper SMTP config
       let transporter: nodemailer.Transporter = nodemailer.createTransport({
@@ -100,7 +112,7 @@ export class EmailHelper {
       });
 
       if (EnvironmentBase.mailSystem === "SES") {
-        await this.sendSes({ from, to, subject, body, replyTo });
+        await this.sendSes({ from, to, subject, body, replyTo, headers });
       } else {
         if (EnvironmentBase.mailSystem === "SMTP") {
           transporter = nodemailer.createTransport({
@@ -118,7 +130,7 @@ export class EmailHelper {
           console.log(subject);
           console.log(body);
         } else {
-          await transporter.sendMail({ from, to, subject, html: body, replyTo });
+          await transporter.sendMail({ from, to, subject, html: body, replyTo, headers });
         }
       }
       return;

@@ -1,5 +1,11 @@
 # @churchapps/texting
 
+## 0.6.1
+
+### Patch Changes
+
+- e0f526c: Requests to Twilio, Clearstream, Nalo and Text In Church give up after a time limit instead of waiting forever.
+
 ## 0.6.0
 
 ### Minor Changes

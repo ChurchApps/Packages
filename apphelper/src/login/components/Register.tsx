@@ -159,6 +159,7 @@ export const Register: React.FC<Props> = (props) => {
       if (resp.errors) {
         setErrors(resp.errors.map((err: any) => typeof err === "string" ? err : err.msg || "Invalid code"));
       } else if (resp.authGuid && props.onVerified) {
+        AnalyticsHelper.logEvent("User", "EmailVerified");
         props.onVerified(resp.authGuid, user.email || "");
       }
     } catch (err: any) {

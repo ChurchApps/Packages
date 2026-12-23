@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiHelper } from "@churchapps/helpers";
 import { Forgot } from "../components/Forgot";
 import { LoginSetPassword } from "../components/LoginSetPassword";
+import { AnalyticsHelper } from "../helpers";
 
 let container: HTMLDivElement | null = null;
 let root: Root | null = null;
@@ -55,6 +56,22 @@ afterEach(() => {
 });
 
 describe("LoginSetPassword", () => {
+  it("records the step only when the password was saved", async () => {
+    let success = false;
+    vi.spyOn(ApiHelper, "postAnonymous").mockImplementation(((path: string) => Promise.resolve(path === "/users/login" ? {} : { success })) as any);
+    const logEvent = vi.spyOn(AnalyticsHelper, "logEvent").mockImplementation(() => undefined);
+    mount();
+    setValue("#new-password", "safe-password-1");
+    setValue("#verify-password", "safe-password-1");
+    const save = () => act(async () => { container!.querySelector("form")!.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })); });
+    success = true;
+    await save();
+    expect(logEvent.mock.calls).toEqual([["User", "PasswordSet"]]);
+    success = false;
+    await save();
+    expect(logEvent).toHaveBeenCalledTimes(1);
+  });
+
   it("submits a one-time password token only once while the request is pending", async () => {
     let finishSave: ((result: any) => void) | undefined;
     const post = vi.spyOn(ApiHelper, "postAnonymous").mockImplementation(((path: string) => {

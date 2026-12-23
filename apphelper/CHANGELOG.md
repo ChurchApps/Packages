@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.20.8
+
+### Patch Changes
+
+- 6f21c60: Record separate analytics events when a new user verifies their email, sets a password and creates a church.
+
 ## 1.20.7
 
 ### Patch Changes

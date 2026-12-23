@@ -114,3 +114,37 @@ describe("SermonElement audio actions", () => {
     expect(el.querySelector('[data-testid="sermon-share"]')).toBeNull();
   });
 });
+
+describe("SermonElement cards are links to the sermon page", () => {
+  const CARDS: [string, string][] = [["grid", ".sermonCard"], ["list", ".sermonListItem"], ["featuredLatest", ".sermonFeatured"]];
+
+  it.each(CARDS)("in the %s layout", async (layout, selector) => {
+    const el = await mount({ layout });
+    const card = el.querySelector(selector);
+    expect(card?.tagName).toBe("A");
+    expect(card?.getAttribute("href")).toBe("/sermons/s2");
+  });
+
+  it("in a playlist", async () => {
+    const el = await mount({});
+    await click(el.querySelector(".MuiCard-root"));
+    expect(Array.from(el.querySelectorAll("a.MuiCard-root")).map((c) => c.getAttribute("href"))).toEqual(["/sermons/s2", "/sermons/s1"]);
+  });
+
+  it("plays in place on a plain click and leaves a ctrl-click to the browser", async () => {
+    const el = await mount({ layout: "grid" });
+    const press = async (init: MouseEventInit) => {
+      const event = new MouseEvent("click", { bubbles: true, cancelable: true, ...init });
+      // jsdom can't navigate; stop it after React has had its say.
+      const prevented = { value: false };
+      const stop = (e: Event) => { prevented.value = e.defaultPrevented; e.preventDefault(); };
+      window.addEventListener("click", stop, { once: true });
+      await act(async () => { el.querySelectorAll(".sermonCard")[1].dispatchEvent(event); });
+      return prevented.value;
+    };
+    expect(await press({ ctrlKey: true })).toBe(false);
+    expect(el.querySelector("iframe")).toBeNull();
+    expect(await press({})).toBe(true);
+    expect(el.querySelector("iframe")).not.toBeNull();
+  });
+});

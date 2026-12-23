@@ -16,7 +16,7 @@ const files = [
   "../providers/kingdomfunding/KingdomFundingNonAuthDonationInner.tsx"
 ];
 const read = (rel: string) => readFileSync(join(dir, rel), "utf8");
-const moneyCall = /ApiHelper\.post(?:Anonymous)?\(\s*(?:[^,]*?"\/(?:donate\/(?:charge|subscribe|create-order)|paymentmethods\/(?:addcard|ach-setup-intent-anon))"[^,]*?),([\s\S]*?)"GivingApi"\s*\)/g;
+const moneyCall = /(?:ApiHelper\.post(?:Anonymous)?|GiftSubmission\.post)\(\s*(?:[^,]*?"\/(?:donate\/(?:charge|subscribe|create-order)|paymentmethods\/(?:addcard|ach-setup-intent-anon))"[^,]*?),([\s\S]*?);/g;
 
 beforeEach(() => postAnonymous.mockReset());
 

@@ -9,6 +9,7 @@ import { PayPalButtons } from "./PayPalButtons";
 import { ApiHelper, DateHelper, CurrencyHelper } from "@churchapps/helpers";
 import { Locale, DonationHelper } from "../../helpers";
 import { GuestCaptcha } from "../../helpers/GuestCaptcha";
+import { GiftSubmission } from "../../helpers/GiftSubmission";
 import type { PayPalDonationInterface } from "./PayPalDonationInterface";
 import { isPayPalCaptureComplete } from "./paypalStatus";
 import { FundDonationInterface, FundInterface, PersonInterface, ChurchInterface } from "@churchapps/helpers";
@@ -206,7 +207,7 @@ export const PayPalNonAuthDonationInner: React.FC<Props> = ({ mainContainerCssPr
     const compactFunds = (donation.funds || []).map(f => ({ id: f.id, amount: f.amount }));
     let results: any;
     try {
-      results = await ApiHelper.post(
+      results = await GiftSubmission.post(
         "/donate/charge",
         GuestCaptcha.withPass({
           provider: "paypal",
@@ -218,8 +219,7 @@ export const PayPalNonAuthDonationInner: React.FC<Props> = ({ mainContainerCssPr
           person: donation.person,
           notes,
           anonymous
-        }, captchaPass.current),
-        "GivingApi"
+        }, captchaPass.current)
       );
     } catch (ex: any) {
       results = { error: ex?.message };

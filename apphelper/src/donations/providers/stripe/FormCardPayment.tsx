@@ -10,6 +10,7 @@ import { ApiHelper, UserInterface, PersonInterface, StripeDonationInterface, Chu
 import { Locale } from "../../helpers";
 import { handle3DSIfRequired } from "./stripe3DS";
 import { GuestCaptcha } from "../../helpers/GuestCaptcha";
+import { GiftSubmission } from "../../helpers/GiftSubmission";
 import type { FormPaymentHandle, FormPaymentProps } from "../types";
 
 const FormCardPaymentInner = forwardRef<FormPaymentHandle, FormPaymentProps>((props, ref) => {
@@ -153,7 +154,7 @@ const FormCardPaymentInner = forwardRef<FormPaymentHandle, FormPaymentProps>((pr
     };
 
     try {
-      const result = await ApiHelper.post("/donate/charge", GuestCaptcha.withPass({ ...payment, church: churchObj, provider: "stripe", gatewayId: gateway?.id }, captchaPass.current), "GivingApi");
+      const result = await GiftSubmission.post("/donate/charge", GuestCaptcha.withPass({ ...payment, church: churchObj, provider: "stripe", gatewayId: gateway?.id }, captchaPass.current));
 
       const threeDSResult = await handle3DSIfRequired(result, stripe);
       if (threeDSResult.requiresAction) {
@@ -169,8 +170,8 @@ const FormCardPaymentInner = forwardRef<FormPaymentHandle, FormPaymentProps>((pr
       }
 
       return { success: false, errors: ["Payment was not successful."] };
-    } catch (err) {
-      return { success: false, errors: ["An error occurred while saving your payment."] };
+    } catch (err: any) {
+      return { success: false, errors: [err?.message || "An error occurred while saving your payment."] };
     }
 
   };

@@ -1,6 +1,7 @@
 import axios from "axios";
 import { ITextingProvider, TextingProviderConfig, TextingSendResult, ProviderCapabilities, AddSubscriberOptions, SubscriberResult, ListsResult } from "../../interfaces.js";
 
+const TIMEOUT_MS = 30000;
 const DEFAULT_BASE_URL = "https://api.textinchurch.com/API/1_0";
 
 export class TextInChurchProvider implements ITextingProvider {
@@ -33,6 +34,7 @@ export class TextInChurchProvider implements ITextingProvider {
       params.append("msg_content", message);
 
       const response = await axios.post(`${this.getBaseUrl(config)}/message.php`, params, {
+        timeout: TIMEOUT_MS,
         headers: this.getHeaders(config)
       });
 
@@ -60,6 +62,7 @@ export class TextInChurchProvider implements ITextingProvider {
   async validateCredentials(config: TextingProviderConfig): Promise<boolean> {
     try {
       const response = await axios.get(`${this.getBaseUrl(config)}/getMe.php`, {
+        timeout: TIMEOUT_MS,
         headers: this.getHeaders(config)
       });
       return response.status === 200;
@@ -73,7 +76,7 @@ export class TextInChurchProvider implements ITextingProvider {
       const existing = await this.lookupContactByPhone(config, mobileNumber);
       if (existing) return { success: true, data: { contact_id: existing } };
 
-      const meResponse = await axios.get(`${this.getBaseUrl(config)}/getMe.php`, { headers: this.getHeaders(config) });
+      const meResponse = await axios.get(`${this.getBaseUrl(config)}/getMe.php`, { timeout: TIMEOUT_MS, headers: this.getHeaders(config) });
       const me = Array.isArray(meResponse.data) ? meResponse.data[0] : meResponse.data;
       const accountId = me?.account_id;
       if (!accountId) return { success: false, error: "Could not determine TextInChurch account_id" };
@@ -85,7 +88,7 @@ export class TextInChurchProvider implements ITextingProvider {
       params.append("primary_country", "US");
       params.append("account_id", accountId.toString());
 
-      const response = await axios.post(`${this.getBaseUrl(config)}/contact.php`, params, { headers: this.getHeaders(config) });
+      const response = await axios.post(`${this.getBaseUrl(config)}/contact.php`, params, { timeout: TIMEOUT_MS, headers: this.getHeaders(config) });
       return { success: true, data: { contact_id: response.data?.contact_id?.toString() } };
     } catch (error: any) {
       return { success: false, error: error.response?.data?.message || error.response?.data?.error || error.message };
@@ -105,6 +108,7 @@ export class TextInChurchProvider implements ITextingProvider {
   // Errors propagate so an auth/network failure surfaces as the send error instead of "no contact found".
   private async lookupContactByPhone(config: TextingProviderConfig, phone: string): Promise<string | null> {
     const response = await axios.get(`${this.getBaseUrl(config)}/contact.php`, {
+      timeout: TIMEOUT_MS,
       headers: this.getHeaders(config),
       params: { primary_phone: this.normalizePhone(phone) }
     });

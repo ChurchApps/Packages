@@ -27,6 +27,7 @@ import EmojisPlugin from "./plugins/emoji/EmojisPlugin";
 import { EmojiNode } from "./plugins/emoji/EmojiNode";
 import EmojiPickerPlugin from "./plugins/emoji/EmojiPickerPlugin";
 import { ImageNode } from "./plugins/image/ImageNode";
+import { Locale } from "../../../helpers/Locale";
 
 interface Props {
   value: string;
@@ -39,7 +40,7 @@ interface Props {
   showFloatingEditor?: boolean;
 }
 
-function Editor({ value, onChange = () => {}, mode = "interactive", textAlign = "left", style, placeholder = "Enter some text...", showFloatingEditor = false, ...props }: Props) {
+function Editor({ value, onChange = () => {}, mode = "interactive", textAlign = "left", style, placeholder = Locale.label("markdownEditor.enterText", "Enter some text..."), showFloatingEditor = false, ...props }: Props) {
   const [fullScreen, setFullScreen] = React.useState(false);
 
   const handleChange = useCallback((editorState: any) => {

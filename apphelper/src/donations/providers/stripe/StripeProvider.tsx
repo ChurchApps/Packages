@@ -18,6 +18,7 @@ import type {
   MemberEntryHandle, MemberEntryProps, MethodEditFormProps
 } from "../types";
 import type { PaymentGateway } from "../../helpers";
+import { Locale } from "../../helpers/Locale";
 
 const stripeSupportedCurrencies = [
   "usd", "eur", "gbp", "cad", "aud", "inr", "jpy", "sgd", "hkd", "sek", "nok", "dkk", "chf", "mxn", "brl", "php"
@@ -71,9 +72,9 @@ const StripeGuestForm: React.FC<GuestFormProps> = (props) => {
           size="small"
           sx={{ backgroundColor: "#FFFFFF", borderRadius: 1 }}
         >
-          <ToggleButton value="card" sx={toggleSx}>Credit/Debit Card</ToggleButton>
-          {currency === "usd" && <ToggleButton value="bank" sx={toggleSx}>Bank Account (ACH)</ToggleButton>}
-          {isPadCurrency(currency) && <ToggleButton value="bank" sx={toggleSx}>Bank Account (PAD)</ToggleButton>}
+          <ToggleButton value="card" sx={toggleSx}>{Locale.label("donation.paymentMethods.creditDebitCard", "Credit/Debit Card")}</ToggleButton>
+          {currency === "usd" && <ToggleButton value="bank" sx={toggleSx}>{Locale.label("donation.paymentMethods.bankAccountAch", "Bank Account (ACH)")}</ToggleButton>}
+          {isPadCurrency(currency) && <ToggleButton value="bank" sx={toggleSx}>{Locale.label("donation.paymentMethods.bankAccountPad", "Bank Account (PAD)")}</ToggleButton>}
         </ToggleButtonGroup>
       </Box>
       <Elements stripe={stripePromise}>
@@ -103,9 +104,9 @@ const StripeMemberEntry = forwardRef<MemberEntryHandle, MemberEntryProps>(({ gat
   useImperativeHandle(ref, () => ({
     tokenize: async (): Promise<PaymentToken> => {
       const cardData = elements?.getElement(CardElement);
-      if (!stripe || !cardData) throw new Error("Card form not ready. Please wait and try again.");
+      if (!stripe || !cardData) throw new Error(Locale.label("donation.paymentMethods.formNotReadyRetry", "Card form not ready. Please wait and try again."));
       const stripePM = await stripe.createPaymentMethod({ type: "card", card: cardData });
-      if (stripePM.error) throw new Error(stripePM.error.message || "Card creation failed");
+      if (stripePM.error) throw new Error(stripePM.error.message || Locale.label("donation.cardForm.createFailed", "Card creation failed"));
 
       const ctx = getContext?.();
       const result = await ApiHelper.post("/paymentmethods/addcard", GuestCaptcha.withPass({

@@ -5,6 +5,7 @@ import React from "react";
 import { ArrayHelper } from "@churchapps/helpers";
 import { ChurchInterface, GenericSettingInterface } from "@churchapps/helpers";
 import { LocationOn, Church } from "@mui/icons-material";
+import { Locale } from "../helpers";
 
 interface Props {
   selectChurch: (churchId: string) => void,
@@ -50,7 +51,7 @@ export const SelectableChurch: React.FC<Props> = (props) => {
             {logo ? (
               <img
                 src={logo}
-                alt={`${props.church.name} logo`}
+                alt={Locale.label("login.churchNameLogo", "{} logo").replace("{}", props.church.name || "")}
                 style={{
                   width: "100%",
                   height: "100%",

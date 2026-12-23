@@ -4,6 +4,7 @@ import { DroppableArea } from "../admin/DroppableArea";
 import { Element } from "../Element";
 import { ApiHelper } from "../../..";
 import type { ChurchInterface } from "@churchapps/helpers";
+import { Locale } from "../../../helpers/Locale";
 
 
 interface Props { element: ElementInterface, churchSettings: any, textColor: string, onEdit?: (section: SectionInterface | null, element: ElementInterface) => void, onMove?: () => void, church?: ChurchInterface }
@@ -24,7 +25,7 @@ export function RowElement(props: Props) {
 
   const getAddElement = (column: ElementInterface, s: number) => {
     const sort = s;
-    return (<DroppableArea key={"add" + column.id} accept={["element", "elementBlock"]} text="Drop here to add to row" onDrop={(data) => handleDrop(data, sort, column)} dndDeps={column} />);
+    return (<DroppableArea key={"add" + column.id} accept={["element", "elementBlock"]} text={Locale.label("websiteElement.row.drop", "Drop here to add to row")} onDrop={(data) => handleDrop(data, sort, column)} dndDeps={column} />);
   };
 
   const getElements = (column: ElementInterface, elements: ElementInterface[]) => {

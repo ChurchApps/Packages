@@ -404,7 +404,7 @@ export const KingdomFundingNonAuthDonationInner: React.FC<Props> = ({ mainContai
             <FormControl fullWidth>
               <InputLabel>{Locale.label("donation.donationForm.frequency")}</InputLabel>
               <Select
-                label="Frequency"
+                label={Locale.label("donation.donationForm.frequency", "Frequency")}
                 name="interval"
                 aria-label="interval"
                 value={interval}

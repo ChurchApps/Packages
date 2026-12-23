@@ -101,7 +101,7 @@ const LoginPageContent: React.FC<Props> = ({ showLogo = true, loginContainerCssP
     props.context.setUserChurches([]);
     props.context.setUserChurch(null as any);
     props.context.setPerson(null as any);
-    setErrors(["You have been successfully logged out."]);
+    setErrors([Locale.label("login.loggedOut", "You have been successfully logged out.")]);
 
     const search = new URLSearchParams(location?.search);
     const rawReturnUrl = search.get("returnUrl") || props.returnUrl || "/";
@@ -346,8 +346,8 @@ const LoginPageContent: React.FC<Props> = ({ showLogo = true, loginContainerCssP
         throw e;
       }
       if (e?.message === Locale.label("login.validate.selectingChurch")) setErrors([e.message]);
-      else if (data.mfaToken) setErrors([e?.message === "Too many requests" ? e.message : Locale.label("login.mfaInvalid")]);
-      else if (data.code) setErrors([e?.message === "Too many requests" ? e.message : Locale.label("login.validate.emailCode")]);
+      else if (data.mfaToken) setErrors([e?.message === "Too many requests" ? Locale.label("login.tooManyRequests", "Too many requests") : Locale.label("login.mfaInvalid")]);
+      else if (data.code) setErrors([e?.message === "Too many requests" ? Locale.label("login.tooManyRequests", "Too many requests") : Locale.label("login.validate.emailCode")]);
       else if (!data.jwt) handleLoginErrors([e.toString()], data.email);
       setIsSubmitting(false);
     }

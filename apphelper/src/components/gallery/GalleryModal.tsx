@@ -44,7 +44,7 @@ export const GalleryModal: React.FC<Props> = (props: Props) => {
     } catch (error) {
       console.error("Error in handleImageUpdated:", error);
       // In case of API failure, still provide feedback to user
-      alert("Image processing completed, but upload failed. API may not be available in this environment.");
+      alert(Locale.label("gallery.uploadFailed", "Image processing completed, but upload failed. API may not be available in this environment."));
     }
   };
 
@@ -64,7 +64,7 @@ export const GalleryModal: React.FC<Props> = (props: Props) => {
 
       result.push(<Grid key={img || index} size={{ xs: 12, md: 4 }}>
         <Box sx={{ position: "relative", ":hover #deleteIcon": { visibility: "visible" } }}>
-          <a href="about:blank" onClick={(e) => { e.preventDefault(); props.onSelect(contentRoot + "/" + img); }} aria-label="Select image" data-testid="select-image">
+          <a href="about:blank" onClick={(e) => { e.preventDefault(); props.onSelect(contentRoot + "/" + img); }} aria-label={Locale.label("gallery.selectImage", "Select image")} data-testid="select-image">
             <Box
               component="img"
               src={contentRoot + "/" + img}
@@ -78,8 +78,8 @@ export const GalleryModal: React.FC<Props> = (props: Props) => {
             />
           </a>
           <Box id="deleteIcon" sx={{ position: "absolute", top: 3, right: 3, visibility: "hidden", backgroundColor: "whitesmoke", borderRadius: 5 }}>
-            <Tooltip title="Delete">
-              <IconButton size="small" color="error" onClick={() => handleDelete(parts[2], parts[3])} aria-label="Delete image" data-testid="delete-image">
+            <Tooltip title={Locale.label("common.delete", "Delete")}>
+              <IconButton size="small" color="error" onClick={() => handleDelete(parts[2], parts[3])} aria-label={Locale.label("gallery.deleteImage", "Delete image")} data-testid="delete-image">
                 <Icon sx={{ fontSize: "17px !important" }}>delete_outline</Icon>
               </IconButton>
             </Tooltip>
@@ -97,7 +97,7 @@ export const GalleryModal: React.FC<Props> = (props: Props) => {
 
   const getDisplayAspect = () => {
     let result = aspectRatio.toString();
-    if (aspectRatio === 0) result = "Free Form";
+    if (aspectRatio === 0) result = Locale.label("gallery.freeForm", "Free Form");
     else if (aspectRatio === 1) result = "1:1";
     else if (aspectRatio === 2) result = "2:1";
     else if (aspectRatio === 3) result = "3:1";
@@ -111,7 +111,7 @@ export const GalleryModal: React.FC<Props> = (props: Props) => {
 
   return (<>
     <Dialog open={true} onClose={props.onClose}>
-      <DialogTitle>Select a Photo</DialogTitle>
+      <DialogTitle>{Locale.label("gallery.selectPhoto", "Select a Photo")}</DialogTitle>
       <DialogContent style={{ overflowX: "hidden" }}>
 
         {(props.aspectRatio === 0) && (
@@ -132,9 +132,9 @@ export const GalleryModal: React.FC<Props> = (props: Props) => {
         )}
 
         <Tabs variant="fullWidth" value={tabIndex} onChange={handleTabChange}>
-          <Tab label="Gallery" />
-          <Tab label="Upload" />
-          <Tab label="Stock Photos" />
+          <Tab label={Locale.label("gallery.gallery", "Gallery")} />
+          <Tab label={Locale.label("gallery.upload", "Upload")} />
+          <Tab label={Locale.label("gallery.stockPhotos", "Stock Photos")} />
         </Tabs>
         <TabPanel value={tabIndex} index={0}>
 
@@ -153,7 +153,7 @@ export const GalleryModal: React.FC<Props> = (props: Props) => {
         </TabPanel>
       </DialogContent>
       <DialogActions sx={{ paddingX: "16px", paddingBottom: "12px" }}>
-        <Button variant="outlined" onClick={props.onClose}>Close</Button>
+        <Button variant="outlined" onClick={props.onClose}>{Locale.label("common.close", "Close")}</Button>
       </DialogActions>
     </Dialog>
   </>);

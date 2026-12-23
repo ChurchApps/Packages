@@ -1,9 +1,11 @@
 import React from "react";
 import { Popover, Box, Typography } from "@mui/material";
+import { Locale } from "../../helpers/Locale";
 
 const EMOJI_CATEGORIES = [
   {
-    label: "Smileys",
+    key: "notes.emoji.smileys",
+    fallback: "Smileys",
     emojis: [
       "\u{1F600}",
       "\u{1F601}",
@@ -38,7 +40,8 @@ const EMOJI_CATEGORIES = [
     ]
   },
   {
-    label: "Gestures",
+    key: "notes.emoji.gestures",
+    fallback: "Gestures",
     emojis: [
       "\u{1F44D}",
       "\u{1F44E}",
@@ -57,7 +60,8 @@ const EMOJI_CATEGORIES = [
     ]
   },
   {
-    label: "Hearts & Symbols",
+    key: "notes.emoji.hearts",
+    fallback: "Hearts & Symbols",
     emojis: [
       "\u{2764}\uFE0F",
       "\u{1F9E1}",
@@ -74,7 +78,8 @@ const EMOJI_CATEGORIES = [
     ]
   },
   {
-    label: "Objects",
+    key: "notes.emoji.objects",
+    fallback: "Objects",
     emojis: [
       "\u{1F389}",
       "\u{1F388}",
@@ -116,8 +121,8 @@ export const EmojiPicker: React.FC<Props> = ({ anchorEl, open, onClose, onSelect
     >
       <Box sx={{ p: 1.5, maxWidth: 320, maxHeight: 350, overflowY: "auto" }}>
         {EMOJI_CATEGORIES.map((cat) => (
-          <Box key={cat.label} sx={{ mb: 1 }}>
-            <Typography variant="caption" color="text.secondary" sx={{ px: 0.5 }}>{cat.label}</Typography>
+          <Box key={cat.key} sx={{ mb: 1 }}>
+            <Typography variant="caption" color="text.secondary" sx={{ px: 0.5 }}>{Locale.label(cat.key, cat.fallback)}</Typography>
             <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.25 }}>
               {cat.emojis.map((emoji, i) => (
                 <Box

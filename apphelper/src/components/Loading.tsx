@@ -3,13 +3,14 @@
 import React from "react";
 import { Dots } from "react-activity";
 import "react-activity/dist/Dots.css";
+import { Locale } from "../helpers/Locale";
 
 interface Props { size?: "sm" | "md" | "lg", loadingText?: string, color?: string }
 
 export const Loading: React.FC<Props> = (props) => {
 
   const getContents = () => {
-    const text = (props.loadingText) ? props.loadingText : "Loading";
+    const text = (props.loadingText) ? props.loadingText : Locale.label("common.loading", "Loading");
 
     let defaultColor = "#222";
     if (typeof document !== "undefined" && document.body.classList.contains("dark-theme")) {

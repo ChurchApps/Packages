@@ -1,3 +1,5 @@
+import { Locale } from "./Locale";
+
 export class DonationHelper {
 
   static getInterval(intervalName:string) {
@@ -24,6 +26,12 @@ export class DonationHelper {
   }
 
   // ApiHelper throws the raw response body as the message; pull out the Api's { error, code }.
+  /** "1 month", "2 weeks". intervalType is the Stripe unit: day, week, month or year. */
+  static formatInterval(intervalCount: number, intervalType: string): string {
+    const unit = intervalCount > 1 ? intervalType + "s" : intervalType;
+    return Locale.label("donation.interval." + unit, "{} " + unit).replace("{}", String(intervalCount));
+  }
+
   static parseApiError(err: unknown): { error?: string, code?: string } {
     const message = err instanceof Error ? err.message : typeof err === "string" ? err : "";
     try {

@@ -66,7 +66,7 @@ export const LoginSetPassword: React.FC<Props> = props => {
       else if (resp.success) props.setShowForgot(true);
       else setLinkExpired(true);
     } catch {
-      props.setErrors(["We couldn't reset your password. Please check your connection and try again."]);
+      props.setErrors([Locale.label("login.resetFailed", "We couldn't reset your password. Please check your connection and try again.")]);
     } finally {
       saveInFlight.current = false;
       setIsSaving(false);
@@ -91,7 +91,7 @@ export const LoginSetPassword: React.FC<Props> = props => {
         <div style={{ marginBottom: "32px" }}>
           <img
             src="/images/logo-login.png"
-            alt="Church Logo"
+            alt={Locale.label("login.churchLogo", "Church Logo")}
             style={{
               maxWidth: "100%",
               width: "auto",
@@ -119,7 +119,7 @@ export const LoginSetPassword: React.FC<Props> = props => {
             marginBottom: "32px"
           }}
         >
-          {linkExpired ? "Your link has expired" : user?.firstName ? `Welcome back ${user.firstName}. Please set your password.` : "Please set your password."}
+          {linkExpired ? Locale.label("login.linkExpired", "Your link has expired") : user?.firstName ? Locale.label("login.setPasswordWelcome", "Welcome back {}. Please set your password.").replace("{}", user.firstName) : Locale.label("login.setPasswordPrompt", "Please set your password.")}
         </Typography>
 
         {linkExpired ? (
@@ -174,7 +174,7 @@ export const LoginSetPassword: React.FC<Props> = props => {
                   endAdornment: (
                     <InputAdornment position="end">
                       <IconButton
-                        aria-label="toggle password visibility"
+                        aria-label={Locale.label("login.togglePassword", "toggle password visibility")}
                         onClick={() => setShowPassword(!showPassword)}
                         edge="end"
                         sx={{ color: "#6b7280" }}
@@ -220,7 +220,7 @@ export const LoginSetPassword: React.FC<Props> = props => {
                   endAdornment: (
                     <InputAdornment position="end">
                       <IconButton
-                        aria-label="toggle password visibility"
+                        aria-label={Locale.label("login.togglePassword", "toggle password visibility")}
                         onClick={() => setShowPassword(!showPassword)}
                         edge="end"
                         sx={{ color: "#6b7280" }}

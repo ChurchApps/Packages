@@ -90,7 +90,7 @@ export const ProviderFormPayment = forwardRef<FormPaymentHandle, Props>((props, 
     if (!lastName) result.push(Locale.label("donation.donationForm.validate.lastName"));
     if (!email) result.push(Locale.label("donation.donationForm.validate.email"));
     if (result.length === 0 && !email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) result.push(Locale.label("donation.donationForm.validate.validEmail"));
-    if (result.length === 0 && isGuest && captchaResponse !== "success") result.push("Please complete the reCAPTCHA verification");
+    if (result.length === 0 && isGuest && captchaResponse !== "success") result.push(Locale.label("donation.kingdomFunding.validate.captchaRequired", "Please complete the reCAPTCHA verification"));
     if (result.length === 0 && customAmount && (isNaN(amount) || amount < 0)) result.push(Locale.label("donation.donationForm.validate.negativeAmount"));
     if (result.length === 0 && !customAmount && (!amount || amount <= 0)) result.push(Locale.label("donation.donationForm.validate.amount"));
     return result;
@@ -103,19 +103,19 @@ export const ProviderFormPayment = forwardRef<FormPaymentHandle, Props>((props, 
 
   const handlePayment = async () => {
     if (customAmount && amount === 0) {
-      if (isGuest && captchaResponse !== "success") return { paymentSuccessful: false, name: "", errors: ["Please complete the reCAPTCHA verification"] };
+      if (isGuest && captchaResponse !== "success") return { paymentSuccessful: false, name: "", errors: [Locale.label("donation.kingdomFunding.validate.captchaRequired", "Please complete the reCAPTCHA verification")] };
       return { paymentSuccessful: true, name: "", errors: [] as string[], captchaPass: captchaPass.current };
     }
     const errors = validate();
     if (errors.length > 0) return { paymentSuccessful: false, name: "", errors };
-    if (!entryRef.current) return { paymentSuccessful: false, name: "", errors: ["Payment processing unavailable"] };
+    if (!entryRef.current) return { paymentSuccessful: false, name: "", errors: [Locale.label("donation.payment.unavailable", "Payment processing unavailable")] };
 
     let personRecord: any;
     try {
       await ApiHelper.post("/users/loadOrCreate", { userEmail: email, firstName, lastName }, "MembershipApi");
       personRecord = await ApiHelper.post("/people/loadOrCreate", { churchId: props.churchId, firstName, lastName, email }, "MembershipApi");
     } catch {
-      return fail(["An error occurred while processing your payment."]);
+      return fail([Locale.label("donation.payment.processError", "An error occurred while processing your payment.")]);
     }
     const name = personRecord?.name?.display || `${firstName} ${lastName}`.trim();
     person.current = { id: personRecord?.id || "", email: personRecord?.contactInfo?.email || email, name };
@@ -134,21 +134,21 @@ export const ProviderFormPayment = forwardRef<FormPaymentHandle, Props>((props, 
     try {
       results = await GiftSubmission.post(endpoint, GuestCaptcha.withPass(body, captchaPass.current));
     } catch (e: any) {
-      return fail([e?.message || "An error occurred while saving your payment."]);
+      return fail([e?.message || Locale.label("donation.payment.saveError", "An error occurred while saving your payment.")]);
     }
 
     if (provider.finalizeResult) {
       try {
         const fin = await provider.finalizeResult(results);
-        if (fin.requiresAction) return fin.success ? { paymentSuccessful: true, name, errors: [] as string[], captchaPass: captchaPass.current } : fail([fin.error || "Payment was not successful."]);
+        if (fin.requiresAction) return fin.success ? { paymentSuccessful: true, name, errors: [] as string[], captchaPass: captchaPass.current } : fail([fin.error || Locale.label("donation.payment.notSuccessful", "Payment was not successful.")]);
         results = fin.result;
       } catch (e: any) {
-        return fail([e?.message || "Payment was not successful."]);
+        return fail([e?.message || Locale.label("donation.payment.notSuccessful", "Payment was not successful.")]);
       }
     }
 
     if (results?.status && OK_STATUSES.includes(results.status)) return { paymentSuccessful: true, name, errors: [] as string[], captchaPass: captchaPass.current };
-    return fail([results?.raw?.message || results?.error || results?.message || "Payment was not successful."]);
+    return fail([results?.raw?.message || results?.error || results?.message || Locale.label("donation.payment.notSuccessful", "Payment was not successful.")]);
   };
 
   useImperativeHandle(ref, () => ({ handlePayment, questionId: props.question.id }));

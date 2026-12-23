@@ -5,6 +5,7 @@ import { NonAuthDonation } from "../../../donations";
 import { EnvironmentHelper } from "../../helpers";
 import type { PaperProps } from "@mui/material/Paper";
 import { Box, Typography } from "@mui/material";
+import { Locale } from "../../../helpers/Locale";
 
 interface Props {
   churchId?: string;
@@ -41,7 +42,7 @@ export const NonAuthDonationWrapper: React.FC<Props> = (props) => {
     return (
       <Box sx={{ p: 3 }}>
         <Typography color="error">
-          Unable to load donation form: reCAPTCHA site key is missing
+          {Locale.label("websiteElement.donation.missingCaptchaKey", "Unable to load donation form: reCAPTCHA site key is missing")}
         </Typography>
       </Box>
     );

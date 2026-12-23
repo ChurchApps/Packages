@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { Avatar, Box, Button, Drawer, Icon, IconButton, List, ListItem, ListItemButton, ListItemIcon, ListItemText, Typography } from "@mui/material";
-import { ApiHelper, UserHelper } from "../../helpers";
+import { ApiHelper, Locale, UserHelper } from "../../helpers";
 
 type Props = {
   appName: string;
@@ -57,7 +57,7 @@ export const SupportDrawer = (props: Props) => {
 
   return (
     <>
-      <IconButton sx={{ color: "white !important", borderRadius: 2 }} onClick={() => setOpen(true)} aria-label="Open support help" data-testid="support-help-button">
+      <IconButton sx={{ color: "white !important", borderRadius: 2 }} onClick={() => setOpen(true)} aria-label={Locale.label("support.openHelp", "Open support help")} data-testid="support-help-button">
         <Icon sx={{ fontSize: "26px !important" }}>help</Icon>
       </IconButton>
       <Drawer open={open} onClose={() => setOpen(false)} anchor="right" PaperProps={{ sx: { width: { xs: "80%", sm: "40%", md: "30%", lg: "20%" } } }}>
@@ -70,7 +70,7 @@ export const SupportDrawer = (props: Props) => {
                   <Avatar variant="rounded" src={churchLogo || undefined} sx={{ marginRight: 1, bgcolor: "#568bda", width: 25, height: 25 }}>
                     <Icon fontSize="small">church</Icon>
                   </Avatar>
-                  <Typography sx={{ color: "#568bda", fontSize: "13px" }}>Support</Typography>
+                  <Typography sx={{ color: "#568bda", fontSize: "13px" }}>{Locale.label("wrapper.support", "Support")}</Typography>
                 </Box>
               </Box>
             ) : null}
@@ -78,13 +78,13 @@ export const SupportDrawer = (props: Props) => {
               <ListItem disablePadding>
                 <ListItemButton href={supportHref + currentAppName} target="_blank" rel="noopener noreferrer">
                   <ListItemIcon sx={{ minWidth: "38px" }}><Icon sx={{ color: "#568bda" }}>article</Icon></ListItemIcon>
-                  <ListItemText sx={{ color: "#568bda" }}>View Documentation</ListItemText>
+                  <ListItemText sx={{ color: "#568bda" }}>{Locale.label("support.viewDocumentation", "View Documentation")}</ListItemText>
                 </ListItemButton>
               </ListItem>
             </List>
             {(props?.relatedArticles?.length ?? 0) > 0 ? (
               <Box sx={{ marginTop: 2 }}>
-                <Typography sx={{ color: "#568bda", textDecoration: "underline", textUnderlineOffset: 10, textDecorationThickness: 2, marginLeft: 2 }}>Features Tour</Typography>
+                <Typography sx={{ color: "#568bda", textDecoration: "underline", textUnderlineOffset: 10, textDecorationThickness: 2, marginLeft: 2 }}>{Locale.label("support.featuresTour", "Features Tour")}</Typography>
                 <List sx={{ marginTop: 1.5 }}>
                   {props.relatedArticles?.map((a) => {
                     const result = getLabelFromPath(a);
@@ -108,10 +108,10 @@ export const SupportDrawer = (props: Props) => {
               <Typography>ChurchApps</Typography>
             </Box>
             <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 4, marginBottom: 1 }}>
-              <Button variant="contained" size="small" startIcon={<Icon fontSize="small">mail</Icon>} fullWidth sx={{ backgroundColor: "#568bda" }} href="mailto:support@churchapps.org">Support</Button>
-              <Button variant="contained" size="small" startIcon={<Icon fontSize="small">forum</Icon>} fullWidth sx={{ backgroundColor: "#568bda" }} href="https://github.com/orgs/ChurchApps/discussions" target="_blank" rel="noopener noreferrer">Forum</Button>
+              <Button variant="contained" size="small" startIcon={<Icon fontSize="small">mail</Icon>} fullWidth sx={{ backgroundColor: "#568bda" }} href="mailto:support@churchapps.org">{Locale.label("wrapper.support", "Support")}</Button>
+              <Button variant="contained" size="small" startIcon={<Icon fontSize="small">forum</Icon>} fullWidth sx={{ backgroundColor: "#568bda" }} href="https://github.com/orgs/ChurchApps/discussions" target="_blank" rel="noopener noreferrer">{Locale.label("support.forum", "Forum")}</Button>
             </Box>
-            <Button variant="contained" size="small" startIcon={<Icon fontSize="small">bug_report</Icon>} fullWidth sx={{ backgroundColor: "#568bda", marginBottom: 1 }} href="https://github.com/ChurchApps/ChurchAppsSupport/issues" target="_blank" rel="noopener noreferrer" data-testid="support-report-issue-button">Report an Issue</Button>
+            <Button variant="contained" size="small" startIcon={<Icon fontSize="small">bug_report</Icon>} fullWidth sx={{ backgroundColor: "#568bda", marginBottom: 1 }} href="https://github.com/ChurchApps/ChurchAppsSupport/issues" target="_blank" rel="noopener noreferrer" data-testid="support-report-issue-button">{Locale.label("support.reportIssue", "Report an Issue")}</Button>
           </Box>
         </Box>
       </Drawer>

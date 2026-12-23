@@ -11,6 +11,8 @@ import { EventHelper, CommonEnvironmentHelper } from "../../../..";
 import type { CuratedEventWithEventInterface, EventInterface } from "@churchapps/helpers";
 import { EditCalendarEventModal } from "./EditCalendarEventModal";
 import { DisplayCalendarEventModal } from "./DisplayCalendarEventModal";
+import { Locale } from "../../../../helpers/Locale";
+import { getCalendarFormats, getCalendarMessages } from "../../eventCalendar/calendarLocale";
 
 interface Props {
   events: CuratedEventWithEventInterface[];
@@ -123,24 +125,24 @@ export function CuratedEventCalendar(props: Props) {
     <div>
       <Stack direction="row" justifyContent="space-between" alignItems="center" marginBottom={"17px"} marginTop={"12px"}>
         <div>
-          <Button startIcon={<Icon>link</Icon>} endIcon={<ArrowDropDownIcon />} title="Subscribe to calendar" size="small" variant="contained" onClick={handleSubscribeClick} data-testid="calendar-subscribe-button">Subscribe</Button>
+          <Button startIcon={<Icon>link</Icon>} endIcon={<ArrowDropDownIcon />} title={Locale.label("eventCalendar.subscribeTitle", "Subscribe to calendar")} size="small" variant="contained" onClick={handleSubscribeClick} data-testid="calendar-subscribe-button">{Locale.label("eventCalendar.subscribe", "Subscribe")}</Button>
           <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleMenuClose} data-testid="calendar-subscribe-menu">
             <MenuItem onClick={handleCopyIcsLink} data-testid="copy-ics-link-option">
               <Icon sx={{ marginRight: 1 }}>content_copy</Icon>
-              Copy ICS Link
+              {Locale.label("eventCalendar.copyIcsLink", "Copy ICS Link")}
             </MenuItem>
             <MenuItem onClick={handleDownloadIcsFile} data-testid="download-ics-file-option">
               <Icon sx={{ marginRight: 1 }}>download</Icon>
-              Download ICS File
+              {Locale.label("eventCalendar.downloadIcsFile", "Download ICS File")}
             </MenuItem>
           </Menu>
         </div>
-        {props.mode === "edit" && <Button endIcon={<EventNoteIcon />} size="small" variant="contained" onClick={() => { setOpen(true); }} data-testid="calendar-add-event-button">Add</Button>}
+        {props.mode === "edit" && <Button endIcon={<EventNoteIcon />} size="small" variant="contained" onClick={() => { setOpen(true); }} data-testid="calendar-add-event-button">{Locale.label("common.add", "Add")}</Button>}
       </Stack>
-      <Calendar localizer={localizer} events={expandedEvents} startAccessor="start" endAccessor="end" style={{ height: 500 }} onSelectEvent={handleEventClick} eventPropGetter={eventStyle} />
+      <Calendar localizer={localizer} messages={getCalendarMessages()} formats={getCalendarFormats()} events={expandedEvents} startAccessor="start" endAccessor="end" style={{ height: 500 }} onSelectEvent={handleEventClick} eventPropGetter={eventStyle} />
       {open && props.mode === "edit" && <EditCalendarEventModal onDone={handleDone} churchId={props.churchId || ""} curatedCalendarId={props.curatedCalendarId || ""} firstDayOfWeek={props.firstDayOfWeek} />}
       {displayCalendarEvent && <DisplayCalendarEventModal event={displayCalendarEvent} curatedCalendarId={props.curatedCalendarId} mode={props.mode} onDone={handleDone} />}
-      <Snackbar open={ShowCopy} onClose={() => setShowCopy(false)} autoHideDuration={2000} message={"Copied to clipboard!"} anchorOrigin={{ vertical: "bottom", horizontal: "center" }} ContentProps={{ sx: { background: "green" } }} />
+      <Snackbar open={ShowCopy} onClose={() => setShowCopy(false)} autoHideDuration={2000} message={Locale.label("eventCalendar.copied", "Copied to clipboard!")} anchorOrigin={{ vertical: "bottom", horizontal: "center" }} ContentProps={{ sx: { background: "green" } }} />
     </div>
   );
 }

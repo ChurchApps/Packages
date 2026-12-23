@@ -33,7 +33,7 @@ export function AddNote({ context, onCancel, ...props }: Props) {
   const [errors, setErrors] = useState<string[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [emojiAnchorEl, setEmojiAnchorEl] = useState<HTMLElement | null>(null);
-  const headerText = props.messageId ? "Edit note" : "Add a note";
+  const headerText = props.messageId ? Locale.label("notes.editNote", "Edit note") : Locale.label("notes.addNote", "Add a note");
   const churchId = UserHelper.currentUserChurch?.church?.id || "";
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const { onKeyDown, popup } = useFormattingShortcuts(inputRef, message?.content || "", (content) => {
@@ -88,9 +88,9 @@ export function AddNote({ context, onCancel, ...props }: Props) {
       .catch((error: any) => {
         console.error("Error saving message:", error);
         if (error?.message === "Forbidden") {
-          setErrors(["You can't edit the message sent by others."]);
+          setErrors([Locale.label("notes.cantEditOthers", "You can't edit the message sent by others.")]);
         } else {
-          setErrors([error?.message || "Failed to save message. Please try again."]);
+          setErrors([error?.message || Locale.label("notes.saveFailed", "Failed to save message. Please try again.")]);
         }
       })
       .finally(() => setIsSubmitting(false));
@@ -126,7 +126,7 @@ export function AddNote({ context, onCancel, ...props }: Props) {
               rows={2}
               name="noteText"
               aria-label={headerText}
-              placeholder={props.messageId ? "Edit your message..." : "Type a message..."}
+              placeholder={props.messageId ? Locale.label("notes.editMessage", "Edit your message...") : Locale.label("notes.typeMessage", "Type a message...")}
               variant="standard"
               value={message?.content || ""}
               onChange={handleChange}

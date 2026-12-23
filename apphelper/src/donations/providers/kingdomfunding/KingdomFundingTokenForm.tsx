@@ -81,9 +81,9 @@ export const KingdomFundingTokenForm = forwardRef<KingdomFundingTokenFormHandle,
       const fields =
         paymentMethod === "ach"
           ? {
-            checkaccount: { selector: "#kf-checkaccount", placeholder: "Account Number" },
-            checkaba: { selector: "#kf-checkaba", placeholder: "Routing Number" },
-            checkname: { selector: "#kf-checkname", placeholder: "Name on Account" }
+            checkaccount: { selector: "#kf-checkaccount", placeholder: Locale.label("donation.bankForm.accountNumber", "Account Number") },
+            checkaba: { selector: "#kf-checkaba", placeholder: Locale.label("donation.bankForm.routingNumber", "Routing Number") },
+            checkname: { selector: "#kf-checkname", placeholder: Locale.label("donation.kingdomFunding.nameOnAccount", "Name on Account") }
           }
           : {
             ccnumber: { selector: "#kf-ccnumber", placeholder: "0000 0000 0000 0000" },

@@ -43,6 +43,7 @@ import { StaffGridElement } from "./elementTypes/StaffGridElement";
 import { ServiceTimesElement } from "./elementTypes/ServiceTimesElement";
 import { NonAuthDonationWrapper } from "./donate/NonAuthDonationWrapper";
 import { ElementRenderProps, getElementRenderer, registerDefaultElementRenderer } from "./ElementRegistry";
+import { Locale } from "../../helpers/Locale";
 
 registerDefaultElementRenderer("text", (p) => <TextOnly key={p.element.id} element={p.element} onEdit={p.onEdit} />);
 registerDefaultElementRenderer("textWithPhoto", (p) => <TextWithPhoto key={p.element.id} element={p.element} onEdit={p.onEdit} />);
@@ -67,8 +68,8 @@ registerDefaultElementRenderer("donation", (p) => {
   const donationSettings: any = p.element.answers || (p.element.answersJSON ? (() => { try { return JSON.parse(p.element.answersJSON) || {}; } catch { return {}; } })() : {});
   if (p.onEdit) {
     return (<Box sx={{ p: 3, border: "1px dashed", borderColor: "grey.400", textAlign: "center", color: "text.secondary" }}>
-      <Typography variant="subtitle1">Donation form</Typography>
-      <Typography variant="caption">Preview available on the published page</Typography>
+      <Typography variant="subtitle1">{Locale.label("websiteElement.donation.form", "Donation form")}</Typography>
+      <Typography variant="caption">{Locale.label("websiteElement.donation.previewNote", "Preview available on the published page")}</Typography>
     </Box>);
   }
   return <NonAuthDonationWrapper key={p.element.id} churchId={p.church?.id ?? p.element.churchId} mainContainerCssProps={{ sx: { boxShadow: "none", padding: 3 } }} showHeader={false} allowSingleGift={donationSettings.allowSingleGift} allowRecurring={donationSettings.allowRecurring} showFundSelector={donationSettings.showFundSelector} allowedFundIds={donationSettings.allowedFundIds} defaultFundId={donationSettings.defaultFundId} />;
@@ -179,7 +180,7 @@ export const Element: React.FC<Props> = props => {
   if (renderer) result = renderer(renderProps) ?? <></>;
   else if (props.onEdit) {
     result = (<Box sx={{ p: 2, border: "1px dashed", borderColor: "warning.main", color: "text.secondary", textAlign: "center" }}>
-      <Typography variant="caption">Unknown element type: {props.element.elementType}</Typography>
+      <Typography variant="caption">{Locale.label("websiteElement.unknownType", "Unknown element type: {}").replace("{}", props.element.elementType || "")}</Typography>
     </Box>);
   }
 

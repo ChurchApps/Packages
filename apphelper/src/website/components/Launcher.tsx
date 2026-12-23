@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Icon } from "@mui/material";
+import { Locale } from "../../helpers/Locale";
 
 export interface LauncherAction { label: string; url: string; icon?: string; }
 
@@ -74,7 +75,7 @@ export const Launcher: React.FC<LauncherProps> = ({ config }) => {
         type="button"
         className="launcher-fab"
         aria-expanded={open}
-        aria-label={open ? "Close menu" : "Open menu"}
+        aria-label={open ? Locale.label("websiteElement.launcher.close", "Close menu") : Locale.label("websiteElement.launcher.open", "Open menu")}
         onClick={() => setOpen((o) => !o)}
         style={{ backgroundColor: color }}
       >

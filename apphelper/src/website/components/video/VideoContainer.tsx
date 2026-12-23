@@ -3,6 +3,7 @@ import React, { useEffect } from "react";
 import { StreamingServiceExtendedInterface } from "../../helpers";
 import type { AppearanceInterface } from "../../..";
 import { DateHelper } from "../../..";
+import { Locale } from "../../../helpers/Locale";
 
 interface Props {
   currentService: StreamingServiceExtendedInterface | null;
@@ -17,7 +18,7 @@ export const VideoContainer: React.FC<Props> = (props) => {
   const getCountdownTime = (serviceTime: Date) => {
     let remainingSeconds = Math.floor((serviceTime.getTime() - currentTime) / 1000);
     if (remainingSeconds > 86400) {
-      return serviceTime.toDateString() + " - " + serviceTime.toLocaleString(DateHelper.locale, { hour: "numeric", minute: "numeric" });
+      return serviceTime.toLocaleDateString(DateHelper.locale, { weekday: "short", month: "short", day: "2-digit", year: "numeric" }) + " - " + serviceTime.toLocaleString(DateHelper.locale, { hour: "numeric", minute: "numeric" });
     } else {
       const hours = Math.floor(remainingSeconds / 3600);
       remainingSeconds = remainingSeconds - (hours * 3600);
@@ -63,7 +64,7 @@ export const VideoContainer: React.FC<Props> = (props) => {
         frameBorder={0}
         allow="autoplay; fullscreen"
         allowFullScreen
-        title="Sermon Video"
+        title={Locale.label("websiteElement.video.sermonVideo", "Sermon Video")}
       ></iframe>
     );
   };
@@ -83,7 +84,7 @@ export const VideoContainer: React.FC<Props> = (props) => {
         }}
       >
         <h3 style={{ fontSize: 24, position: "absolute", bottom: 40, left: 20 }}>
-          {cs?.sermon?.title ?? "Next Service Time"}
+          {cs?.sermon?.title ?? Locale.label("websiteElement.video.nextService", "Next Service Time")}
         </h3>
         <p style={{ fontSize: 28, position: "absolute", bottom: 0, left: 20 }}>{displayTime}</p>
       </div>
@@ -129,7 +130,7 @@ export const VideoContainer: React.FC<Props> = (props) => {
       case "ended":
         return (
           <div id="noVideoContent">
-            <h3>The current service has ended.</h3>
+            <h3>{Locale.label("websiteElement.video.ended", "The current service has ended.")}</h3>
           </div>
         );
       case "countdown":

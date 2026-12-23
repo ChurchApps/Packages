@@ -40,7 +40,7 @@ interface Props {
 
 // ApiHelper rejects with JSON body; extract human-readable message instead of raw JSON.
 const cleanErrorMessage = (raw: any): string => {
-  if (raw == null) return "Unknown error";
+  if (raw == null) return Locale.label("donation.payment.unknownError", "Unknown error");
   const text = typeof raw === "string" ? raw : (raw.message || raw.error || "");
   const match = typeof text === "string" ? text.match(/\{[\s\S]*\}/) : null;
   if (match) {
@@ -50,7 +50,7 @@ const cleanErrorMessage = (raw: any): string => {
       if (err) return typeof err === "string" ? err : (err.message || JSON.stringify(err));
     } catch { /* not JSON — fall through */ }
   }
-  return (typeof text === "string" && text) ? text : "Unknown error";
+  return (typeof text === "string" && text) ? text : Locale.label("donation.payment.unknownError", "Unknown error");
 };
 
 const MultiGatewayDonationInner: React.FC<Props> = (props) => {
@@ -410,13 +410,13 @@ const MultiGatewayDonationInner: React.FC<Props> = (props) => {
     && (!paymentProvider.capabilities.savedCard || useNewCard || availablePaymentMethods.length === 0);
 
   if (!fundsLoaded) {
-    return <Alert severity="info">Loading donation settings…</Alert>;
+    return <Alert severity="info">{Locale.label("donation.donationForm.loadingSettings", "Loading donation settings…")}</Alert>;
   }
 
   if (!funds.length) {
     return (
       <Alert severity="warning">
-        No donation funds have been configured for this church. Please contact your administrator.
+        {Locale.label("donation.donationForm.noFunds", "No donation funds have been configured for this church. Please contact your administrator.")}
       </Alert>
     );
   } else {
@@ -495,7 +495,7 @@ const MultiGatewayDonationInner: React.FC<Props> = (props) => {
                         onChange={(e) => {
                           if (e.target.value === "__new__") {
                             setUseNewCard(true);
-                            setPaymentMethodName("New card");
+                            setPaymentMethodName(Locale.label("donation.donationForm.newCard", "New card"));
                             const d = { ...donation };
                             d.id = "";
                             setDonation(d);
@@ -544,7 +544,7 @@ const MultiGatewayDonationInner: React.FC<Props> = (props) => {
                             setDonation(d);
                             setPaymentMethodName(`${availablePaymentMethods[0].name} ${availablePaymentMethods[0].last4 ? `****${availablePaymentMethods[0].last4}` : ""}`);
                           }}>
-                            Use a saved payment method instead
+                            {Locale.label("donation.donationForm.useSaved", "Use a saved payment method instead")}
                           </Button>
                         )}
                       </>

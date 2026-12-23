@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { loadPayPalSdk } from "./paypalSdk";
+import { Locale } from "../../helpers/Locale";
 
 // createOrder must reject to stop the PayPal window, but the caller has already shown why.
 const ABORTED = "paypal-order-aborted";
@@ -35,13 +36,13 @@ export const PayPalButtons: React.FC<Props> = (props) => {
             return orderId;
           },
           onApprove: async (data: any) => { await callbacks.current.onApprove(data?.orderID || ""); },
-          onError: (e: any) => { if (e?.message !== ABORTED) callbacks.current.onError?.(e?.message || "PayPal checkout failed"); }
+          onError: (e: any) => { if (e?.message !== ABORTED) callbacks.current.onError?.(e?.message || Locale.label("donation.paypal.checkoutFailed", "PayPal checkout failed")); }
         });
         if (instance.isEligible && !instance.isEligible()) return;
         await instance.render(containerRef.current);
         if (!cancelled) setRendered(true);
       } catch (e: any) {
-        callbacks.current.onError?.(e?.message || "PayPal checkout unavailable");
+        callbacks.current.onError?.(e?.message || Locale.label("donation.paypal.checkoutUnavailable", "PayPal checkout unavailable"));
       }
     })();
     return () => {

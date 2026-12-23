@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { Locale } from "../../helpers/Locale";
 
 export interface AnnouncementConfig {
   text: string;
@@ -45,7 +46,7 @@ const withinWindow = (start?: string, end?: string) => {
 
 // Same speed for short and long messages; computed from the content so server and client agree.
 const scrollSeconds = (config: AnnouncementConfig) => {
-  const linkLength = config.linkUrl ? (config.linkText || "Learn more").length : 0;
+  const linkLength = config.linkUrl ? (config.linkText || Locale.label("websiteElement.announcement.learnMore", "Learn more")).length : 0;
   return Math.max(12, Math.round((config.text.length + linkLength) * 0.14));
 };
 
@@ -80,17 +81,17 @@ export const AnnouncementBanner: React.FC<AnnouncementBannerProps> = ({ config, 
   };
 
   const bannerStyle = { backgroundColor: config.backgroundColor || "#1565c0", color: textColor };
-  const closeButton = <button type="button" className="announcement-banner__close" aria-label="Dismiss announcement" onClick={dismiss} style={{ color: textColor }}>&times;</button>;
+  const closeButton = <button type="button" className="announcement-banner__close" aria-label={Locale.label("websiteElement.announcement.dismiss", "Dismiss announcement")} onClick={dismiss} style={{ color: textColor }}>&times;</button>;
   const content = (hidden: boolean) => (
     <>
       <span className="announcement-banner__text">{config.text}</span>
-      {config.linkUrl && <a className="announcement-banner__link" href={config.linkUrl} style={{ color: textColor }} tabIndex={hidden ? -1 : undefined}>{config.linkText || "Learn more"}</a>}
+      {config.linkUrl && <a className="announcement-banner__link" href={config.linkUrl} style={{ color: textColor }} tabIndex={hidden ? -1 : undefined}>{config.linkText || Locale.label("websiteElement.announcement.learnMore", "Learn more")}</a>}
     </>
   );
 
   if (config.scroll === true) {
     return (
-      <div className="announcement-banner announcement-banner--scroll" role="region" aria-label="Announcement" style={bannerStyle}>
+      <div className="announcement-banner announcement-banner--scroll" role="region" aria-label={Locale.label("websiteElement.announcement.label", "Announcement")} style={bannerStyle}>
         <div className="announcement-banner__viewport">
           <div className="announcement-banner__track" style={{ animationDuration: `${scrollSeconds(config)}s` }}>
             <span className="announcement-banner__item">{content(false)}</span>
@@ -103,7 +104,7 @@ export const AnnouncementBanner: React.FC<AnnouncementBannerProps> = ({ config, 
   }
 
   return (
-    <div className="announcement-banner" role="region" aria-label="Announcement" style={bannerStyle}>
+    <div className="announcement-banner" role="region" aria-label={Locale.label("websiteElement.announcement.label", "Announcement")} style={bannerStyle}>
       {content(false)}
       {closeButton}
     </div>

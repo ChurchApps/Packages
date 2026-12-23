@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ApiHelper } from "../../..";
 import { ElementInterface, SectionInterface } from "../../helpers";
+import { Locale } from "../../../helpers/Locale";
 
 interface ServiceTimeItem { id: string; name?: string; }
 interface ServiceGroup { serviceId: string; serviceName?: string; campusName?: string; times?: ServiceTimeItem[]; }
@@ -60,7 +61,7 @@ const buildJsonLd = (services: ServiceGroup[], churchName?: string) => {
 
 export const ServiceTimesElement = ({ element, churchId, churchName, onEdit }: Props) => {
   const answers: any = element.answers || {};
-  const title = (answers.title as string) || "Service Times";
+  const title = (answers.title as string) || Locale.label("websiteElement.serviceTimes.title", "Service Times");
   const showCampus = answers.showCampus !== false && answers.showCampus !== "false";
 
   const [services, setServices] = useState<ServiceGroup[]>([]);
@@ -73,7 +74,7 @@ export const ServiceTimesElement = ({ element, churchId, churchName, onEdit }: P
   }, [churchId]);
 
   if (services.length === 0) {
-    if (onEdit) return <div className="service-times-empty">Service Times: no published services found</div>;
+    if (onEdit) return <div className="service-times-empty">{Locale.label("websiteElement.serviceTimes.empty", "Service Times: no published services found")}</div>;
     return null;
   }
 

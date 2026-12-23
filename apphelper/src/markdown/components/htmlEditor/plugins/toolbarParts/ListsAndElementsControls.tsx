@@ -7,6 +7,7 @@ import { $setBlocksType } from "@lexical/selection";
 import { $createQuoteNode, $isQuoteNode } from "@lexical/rich-text";
 import { INSERT_HORIZONTAL_RULE_COMMAND } from "@lexical/react/LexicalHorizontalRuleNode";
 import { $getNearestNodeOfType } from "@lexical/utils";
+import { Locale } from "../../../../../helpers/Locale";
 
 interface Props { editor: any; blockType: string; }
 
@@ -71,10 +72,10 @@ export function ListsAndElementsControls({ editor, blockType }: Props) {
 
   return (
     <ButtonGroup size="small" variant="outlined">
-      <Tooltip title="Bullet List"><IconButton onClick={formatBulletList} className={blockType === "bullet" ? "active" : ""} size="small"><FormatListBulleted /></IconButton></Tooltip>
-      <Tooltip title="Numbered List"><IconButton onClick={formatNumberedList} className={blockType === "number" ? "active" : ""} size="small"><FormatListNumbered /></IconButton></Tooltip>
-      <Tooltip title="Quote"><IconButton onClick={insertQuote} className={blockType === "quote" ? "active" : ""} size="small"><FormatQuote /></IconButton></Tooltip>
-      <Tooltip title="Horizontal Rule"><IconButton onClick={() => editor.dispatchCommand(INSERT_HORIZONTAL_RULE_COMMAND, undefined)} size="small"><HorizontalRule /></IconButton></Tooltip>
+      <Tooltip title={Locale.label("htmlEditor.bulletList", "Bullet List")}><IconButton onClick={formatBulletList} className={blockType === "bullet" ? "active" : ""} size="small"><FormatListBulleted /></IconButton></Tooltip>
+      <Tooltip title={Locale.label("htmlEditor.numberedList", "Numbered List")}><IconButton onClick={formatNumberedList} className={blockType === "number" ? "active" : ""} size="small"><FormatListNumbered /></IconButton></Tooltip>
+      <Tooltip title={Locale.label("htmlEditor.quote", "Quote")}><IconButton onClick={insertQuote} className={blockType === "quote" ? "active" : ""} size="small"><FormatQuote /></IconButton></Tooltip>
+      <Tooltip title={Locale.label("htmlEditor.horizontalRule", "Horizontal Rule")}><IconButton onClick={() => editor.dispatchCommand(INSERT_HORIZONTAL_RULE_COMMAND, undefined)} size="small"><HorizontalRule /></IconButton></Tooltip>
     </ButtonGroup>
   );
 }

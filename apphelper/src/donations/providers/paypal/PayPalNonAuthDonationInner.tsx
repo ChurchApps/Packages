@@ -170,7 +170,7 @@ export const PayPalNonAuthDonationInner: React.FC<Props> = ({ mainContainerCssPr
     }
 
     if (!hostedOrderId) {
-      setErrors(["PayPal card fields are unavailable. Ensure HTTPS and that PayPal Hosted Fields are enabled."]);
+      setErrors([Locale.label("donation.paypal.cardFieldsUnavailableRetry", "PayPal card fields are unavailable. Ensure HTTPS and that PayPal Hosted Fields are enabled.")]);
       setProcessing(false);
       return;
     }
@@ -229,7 +229,7 @@ export const PayPalNonAuthDonationInner: React.FC<Props> = ({ mainContainerCssPr
       setDonationComplete(true);
     } else {
       // Any non-captured status (including "CREATED") is a failure, not success.
-      setErrors([results?.message || results?.error || "Payment processing failed"]);
+      setErrors([results?.message || results?.error || Locale.label("donation.payment.processingFailed", "Payment processing failed")]);
       resetCaptcha();
     }
     setProcessing(false);
@@ -310,8 +310,8 @@ export const PayPalNonAuthDonationInner: React.FC<Props> = ({ mainContainerCssPr
     if (fundsTotal === 0) result.push(Locale.label("donation.donationForm.validate.amount"));
     if (requireCard) {
       if (props.paypalClientId && useHostedFields) {
-        if (!hostedValid) result.push("Please provide valid card information");
-      } else result.push("PayPal Hosted Fields not available");
+        if (!hostedValid) result.push(Locale.label("donation.paypal.invalidCard", "Please provide valid card information"));
+      } else result.push(Locale.label("donation.paypal.fieldsNotAvailable", "PayPal Hosted Fields not available"));
     }
 
     if (result.length === 0) {
@@ -394,7 +394,7 @@ export const PayPalNonAuthDonationInner: React.FC<Props> = ({ mainContainerCssPr
   if (donationComplete) return <Alert severity="success">{Locale.label("donation.donationForm.thankYou")}</Alert>;
   else {
     return (
-      <InputBox headerIcon={showHeader ? "volunteer_activism" : ""} headerText={showHeader ? "Donate with PayPal" : ""} saveFunction={handleSave} saveText="Donate" isSubmitting={processing} mainContainerCssProps={mainContainerCssProps}>
+      <InputBox headerIcon={showHeader ? "volunteer_activism" : ""} headerText={showHeader ? Locale.label("donation.paypal.donateWithPayPal", "Donate with PayPal") : ""} saveFunction={handleSave} saveText={Locale.label("donation.donationForm.donate", "Donate")} isSubmitting={processing} mainContainerCssProps={mainContainerCssProps}>
         <ErrorMessages errors={errors} />
         <Grid container spacing={3}>
           {allowSingleGift && allowRecurring && !anonymous && (
@@ -453,14 +453,14 @@ export const PayPalNonAuthDonationInner: React.FC<Props> = ({ mainContainerCssPr
             createOrder={createPayPalOrder}
           />
         ) : (
-          <Alert severity="error" sx={{ mb: 1 }}>PayPal card fields are unavailable. This requires HTTPS and an enabled PayPal merchant.</Alert>
+          <Alert severity="error" sx={{ mb: 1 }}>{Locale.label("donation.paypal.cardFieldsUnavailable", "PayPal card fields are unavailable. This requires HTTPS and an enabled PayPal merchant.")}</Alert>
         )}
         {donationType === "recurring"
           && <Grid container spacing={3} style={{ marginTop: 0 }}>
             <Grid size={{ xs: 12, md: 6 }}>
               <FormControl fullWidth>
                 <InputLabel>{Locale.label("donation.donationForm.frequency")}</InputLabel>
-                <Select label="Frequency" name="interval" aria-label="interval" value={interval} onChange={(e) => { setInterval(e.target.value); }}>
+                <Select label={Locale.label("donation.donationForm.frequency", "Frequency")} name="interval" aria-label="interval" value={interval} onChange={(e) => { setInterval(e.target.value); }}>
                   <MenuItem value="one_week">{Locale.label("donation.donationForm.weekly")}</MenuItem>
                   <MenuItem value="two_week">{Locale.label("donation.donationForm.biWeekly")}</MenuItem>
                   <MenuItem value="one_month">{Locale.label("donation.donationForm.monthly")}</MenuItem>
@@ -475,7 +475,7 @@ export const PayPalNonAuthDonationInner: React.FC<Props> = ({ mainContainerCssPr
           </Grid>
         }
         {getFundList()}
-        <TextField fullWidth label="Memo (optional)" multiline aria-label="note" name="notes" value={notes} onChange={handleChange} style={{ marginTop: 10, marginBottom: 10 }} />
+        <TextField fullWidth label={Locale.label("donation.kingdomFunding.memo", "Memo (optional)")} multiline aria-label="note" name="notes" value={notes} onChange={handleChange} style={{ marginTop: 10, marginBottom: 10 }} />
         <FormGroup>
           <FormControlLabel control={<Checkbox checked={anonymous} inputProps={{ "aria-label": "anonymous" }} />} name="anonymous" label={Locale.label("donation.donationForm.anonymous")} onChange={handleAnonymousChange} />
         </FormGroup>
@@ -489,7 +489,7 @@ export const PayPalNonAuthDonationInner: React.FC<Props> = ({ mainContainerCssPr
                     <FormControlLabel control={<Checkbox checked={coverFees} />} name="transaction-fee" label={Locale.label("donation.donationForm.cover").replace("{}", CurrencyHelper.formatCurrency(transactionFee))} onChange={handleCheckChange} />
                   </FormGroup>
                 )}
-              <p>Total Donation Amount: ${total}</p>
+              <p>{Locale.label("donation.donationForm.total", "Total Donation Amount")}: ${total}</p>
             </>
           }
         </div>

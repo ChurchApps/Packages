@@ -61,6 +61,7 @@ export class Locale {
       "emailCode": "Email me a code",
       "emailCodeInstructions": "Enter your email and we'll send you a 6-digit code to sign in.",
       "emailCodeTitle": "Sign In with a Code",
+      "enterCode": "Enter Verification Code",
       "enterCodeInstructions": "Enter the 6-digit code we just emailed you.",
       "forgot": "Forgot Password",
       "goLogin": "Go to Login",
@@ -69,7 +70,9 @@ export class Locale {
       "mfaInstructions": "Enter the 6-digit code from your authenticator app, or one of your backup codes.",
       "mfaInvalid": "That code didn't work. Please try again.",
       "mfaTitle": "Two-Factor Sign-In",
+      "noAcc": "Don't have an account?",
       "noAccountFound": "No account found for this email. Create one to get started.",
+      "or": "or",
       "password": "Password",
       "register": "Register",
       "registerThankYou": "Thank you for registering! Please check your email to verify your account.",
@@ -87,6 +90,7 @@ export class Locale {
       "verifyPassword": "Verify Password",
       "welcomeName": "Welcome back, <b>{}</b>! Please wait while we load your data.",
       "welcomeBack": "Welcome back",
+      "verifyCode": "Verify Code",
       "validate": {
         "code": "Please enter the 6-digit code.",
         "email": "Please enter a valid email address.",
@@ -251,8 +255,13 @@ export class Locale {
   }
 
   // Keep the old method for backward compatibility
-  static label(key: string): string {
-    return this.t(key);
+  static label(key: string, fallback?: string): string {
+    const translation = this.t(key);
+    // If translation equals the key, it means no translation was found
+    if (translation === key && fallback) {
+      return fallback;
+    }
+    return translation;
   }
 
   // Helper method to check if i18n is initialized

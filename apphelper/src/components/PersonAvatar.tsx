@@ -4,6 +4,7 @@ import React from "react";
 import { Avatar, SxProps } from "@mui/material";
 import { PersonInterface } from "@churchapps/helpers";
 import { PersonHelper } from "../helpers";
+import { Locale } from "../helpers/Locale";
 
 interface Props {
   person: PersonInterface;
@@ -60,7 +61,7 @@ export const PersonAvatar: React.FC<Props> = ({ person, size = "medium", sx, onC
   return (
     <Avatar
       src={!imageError ? photoUrl : undefined}
-      alt={person?.name?.display || "User avatar"}
+      alt={person?.name?.display || Locale.label("person.avatar", "User avatar")}
       sx={combinedSx}
       onClick={onClick}
       onError={handleImageError}

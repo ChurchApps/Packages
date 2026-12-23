@@ -9,6 +9,7 @@ import YouTubeIcon from "@mui/icons-material/YouTube";
 import XIcon from "@mui/icons-material/X";
 import PodcastsIcon from "@mui/icons-material/Podcasts";
 import { ElementInterface, SectionInterface } from "../../helpers";
+import { Locale } from "../../../helpers/Locale";
 
 interface Props {
   element: ElementInterface;
@@ -40,7 +41,7 @@ export const SocialIconsElement = ({ element, onEdit }: Props) => {
   ].filter((n) => n.url);
 
   if (networks.length === 0) {
-    if (onEdit) return <div className="social-icons-empty">Social Icons: add at least one profile URL</div>;
+    if (onEdit) return <div className="social-icons-empty">{Locale.label("websiteElement.socialIcons.empty", "Social Icons: add at least one profile URL")}</div>;
     return null;
   }
 

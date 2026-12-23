@@ -11,10 +11,10 @@ interface Props {
   value?: string;
 }
 
-const guideLink = <a href="https://www.markdownguide.org/cheat-sheet/" target="_blank" rel="noopener noreferrer" style={{ float: "right" }}>{Locale.label("markdownEditor.markdownGuide")}</a>;
 
 
 export const MarkdownModal: React.FC<Props> = ({ value, onChange, hideModal }) => {
+  const guideLink = <a href="https://www.markdownguide.org/cheat-sheet/" target="_blank" rel="noopener noreferrer" style={{ float: "right" }}>{Locale.label("markdownEditor.markdownGuide")}</a>;
   const [inputVal, setInputVal] = useState(value || "");
 
 
@@ -35,7 +35,7 @@ export const MarkdownModal: React.FC<Props> = ({ value, onChange, hideModal }) =
         </Grid>
         <Grid size={6}>
           <div style={{ border: "1px solid #BBB", borderRadius: 5, marginTop: 15, padding: 10, height: "80vh", overflowY: "scroll" }} id="markdownPreview">
-            <div style={{ marginTop: -20, marginBottom: -10, position: "absolute" }}><span style={{ backgroundColor: "#FFFFFF", color: "#999", fontSize: 13 }}> &nbsp; Preview &nbsp; </span></div>
+            <div style={{ marginTop: -20, marginBottom: -10, position: "absolute" }}><span style={{ backgroundColor: "#FFFFFF", color: "#999", fontSize: 13 }}> &nbsp; {Locale.label("htmlEditor.preview", "Preview")} &nbsp; </span></div>
             <MarkdownPreview value={inputVal} />
           </div>
         </Grid>

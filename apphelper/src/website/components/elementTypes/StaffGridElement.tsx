@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ApiHelper } from "../../..";
 import { ElementInterface, SectionInterface } from "../../helpers";
+import { Locale } from "../../../helpers/Locale";
 
 interface StaffMember { id: string; name?: { display?: string }; photo?: string; role?: string; }
 
@@ -28,7 +29,7 @@ export const StaffGridElement = ({ element, churchId, onEdit }: Props) => {
   }, [churchId, groupId]);
 
   if (members.length === 0) {
-    if (onEdit) return <div className="staff-empty">Staff Grid: select a group with a public roster</div>;
+    if (onEdit) return <div className="staff-empty">{Locale.label("websiteElement.staffGrid.empty", "Staff Grid: select a group with a public roster")}</div>;
     return null;
   }
 

@@ -94,11 +94,11 @@ export const SelectChurchModal: React.FC<Props> = (props) => {
       <DialogTitle id="select-church-title" sx={{ fontSize: "1.5rem", fontWeight: 600 }}>
         {Locale.label("selectChurch.selectChurch")}
       </DialogTitle>
-      <Tooltip title="Logout" arrow>
+      <Tooltip title={Locale.label("wrapper.logout", "Logout")} arrow>
         <IconButton
           sx={{ position: "absolute", right: 8, top: 8 }}
           color="error"
-          aria-label="Logout"
+          aria-label={Locale.label("wrapper.logout", "Logout")}
           onClick={() => {
 					  // Use handleRedirect function if available, otherwise fallback to window.location
 					  if (props.handleRedirect) {

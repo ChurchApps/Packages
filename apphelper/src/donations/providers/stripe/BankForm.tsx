@@ -60,7 +60,7 @@ export const BankForm: React.FC<Props> = (props) => {
   // New method using Financial Connections (recommended)
   const createBankWithFinancialConnections = async () => {
     if (!stripe) {
-      setErrorMessage("Stripe is not available");
+      setErrorMessage(Locale.label("donation.payment.stripeUnavailable", "Stripe is not available"));
       setShowSave(true);
       return;
     }
@@ -93,7 +93,7 @@ export const BankForm: React.FC<Props> = (props) => {
       });
 
       if (confirmError) {
-        setErrorMessage(confirmError.message || "Failed to confirm bank account");
+        setErrorMessage(confirmError.message || Locale.label("donation.bankForm.confirmFailed", "Failed to confirm bank account"));
         setIsConnecting(false);
         setShowSave(true);
         return;
@@ -104,13 +104,13 @@ export const BankForm: React.FC<Props> = (props) => {
         props.setMode("display");
       } else if (setupIntent?.status === "requires_action" || setupIntent?.next_action?.type === "verify_with_microdeposits") {
         // Bank requires micro-deposit verification (for some banks that don't support instant verification)
-        props.updateList("Bank account added. Please check your bank statement for micro-deposits to verify.");
+        props.updateList(Locale.label("donation.bankForm.microDeposits", "Bank account added. Please check your bank statement for micro-deposits to verify."));
         props.setMode("display");
       } else {
-        setErrorMessage("Unexpected status: " + setupIntent?.status);
+        setErrorMessage(Locale.label("donation.bankForm.unexpectedStatus", "Unexpected status: {}").replace("{}", String(setupIntent?.status)));
       }
     } catch (error: any) {
-      setErrorMessage(error.message || "Error connecting bank account");
+      setErrorMessage(error.message || Locale.label("donation.bankForm.connectError", "Error connecting bank account"));
       console.error(error);
     }
 
@@ -121,7 +121,7 @@ export const BankForm: React.FC<Props> = (props) => {
   // Legacy method using bank tokens (deprecated - kept for backward compatibility)
   const createBankLegacy = async () => {
     if (!stripe) {
-      setErrorMessage("Stripe is not available");
+      setErrorMessage(Locale.label("donation.payment.stripeUnavailable", "Stripe is not available"));
       setShowSave(true);
       return;
     }
@@ -148,10 +148,10 @@ export const BankForm: React.FC<Props> = (props) => {
             props.setMode("display");
           }
         } else {
-          setErrorMessage("Failed to create token");
+          setErrorMessage(Locale.label("donation.bankForm.tokenFailed", "Failed to create token"));
         }
       } catch (error) {
-        setErrorMessage("Error creating bank token");
+        setErrorMessage(Locale.label("donation.bankForm.tokenError", "Error creating bank token"));
         console.error(error);
       }
     }
@@ -188,7 +188,7 @@ export const BankForm: React.FC<Props> = (props) => {
           props.setMode("display");
         }
       } catch (error) {
-        setErrorMessage("Error updating bank account");
+        setErrorMessage(Locale.label("donation.bankForm.updateError", "Error updating bank account"));
         console.error(error);
       }
     }
@@ -211,19 +211,19 @@ export const BankForm: React.FC<Props> = (props) => {
           props.setMode("display");
         }
       } catch (error) {
-        setErrorMessage("Error verifying bank account");
+        setErrorMessage(Locale.label("donation.bankForm.verifyError", "Error verifying bank account"));
         console.error(error);
       }
     } else {
-      setErrorMessage("Both deposit amounts are required.");
+      setErrorMessage(Locale.label("donation.bankForm.bothDepositsRequired", "Both deposit amounts are required."));
     }
     setShowSave(true);
   };
 
   const isPad = isPadCurrency(props.gateway?.currency);
   const getHeaderText = () => props.bank.id
-    ? `${props.bank.name?.toUpperCase() || "BANK"} ****${props.bank.last4 || ""}`
-    : "Add New Bank Account";
+    ? `${props.bank.name?.toUpperCase() || Locale.label("donation.paymentMethods.bank", "Bank").toUpperCase()} ****${props.bank.last4 || ""}`
+    : Locale.label("donation.bankForm.addNew", "Add New Bank Account");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement> | SelectChangeEvent<string>) => {
     const bankData = { ...bankAccount };
@@ -262,15 +262,15 @@ export const BankForm: React.FC<Props> = (props) => {
       return (
         <Box sx={{ textAlign: "center", py: 2 }}>
           <Typography variant="body1" sx={{ mb: 2 }}>
-            {isPad ? "Securely add your Canadian bank account for pre-authorized debit." : "Securely connect your bank account using Stripe Financial Connections."}
+            {isPad ? Locale.label("donation.bankForm.padConnect", "Securely add your Canadian bank account for pre-authorized debit.") : Locale.label("donation.bankForm.connectSecurely", "Securely connect your bank account using Stripe Financial Connections.")}
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-            {isPad ? "You'll enter your institution, transit and account numbers and accept a debit mandate. Your details are handled by Stripe." : "You'll be redirected to log in to your bank and authorize the connection. Your bank credentials are never shared with us."}
+            {isPad ? Locale.label("donation.bankForm.padConnectNote", "You'll enter your institution, transit and account numbers and accept a debit mandate. Your details are handled by Stripe.") : Locale.label("donation.bankForm.connectSecurelyNote", "You'll be redirected to log in to your bank and authorize the connection. Your bank credentials are never shared with us.")}
           </Typography>
           {isConnecting ? (
             <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 2 }}>
               <CircularProgress size={24} />
-              <Typography>Connecting to your bank...</Typography>
+              <Typography>{Locale.label("donation.bankForm.connecting", "Connecting to your bank...")}</Typography>
             </Box>
           ) : (
             <Button
@@ -280,7 +280,7 @@ export const BankForm: React.FC<Props> = (props) => {
               disabled={!stripe}
               sx={{ minWidth: 200 }}
             >
-              Connect Bank Account
+              {Locale.label("donation.bankForm.connect", "Connect Bank Account")}
             </Button>
           )}
         </Box>
@@ -293,10 +293,10 @@ export const BankForm: React.FC<Props> = (props) => {
         accountDetails = (
           <Grid container spacing={3}>
             <Grid size={{ xs: 12, md: 6 }} style={{ marginBottom: "20px" }}>
-              <TextField fullWidth label={Locale.label("donation.bankForm.routingNumber")} type="number" name="routing_number" aria-label="routing-number" placeholder="Routing Number" className="form-control" onChange={handleChange} />
+              <TextField fullWidth label={Locale.label("donation.bankForm.routingNumber")} type="number" name="routing_number" aria-label="routing-number" placeholder={Locale.label("donation.bankForm.routingNumber", "Routing Number")} className="form-control" onChange={handleChange} />
             </Grid>
             <Grid size={{ xs: 12, md: 6 }} style={{ marginBottom: "20px" }}>
-              <TextField fullWidth label={Locale.label("donation.bankForm.accountNumber")} type="number" name="account_number" aria-label="account-number" placeholder="Account Number" className="form-control" onChange={handleChange} />
+              <TextField fullWidth label={Locale.label("donation.bankForm.accountNumber")} type="number" name="account_number" aria-label="account-number" placeholder={Locale.label("donation.bankForm.accountNumber", "Account Number")} className="form-control" onChange={handleChange} />
             </Grid>
           </Grid>
         );
@@ -304,7 +304,7 @@ export const BankForm: React.FC<Props> = (props) => {
       return (<>
         <Grid container spacing={3}>
           <Grid size={{ xs: 12, md: 6 }} style={{ marginBottom: "20px" }}>
-            <TextField fullWidth label="Account Holder Name" name="account_holder_name" required aria-label="account-holder-name" placeholder="Account Holder Name" value={bankAccount.account_holder_name || ""} className="form-control" onChange={handleChange} />
+            <TextField fullWidth label={Locale.label("donation.bankForm.name", "Account Holder Name")} name="account_holder_name" required aria-label="account-holder-name" placeholder={Locale.label("donation.bankForm.name", "Account Holder Name")} value={bankAccount.account_holder_name || ""} className="form-control" onChange={handleChange} />
           </Grid>
           <Grid size={{ xs: 12, md: 6 }} style={{ marginBottom: "20px" }}>
             <FormControl fullWidth>

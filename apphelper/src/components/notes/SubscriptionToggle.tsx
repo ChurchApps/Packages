@@ -82,7 +82,7 @@ export const SubscriptionToggle: React.FC<Props> = ({ conversationId, messages, 
           size={size}
           onClick={onToggle}
           disabled={busy}
-          aria-label={subscribed ? "Mute notifications" : "Enable notifications"}
+          aria-label={subscribed ? Locale.label("notes.muteNotifications", "Mute notifications") : Locale.label("notes.enableNotifications", "Enable notifications")}
           data-testid="subscription-toggle"
           sx={{ color: subscribed ? (color ?? "primary.main") : (mutedColor ?? "text.disabled") }}
         >

@@ -140,7 +140,7 @@ export const ChurchList: React.FC<Props> = props => {
 			    props.onChurchChange();
 			  }
       }}
-      label={churchName || "Unknown"}
+      label={churchName || Locale.label("wrapper.unknown", "Unknown")}
       icon="church"
       deleteIcon={uc.church.id !== props.currentUserChurch.church.id ? "delete" : undefined}
       deleteLabel={getLabel("wrapper.deleteChurch", "Delete")}

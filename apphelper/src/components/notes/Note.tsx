@@ -122,7 +122,7 @@ export const Note: React.FC<Props> = (props) => {
                 )
                 : (
                   <Typography variant="caption" color="text.secondary">
-                    (edited)
+                    {Locale.label("notes.edited", "(edited)")}
                   </Typography>
                 ))}
             </Stack>

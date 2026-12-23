@@ -173,12 +173,12 @@ const UserMenuContent: React.FC<Props> = React.memo((props) => {
           {getMainLinks()}
         </TabPanel>
         <TabPanel value={tabIndex} index={1}>
-          <NavItem label="Back" key="AppBack" icon="arrow_back" onClick={() => { setTabIndex(0); }} />
+          <NavItem label={Locale.label("wrapper.back", "Back")} key="AppBack" icon="arrow_back" onClick={() => { setTabIndex(0); }} />
           <AppList currentUserChurch={props.context?.userChurch} appName={props.appName} onNavigate={props.onNavigate} />
         </TabPanel>
         <TabPanel value={tabIndex} index={2}>
           <div style={{ maxHeight: "70vh", overflowY: "auto" }}>
-            <NavItem label="Back" key="ChurchBack" icon="arrow_back" onClick={() => { setTabIndex(0); }} />
+            <NavItem label={Locale.label("wrapper.back", "Back")} key="ChurchBack" icon="arrow_back" onClick={() => { setTabIndex(0); }} />
             {(() => {
               // Check if userChurches is actually the userChurch object
               if (props.context?.userChurches && !Array.isArray(props.context.userChurches) && (props.context.userChurches as any).id) {
@@ -191,11 +191,11 @@ const UserMenuContent: React.FC<Props> = React.memo((props) => {
               }
 
               if (!props.context?.userChurches) {
-                return <Typography sx={{ p: 2, color: "text.secondary" }}>Loading churches...</Typography>;
+                return <Typography sx={{ p: 2, color: "text.secondary" }}>{Locale.label("wrapper.loadingChurches", "Loading churches...")}</Typography>;
               } else if (!Array.isArray(props.context.userChurches)) {
-                return <Typography sx={{ p: 2, color: "text.secondary", fontWeight: "bold" }}>Error: Invalid church data format</Typography>;
+                return <Typography sx={{ p: 2, color: "text.secondary", fontWeight: "bold" }}>{Locale.label("wrapper.invalidChurchData", "Error: Invalid church data format")}</Typography>;
               } else if (props.context.userChurches.length === 0) {
-                return <Typography sx={{ p: 2, color: "text.secondary" }}>No churches available</Typography>;
+                return <Typography sx={{ p: 2, color: "text.secondary" }}>{Locale.label("wrapper.noChurches", "No churches available")}</Typography>;
               } else {
                 // Ensure we always pass an array
                 const churchesArray = Array.isArray(props.context.userChurches)
@@ -210,7 +210,7 @@ const UserMenuContent: React.FC<Props> = React.memo((props) => {
           </div>
         </TabPanel>
         <TabPanel value={tabIndex} index={3}>
-          <NavItem label="Back" key="EditBack" icon="arrow_back" onClick={() => { setTabIndex(0); }} />
+          <NavItem label={Locale.label("wrapper.back", "Back")} key="EditBack" icon="arrow_back" onClick={() => { setTabIndex(0); }} />
           <NavItem url={"/profile"} key="/profile" label={getLabel("wrapper.editAccount", "Edit Account")} icon="settings" onNavigate={props.onNavigate} />
           {getChurchProfileLink()}
         </TabPanel>

@@ -3,6 +3,7 @@ import { ElementInterface, SectionInterface, optimizedBackgroundImage } from "..
 import { DroppableArea } from "../admin/DroppableArea";
 import { Element } from "../Element";
 import { ApiHelper } from "../../..";
+import { Locale } from "../../../helpers/Locale";
 
 interface Props { element: ElementInterface, churchSettings: any, textColor: string, onEdit?: (section: SectionInterface | null, element: ElementInterface) => void, onMove?: () => void }
 
@@ -22,7 +23,7 @@ export function BoxElement(props: Props) {
 
   const getAddElement = (s: number) => {
     const sort = s;
-    return (<DroppableArea key={"addToBox"} accept={["element", "elementBlock"]} text="Drop here to add to box" onDrop={(data) => handleDrop(data, sort)} dndDeps={props.element?.elements} />);
+    return (<DroppableArea key={"addToBox"} accept={["element", "elementBlock"]} text={Locale.label("websiteElement.box.drop", "Drop here to add to box")} onDrop={(data) => handleDrop(data, sort)} dndDeps={props.element?.elements} />);
   };
 
   const getElements = () => {
@@ -75,7 +76,7 @@ export function BoxElement(props: Props) {
 
   const result = (
     <div id={"el-" + props.element.id} style={getStyle()} className={getClass()}>
-      {props.onEdit && (!props.element.elements || props.element.elements?.length === 0) && <p>Box: Add elements</p>}
+      {props.onEdit && (!props.element.elements || props.element.elements?.length === 0) && <p>{Locale.label("websiteElement.box.empty", "Box: Add elements")}</p>}
       {getElements()}
     </div>
   );

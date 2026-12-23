@@ -10,6 +10,7 @@ import { SupportDrawer } from "./SupportDrawer";
 import { getSupportArticles } from "./getSupportArticles";
 import { UserContextInterface } from "@churchapps/helpers";
 import { NotificationService } from "../../helpers/NotificationService";
+import { Locale } from "../../helpers/Locale";
 
 type Props = {
   primaryMenuLabel: string;
@@ -125,7 +126,7 @@ export const SiteHeader = React.memo((props:Props) => {
               extras={props.userMenuExtras}
             />
           )}
-          {!props.context?.user?.id && <Link id="login-link" href="/login" color="inherit" style={{ textDecoration: "none" }}>Login</Link>}
+          {!props.context?.user?.id && <Link id="login-link" href="/login" color="inherit" style={{ textDecoration: "none" }}>{Locale.label("login.login", "Login")}</Link>}
           <SupportDrawer appName={props.appName} relatedArticles={getSupportArticles({ appName: props.appName, primaryMenuLabel: props.primaryMenuLabel, secondaryMenuLabel: props.secondaryMenuLabel })} />
         </Toolbar>
       </CustomAppBar>

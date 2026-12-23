@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, forwardRef, useImperativeHandle } from "react";
 import { loadPayPalSdk } from "./paypalSdk";
+import { Locale } from "../../helpers/Locale";
 
 export interface PayPalHostedFieldsHandle {
   submit: () => Promise<any>;
@@ -95,21 +96,21 @@ export const PayPalHostedFields = forwardRef<PayPalHostedFieldsHandle, Props>((p
   return (
     <div ref={containerRef}>
       <div style={{ padding: 10, border: "1px solid #CCC", borderRadius: 5, backgroundColor: "white" }}>
-        <label htmlFor="pp-hf-number" style={{ display: "block", fontWeight: 600 }}>Card Number</label>
+        <label htmlFor="pp-hf-number" style={{ display: "block", fontWeight: 600 }}>{Locale.label("donation.paypal.cardNumber", "Card Number")}</label>
         <div id="pp-hf-number" style={{ padding: 8, border: "1px solid #eee", borderRadius: 4, marginBottom: 8 }}></div>
         <div style={{ display: "flex", gap: 8 }}>
           <div style={{ flex: 1 }}>
-            <label htmlFor="pp-hf-expiry" style={{ display: "block", fontWeight: 600 }}>Expiry</label>
+            <label htmlFor="pp-hf-expiry" style={{ display: "block", fontWeight: 600 }}>{Locale.label("donation.paypal.expiry", "Expiry")}</label>
             <div id="pp-hf-expiry" style={{ padding: 8, border: "1px solid #eee", borderRadius: 4 }}></div>
           </div>
           <div style={{ width: 120 }}>
-            <label htmlFor="pp-hf-cvv" style={{ display: "block", fontWeight: 600 }}>CVV</label>
+            <label htmlFor="pp-hf-cvv" style={{ display: "block", fontWeight: 600 }}>{Locale.label("donation.paypal.cvv", "CVV")}</label>
             <div id="pp-hf-cvv" style={{ padding: 8, border: "1px solid #eee", borderRadius: 4 }}></div>
           </div>
         </div>
       </div>
-      {!isReady && <div style={{ marginTop: 8, color: "#666" }}>Loading PayPal secure card fields…</div>}
-      {isReady && !isValid && <div style={{ marginTop: 8, color: "#666" }}>Enter full card details to continue.</div>}
+      {!isReady && <div style={{ marginTop: 8, color: "#666" }}>{Locale.label("donation.paypal.loadingFields", "Loading PayPal secure card fields…")}</div>}
+      {isReady && !isValid && <div style={{ marginTop: 8, color: "#666" }}>{Locale.label("donation.paypal.enterCard", "Enter full card details to continue.")}</div>}
     </div>
   );
 });

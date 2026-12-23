@@ -4,6 +4,7 @@ import { $generateHtmlFromNodes } from "@lexical/html";
 import { TextField, Box } from "@mui/material";
 import { cleanHtml } from "../utils/cleanHtml";
 import { $importHtml } from "../utils/importHtml";
+import { Locale } from "../../../../helpers/Locale";
 
 interface Props {
   isSourceMode: boolean;
@@ -77,7 +78,7 @@ export default function HtmlSourcePlugin({ isSourceMode, customHtml, onSourceCha
           setHtmlSource(e.target.value);
           onSourceChange?.(e.target.value);
         }}
-        placeholder="Enter HTML code..."
+        placeholder={Locale.label("htmlEditor.enterHtml", "Enter HTML code...")}
         variant="outlined"
         sx={{
           flex: 1,

@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { DisplayBox } from "../..";
 import { ApiHelper, CurrencyHelper, DateHelper } from "@churchapps/helpers";
-import { Locale } from "../helpers";
+import { DonationHelper, Locale } from "../helpers";
 import { SubscriptionInterface } from "@churchapps/helpers";
 import { RecurringDonationsEdit } from ".";
 import { Icon, IconButton, Table, TableBody, TableCell, TableRow, TableHead, Tooltip } from "@mui/material";
@@ -60,7 +60,7 @@ export const RecurringDonations: React.FC<Props> = (props) => {
   };
 
   const handleCancelSubscription = (sub: any) => async () => {
-    const confirmed = window.confirm("Are you sure you want to cancel this recurring donation?");
+    const confirmed = window.confirm(Locale.label("donation.recurring.confirmCancel", "Are you sure you want to cancel this recurring donation?"));
     if (!confirmed) return;
     try {
       // Pass provider so the API can resolve the right gateway.
@@ -69,11 +69,11 @@ export const RecurringDonations: React.FC<Props> = (props) => {
       await ApiHelper.delete(`/subscriptionfunds/subscription/${sub.id}`, "GivingApi").catch((err: any) => {
         console.error("Failed to delete subscription funds for cancelled subscription:", sub.id, err);
       });
-      props.dataUpdate("Recurring donation cancelled.");
+      props.dataUpdate(Locale.label("donation.donationForm.cancelled", "Recurring donation cancelled."));
       loadData();
     } catch (e: any) {
       console.error("Failed to cancel subscription:", e);
-      alert("Failed to cancel recurring donation. Please try again.");
+      alert(Locale.label("donation.recurring.cancelFailed", "Failed to cancel recurring donation. Please try again."));
     }
   };
 
@@ -112,8 +112,7 @@ export const RecurringDonations: React.FC<Props> = (props) => {
   };
 
   const getInterval = (subscription: SubscriptionInterface) => {
-    const interval = (subscription.plan?.interval_count || 1) + " " + (subscription.plan?.interval || "month");
-    return (subscription.plan?.interval_count || 1) > 1 ? interval + "s" : interval;
+    return DonationHelper.formatInterval(subscription.plan?.interval_count || 1, subscription.plan?.interval || "month");
   };
 
   const getFunds = (subscription: SubscriptionInterface) => {
@@ -125,7 +124,7 @@ export const RecurringDonations: React.FC<Props> = (props) => {
     });
     const total = ((subscription.plan?.amount || 0) / 100);
     result.push(<div key={subscription.id + "-total"} style={{ borderTop: "solid #dee2e6 1px" }}>
-        Total <span style={{ float: "right" }}>{CurrencyHelper.formatCurrencyWithLocale(total, currency)}</span>
+        {Locale.label("donation.preview.total", "Total")} <span style={{ float: "right" }}>{CurrencyHelper.formatCurrencyWithLocale(total, currency)}</span>
     </div>);
     return result;
   };
@@ -176,7 +175,7 @@ export const RecurringDonations: React.FC<Props> = (props) => {
             </Tooltip>
           )
         )}
-        <Tooltip title="Cancel recurring donation">
+        <Tooltip title={Locale.label("donation.recurring.cancelTooltip", "Cancel recurring donation")}>
           <IconButton
             aria-label="cancel-subscription"
             size="small"
@@ -228,7 +227,7 @@ export const RecurringDonations: React.FC<Props> = (props) => {
 
   if (mode === "display") {
     return (
-      <DisplayBox data-testid="recurring-donations" headerIcon="restart_alt" headerText="Recurring Donations">
+      <DisplayBox data-testid="recurring-donations" headerIcon="restart_alt" headerText={Locale.label("donation.recurring.title", "Recurring Donations")}>
         {subscriptions.length > 0 ? getSubscriptionsTable() : <div>{Locale.label("donation.recurring.noSubscriptions") || "No recurring donations found."}</div>}
       </DisplayBox>
     );

@@ -130,8 +130,8 @@ export const QuestionEdit = React.forwardRef<any, Props>(({ noBackground = false
           <FormControl fullWidth style={noBackground ? { backgroundColor: "white", borderRadius: "4px" } : {}} sx={boldLabelSx}>
             <InputLabel sx={{ fontWeight: "bold" }}>{q.title}</InputLabel>
             <Select fullWidth label={q.title} value={answerValue} onChange={handleChange}>
-              <MenuItem value="False">No</MenuItem>
-              <MenuItem value="True">Yes</MenuItem>
+              <MenuItem value="False">{Locale.label("common.no", "No")}</MenuItem>
+              <MenuItem value="True">{Locale.label("common.yes", "Yes")}</MenuItem>
             </Select>
           </FormControl>);
         break;
@@ -159,7 +159,7 @@ export const QuestionEdit = React.forwardRef<any, Props>(({ noBackground = false
         input = <FileUploadQuestion question={q} storedFileName={props.pendingFileName ? undefined : answerValue} pendingFileName={props.pendingFileName} uploadProgress={props.uploadProgress} onFileChange={props.onFileChange} />;
         break;
       case "Payment":
-        input = props.onPaymentRequired ? props.onPaymentRequired(q) : <Box sx={{ p: 2, border: 1, borderColor: "warning.main", borderRadius: 1 }}>Payment processing requires payment provider integration</Box>;
+        input = props.onPaymentRequired ? props.onPaymentRequired(q) : <Box sx={{ p: 2, border: 1, borderColor: "warning.main", borderRadius: 1 }}>{Locale.label("formSubmissionEdit.paymentUnsupported", "Payment processing requires payment provider integration")}</Box>;
         break;
       default: return null;
     }

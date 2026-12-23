@@ -163,10 +163,10 @@ export const NonAuthDonationInner: React.FC<Props> = ({ mainContainerCssProps, s
 
 
   const captchaError = () => {
-    if (!_captchaResponse) return "Please complete the reCAPTCHA verification";
-    if (_captchaResponse === "robot") return "reCAPTCHA verification failed - detected as robot. Please try again.";
-    if (_captchaResponse === "error") return "reCAPTCHA verification error. Please try again.";
-    if (_captchaResponse !== "success") return `reCAPTCHA verification unexpected response: ${_captchaResponse}`;
+    if (!_captchaResponse) return Locale.label("donation.kingdomFunding.validate.captchaRequired", "Please complete the reCAPTCHA verification");
+    if (_captchaResponse === "robot") return Locale.label("donation.captcha.robot", "reCAPTCHA verification failed - detected as robot. Please try again.");
+    if (_captchaResponse === "error") return Locale.label("donation.captcha.error", "reCAPTCHA verification error. Please try again.");
+    if (_captchaResponse !== "success") return Locale.label("donation.captcha.unexpected", "reCAPTCHA verification unexpected response: {}").replace("{}", _captchaResponse);
     return null;
   };
 
@@ -199,19 +199,19 @@ export const NonAuthDonationInner: React.FC<Props> = ({ mainContainerCssProps, s
 
   const saveCard = async (person?: PersonInterface) => {
     if (gateway?.provider?.toLowerCase() !== "stripe") {
-      setErrors(["Stripe payment processing not available for this gateway"]);
+      setErrors([Locale.label("donation.payment.gatewayUnsupported", "Stripe payment processing not available for this gateway")]);
       setProcessing(false);
       return;
     }
 
     const cardData = elements?.getElement(CardNumberElement);
     if (!stripe || !cardData) {
-      setErrors(["Payment processing unavailable"]);
+      setErrors([Locale.label("donation.payment.unavailable", "Payment processing unavailable")]);
       setProcessing(false);
       return;
     }
     const stripePM = await stripe.createPaymentMethod({ type: "card", card: cardData });
-    if (stripePM.error) { setErrors([stripePM.error.message || "Payment method error"]); setProcessing(false); } else if (anonymous) {
+    if (stripePM.error) { setErrors([stripePM.error.message || Locale.label("donation.payment.methodError", "Payment method error")]); setProcessing(false); } else if (anonymous) {
       // Nothing is vaulted for an anonymous gift, so the payment method is charged without a customer.
       saveDonation(new StripePaymentMethod({ id: stripePM.paymentMethod!.id, type: "card" }));
     } else {
@@ -230,7 +230,7 @@ export const NonAuthDonationInner: React.FC<Props> = ({ mainContainerCssProps, s
           saveDonation(d.paymentMethod, d.customerId, person);
         }
       }).catch((ex: any) => {
-        setErrors([ex?.message || "An unexpected error occurred. Please try again."]);
+        setErrors([ex?.message || Locale.label("donation.kingdomFunding.unexpectedError", "An unexpected error occurred. Please try again.")]);
         resetCaptcha();
         setProcessing(false);
       });
@@ -239,7 +239,7 @@ export const NonAuthDonationInner: React.FC<Props> = ({ mainContainerCssProps, s
 
   const saveBank = async (person?: PersonInterface) => {
     if (!stripe) {
-      setErrors(["Payment processing unavailable"]);
+      setErrors([Locale.label("donation.payment.unavailable", "Payment processing unavailable")]);
       setProcessing(false);
       return;
     }
@@ -266,7 +266,7 @@ export const NonAuthDonationInner: React.FC<Props> = ({ mainContainerCssProps, s
       const { error: confirmError, setupIntent } = await collectStripeBank(stripe, setupResponse.clientSecret, gateway?.currency, { name: anonymous ? "Anonymous Donor" : `${firstName} ${lastName}`, email });
 
       if (confirmError) {
-        setErrors([confirmError.message || "Failed to confirm bank account"]);
+        setErrors([confirmError.message || Locale.label("donation.bankForm.confirmFailed", "Failed to confirm bank account")]);
         setProcessing(false);
         setBankConnecting(false);
         return;
@@ -274,7 +274,7 @@ export const NonAuthDonationInner: React.FC<Props> = ({ mainContainerCssProps, s
 
       // An unverified bank can't be charged, and a guest has no saved account to finish verification from later.
       if (setupIntent?.status !== "succeeded") {
-        setErrors(["This bank account couldn't be verified instantly. Please give by card, or sign in and add the bank account under your giving profile."]);
+        setErrors([Locale.label("donation.bankForm.notVerifiedInstantly", "This bank account couldn't be verified instantly. Please give by card, or sign in and add the bank account under your giving profile.")]);
         setProcessing(false);
         setBankConnecting(false);
         return;
@@ -316,11 +316,11 @@ export const NonAuthDonationInner: React.FC<Props> = ({ mainContainerCssProps, s
       if (results?.status === "succeeded" || results?.status === "pending" || results?.status === "processing") {
         setDonationComplete(true);
       } else {
-        setErrors([results?.raw?.message || results?.error || "An unexpected error occurred"]);
+        setErrors([results?.raw?.message || results?.error || Locale.label("donation.payment.unexpectedErrorShort", "An unexpected error occurred")]);
         resetCaptcha();
       }
     } catch (error: any) {
-      setErrors([error.message || "Error processing bank donation"]);
+      setErrors([error.message || Locale.label("donation.payment.bankError", "Error processing bank donation")]);
       resetCaptcha();
     }
 
@@ -360,7 +360,7 @@ export const NonAuthDonationInner: React.FC<Props> = ({ mainContainerCssProps, s
       if (result?.raw?.message) { setErrors([result.raw.message]); resetCaptcha(); setProcessing(false); return false; }
       return await saveDonation(result.paymentMethod, result.customerId, person);
     } catch (ex: any) {
-      setErrors([ex?.message || ex?.toString() || "An unexpected error occurred. Please try again."]);
+      setErrors([ex?.message || ex?.toString() || Locale.label("donation.kingdomFunding.unexpectedError", "An unexpected error occurred. Please try again.")]);
       resetCaptcha();
       setProcessing(false);
       return false;
@@ -414,7 +414,7 @@ export const NonAuthDonationInner: React.FC<Props> = ({ mainContainerCssProps, s
       if (donationType === "once") results = await GiftSubmission.post("/donate/charge", GuestCaptcha.withPass(donationPayload, captchaPass.current));
       if (donationType === "recurring") results = await GiftSubmission.post("/donate/subscribe", GuestCaptcha.withPass(donationPayload, captchaPass.current));
     } catch (ex: any) {
-      setErrors([ex?.message || "An unexpected error occurred. Please try again."]);
+      setErrors([ex?.message || Locale.label("donation.kingdomFunding.unexpectedError", "An unexpected error occurred. Please try again.")]);
       resetCaptcha();
       setProcessing(false);
       return false;
@@ -426,7 +426,7 @@ export const NonAuthDonationInner: React.FC<Props> = ({ mainContainerCssProps, s
       if (threeDSResult.success) {
         setDonationComplete(true);
       } else {
-        setErrors([threeDSResult.error || "Authentication failed."]);
+        setErrors([threeDSResult.error || Locale.label("donation.payment.authFailed", "Authentication failed.")]);
       }
       setProcessing(false);
       return threeDSResult.success;
@@ -444,7 +444,7 @@ export const NonAuthDonationInner: React.FC<Props> = ({ mainContainerCssProps, s
       } else if (results?.error) {
         setErrors([results.error]);
       } else {
-        setErrors(["An unexpected error occurred. Please try again."]);
+        setErrors([Locale.label("donation.kingdomFunding.unexpectedError", "An unexpected error occurred. Please try again.")]);
       }
     }
     setProcessing(false);
@@ -536,7 +536,7 @@ export const NonAuthDonationInner: React.FC<Props> = ({ mainContainerCssProps, s
   if (donationComplete) return <Alert severity="success">{Locale.label("donation.donationForm.thankYou")}</Alert>;
   else {
     return (
-      <InputBox headerIcon={showHeader ? "volunteer_activism" : ""} headerText={showHeader ? "Donate" : ""} saveFunction={handleSave} saveText="Donate" isSubmitting={processing || bankConnecting} mainContainerCssProps={mainContainerCssProps}>
+      <InputBox headerIcon={showHeader ? "volunteer_activism" : ""} headerText={showHeader ? Locale.label("donation.donationForm.donate", "Donate") : ""} saveFunction={handleSave} saveText={Locale.label("donation.donationForm.donate", "Donate")} isSubmitting={processing || bankConnecting} mainContainerCssProps={mainContainerCssProps}>
         <ErrorMessages errors={errors} />
         {donationType === "once" && total > 0 && gateway?.provider?.toLowerCase() === "stripe" && (
           <StripeExpressCheckout
@@ -590,15 +590,15 @@ export const NonAuthDonationInner: React.FC<Props> = ({ mainContainerCssProps, s
         {gateway?.provider?.toLowerCase() === "stripe" && paymentType === "bank" ? (
           <Box sx={{ textAlign: "center", py: 3, px: 2, mt: 2, border: "1px solid #CCC", borderRadius: 1 }}>
             <Typography variant="body1" sx={{ mb: 2 }}>
-              Securely connect your bank account using Stripe Financial Connections.
+              {Locale.label("donation.bankForm.connectSecurely", "Securely connect your bank account using Stripe Financial Connections.")}
             </Typography>
             <Typography variant="body2" color="text.secondary">
-              You'll log in to your bank to authorize the connection. Your credentials are never shared.
+              {Locale.label("donation.bankForm.guestConnectNote", "You'll log in to your bank to authorize the connection. Your credentials are never shared.")}
             </Typography>
             {bankConnecting && (
               <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 2, mt: 2 }}>
                 <CircularProgress size={24} />
-                <Typography>Connecting to your bank...</Typography>
+                <Typography>{Locale.label("donation.bankForm.connecting", "Connecting to your bank...")}</Typography>
               </Box>
             )}
           </Box>
@@ -626,7 +626,7 @@ export const NonAuthDonationInner: React.FC<Props> = ({ mainContainerCssProps, s
           <Grid size={{ xs: 12, md: 6 }}>
             <FormControl fullWidth>
               <InputLabel>{Locale.label("donation.donationForm.frequency")}</InputLabel>
-              <Select label="Frequency" name="interval" aria-label="interval" value={interval} onChange={(e) => { setInterval(e.target.value); }}>
+              <Select label={Locale.label("donation.donationForm.frequency", "Frequency")} name="interval" aria-label="interval" value={interval} onChange={(e) => { setInterval(e.target.value); }}>
                 <MenuItem value="one_week">{Locale.label("donation.donationForm.weekly")}</MenuItem>
                 <MenuItem value="two_week">{Locale.label("donation.donationForm.biWeekly")}</MenuItem>
                 <MenuItem value="one_month">{Locale.label("donation.donationForm.monthly")}</MenuItem>
@@ -641,7 +641,7 @@ export const NonAuthDonationInner: React.FC<Props> = ({ mainContainerCssProps, s
         </Grid>
         }
         {getFundList()}
-        <TextField fullWidth label="Memo (optional)" multiline aria-label="note" name="notes" value={notes} onChange={handleChange} style={{ marginTop: 10, marginBottom: 10 }} />
+        <TextField fullWidth label={Locale.label("donation.kingdomFunding.memo", "Memo (optional)")} multiline aria-label="note" name="notes" value={notes} onChange={handleChange} style={{ marginTop: 10, marginBottom: 10 }} />
         <FormGroup>
           <FormControlLabel control={<Checkbox checked={anonymous} inputProps={{ "aria-label": "anonymous" }} />} name="anonymous" label={Locale.label("donation.donationForm.anonymous")} onChange={handleAnonymousChange} />
         </FormGroup>
@@ -655,7 +655,7 @@ export const NonAuthDonationInner: React.FC<Props> = ({ mainContainerCssProps, s
                     <FormControlLabel control={<Checkbox checked={coverFees} />} name="transaction-fee" label={Locale.label("donation.donationForm.cover").replace("{}", CurrencyHelper.formatCurrencyWithLocale(transactionFee, gateway?.currency || "USD"))} onChange={handleCheckChange} />
                   </FormGroup>
                 )}
-              <p>Total Donation Amount: {CurrencyHelper.formatCurrencyWithLocale(total, gateway?.currency || "USD")}</p>
+              <p>{Locale.label("donation.donationForm.total", "Total Donation Amount")}: {CurrencyHelper.formatCurrencyWithLocale(total, gateway?.currency || "USD")}</p>
             </>
           }
         </div>

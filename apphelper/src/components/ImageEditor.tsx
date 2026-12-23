@@ -134,7 +134,7 @@ export function ImageEditor(props: Props) {
           <input type="file" onChange={handleUpload} id="fileUpload" accept="image/*" style={{ display: "none" }} />
           <SmallButton
             icon="upload"
-            text="Upload"
+            text={Locale.label("gallery.upload", "Upload")}
             onClick={() => {
               document.getElementById("fileUpload")?.click();
             }}

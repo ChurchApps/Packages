@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { DateHelper, CurrencyHelper } from "@churchapps/helpers";
-import { Locale } from "../helpers";
+import { DonationHelper, Locale } from "../helpers";
 import type { MultiGatewayDonationInterface } from "../helpers";
 import { Table, TableBody, TableRow, TableCell, Dialog, DialogTitle, DialogContent, DialogActions, Button } from "@mui/material";
 
@@ -18,23 +18,20 @@ interface Props {
 }
 
 export const DonationPreviewModal: React.FC<Props> = (props) => {
-  const donationType: any = { once: "One-time Donation", recurring: "Recurring Donation" };
+  const donationType: any = { once: Locale.label("donation.preview.oneTimeDonation", "One-time Donation"), recurring: Locale.label("donation.preview.recurringDonation", "Recurring Donation") };
   const [isLoading, setLoading] = useState<boolean>(false);
 
   useEffect(() => { if (props.show) setLoading(false); }, [props.show]);
 
   const handleClick = () => {
     setLoading(true);
-    let message = "Thank you for your donation.";
-    if (props.donationType === "recurring") message = "Recurring donation created. " + message;
+    let message = Locale.label("donation.preview.thankYou", "Thank you for your donation.");
+    if (props.donationType === "recurring") message = Locale.label("donation.preview.recurringCreated", "Recurring donation created. Thank you for your donation.");
     props.handleDonate(message);
   };
 
   const formatInterval = () => {
-    const count = props.donation.interval?.interval_count || 1;
-    const interval = props.donation.interval?.interval || "month";
-    const result = `${count} ${interval}`;
-    return count > 1 ? result + "s" : result;
+    return DonationHelper.formatInterval(props.donation.interval?.interval_count || 1, props.donation.interval?.interval || "month");
   };
 
   return (
@@ -44,7 +41,7 @@ export const DonationPreviewModal: React.FC<Props> = (props) => {
       aria-labelledby="donation-preview-title"
       aria-describedby="donation-preview-content"
     >
-      <DialogTitle id="donation-preview-title">Donation Preview</DialogTitle>
+      <DialogTitle id="donation-preview-title">{Locale.label("donation.preview.title", "Donation Preview")}</DialogTitle>
       <DialogContent id="donation-preview-content">
         <Table>
           <TableBody>

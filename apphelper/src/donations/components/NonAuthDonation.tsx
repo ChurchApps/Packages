@@ -36,11 +36,11 @@ export const NonAuthDonation: React.FC<Props> = ({ mainContainerCssProps, showHe
   useEffect(init, []);
 
   if (loading) {
-    return <Box sx={{ p: 3 }}><Typography>Loading payment options...</Typography></Box>;
+    return <Box sx={{ p: 3 }}><Typography>{Locale.label("donation.payment.loadingOptions", "Loading payment options...")}</Typography></Box>;
   }
 
   if (!gateway) {
-    return <Box sx={{ p: 3 }}><Typography>No payment gateways available for this church.</Typography></Box>;
+    return <Box sx={{ p: 3 }}><Typography>{Locale.label("donation.payment.noGateways", "No payment gateways available for this church.")}</Typography></Box>;
   }
 
   const GuestForm = getPaymentProvider(gateway.provider).GuestForm;

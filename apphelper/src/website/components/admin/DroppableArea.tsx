@@ -3,6 +3,7 @@
 import { Icon } from "@mui/material";
 import React, { CSSProperties, useEffect, useState } from "react";
 import { useDrop } from "react-dnd";
+import { Locale } from "../../../helpers/Locale";
 
 type Props = {
   children?: React.ReactNode,
@@ -136,7 +137,7 @@ export function DroppableArea(props: Props) {
     return () => clearTimeout(t);
   }, [justDropped]);
 
-  const displayText = text || "Drop here to add";
+  const displayText = text || Locale.label("websiteElement.dropHere", "Drop here to add");
   const variant = getVariant(justDropped, isOver, canDrop);
 
   if (!hideWhenInactive) {
@@ -149,7 +150,7 @@ export function DroppableArea(props: Props) {
         ref={drop as any}
         style={legacyStyle}
         data-testid="droppable-area"
-        aria-label={canDrop ? `Drop zone: ${displayText}` : ""}
+        aria-label={canDrop ? Locale.label("websiteElement.dropZone", "Drop zone: {}").replace("{}", displayText) : ""}
         role={canDrop ? "region" : undefined}
       >
         {canDrop && <PillContents isOver={isOver} displayText={displayText} />}
@@ -167,7 +168,7 @@ export function DroppableArea(props: Props) {
         ref={drop as any}
         style={pillStyle}
         data-testid="droppable-area"
-        aria-label={canDrop ? `Drop zone: ${displayText}` : ""}
+        aria-label={canDrop ? Locale.label("websiteElement.dropZone", "Drop zone: {}").replace("{}", displayText) : ""}
         role={canDrop ? "region" : undefined}
       >
         {canDrop && <PillContents isOver={isOver} displayText={displayText} />}

@@ -7,6 +7,7 @@ import { FundDonations } from "../../components";
 import { ApiHelper, DateHelper, CurrencyHelper } from "@churchapps/helpers";
 import { Locale, DonationHelper } from "../../helpers";
 import { GuestCaptcha } from "../../helpers/GuestCaptcha";
+import { GiftSubmission } from "../../helpers/GiftSubmission";
 import { FundDonationInterface, FundInterface, ChurchInterface } from "@churchapps/helpers";
 import {
   Grid, Alert, TextField, Button, FormControl, InputLabel, Select, MenuItem,
@@ -178,7 +179,7 @@ export const PaystackNonAuthDonationInner: React.FC<Props> = ({ mainContainerCss
     }
 
     try {
-      const results = await ApiHelper.post(donationType === "once" ? "/donate/charge" : "/donate/subscribe", GuestCaptcha.withPass(payload, captchaPass.current), "GivingApi");
+      const results = await GiftSubmission.post(donationType === "once" ? "/donate/charge" : "/donate/subscribe", GuestCaptcha.withPass(payload, captchaPass.current));
       if (["succeeded", "pending", "active", "processing"].includes(results?.status)) setDonationComplete(true);
       else {
         setErrors([results?.error || results?.message || Locale.label("donation.kingdomFunding.unexpectedError")]);

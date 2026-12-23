@@ -7,6 +7,7 @@ import { FundDonations } from "../../components";
 import { ApiHelper, DateHelper, CurrencyHelper } from "@churchapps/helpers";
 import { Locale, DonationHelper } from "../../helpers";
 import { GuestCaptcha } from "../../helpers/GuestCaptcha";
+import { GiftSubmission } from "../../helpers/GiftSubmission";
 import { FundDonationInterface, FundInterface, ChurchInterface } from "@churchapps/helpers";
 import {
   Grid, Alert, TextField, Button, FormControl, InputLabel, Select, MenuItem,
@@ -220,9 +221,9 @@ export const KingdomFundingNonAuthDonationInner: React.FC<Props> = ({ mainContai
 
       let results;
       if (donationType === "once") {
-        results = await ApiHelper.post("/donate/charge", GuestCaptcha.withPass(basePayload, captchaPass.current), "GivingApi");
+        results = await GiftSubmission.post("/donate/charge", GuestCaptcha.withPass(basePayload, captchaPass.current));
       } else {
-        results = await ApiHelper.post("/donate/subscribe", GuestCaptcha.withPass(basePayload, captchaPass.current), "GivingApi");
+        results = await GiftSubmission.post("/donate/subscribe", GuestCaptcha.withPass(basePayload, captchaPass.current));
       }
 
       if (results?.status === "succeeded" || results?.status === "pending" || results?.status === "active" || results?.status === "processing" || results?.status === "Approved") {

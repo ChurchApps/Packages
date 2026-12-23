@@ -8,6 +8,7 @@ import { FundDonations } from "../../components";
 import { ApiHelper, DateHelper, CurrencyHelper } from "@churchapps/helpers";
 import { Locale, DonationHelper, StripePaymentMethod } from "../../helpers";
 import { GuestCaptcha } from "../../helpers/GuestCaptcha";
+import { GiftSubmission } from "../../helpers/GiftSubmission";
 import { handle3DSIfRequired } from "./stripe3DS";
 import { FundDonationInterface, FundInterface, PersonInterface, StripeDonationInterface, ChurchInterface } from "@churchapps/helpers";
 import { Grid, Alert, TextField, Button, FormControl, InputLabel, Select, MenuItem, FormGroup, FormControlLabel, Checkbox, Typography, Box, CircularProgress } from "@mui/material";
@@ -303,14 +304,14 @@ export const NonAuthDonationInner: React.FC<Props> = ({ mainContainerCssProps, s
         logo: props?.churchLogo || ""
       };
 
-      const results = await ApiHelper.post("/donate/charge", GuestCaptcha.withPass({
+      const results = await GiftSubmission.post("/donate/charge", GuestCaptcha.withPass({
         ...donation,
         church: churchObj,
         provider: "stripe",
         gatewayId: gateway?.id,
         currency: gateway?.currency || "USD",
         anonymous
-      }, captchaPass.current), "GivingApi");
+      }, captchaPass.current));
 
       if (results?.status === "succeeded" || results?.status === "pending" || results?.status === "processing") {
         setDonationComplete(true);
@@ -410,8 +411,8 @@ export const NonAuthDonationInner: React.FC<Props> = ({ mainContainerCssProps, s
       anonymous
     };
     try {
-      if (donationType === "once") results = await ApiHelper.post("/donate/charge", GuestCaptcha.withPass(donationPayload, captchaPass.current), "GivingApi");
-      if (donationType === "recurring") results = await ApiHelper.post("/donate/subscribe", GuestCaptcha.withPass(donationPayload, captchaPass.current), "GivingApi");
+      if (donationType === "once") results = await GiftSubmission.post("/donate/charge", GuestCaptcha.withPass(donationPayload, captchaPass.current));
+      if (donationType === "recurring") results = await GiftSubmission.post("/donate/subscribe", GuestCaptcha.withPass(donationPayload, captchaPass.current));
     } catch (ex: any) {
       setErrors([ex?.message || "An unexpected error occurred. Please try again."]);
       resetCaptcha();

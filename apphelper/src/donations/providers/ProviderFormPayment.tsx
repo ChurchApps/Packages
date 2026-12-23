@@ -7,6 +7,7 @@ import { ApiHelper, CurrencyHelper, UserHelper } from "@churchapps/helpers";
 import type { ChurchInterface } from "@churchapps/helpers";
 import { Locale } from "../helpers";
 import { GuestCaptcha } from "../helpers/GuestCaptcha";
+import { GiftSubmission } from "../helpers/GiftSubmission";
 import type { ChargeContext, FormPaymentHandle, FormPaymentProps, MemberEntryHandle, PaymentProvider } from "./types";
 
 interface Props extends FormPaymentProps {
@@ -131,7 +132,7 @@ export const ProviderFormPayment = forwardRef<FormPaymentHandle, Props>((props, 
     const { endpoint, body } = provider.buildChargeRequest(getContext(), token);
     let results: any;
     try {
-      results = await ApiHelper.post(endpoint, GuestCaptcha.withPass(body, captchaPass.current), "GivingApi");
+      results = await GiftSubmission.post(endpoint, GuestCaptcha.withPass(body, captchaPass.current));
     } catch (e: any) {
       return fail([e?.message || "An error occurred while saving your payment."]);
     }

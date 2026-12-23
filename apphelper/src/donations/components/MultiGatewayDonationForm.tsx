@@ -6,6 +6,7 @@ import { FundDonations } from ".";
 import { DonationPreviewModal } from "../modals/DonationPreviewModal";
 import { ApiHelper, CurrencyHelper, DateHelper } from "@churchapps/helpers";
 import { Locale, DonationHelper } from "../helpers";
+import { GiftSubmission } from "../helpers/GiftSubmission";
 import type { PaymentMethod, PaymentGateway, MultiGatewayDonationInterface } from "../helpers";
 import { getPaymentProvider } from "../providers";
 import type { ChargeContext, MemberEntryHandle, PaymentToken } from "../providers";
@@ -256,7 +257,7 @@ const MultiGatewayDonationInner: React.FC<Props> = (props) => {
     const { endpoint, body } = paymentProvider.buildChargeRequest(ctx, token);
     let results: any;
     try {
-      results = await ApiHelper.post(endpoint, body, "GivingApi");
+      results = await GiftSubmission.post(endpoint, body);
     } catch (e: any) {
       showError(e);
       return;

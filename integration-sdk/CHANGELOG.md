@@ -1,5 +1,11 @@
 # @churchapps/integration-sdk
 
+## 0.3.0
+
+### Minor Changes
+
+- 9c43e33: Add the `donation.completed`, `donation.refunded`, `subscription.created` and `subscription.cancelled` webhook events
+
 ## 0.2.3
 
 ### Patch Changes

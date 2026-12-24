@@ -20,6 +20,8 @@
     "delete": "Löschen",
     "edit": "Edit",
     "error": "Error",
+    "loading": "Wird geladen",
+    "no": "Nein",
     "optional": "Optional",
     "pleaseWait": "Bitte warten...",
     "remove": "Entfernen",
@@ -27,7 +29,8 @@
     "save": "Speichern",
     "search": "Suchen",
     "submit": "Submit",
-    "update": "Aktualisieren"
+    "update": "Aktualisieren",
+    "yes": "Ja"
   },
   "createPerson": {
     "addNewPerson": "Add a New Person",
@@ -38,28 +41,58 @@
   "donation": {
     "bankForm": {
       "accountNumber": "Accountnummer",
+      "addNew": "Neues Bankkonto hinzufügen",
       "added": "Bankkonto hinzugefügt. ",
+      "bothDepositsRequired": "Beide Einzahlungsbeträge sind erforderlich.",
       "company": "Unternehmen",
+      "confirmFailed": "Das Bankkonto konnte nicht bestätigt werden",
+      "connect": "Bankkonto verbinden",
+      "connectError": "Fehler beim Verbinden des Bankkontos",
+      "connectSecurely": "Verbinden Sie Ihr Bankkonto sicher über Stripe Financial Connections.",
+      "connectSecurelyNote": "Sie werden weitergeleitet, um sich bei Ihrer Bank anzumelden und die Verbindung zu autorisieren. Ihre Bank-Zugangsdaten werden niemals an uns weitergegeben.",
+      "connecting": "Verbindung zu Ihrer Bank wird hergestellt...",
       "firstDeposit": "Erste Einzahlung",
+      "guestConnectNote": "Sie melden sich bei Ihrer Bank an, um die Verbindung zu autorisieren. Ihre Zugangsdaten werden niemals weitergegeben.",
       "holderName": "Account holder name is required.",
       "individual": "Individuell",
+      "microDeposits": "Bankkonto hinzugefügt. Bitte prüfen Sie Ihren Kontoauszug auf Kleinstbeträge, um das Konto zu verifizieren.",
       "name": "Name des Kontoinhabers",
       "needVerified": "Bankkonten müssen vor jeder Spende überprüft werden. ",
+      "notCompleted": "Die Verbindung zum Bankkonto wurde nicht abgeschlossen. Bitte versuchen Sie es erneut.",
+      "notVerifiedInstantly": "Dieses Bankkonto konnte nicht sofort verifiziert werden. Bitte spenden Sie per Karte oder melden Sie sich an und fügen Sie das Bankkonto in Ihrem Spendenprofil hinzu.",
+      "padConnect": "Fügen Sie Ihr kanadisches Bankkonto sicher für vorautorisierte Lastschriften hinzu.",
+      "padConnectNote": "Sie geben Ihre Instituts-, Transit- und Kontonummer ein und akzeptieren ein Lastschriftmandat. Ihre Daten werden von Stripe verarbeitet.",
       "routingNumber": "Routing-Nummer",
       "secondDeposit": "Zweite Einzahlung",
+      "tokenError": "Fehler beim Erstellen des Bank-Tokens",
+      "tokenFailed": "Token konnte nicht erstellt werden",
       "twoDeposits": "Geben Sie die beiden Einzahlungen ein, die Sie auf Ihrem Konto erhalten haben, um die Verifizierung Ihres Bankkontos abzuschließen.",
+      "unexpectedStatus": "Unerwarteter Status: {}",
+      "updateError": "Fehler beim Aktualisieren des Bankkontos",
       "updated": "Bankkonto aktualisiert.",
       "validate": {
         "accountNumber": "Bankleitzahl und Kontonummer sind erforderlich.",
         "holderName": "Der Name des Kontoinhabers ist erforderlich."
       },
-      "verified": "Bankkonto verifiziert."
+      "verified": "Bankkonto verifiziert.",
+      "verifyError": "Fehler beim Verifizieren des Bankkontos"
+    },
+    "captcha": {
+      "error": "Fehler bei der reCAPTCHA-Überprüfung. Bitte versuchen Sie es erneut.",
+      "robot": "reCAPTCHA-Überprüfung fehlgeschlagen – als Roboter erkannt. Bitte versuchen Sie es erneut.",
+      "unexpected": "Unerwartete Antwort der reCAPTCHA-Überprüfung: {}"
     },
     "cardForm": {
       "addNew": "Neue Karte hinzufügen",
       "added": "Karte erfolgreich hinzugefügt.",
+      "createError": "Fehler beim Erstellen der Karte",
+      "createFailed": "Karte konnte nicht erstellt werden",
+      "elementNotFound": "Kartenelement nicht gefunden",
       "expirationMonth": "Monat des Ablaufens:",
+      "expirationRequired": "Ablaufmonat und -jahr dürfen nicht leer sein.",
       "expirationYear": "Ablaufjahr:",
+      "methodFailed": "Zahlungsmethode konnte nicht erstellt werden",
+      "updateError": "Fehler beim Aktualisieren der Karte",
       "updated": "Karte erfolgreich aktualisiert."
     },
     "common": {
@@ -80,11 +113,14 @@
       "frequency": "Frequenz",
       "fund": "Fonds",
       "funds": "Mittel",
+      "loadingSettings": "Spendeneinstellungen werden geladen…",
       "loginToManage": "Anmelden, um bestehende Spenden zu verwalten",
       "make": "Spenden",
       "makeRecurring": "Machen Sie eine wiederkehrende Spende",
       "method": "Methode",
       "monthly": "Monatlich",
+      "newCard": "Neue Karte",
+      "noFunds": "Für diese Gemeinde wurden keine Spendenfonds eingerichtet. Bitte wenden Sie sich an Ihren Administrator.",
       "notes": "Notes",
       "orPayWith": "Or pay with",
       "preview": "Vorschau der Spende",
@@ -95,6 +131,7 @@
       "thankYou": "Vielen Dank für Ihre Spende!",
       "tooLow": "Der Spendenbetrag muss mehr als 0,50 $ betragen",
       "total": "Gesamtspendenbetrag",
+      "useSaved": "Stattdessen eine gespeicherte Zahlungsmethode verwenden",
       "validate": {
         "amount": "Der Betrag darf nicht 0 $ betragen.",
         "email": "Geben Sie bitte Ihre Email-Adresse ein.",
@@ -111,6 +148,16 @@
       "amount": "Menge",
       "fund": "Fonds"
     },
+    "interval": {
+      "day": "{} Tag",
+      "days": "{} Tage",
+      "month": "{} Monat",
+      "months": "{} Monate",
+      "week": "{} Woche",
+      "weeks": "{} Wochen",
+      "year": "{} Jahr",
+      "years": "{} Jahre"
+    },
     "kingdomFunding": {
       "enterBankDetails": "Enter your bank account details",
       "enterCardDetails": "Enter card details",
@@ -123,6 +170,7 @@
       "loadingPaymentForm": "Loading payment form...",
       "memo": "Memo (optional)",
       "missingTokenizationKey": "Missing tokenization key",
+      "nameOnAccount": "Name des Kontoinhabers",
       "payWithBank": "Bank (ACH)",
       "payWithCard": "Card",
       "paymentFormNotAvailable": "Payment form not available",
@@ -145,22 +193,74 @@
       "method": "Method",
       "willAppear": "Donations will appear once a donation has been entered."
     },
+    "payment": {
+      "authError": "Bei der Authentifizierung ist ein Fehler aufgetreten.",
+      "authFailed": "Authentifizierung fehlgeschlagen.",
+      "authFailedRetry": "Authentifizierung fehlgeschlagen. Bitte versuchen Sie es erneut.",
+      "authNotCompleted": "Die Zahlungsauthentifizierung wurde nicht abgeschlossen.",
+      "bankError": "Fehler bei der Verarbeitung der Bankspende",
+      "cardSaveError": "Beim Speichern der Karte ist ein Fehler aufgetreten.",
+      "failed": "Zahlung fehlgeschlagen",
+      "gatewayUnsupported": "Die Zahlungsabwicklung über Stripe ist für dieses Gateway nicht verfügbar",
+      "loadingOptions": "Zahlungsoptionen werden geladen...",
+      "methodError": "Fehler bei der Zahlungsmethode",
+      "methodProcessError": "Bei der Verarbeitung Ihrer Zahlungsmethode ist ein Fehler aufgetreten.",
+      "noGateways": "Für diese Gemeinde sind keine Zahlungs-Gateways verfügbar.",
+      "notSuccessful": "Die Zahlung war nicht erfolgreich.",
+      "onlineUnavailable": "Online-Zahlung ist für diese Gemeinde nicht verfügbar.",
+      "processError": "Bei der Verarbeitung Ihrer Zahlung ist ein Fehler aufgetreten.",
+      "processingFailed": "Zahlungsabwicklung fehlgeschlagen",
+      "processorUnavailable": "Zahlungsanbieter nicht verfügbar. Bitte versuchen Sie es erneut.",
+      "saveError": "Beim Speichern Ihrer Zahlung ist ein Fehler aufgetreten.",
+      "stripeUnavailable": "Stripe ist nicht verfügbar",
+      "unavailable": "Zahlungsabwicklung nicht verfügbar",
+      "unexpectedErrorShort": "Ein unerwarteter Fehler ist aufgetreten",
+      "unknownError": "Unbekannter Fehler"
+    },
     "paymentMethods": {
       "addBank": "Bankkonto hinzufügen",
       "addCard": "Karte hinzufügen",
+      "addMethod": "Zahlungsmethode hinzufügen",
+      "bank": "Bank",
+      "bankAccount": "Bankkonto",
+      "bankAccountAch": "Bankkonto (ACH)",
+      "bankAccountPad": "Bankkonto (PAD)",
+      "card": "Karte",
+      "cardSaved": "Karte erfolgreich gespeichert.",
       "confirmDelete": "Sind Sie sicher, dass Sie diese Zahlungsmethode löschen möchten?",
+      "creditDebitCard": "Kredit-/Debitkarte",
       "deleteFailed": "Die Zahlungsmethode konnte nicht gelöscht werden. Bitte versuchen Sie es erneut.",
       "deleted": "Zahlungsmethode gelöscht.",
+      "formNotReady": "Kartenformular nicht bereit.",
+      "formNotReadyRetry": "Kartenformular nicht bereit. Bitte warten Sie und versuchen Sie es erneut.",
+      "gatewayNotConfigured": "Das Gateway ist nicht für das Hinzufügen von Zahlungsmethoden konfiguriert.",
       "inUse": "Diese Zahlungsmethode wird von einer wiederkehrenden Spende verwendet. Verschieben Sie die Spende auf eine andere Zahlungsmethode und löschen Sie dann diese.",
       "noSavedMethods": "Keine gespeicherten Zahlungsmethoden.",
+      "saveCard": "Karte speichern",
+      "saveFailed": "Zahlungsmethode konnte nicht gespeichert werden",
+      "title": "Zahlungsmethoden",
+      "type": "Typ: {}",
       "verify": "Konto überprüfen"
     },
     "paypal": {
       "approved": "PayPal payment approved. Choose Donate to finish your gift.",
-      "captchaRequired": "Please complete the reCAPTCHA verification"
+      "captchaRequired": "Please complete the reCAPTCHA verification",
+      "cardFieldsUnavailable": "PayPal-Kartenfelder sind nicht verfügbar. Dafür sind HTTPS und ein aktiviertes PayPal-Händlerkonto erforderlich.",
+      "cardFieldsUnavailableRetry": "PayPal-Kartenfelder sind nicht verfügbar. Stellen Sie sicher, dass HTTPS verwendet wird und PayPal Hosted Fields aktiviert ist.",
+      "cardNumber": "Kartennummer",
+      "checkoutFailed": "PayPal-Bezahlvorgang fehlgeschlagen",
+      "checkoutUnavailable": "PayPal-Bezahlvorgang nicht verfügbar",
+      "cvv": "CVV",
+      "donateWithPayPal": "Mit PayPal spenden",
+      "enterCard": "Geben Sie die vollständigen Kartendaten ein, um fortzufahren.",
+      "expiry": "Ablaufdatum",
+      "fieldsNotAvailable": "PayPal Hosted Fields nicht verfügbar",
+      "invalidCard": "Bitte geben Sie gültige Kartendaten ein",
+      "loadingFields": "Sichere PayPal-Kartenfelder werden geladen…"
     },
     "paystack": {
       "emailRequired": "An email address is required to pay with Paystack.",
+      "loadFailed": "Paystack konnte nicht geladen werden",
       "paymentFailed": "Payment was not completed.",
       "popupHint": "You'll complete payment in a secure Paystack window. Card, mobile money and bank transfer are accepted.",
       "saveOnlyWithGift": "Payment methods are saved when you give — check \"Save this card\" while making a gift."
@@ -173,13 +273,21 @@
       "funds": "Mittel",
       "method": "Spendenmethode",
       "notes": "Anmerkungen",
+      "oneTimeDonation": "Einmalige Spende",
+      "recurringCreated": "Wiederkehrende Spende eingerichtet. Vielen Dank für Ihre Spende.",
+      "recurringDonation": "Wiederkehrende Spende",
       "startingOn": "Beginnt am",
+      "thankYou": "Vielen Dank für Ihre Spende.",
+      "title": "Spendenvorschau",
       "total": "Gesamt",
       "type": "Spendenart",
       "weekly": "Weekly"
     },
     "recurring": {
       "amount": "Menge",
+      "cancelFailed": "Die wiederkehrende Spende konnte nicht beendet werden. Bitte versuchen Sie es erneut.",
+      "cancelTooltip": "Wiederkehrende Spende beenden",
+      "confirmCancel": "Sind Sie sicher, dass Sie diese wiederkehrende Spende beenden möchten?",
       "confirmPause": "Sind Sie sicher, dass Sie diese wiederkehrende Spende pausieren möchten?",
       "every": "Jeden",
       "interval": "Intervall",
@@ -193,10 +301,37 @@
       "resumeFailed": "Wiederkehrende Spende konnte nicht fortgesetzt werden. Bitte versuchen Sie es erneut.",
       "resumeTooltip": "Wiederkehrende Spende fortsetzen",
       "resumedMessage": "Wiederkehrende Spende fortgesetzt.",
-      "startDate": "Startdatum"
+      "startDate": "Startdatum",
+      "title": "Wiederkehrende Spenden"
     }
   },
   "eventCalendar": {
+    "addAllGroupEvents": "Alle Veranstaltungen der Gruppe hinzufügen",
+    "addEvent": "Veranstaltung hinzufügen",
+    "addGroup": "Gruppe hinzufügen",
+    "addSpecificEvents": "Bestimmte Veranstaltungen hinzufügen",
+    "allDates": "Alle Termine",
+    "allDay": "Ganztägig",
+    "allDayAria": "Veranstaltung als ganztägig markieren",
+    "cancelLower": "abbrechen",
+    "clickEventToAdd": "*Klicken Sie auf eine Veranstaltung, um sie dem kuratierten Kalender hinzuzufügen.*",
+    "confirmDelete": "Möchten Sie diese Veranstaltung wirklich löschen?",
+    "copied": "In die Zwischenablage kopiert!",
+    "copyIcsLink": "ICS-Link kopieren",
+    "deleteEvent": "Veranstaltung löschen",
+    "deleteRecurringEvent": "Wiederkehrende Veranstaltung löschen",
+    "downloadIcsFile": "ICS-Datei herunterladen",
+    "editEvent": "Veranstaltung bearbeiten",
+    "editRecurringEvent": "Wiederkehrende Veranstaltung bearbeiten",
+    "endDateAria": "Enddatum der Veranstaltung",
+    "endDateTimeAria": "Enddatum und -uhrzeit der Veranstaltung",
+    "endTime": "Endzeit",
+    "followingDates": "Diesen und alle folgenden Termine",
+    "justThisDate": "Nur diesen Termin",
+    "noEventsToAdd": "*Keine Veranstaltungen gefunden. Bitte fügen Sie der jeweiligen Gruppe Veranstaltungen hinzu, bevor Sie sie in den kuratierten Kalender aufnehmen.*",
+    "noGroups": "Keine Gruppen gefunden.",
+    "private": "Privat: ",
+    "privateAria": "Privatsphäre der Veranstaltung umschalten",
     "recurring": {
       "day": {
         "friday": "Freitag",
@@ -235,7 +370,36 @@
         "third": "dritten"
       },
       "toggleWeekday": "{} für wöchentliche Wiederholung umschalten"
-    }
+    },
+    "recurringAria": "Veranstaltung als wiederkehrend markieren",
+    "recurringLabel": "Wiederkehrend",
+    "saveEvent": "Veranstaltung speichern",
+    "selectGroup": "Gruppe auswählen",
+    "startDateAria": "Startdatum der Veranstaltung",
+    "startDateTimeAria": "Startdatum und -uhrzeit der Veranstaltung",
+    "startTime": "Startzeit",
+    "subscribe": "Abonnieren",
+    "subscribeTitle": "Kalender abonnieren",
+    "subscribeTooltip": "Kopieren Sie die URL und fügen Sie sie Ihrem Google Kalender (oder einem anderen) hinzu",
+    "title": "Titel",
+    "titleAria": "Veranstaltungstitel",
+    "titleRequired": "Bitte geben Sie einen Titel ein",
+    "toolbar": {
+      "agenda": "Terminübersicht",
+      "allDay": "Ganztägig",
+      "back": "Zurück",
+      "date": "Datum",
+      "day": "Tag",
+      "event": "Veranstaltung",
+      "month": "Monat",
+      "more": "+{} weitere",
+      "next": "Weiter",
+      "noEvents": "In diesem Zeitraum gibt es keine Veranstaltungen.",
+      "time": "Uhrzeit",
+      "today": "Heute",
+      "week": "Woche"
+    },
+    "viewEvent": "Veranstaltung ansehen"
   },
   "fileUpload": {
     "file": "File",
@@ -249,10 +413,12 @@
     "confirmDelete": "Sind Sie sicher, dass Sie diese Formulardaten löschen möchten?",
     "continue": "Weiter",
     "editForm": "Formular bearbeiten",
+    "field": "Feld",
     "fileHelp": "PDF, JPG oder PNG, bis zu 10 MB.",
     "fileTooLarge": "Die Datei darf höchstens 10 MB groß sein.",
     "fileTypeError": "Bitte wählen Sie eine PDF-, JPG- oder PNG-Datei.",
     "isRequired": "ist erforderlich",
+    "paymentUnsupported": "Für die Zahlungsabwicklung ist die Integration eines Zahlungsanbieters erforderlich",
     "removeFile": "Entfernen",
     "stepProgress": "{current} von {total}",
     "submit": "Einreichen",
@@ -264,10 +430,96 @@
   "gallery": {
     "aspectRatio": "Seitenverhältnis",
     "confirmDelete": "Sind Sie sicher, dass Sie dieses Bild aus der Galerie löschen möchten?",
-    "freeForm": "Freie Form"
+    "deleteImage": "Bild löschen",
+    "freeForm": "Freie Form",
+    "gallery": "Galerie",
+    "selectImage": "Bild auswählen",
+    "selectPhoto": "Foto auswählen",
+    "stockPhotos": "Stockfotos",
+    "upload": "Hochladen",
+    "uploadFailed": "Das Bild wurde verarbeitet, aber das Hochladen ist fehlgeschlagen. Die API ist in dieser Umgebung möglicherweise nicht verfügbar."
   },
   "htmlEditor": {
-    "customHtml": "Diese E-Mail verwendet benutzerdefiniertes HTML. Verwenden Sie HTML Source, um sie zu bearbeiten."
+    "alignCenter": "Zentrieren",
+    "alignLeft": "Linksbündig",
+    "alignRight": "Rechtsbündig",
+    "appearance": "Darstellung",
+    "backgroundColor": "Hintergrundfarbe",
+    "bold": "Fett",
+    "bulletList": "Aufzählungsliste",
+    "bulletedList": "Aufzählung",
+    "button": "Schaltfläche",
+    "clearFormatting": "Formatierung entfernen",
+    "code": "Code",
+    "codeBlock": "Codeblock",
+    "customHtml": "Diese E-Mail verwendet benutzerdefiniertes HTML. Verwenden Sie HTML Source, um sie zu bearbeiten.",
+    "customHtmlTitle": "Benutzerdefiniertes HTML",
+    "editLink": "Link bearbeiten",
+    "enterHtml": "HTML-Code eingeben...",
+    "fontSize": "Schriftgröße",
+    "formatBold": "Text fett formatieren",
+    "formatItalic": "Text kursiv formatieren",
+    "formatStrikethrough": "Text durchgestrichen formatieren",
+    "formatSubscript": "Text tiefgestellt formatieren",
+    "formatSuperscript": "Text hochgestellt formatieren",
+    "formatUnderline": "Text unterstrichen formatieren",
+    "fullWidthButton": "Schaltfläche in voller Breite",
+    "heading": "Überschrift",
+    "heading1": "Überschrift 1",
+    "heading2": "Überschrift 2",
+    "heading3": "Überschrift 3",
+    "heading4": "Überschrift 4",
+    "heading5": "Überschrift 5",
+    "heading6": "Überschrift 6",
+    "horizontalRule": "Horizontale Linie",
+    "htmlEditor": "HTML-Editor",
+    "htmlSource": "HTML-Quelltext",
+    "insertCodeBlock": "Codeblock einfügen",
+    "insertLink": "Link einfügen",
+    "italic": "Kursiv",
+    "justify": "Blocksatz",
+    "normal": "Normal",
+    "numberedList": "Nummerierte Liste",
+    "openNewWindow": "In neuem Fenster öffnen",
+    "preview": "Vorschau",
+    "quote": "Zitat",
+    "redo": "Wiederholen",
+    "size": "Größe",
+    "sizes": {
+      "large": "Groß",
+      "medium": "Mittel",
+      "small": "Klein"
+    },
+    "standardLink": "Standardlink",
+    "startTyping": "Text eingeben...",
+    "startTypingHtml": "HTML-Inhalt eingeben...",
+    "strikethrough": "Durchgestrichen",
+    "subscript": "Tiefgestellt",
+    "superscript": "Hochgestellt",
+    "textColor": "Textfarbe",
+    "underline": "Unterstrichen",
+    "undo": "Rückgängig",
+    "url": "URL",
+    "variant": "Variante",
+    "variants": {
+      "accent": "Akzent",
+      "danger": "Gefahr",
+      "dark": "Dunkel",
+      "darkAccent": "Dunkler Akzent",
+      "info": "Info",
+      "light": "Hell",
+      "lightAccent": "Heller Akzent",
+      "primary": "Primär",
+      "secondary": "Sekundär",
+      "success": "Erfolg",
+      "transparentAccent": "Transparenter Akzent",
+      "transparentDark": "Transparent dunkel",
+      "transparentDarkAccent": "Transparenter dunkler Akzent",
+      "transparentLight": "Transparent hell",
+      "transparentLightAccent": "Transparenter heller Akzent",
+      "warning": "Warnung"
+    },
+    "visualEditor": "Visueller Editor"
   },
   "iconPicker": {
     "iconsAvailable": "icons available",
@@ -275,19 +527,32 @@
     "search": "Search icons..."
   },
   "login": {
+    "accessChurch": "Geben Sie Ihre E-Mail-Adresse und Ihr Passwort ein, um auf Ihre Gemeinde zuzugreifen",
     "accountExists": "Sie haben bereits ein ChurchApps-Konto. Bitte melden Sie sich stattdessen damit an.",
+    "alreadyHaveAccount": "Haben Sie bereits ein Konto?",
+    "backToSignIn": "Zurück zur Anmeldung",
+    "churchLogo": "Logo der Gemeinde",
+    "churchNameLogo": "Logo von {}",
+    "codeSentTo": "Wir haben einen 6-stelligen Code an {} gesendet.",
     "continueGoogle": "Continue with Google",
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
+    "createAccountIntro": "Erstellen Sie ein neues Konto, um auf Ihre Gemeinde zuzugreifen",
+    "createAccountTitle": "Konto erstellen",
+    "donate": "Spenden",
     "email": "Email",
     "emailCode": "Code per E-Mail senden",
     "emailCodeInstructions": "Geben Sie Ihre E-Mail-Adresse ein und wir senden Ihnen einen 6-stelligen Code zur Anmeldung.",
     "emailCodeTitle": "Mit einem Code anmelden",
+    "emailForCode": "Geben Sie Ihre E-Mail-Adresse ein, um einen Bestätigungscode zu erhalten",
     "enterCode": "Bestätigungscode eingeben",
     "enterCodeInstructions": "Geben Sie den 6-stelligen Code ein, den wir Ihnen gerade per E-Mail gesendet haben.",
     "expiredLink": "Der aktuelle Link ist abgelaufen.",
     "forgot": "Passwort vergessen",
     "goLogin": "Go to Login",
+    "invalidCode": "Ungültiger Code",
+    "linkExpired": "Ihr Link ist abgelaufen",
+    "loggedOut": "Sie wurden erfolgreich abgemeldet.",
     "login": "Anmeldung",
     "mfaCode": "Code",
     "mfaInstructions": "Geben Sie den 6-stelligen Code aus Ihrer Authentifizierungs-App oder einen Ihrer Backup-Codes ein.",
@@ -297,18 +562,30 @@
     "noAccountFound": "Mit dieser E-Mail wurde kein Konto gefunden. Bitte registrieren Sie sich, um fortzufahren.",
     "or": "or",
     "password": "Passwort",
+    "recordFound": "Wir haben Ihren Eintrag bei {} gefunden. Schließen Sie die Registrierung ab, um Ihr Konto zu verknüpfen.",
     "register": "Registrieren",
     "registerThankYou": "Danke für die Registrierung! ",
+    "reportBug": "Fehler melden",
     "requestLink": "Neuen Zurücksetzungslink anfordern",
     "resendCode": "Code erneut senden",
+    "resendCodeFailed": "Code konnte nicht erneut gesendet werden",
+    "resendCodeIn": "Code erneut senden in {} s",
     "reset": "Zurücksetzen",
+    "resetFailed": "Wir konnten Ihr Passwort nicht zurücksetzen. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "resetInstructions": "Geben Sie Ihre E-Mail-Adresse ein, um eine Passwortzurücksetzung anzufordern.",
     "resetPassword": "Passwort zurücksetzen",
     "resetSent": "Password reset email sent!",
     "sendCode": "Code senden",
+    "sending": "Wird gesendet...",
     "setPassword": "Passwort festlegen",
+    "setPasswordPrompt": "Bitte legen Sie Ihr Passwort fest.",
+    "setPasswordWelcome": "Willkommen zurück, {}. Bitte legen Sie Ihr Passwort fest.",
     "signIn": "Anmelden",
+    "signInLink": "Anmelden",
     "signInTitle": "Bitte einloggen",
+    "tagline": "Dienst, der unterstützt und nicht verkauft wird",
+    "togglePassword": "Passwort-Sichtbarkeit umschalten",
+    "tooManyRequests": "Zu viele Anfragen",
     "usePassword": "Mit Passwort anmelden",
     "validate": {
       "code": "Bitte geben Sie den 6-stelligen Code ein.",
@@ -329,8 +606,21 @@
   },
   "markdownEditor": {
     "content": "Inhalt",
+    "enterText": "Text eingeben...",
+    "formatBold": "Fett formatieren",
+    "formatCode": "Als Code formatieren",
+    "formatItalics": "Kursiv formatieren",
+    "formatUnderline": "Unterstrichen formatieren",
+    "formattingOptions": "Formatierungsoptionen",
+    "fullScreen": "Vollbild",
+    "insertImage": "Bild einfügen",
+    "largeHeading": "Große Überschrift",
     "markdownEditor": "Markdown Editor",
-    "markdownGuide": "Markdown-Leitfaden"
+    "markdownGuide": "Markdown-Leitfaden",
+    "openNewWindow": "- In neuem Fenster öffnen",
+    "smallHeading": "Kleine Überschrift",
+    "textFormat": "Textformat",
+    "url": "URL"
   },
   "month": {
     "april": "April",
@@ -347,21 +637,36 @@
     "september": "September"
   },
   "notes": {
+    "addNote": "Notiz hinzufügen",
+    "cantEditOthers": "Sie können keine Nachrichten bearbeiten, die von anderen gesendet wurden.",
     "comment": "Kommentar",
     "comments": "Kommentare",
     "confirmDelete": "Diese Notiz löschen? Dies kann nicht rückgängig gemacht werden.",
     "deletedNote": "Gelöschte Notiz",
     "deletedNoteBy": "Notiz von {name}, {posted} · gelöscht {deleted}",
+    "editMessage": "Nachricht bearbeiten...",
+    "editNote": "Notiz bearbeiten",
+    "edited": "(bearbeitet)",
     "editedViewHistory": "(bearbeitet · Verlauf anzeigen)",
+    "emoji": {
+      "gestures": "Gesten",
+      "hearts": "Herzen & Symbole",
+      "objects": "Objekte",
+      "smileys": "Smileys"
+    },
+    "enableNotifications": "Benachrichtigungen aktivieren",
     "formatBold": "Fett",
     "formatBullets": "Aufzählung",
     "formatItalic": "Kursiv",
     "formatNumbered": "Nummerierte Liste",
+    "muteNotifications": "Benachrichtigungen stummschalten",
     "notes": "Anmerkungen",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
     "openFile": "Open file",
+    "saveFailed": "Nachricht konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
     "startConversation": "Start a conversation",
+    "typeMessage": "Nachricht eingeben...",
     "validate": {
       "content": "Bitte geben Sie eine Notiz ein."
     },
@@ -369,6 +674,7 @@
     "viewHistory": "Verlauf anzeigen"
   },
   "person": {
+    "avatar": "Benutzeravatar",
     "email": "Email",
     "firstName": "Vorname",
     "lastName": "Familienname, Nachname",
@@ -426,15 +732,23 @@
     "linkCopied": "Link kopiert",
     "playlists": "Playlists",
     "share": "Teilen",
+    "shareText": "Hören Sie sich diese Predigt an: „{title}“ {url}",
     "unableToShare": "Teilen nicht möglich"
   },
   "stockPhotos": {
     "photoBy": "Foto von:",
-    "providedBy": "Archivfotos bereitgestellt von"
+    "providedBy": "Archivfotos bereitgestellt von",
+    "searchTerm": "Suchbegriff"
   },
   "support": {
     "discussions": "Support-Forum",
-    "documentation": "Dokumentation"
+    "documentation": "Dokumentation",
+    "featuresTour": "Funktionsübersicht",
+    "forum": "Forum",
+    "getSupport": "Hilfe erhalten",
+    "openHelp": "Support-Hilfe öffnen",
+    "reportIssue": "Problem melden",
+    "viewDocumentation": "Dokumentation ansehen"
   },
   "validation": {
     "date": "Bitte geben Sie ein gültiges Datum ein",
@@ -447,31 +761,169 @@
     "phone": "Bitte geben Sie eine gültige Telefonnummer ein",
     "required": "Dieses Feld ist erforderlich"
   },
+  "websiteElement": {
+    "announcement": {
+      "dismiss": "Ankündigung schließen",
+      "label": "Ankündigung",
+      "learnMore": "Mehr erfahren"
+    },
+    "box": {
+      "drop": "Hier ablegen, um es dem Kasten hinzuzufügen",
+      "empty": "Kasten: Elemente hinzufügen"
+    },
+    "button": {
+      "label": "Link der Schaltfläche"
+    },
+    "calendar": {
+      "notSelected": "Kein Kalender ausgewählt. Bitte konfigurieren Sie dieses Element.",
+      "unknownType": "Unbekannter Kalendertyp: {}"
+    },
+    "campaign": {
+      "donation": "{} Spende",
+      "donations": "{} Spenden",
+      "empty": "Kampagnenfortschritt: Wählen Sie einen Fonds aus und legen Sie ein Ziel fest",
+      "give": "Spenden",
+      "raised": "{raised} von {goal} gesammelt"
+    },
+    "carousel": {
+      "drop": "Hier ablegen, um eine Folie hinzuzufügen"
+    },
+    "countdown": {
+      "days": "Tage",
+      "hours": "Stunden",
+      "minutes": "Minuten",
+      "seconds": "Sekunden",
+      "starting": "Es geht los!"
+    },
+    "donateLink": {
+      "custom": "Eigenen Betrag spenden",
+      "donateAmount": "${} spenden",
+      "donateNow": "JETZT SPENDEN",
+      "options": "Spendenoptionen",
+      "other": "Andere"
+    },
+    "donation": {
+      "form": "Spendenformular",
+      "missingCaptchaKey": "Spendenformular kann nicht geladen werden: Der reCAPTCHA-Websiteschlüssel fehlt",
+      "previewNote": "Vorschau auf der veröffentlichten Seite verfügbar"
+    },
+    "dropHere": "Zum Hinzufügen hier ablegen",
+    "dropZone": "Ablagebereich: {}",
+    "form": {
+      "fillAgain": "Erneut ausfüllen",
+      "submitted": "Ihr Formular wurde erfolgreich übermittelt."
+    },
+    "gallery": {
+      "empty": "Galerie: Fügen Sie Fotos hinzu, um zu beginnen",
+      "next": "Weiter",
+      "previous": "Zurück"
+    },
+    "groups": {
+      "allCategories": "Alle Kategorien",
+      "category": "Kategorie",
+      "noDescription": "Keine Beschreibung angegeben.",
+      "noGroups": "Keine Gruppen gefunden",
+      "noMatches": "Keine Gruppen entsprechen den ausgewählten Filtern.",
+      "search": "Gruppen nach Name oder Beschreibung durchsuchen"
+    },
+    "image": {
+      "closeLightbox": "Großansicht schließen",
+      "lightbox": "Bild-Großansicht"
+    },
+    "launcher": {
+      "close": "Menü schließen",
+      "open": "Menü öffnen"
+    },
+    "podcast": {
+      "artwork": "Podcast-Cover",
+      "downloadEpisode": "{} herunterladen",
+      "durationHours": "{hours} Std. {minutes} Min.",
+      "empty": "Podcast: Geben Sie eine Podcast-RSS-Feed-URL ein, um Folgen anzuzeigen",
+      "episode": "Folge",
+      "episodeNumber": "Folge {}",
+      "loadError": "Der Podcast-Feed konnte nicht geladen werden",
+      "noEpisodes": "Noch keine Folgen.",
+      "shareEpisode": "{} teilen",
+      "shareText": "Hören Sie sich diese Folge an: „{title}“ {url}",
+      "unavailable": "Dieser Podcast ist derzeit nicht verfügbar."
+    },
+    "row": {
+      "drop": "Hier ablegen, um es der Zeile hinzuzufügen"
+    },
+    "serviceTimes": {
+      "empty": "Gottesdienstzeiten: Keine veröffentlichten Gottesdienste gefunden",
+      "title": "Gottesdienstzeiten"
+    },
+    "socialIcons": {
+      "empty": "Social-Media-Symbole: Fügen Sie mindestens eine Profil-URL hinzu"
+    },
+    "staffGrid": {
+      "empty": "Mitarbeiterübersicht: Wählen Sie eine Gruppe mit öffentlicher Mitgliederliste aus"
+    },
+    "stats": {
+      "empty": "Statistiken: Fügen Sie Einträge hinzu, um zu beginnen"
+    },
+    "stream": {
+      "offline": "Offline-Video-Platzhalter"
+    },
+    "testimonial": {
+      "empty": "Erfahrungsberichte: Fügen Sie Zitate hinzu, um zu beginnen"
+    },
+    "unknownType": "Unbekannter Elementtyp: {}",
+    "video": {
+      "ended": "Der aktuelle Gottesdienst ist beendet.",
+      "nextService": "Nächste Gottesdienstzeit",
+      "sermonVideo": "Predigtvideo"
+    }
+  },
   "wrapper": {
     "allCaughtUp": "Sie sind auf dem neuesten Stand!",
+    "back": "Zurück",
     "chatWith": "Chat with",
     "clearAll": "Alle löschen",
     "clearAllNotificationsConfirm": "Alle Benachrichtigungen löschen?",
+    "confirmDeleteConversation": "Diese Unterhaltung löschen?",
+    "conversationCount": "{} Unterhaltung",
+    "conversationsCount": "{} Unterhaltungen",
+    "conversationsIntro": "Beginnen Sie bedeutungsvolle Gespräche mit den Mitgliedern Ihrer Gemeinschaft. Ihre Nachrichten werden hier angezeigt.",
     "currentChurch": "Aktuelle Gemeinde",
     "deleteChurch": "Delete",
+    "deleteConversation": "Unterhaltung löschen",
+    "deleteItem": "Element löschen",
     "deleteNotification": "Benachrichtigung löschen",
     "editAccount": "Konto bearbeiten",
     "editChurchProfile": "Gemeindeprofil bearbeiten",
     "editProfile": "Profil bearbeiten",
+    "invalidChurchData": "Fehler: Ungültiges Format der Gemeindedaten",
+    "loadingChurches": "Gemeinden werden geladen...",
     "logout": "Logout",
     "messages": "Messages",
     "newBadge": "Neu",
+    "newConversationHint": "Klicken Sie oben auf die Schaltfläche +, um Ihre erste Unterhaltung zu beginnen",
     "newPrivateMessage": "Neue private Nachricht",
+    "noChurches": "Keine Gemeinden verfügbar",
+    "noConversations": "Keine Unterhaltungen",
+    "noConversationsYet": "Noch keine Unterhaltungen",
+    "noMessagePreview": "Keine Nachrichtenvorschau verfügbar",
     "noNotifications": "Keine Benachrichtigungen",
+    "noPeopleFound": "Keine Personen gefunden",
     "notifications": "Notifications",
+    "peopleFound": "{} Personen gefunden",
+    "personFound": "{} Person gefunden",
+    "primaryMenu": "Hauptmenü",
     "privateConversation": "Private Conversation",
     "privateMessage": "Private Nachricht",
     "profile": "Profile",
+    "searchByName": "Nach Name suchen...",
     "searchForPerson": "Suche nach einer Person",
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
     "switchChurch": "Switch Church",
-    "viewDetails": "Details anzeigen"
+    "tryDifferentName": "Versuchen Sie es mit einem anderen Namen",
+    "unknown": "Unbekannt",
+    "unknownUser": "Unbekannter Benutzer",
+    "viewDetails": "Details anzeigen",
+    "you": "Sie:"
   }
 }

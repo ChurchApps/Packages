@@ -20,6 +20,8 @@
     "delete": "削除",
     "edit": "Edit",
     "error": "Error",
+    "loading": "読み込み中",
+    "no": "いいえ",
     "optional": "任意",
     "pleaseWait": "お待ちください...",
     "remove": "削除",
@@ -27,7 +29,8 @@
     "save": "保存",
     "search": "検索",
     "submit": "Submit",
-    "update": "更新"
+    "update": "更新",
+    "yes": "はい"
   },
   "createPerson": {
     "addNewPerson": "Add a New Person",
@@ -38,28 +41,58 @@
   "donation": {
     "bankForm": {
       "accountNumber": "口座番号",
+      "addNew": "新しい銀行口座を追加",
       "added": "銀行口座が追加されました。寄付をするために銀行口座を確認してください。",
+      "bothDepositsRequired": "両方の入金額を入力してください。",
       "company": "会社",
+      "confirmFailed": "銀行口座を確認できませんでした",
+      "connect": "銀行口座を連携",
+      "connectError": "銀行口座の連携中にエラーが発生しました",
+      "connectSecurely": "Stripe Financial Connections を使用して銀行口座を安全に連携します。",
+      "connectSecurelyNote": "銀行のサイトに移動し、ログインして連携を承認します。銀行のログイン情報が当方に共有されることはありません。",
+      "connecting": "銀行に接続しています...",
       "firstDeposit": "最初の預金",
+      "guestConnectNote": "銀行にログインして連携を承認します。ログイン情報が共有されることはありません。",
       "holderName": "Account holder name is required.",
       "individual": "個人",
+      "microDeposits": "銀行口座が追加されました。確認のため、銀行の明細で少額の入金をご確認ください。",
       "name": "口座所有者の名前",
       "needVerified": "寄付をする前に銀行口座を確認する必要があります。口座は約1~3営業日以内に2つの小額の預金を受け取ります。支払い方法セクションの銀行口座の横にある確認リンクを選択して、口座の確認を完了するために、これらの預金額を入力する必要があります。",
+      "notCompleted": "銀行口座の連携が完了しませんでした。もう一度お試しください。",
+      "notVerifiedInstantly": "この銀行口座はすぐに確認できませんでした。カードで寄付するか、サインインして寄付プロフィールに銀行口座を追加してください。",
+      "padConnect": "事前承認引き落とし用に、カナダの銀行口座を安全に追加します。",
+      "padConnectNote": "金融機関番号、支店番号、口座番号を入力し、引き落としの委任に同意します。情報は Stripe が取り扱います。",
       "routingNumber": "ルーティング番号",
       "secondDeposit": "2番目の預金",
+      "tokenError": "銀行トークンの作成中にエラーが発生しました",
+      "tokenFailed": "トークンを作成できませんでした",
       "twoDeposits": "口座に受け取った2つの預金を入力して、銀行口座の確認を完了してください。",
+      "unexpectedStatus": "予期しないステータス: {}",
+      "updateError": "銀行口座の更新中にエラーが発生しました",
       "updated": "銀行口座が更新されました。",
       "validate": {
         "accountNumber": "ルーティング番号と口座番号が必要です。",
         "holderName": "口座所有者の名前が必要です。"
       },
-      "verified": "銀行口座が確認されました。"
+      "verified": "銀行口座が確認されました。",
+      "verifyError": "銀行口座の確認中にエラーが発生しました"
+    },
+    "captcha": {
+      "error": "reCAPTCHA の確認でエラーが発生しました。もう一度お試しください。",
+      "robot": "reCAPTCHA の確認に失敗しました（ロボットと判定されました）。もう一度お試しください。",
+      "unexpected": "reCAPTCHA の確認で予期しない応答がありました: {}"
     },
     "cardForm": {
       "addNew": "新しいカードを追加",
       "added": "カードが正常に追加されました。",
+      "createError": "カードの作成中にエラーが発生しました",
+      "createFailed": "カードを作成できませんでした",
+      "elementNotFound": "カード要素が見つかりません",
       "expirationMonth": "有効期限（月）:",
+      "expirationRequired": "有効期限の月と年を入力してください。",
       "expirationYear": "有効期限（年）:",
+      "methodFailed": "支払い方法を作成できませんでした",
+      "updateError": "カードの更新中にエラーが発生しました",
       "updated": "カードが正常に更新されました。"
     },
     "common": {
@@ -80,11 +113,14 @@
       "frequency": "頻度",
       "fund": "ファンド",
       "funds": "ファンド",
+      "loadingSettings": "寄付の設定を読み込んでいます…",
       "loginToManage": "既存の寄付を管理するにはログインしてください",
       "make": "寄付をする",
       "makeRecurring": "定期的な寄付をする",
       "method": "方法",
       "monthly": "毎月",
+      "newCard": "新しいカード",
+      "noFunds": "この教会には寄付のファンドが設定されていません。管理者にお問い合わせください。",
       "notes": "Notes",
       "orPayWith": "または次の方法で支払う",
       "preview": "寄付をプレビュー",
@@ -95,6 +131,7 @@
       "thankYou": "ご寄付ありがとうございます!",
       "tooLow": "寄付額は $0.50 より大きい必要があります",
       "total": "寄付の総額",
+      "useSaved": "保存済みの支払い方法を使用する",
       "validate": {
         "amount": "金額は $0 にすることはできません。",
         "email": "メールアドレスを入力してください。",
@@ -111,6 +148,16 @@
       "amount": "量",
       "fund": "ファンド"
     },
+    "interval": {
+      "day": "{}日",
+      "days": "{}日",
+      "month": "{}か月",
+      "months": "{}か月",
+      "week": "{}週間",
+      "weeks": "{}週間",
+      "year": "{}年",
+      "years": "{}年"
+    },
     "kingdomFunding": {
       "enterBankDetails": "銀行口座の情報を入力してください",
       "enterCardDetails": "カード情報を入力してください",
@@ -123,6 +170,7 @@
       "loadingPaymentForm": "支払いフォームを読み込んでいます...",
       "memo": "メモ（任意）",
       "missingTokenizationKey": "トークン化キーがありません",
+      "nameOnAccount": "口座名義",
       "payWithBank": "銀行口座（ACH）",
       "payWithCard": "カード",
       "paymentFormNotAvailable": "支払いフォームを利用できません",
@@ -145,22 +193,74 @@
       "method": "Method",
       "willAppear": "Donations will appear once a donation has been entered."
     },
+    "payment": {
+      "authError": "認証中にエラーが発生しました。",
+      "authFailed": "認証に失敗しました。",
+      "authFailedRetry": "認証に失敗しました。もう一度お試しください。",
+      "authNotCompleted": "支払いの認証が完了しませんでした。",
+      "bankError": "銀行口座からの寄付の処理中にエラーが発生しました",
+      "cardSaveError": "カードの保存中にエラーが発生しました。",
+      "failed": "支払いに失敗しました",
+      "gatewayUnsupported": "このゲートウェイでは Stripe の決済処理を利用できません",
+      "loadingOptions": "支払いオプションを読み込んでいます...",
+      "methodError": "支払い方法のエラー",
+      "methodProcessError": "支払い方法の処理中にエラーが発生しました。",
+      "noGateways": "この教会で利用できる決済ゲートウェイはありません。",
+      "notSuccessful": "支払いが完了しませんでした。",
+      "onlineUnavailable": "この教会ではオンライン決済を利用できません。",
+      "processError": "支払いの処理中にエラーが発生しました。",
+      "processingFailed": "支払いを処理できませんでした",
+      "processorUnavailable": "決済処理サービスを利用できません。もう一度お試しください。",
+      "saveError": "支払いの保存中にエラーが発生しました。",
+      "stripeUnavailable": "Stripe を利用できません",
+      "unavailable": "決済処理を利用できません",
+      "unexpectedErrorShort": "予期しないエラーが発生しました",
+      "unknownError": "不明なエラー"
+    },
     "paymentMethods": {
       "addBank": "銀行口座を追加",
       "addCard": "カードを追加",
+      "addMethod": "支払い方法を追加",
+      "bank": "銀行",
+      "bankAccount": "銀行口座",
+      "bankAccountAch": "銀行口座（ACH）",
+      "bankAccountPad": "銀行口座（PAD）",
+      "card": "カード",
+      "cardSaved": "カードが正常に保存されました。",
       "confirmDelete": "この支払い方法を削除してもよろしいですか?",
+      "creditDebitCard": "クレジット/デビットカード",
       "deleteFailed": "支払い方法を削除できませんでした。もう一度お試しください。",
       "deleted": "支払い方法が削除されました。",
+      "formNotReady": "カードフォームの準備ができていません。",
+      "formNotReadyRetry": "カードフォームの準備ができていません。しばらく待ってからもう一度お試しください。",
+      "gatewayNotConfigured": "支払い方法を追加するためのゲートウェイが設定されていません。",
       "inUse": "この支払い方法は定期献金で使用されています。献金を別の支払い方法に移してから、この支払い方法を削除してください。",
       "noSavedMethods": "保存された支払い方法はありません。",
+      "saveCard": "カードを保存",
+      "saveFailed": "支払い方法を保存できませんでした",
+      "title": "支払い方法",
+      "type": "種類: {}",
       "verify": "アカウントを確認"
     },
     "paypal": {
       "approved": "PayPal の支払いが承認されました。「献金する」を選択して献金を完了してください。",
-      "captchaRequired": "reCAPTCHA の確認を完了してください"
+      "captchaRequired": "reCAPTCHA の確認を完了してください",
+      "cardFieldsUnavailable": "PayPal のカード入力欄を利用できません。HTTPS と有効な PayPal 加盟店アカウントが必要です。",
+      "cardFieldsUnavailableRetry": "PayPal のカード入力欄を利用できません。HTTPS と PayPal Hosted Fields が有効になっていることを確認してください。",
+      "cardNumber": "カード番号",
+      "checkoutFailed": "PayPal での支払いに失敗しました",
+      "checkoutUnavailable": "PayPal での支払いを利用できません",
+      "cvv": "CVV",
+      "donateWithPayPal": "PayPal で寄付する",
+      "enterCard": "続行するには、カード情報をすべて入力してください。",
+      "expiry": "有効期限",
+      "fieldsNotAvailable": "PayPal Hosted Fields を利用できません",
+      "invalidCard": "有効なカード情報を入力してください",
+      "loadingFields": "PayPal の安全なカード入力欄を読み込んでいます…"
     },
     "paystack": {
       "emailRequired": "Paystack で支払うにはメールアドレスが必要です。",
+      "loadFailed": "Paystack を読み込めませんでした",
       "paymentFailed": "支払いが完了しませんでした。",
       "popupHint": "安全な Paystack のウィンドウで支払いを完了します。カード、モバイルマネー、銀行振込がご利用いただけます。",
       "saveOnlyWithGift": "支払い方法は献金時に保存されます。献金の際に「このカードを保存する」にチェックを入れてください。"
@@ -173,13 +273,21 @@
       "funds": "ファンド",
       "method": "寄付方法",
       "notes": "ノート",
+      "oneTimeDonation": "一回限りの寄付",
+      "recurringCreated": "定期的な寄付が作成されました。ご寄付ありがとうございます。",
+      "recurringDonation": "定期的な寄付",
       "startingOn": "開始日",
+      "thankYou": "ご寄付ありがとうございます。",
+      "title": "寄付のプレビュー",
       "total": "合計",
       "type": "寄付の種類",
       "weekly": "Weekly"
     },
     "recurring": {
       "amount": "量",
+      "cancelFailed": "定期的な寄付をキャンセルできませんでした。もう一度お試しください。",
+      "cancelTooltip": "定期的な寄付をキャンセル",
+      "confirmCancel": "この定期的な寄付をキャンセルしてもよろしいですか？",
       "confirmPause": "この定期的な寄付を一時停止してもよろしいですか?",
       "every": "毎",
       "interval": "間隔",
@@ -193,10 +301,37 @@
       "resumeFailed": "定期的な寄付の再開に失敗しました。もう一度お試しください。",
       "resumeTooltip": "定期的な寄付を再開",
       "resumedMessage": "定期的な寄付が再開されました。",
-      "startDate": "開始日"
+      "startDate": "開始日",
+      "title": "定期的な寄付"
     }
   },
   "eventCalendar": {
+    "addAllGroupEvents": "グループのすべてのイベントを追加",
+    "addEvent": "イベントを追加",
+    "addGroup": "グループを追加",
+    "addSpecificEvents": "特定のイベントを追加",
+    "allDates": "すべての日付",
+    "allDay": "終日",
+    "allDayAria": "イベントを終日に設定",
+    "cancelLower": "キャンセル",
+    "clickEventToAdd": "*イベントをクリックすると、キュレーションカレンダーに追加されます。*",
+    "confirmDelete": "このイベントを削除してもよろしいですか？",
+    "copied": "クリップボードにコピーしました!",
+    "copyIcsLink": "ICS リンクをコピー",
+    "deleteEvent": "イベントを削除",
+    "deleteRecurringEvent": "定期イベントを削除",
+    "downloadIcsFile": "ICS ファイルをダウンロード",
+    "editEvent": "イベントを編集",
+    "editRecurringEvent": "定期イベントを編集",
+    "endDateAria": "イベントの終了日",
+    "endDateTimeAria": "イベントの終了日時",
+    "endTime": "終了時刻",
+    "followingDates": "この日付以降のすべての日付",
+    "justThisDate": "この日付のみ",
+    "noEventsToAdd": "*イベントが見つかりません。キュレーションカレンダーに追加する前に、各グループにイベントを追加してください。*",
+    "noGroups": "グループが見つかりません。",
+    "private": "非公開: ",
+    "privateAria": "イベントの公開/非公開を切り替え",
     "recurring": {
       "day": {
         "friday": "金曜日",
@@ -235,7 +370,36 @@
         "third": "第3"
       },
       "toggleWeekday": "毎週繰り返しの{}を切り替え"
-    }
+    },
+    "recurringAria": "イベントを繰り返しに設定",
+    "recurringLabel": "繰り返し",
+    "saveEvent": "イベントを保存",
+    "selectGroup": "グループを選択",
+    "startDateAria": "イベントの開始日",
+    "startDateTimeAria": "イベントの開始日時",
+    "startTime": "開始時刻",
+    "subscribe": "購読",
+    "subscribeTitle": "カレンダーを購読する",
+    "subscribeTooltip": "URL をコピーして Google カレンダー（または他のカレンダー）に追加してください",
+    "title": "タイトル",
+    "titleAria": "イベントタイトル",
+    "titleRequired": "タイトルを入力してください",
+    "toolbar": {
+      "agenda": "予定一覧",
+      "allDay": "終日",
+      "back": "前へ",
+      "date": "日付",
+      "day": "日",
+      "event": "イベント",
+      "month": "月",
+      "more": "他 {} 件",
+      "next": "次へ",
+      "noEvents": "この期間にイベントはありません。",
+      "time": "時刻",
+      "today": "今日",
+      "week": "週"
+    },
+    "viewEvent": "イベントを表示"
   },
   "fileUpload": {
     "file": "ファイル",
@@ -249,10 +413,12 @@
     "confirmDelete": "このフォームデータを削除してもよろしいですか?",
     "continue": "続ける",
     "editForm": "フォームを編集",
+    "field": "フィールド",
     "fileHelp": "PDF、JPG、PNG（最大10 MB）",
     "fileTooLarge": "ファイルサイズは10 MB以下にしてください。",
     "fileTypeError": "PDF、JPG、PNGファイルを選択してください。",
     "isRequired": "必須",
+    "paymentUnsupported": "決済処理には決済プロバイダーとの連携が必要です",
     "removeFile": "削除",
     "stepProgress": "{total} 中 {current}",
     "submit": "送信",
@@ -264,10 +430,96 @@
   "gallery": {
     "aspectRatio": "アスペクト比",
     "confirmDelete": "ギャラリーからこの画像を削除してもよろしいですか?",
-    "freeForm": "自由形式"
+    "deleteImage": "画像を削除",
+    "freeForm": "自由形式",
+    "gallery": "ギャラリー",
+    "selectImage": "画像を選択",
+    "selectPhoto": "写真を選択",
+    "stockPhotos": "ストックフォト",
+    "upload": "アップロード",
+    "uploadFailed": "画像の処理は完了しましたが、アップロードに失敗しました。この環境では API を利用できない可能性があります。"
   },
   "htmlEditor": {
-    "customHtml": "このメールはカスタム HTML を使用しています。編集するには HTML Source を使用してください。"
+    "alignCenter": "中央揃え",
+    "alignLeft": "左揃え",
+    "alignRight": "右揃え",
+    "appearance": "外観",
+    "backgroundColor": "背景色",
+    "bold": "太字",
+    "bulletList": "箇条書き",
+    "bulletedList": "箇条書き",
+    "button": "ボタン",
+    "clearFormatting": "書式をクリア",
+    "code": "コード",
+    "codeBlock": "コードブロック",
+    "customHtml": "このメールはカスタム HTML を使用しています。編集するには HTML Source を使用してください。",
+    "customHtmlTitle": "カスタム HTML",
+    "editLink": "リンクを編集",
+    "enterHtml": "HTML コードを入力...",
+    "fontSize": "フォントサイズ",
+    "formatBold": "テキストを太字にする",
+    "formatItalic": "テキストを斜体にする",
+    "formatStrikethrough": "テキストに取り消し線を引く",
+    "formatSubscript": "テキストを下付き文字にする",
+    "formatSuperscript": "テキストを上付き文字にする",
+    "formatUnderline": "テキストに下線を引く",
+    "fullWidthButton": "全幅ボタン",
+    "heading": "見出し",
+    "heading1": "見出し 1",
+    "heading2": "見出し 2",
+    "heading3": "見出し 3",
+    "heading4": "見出し 4",
+    "heading5": "見出し 5",
+    "heading6": "見出し 6",
+    "horizontalRule": "水平線",
+    "htmlEditor": "HTML エディター",
+    "htmlSource": "HTML ソース",
+    "insertCodeBlock": "コードブロックを挿入",
+    "insertLink": "リンクを挿入",
+    "italic": "斜体",
+    "justify": "両端揃え",
+    "normal": "標準",
+    "numberedList": "番号付きリスト",
+    "openNewWindow": "新しいウィンドウで開く",
+    "preview": "プレビュー",
+    "quote": "引用",
+    "redo": "やり直す",
+    "size": "サイズ",
+    "sizes": {
+      "large": "大",
+      "medium": "中",
+      "small": "小"
+    },
+    "standardLink": "標準リンク",
+    "startTyping": "入力を開始...",
+    "startTypingHtml": "HTML コンテンツの入力を開始...",
+    "strikethrough": "取り消し線",
+    "subscript": "下付き文字",
+    "superscript": "上付き文字",
+    "textColor": "文字色",
+    "underline": "下線",
+    "undo": "元に戻す",
+    "url": "URL",
+    "variant": "スタイル",
+    "variants": {
+      "accent": "アクセント",
+      "danger": "危険",
+      "dark": "ダーク",
+      "darkAccent": "ダークアクセント",
+      "info": "情報",
+      "light": "ライト",
+      "lightAccent": "ライトアクセント",
+      "primary": "プライマリ",
+      "secondary": "セカンダリ",
+      "success": "成功",
+      "transparentAccent": "透明アクセント",
+      "transparentDark": "透明ダーク",
+      "transparentDarkAccent": "透明ダークアクセント",
+      "transparentLight": "透明ライト",
+      "transparentLightAccent": "透明ライトアクセント",
+      "warning": "警告"
+    },
+    "visualEditor": "ビジュアルエディター"
   },
   "iconPicker": {
     "iconsAvailable": "icons available",
@@ -275,19 +527,32 @@
     "search": "Search icons..."
   },
   "login": {
+    "accessChurch": "教会にアクセスするには、メールアドレスとパスワードを入力してください",
     "accountExists": "ChurchApps アカウントをすでにお持ちです。そのアカウントでサインインしてください。",
+    "alreadyHaveAccount": "すでにアカウントをお持ちですか?",
+    "backToSignIn": "サインインに戻る",
+    "churchLogo": "教会のロゴ",
+    "churchNameLogo": "{}のロゴ",
+    "codeSentTo": "{}に6桁のコードをメールで送信しました。",
     "continueGoogle": "Google で続行",
     "continueMicrosoft": "Microsoft で続行",
     "createAccount": "Create an Account",
+    "createAccountIntro": "教会にアクセスするための新しいアカウントを作成してください",
+    "createAccountTitle": "アカウントを作成",
+    "donate": "寄付する",
     "email": "メール",
     "emailCode": "メールでコードを受け取る",
     "emailCodeInstructions": "メールアドレスを入力すると、ログイン用の6桁のコードをお送りします。",
     "emailCodeTitle": "コードでログイン",
+    "emailForCode": "確認コードを受け取るメールアドレスを入力してください",
     "enterCode": "認証コードを入力",
     "enterCodeInstructions": "メールでお送りした6桁のコードを入力してください。",
     "expiredLink": "現在のリンクは期限切れです。",
     "forgot": "パスワードをお忘れですか",
     "goLogin": "Go to Login",
+    "invalidCode": "無効なコードです",
+    "linkExpired": "リンクの有効期限が切れています",
+    "loggedOut": "正常にログアウトしました。",
     "login": "ログイン",
     "mfaCode": "コード",
     "mfaInstructions": "認証アプリの6桁のコード、またはバックアップコードのいずれかを入力してください。",
@@ -297,18 +562,30 @@
     "noAccountFound": "そのメールアドレスのアカウントが見つかりませんでした。続行するには登録してください。",
     "or": "または",
     "password": "パスワード",
+    "recordFound": "{}であなたの記録が見つかりました。登録を完了してアカウントをリンクしてください。",
     "register": "登録",
     "registerThankYou": "登録していただきありがとうございます。アカウントを確認するには、メールを確認してください。",
+    "reportBug": "バグを報告",
     "requestLink": "新しいリセットリンクをリクエスト",
     "resendCode": "コードを再送信",
+    "resendCodeFailed": "コードを再送信できませんでした",
+    "resendCodeIn": "{}秒後にコードを再送信できます",
     "reset": "リセット",
+    "resetFailed": "パスワードをリセットできませんでした。接続を確認して、もう一度お試しください。",
     "resetInstructions": "メール アドレスを入力して、パスワードのリセットをリクエストしてください。",
     "resetPassword": "パスワードをリセット",
     "resetSent": "Password reset email sent!",
     "sendCode": "コードを送信",
+    "sending": "送信中...",
     "setPassword": "パスワードを設定",
+    "setPasswordPrompt": "パスワードを設定してください。",
+    "setPasswordWelcome": "おかえりなさい、{}さん。パスワードを設定してください。",
     "signIn": "ログイン",
+    "signInLink": "サインイン",
     "signInTitle": "ログインしてください",
+    "tagline": "販売ではなく、支援によって成り立つミニストリー",
+    "togglePassword": "パスワードの表示/非表示",
+    "tooManyRequests": "リクエストが多すぎます",
     "usePassword": "パスワードでログイン",
     "validate": {
       "code": "6桁のコードを入力してください。",
@@ -329,8 +606,21 @@
   },
   "markdownEditor": {
     "content": "コンテンツ",
+    "enterText": "テキストを入力...",
+    "formatBold": "太字にする",
+    "formatCode": "コード形式にする",
+    "formatItalics": "斜体にする",
+    "formatUnderline": "下線を引く",
+    "formattingOptions": "書式オプション",
+    "fullScreen": "全画面表示",
+    "insertImage": "画像を挿入",
+    "largeHeading": "大見出し",
     "markdownEditor": "Markdown Editor",
-    "markdownGuide": "Markdown ガイド"
+    "markdownGuide": "Markdown ガイド",
+    "openNewWindow": "- 新しいウィンドウで開く",
+    "smallHeading": "小見出し",
+    "textFormat": "テキストの書式",
+    "url": "URL"
   },
   "month": {
     "april": "April",
@@ -347,21 +637,36 @@
     "september": "September"
   },
   "notes": {
+    "addNote": "メモを追加",
+    "cantEditOthers": "他の人が送信したメッセージは編集できません。",
     "comment": "コメント",
     "comments": "コメント",
     "confirmDelete": "このメモを削除しますか？この操作は元に戻せません。",
     "deletedNote": "削除されたメモ",
     "deletedNoteBy": "{name}のメモ、{posted} · {deleted}に削除",
+    "editMessage": "メッセージを編集...",
+    "editNote": "メモを編集",
+    "edited": "（編集済み）",
     "editedViewHistory": "（編集済み · 履歴を表示）",
+    "emoji": {
+      "gestures": "ジェスチャー",
+      "hearts": "ハートと記号",
+      "objects": "物",
+      "smileys": "スマイリー"
+    },
+    "enableNotifications": "通知を有効にする",
     "formatBold": "太字",
     "formatBullets": "箇条書き",
     "formatItalic": "斜体",
     "formatNumbered": "番号付きリスト",
+    "muteNotifications": "通知をミュート",
     "notes": "ノート",
     "notifyOff": "通知オフ",
     "notifyOn": "通知オン",
     "openFile": "ファイルを開く",
+    "saveFailed": "メッセージを保存できませんでした。もう一度お試しください。",
     "startConversation": "Start a conversation",
+    "typeMessage": "メッセージを入力...",
     "validate": {
       "content": "ノートを入力してください。"
     },
@@ -369,6 +674,7 @@
     "viewHistory": "履歴を表示"
   },
   "person": {
+    "avatar": "ユーザーのアバター",
     "email": "メール",
     "firstName": "名",
     "lastName": "姓",
@@ -426,15 +732,23 @@
     "linkCopied": "リンクをコピーしました",
     "playlists": "プレイリスト",
     "share": "共有",
+    "shareText": "この説教をご覧ください: \"{title}\" {url}",
     "unableToShare": "共有できません"
   },
   "stockPhotos": {
     "photoBy": "写真撮影:",
-    "providedBy": "ストック写真の提供"
+    "providedBy": "ストック写真の提供",
+    "searchTerm": "検索語"
   },
   "support": {
     "discussions": "サポート フォーラム",
-    "documentation": "ドキュメント"
+    "documentation": "ドキュメント",
+    "featuresTour": "機能ツアー",
+    "forum": "フォーラム",
+    "getSupport": "サポートを受ける",
+    "openHelp": "サポートヘルプを開く",
+    "reportIssue": "問題を報告",
+    "viewDocumentation": "ドキュメントを見る"
   },
   "validation": {
     "date": "有効な日付を入力してください",
@@ -447,31 +761,169 @@
     "phone": "有効な電話番号を入力してください",
     "required": "この項目は必須です"
   },
+  "websiteElement": {
+    "announcement": {
+      "dismiss": "お知らせを閉じる",
+      "label": "お知らせ",
+      "learnMore": "詳細を見る"
+    },
+    "box": {
+      "drop": "ここにドロップしてボックスに追加",
+      "empty": "ボックス: 要素を追加してください"
+    },
+    "button": {
+      "label": "ボタンのリンク"
+    },
+    "calendar": {
+      "notSelected": "カレンダーが選択されていません。この要素を設定してください。",
+      "unknownType": "不明なカレンダーの種類: {}"
+    },
+    "campaign": {
+      "donation": "{} 件の寄付",
+      "donations": "{} 件の寄付",
+      "empty": "キャンペーンの進捗: ファンドを選択して目標を設定してください",
+      "give": "寄付する",
+      "raised": "目標 {goal} のうち {raised} が集まりました"
+    },
+    "carousel": {
+      "drop": "ここにドロップしてスライドを追加"
+    },
+    "countdown": {
+      "days": "日",
+      "hours": "時間",
+      "minutes": "分",
+      "seconds": "秒",
+      "starting": "開始します！"
+    },
+    "donateLink": {
+      "custom": "金額を指定して寄付する",
+      "donateAmount": "${} を寄付する",
+      "donateNow": "今すぐ寄付する",
+      "options": "寄付の選択肢",
+      "other": "その他"
+    },
+    "donation": {
+      "form": "寄付フォーム",
+      "missingCaptchaKey": "寄付フォームを読み込めません: reCAPTCHA のサイトキーがありません",
+      "previewNote": "プレビューは公開ページで利用できます"
+    },
+    "dropHere": "ここにドロップして追加",
+    "dropZone": "ドロップ領域: {}",
+    "form": {
+      "fillAgain": "再入力",
+      "submitted": "フォームが正常に送信されました。"
+    },
+    "gallery": {
+      "empty": "ギャラリー: 写真を追加して始めましょう",
+      "next": "次へ",
+      "previous": "前へ"
+    },
+    "groups": {
+      "allCategories": "すべてのカテゴリー",
+      "category": "カテゴリ",
+      "noDescription": "説明はありません。",
+      "noGroups": "グループが見つかりません",
+      "noMatches": "条件に一致するグループはありません。",
+      "search": "名前または説明でグループを検索"
+    },
+    "image": {
+      "closeLightbox": "ライトボックスを閉じる",
+      "lightbox": "画像のライトボックス"
+    },
+    "launcher": {
+      "close": "メニューを閉じる",
+      "open": "メニューを開く"
+    },
+    "podcast": {
+      "artwork": "ポッドキャストのアートワーク",
+      "downloadEpisode": "{}をダウンロード",
+      "durationHours": "{hours}時間{minutes}分",
+      "empty": "ポッドキャスト: エピソードを表示するには、ポッドキャストの RSS フィード URL を入力してください",
+      "episode": "エピソード",
+      "episodeNumber": "エピソード {}",
+      "loadError": "ポッドキャストのフィードを読み込めません",
+      "noEpisodes": "エピソードはまだありません。",
+      "shareEpisode": "{}を共有",
+      "shareText": "このエピソードをお聴きください: \"{title}\" {url}",
+      "unavailable": "このポッドキャストは現在利用できません。"
+    },
+    "row": {
+      "drop": "ここにドロップして行に追加"
+    },
+    "serviceTimes": {
+      "empty": "礼拝時間: 公開されている礼拝が見つかりません",
+      "title": "礼拝時間"
+    },
+    "socialIcons": {
+      "empty": "ソーシャルアイコン: プロフィール URL を1つ以上追加してください"
+    },
+    "staffGrid": {
+      "empty": "スタッフグリッド: 名簿が公開されているグループを選択してください"
+    },
+    "stats": {
+      "empty": "統計: 項目を追加して始めましょう"
+    },
+    "stream": {
+      "offline": "オフライン動画プレースホルダー"
+    },
+    "testimonial": {
+      "empty": "推薦の声: 引用を追加して始めましょう"
+    },
+    "unknownType": "不明な要素の種類: {}",
+    "video": {
+      "ended": "現在の礼拝は終了しました。",
+      "nextService": "次の礼拝時間",
+      "sermonVideo": "説教動画"
+    }
+  },
   "wrapper": {
     "allCaughtUp": "すべて確認済みです！",
+    "back": "戻る",
     "chatWith": "Chat with",
     "clearAll": "すべてクリア",
     "clearAllNotificationsConfirm": "すべての通知をクリアしますか？",
+    "confirmDeleteConversation": "この会話を削除しますか？",
+    "conversationCount": "{} 件の会話",
+    "conversationsCount": "{} 件の会話",
+    "conversationsIntro": "コミュニティのメンバーと有意義な会話を始めましょう。メッセージはここに表示されます。",
     "currentChurch": "現在の教会",
     "deleteChurch": "Delete",
+    "deleteConversation": "会話を削除",
+    "deleteItem": "項目を削除",
     "deleteNotification": "通知を削除",
     "editAccount": "アカウントを編集",
     "editChurchProfile": "教会プロフィールを編集",
     "editProfile": "プロフィールを編集",
+    "invalidChurchData": "エラー: 教会データの形式が無効です",
+    "loadingChurches": "教会を読み込んでいます...",
     "logout": "Logout",
     "messages": "Messages",
     "newBadge": "新着",
+    "newConversationHint": "上の + ボタンをクリックして最初の会話を始めましょう",
     "newPrivateMessage": "新しいプライベート メッセージ",
+    "noChurches": "利用できる教会がありません",
+    "noConversations": "会話はありません",
+    "noConversationsYet": "会話はまだありません",
+    "noMessagePreview": "メッセージのプレビューはありません",
     "noNotifications": "通知はありません",
+    "noPeopleFound": "該当する人が見つかりません",
     "notifications": "Notifications",
+    "peopleFound": "{} 人見つかりました",
+    "personFound": "{} 人見つかりました",
+    "primaryMenu": "メインメニュー",
     "privateConversation": "プライベートな会話",
     "privateMessage": "プライベート メッセージ",
     "profile": "Profile",
+    "searchByName": "名前で検索...",
     "searchForPerson": "人を検索",
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
     "switchChurch": "Switch Church",
-    "viewDetails": "詳細を表示"
+    "tryDifferentName": "別の名前で検索してみてください",
+    "unknown": "不明",
+    "unknownUser": "不明なユーザー",
+    "viewDetails": "詳細を表示",
+    "you": "あなた:"
   }
 }

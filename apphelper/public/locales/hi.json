@@ -20,6 +20,8 @@
     "delete": "मिटाना",
     "edit": "Edit",
     "error": "Error",
+    "loading": "लोड हो रहा है",
+    "no": "नहीं",
     "optional": "वैकल्पिक",
     "pleaseWait": "कृपया प्रतीक्षा करें...",
     "remove": "हटाएं",
@@ -27,7 +29,8 @@
     "save": "बचाना",
     "search": "खोज",
     "submit": "Submit",
-    "update": "अद्यतन"
+    "update": "अद्यतन",
+    "yes": "हाँ"
   },
   "createPerson": {
     "addNewPerson": "Add a New Person",
@@ -38,28 +41,58 @@
   "donation": {
     "bankForm": {
       "accountNumber": "खाता संख्या",
+      "addNew": "नया बैंक खाता जोड़ें",
       "added": "बैंक खाता जोड़ा गया. ",
+      "bothDepositsRequired": "दोनों जमा राशियाँ आवश्यक हैं।",
       "company": "कंपनी",
+      "confirmFailed": "बैंक खाते की पुष्टि नहीं हो सकी",
+      "connect": "बैंक खाता कनेक्ट करें",
+      "connectError": "बैंक खाता कनेक्ट करने में त्रुटि",
+      "connectSecurely": "Stripe Financial Connections का उपयोग करके अपना बैंक खाता सुरक्षित रूप से कनेक्ट करें।",
+      "connectSecurelyNote": "आपको अपने बैंक में लॉग इन करने और कनेक्शन को अधिकृत करने के लिए रीडायरेक्ट किया जाएगा। आपके बैंक क्रेडेंशियल हमारे साथ कभी साझा नहीं किए जाते।",
+      "connecting": "आपके बैंक से कनेक्ट हो रहा है...",
       "firstDeposit": "पहला जमा",
+      "guestConnectNote": "कनेक्शन को अधिकृत करने के लिए आप अपने बैंक में लॉग इन करेंगे। आपके क्रेडेंशियल कभी साझा नहीं किए जाते।",
       "holderName": "Account holder name is required.",
       "individual": "व्यक्ति",
+      "microDeposits": "बैंक खाता जोड़ा गया। सत्यापन के लिए कृपया अपने बैंक स्टेटमेंट में छोटी जमा राशियाँ देखें।",
       "name": "खाता धारक का नाम",
       "needVerified": "कोई भी दान देने से पहले बैंक खातों को सत्यापित करना होगा। ",
+      "notCompleted": "बैंक खाता कनेक्शन पूरा नहीं हुआ। कृपया पुनः प्रयास करें।",
+      "notVerifiedInstantly": "इस बैंक खाते को तुरंत सत्यापित नहीं किया जा सका। कृपया कार्ड से दान करें, या साइन इन करके अपनी दान प्रोफ़ाइल में बैंक खाता जोड़ें।",
+      "padConnect": "पूर्व-अधिकृत डेबिट के लिए अपना कनाडाई बैंक खाता सुरक्षित रूप से जोड़ें।",
+      "padConnectNote": "आप अपने संस्थान, ट्रांज़िट और खाता नंबर दर्ज करेंगे और डेबिट अधिदेश स्वीकार करेंगे। आपका विवरण Stripe द्वारा संभाला जाता है।",
       "routingNumber": "राउटिंग नम्बर",
       "secondDeposit": "दूसरा जमा",
+      "tokenError": "बैंक टोकन बनाने में त्रुटि",
+      "tokenFailed": "टोकन बनाने में विफल",
       "twoDeposits": "अपने बैंक खाते का सत्यापन पूरा करने के लिए अपने खाते में प्राप्त दो जमा राशियाँ दर्ज करें।",
+      "unexpectedStatus": "अनपेक्षित स्थिति: {}",
+      "updateError": "बैंक खाता अपडेट करने में त्रुटि",
       "updated": "बैंक खाता अपडेट किया गया.",
       "validate": {
         "accountNumber": "रूटिंग और खाता संख्या आवश्यक है.",
         "holderName": "खाताधारक का नाम आवश्यक है."
       },
-      "verified": "बैंक खाता सत्यापित."
+      "verified": "बैंक खाता सत्यापित.",
+      "verifyError": "बैंक खाता सत्यापित करने में त्रुटि"
+    },
+    "captcha": {
+      "error": "reCAPTCHA सत्यापन त्रुटि। कृपया पुनः प्रयास करें।",
+      "robot": "reCAPTCHA सत्यापन विफल - रोबोट के रूप में पहचाना गया। कृपया पुनः प्रयास करें।",
+      "unexpected": "reCAPTCHA सत्यापन की अनपेक्षित प्रतिक्रिया: {}"
     },
     "cardForm": {
       "addNew": "नया कार्ड जोड़ें",
       "added": "कार्ड सफलतापूर्वक जोड़ा गया.",
+      "createError": "कार्ड बनाने में त्रुटि",
+      "createFailed": "कार्ड बनाना विफल रहा",
+      "elementNotFound": "कार्ड तत्व नहीं मिला",
       "expirationMonth": "समाप्ति महीना:",
+      "expirationRequired": "समाप्ति का महीना और वर्ष खाली नहीं हो सकते।",
       "expirationYear": "समाप्ति वर्ष:",
+      "methodFailed": "भुगतान विधि बनाने में विफल",
+      "updateError": "कार्ड अपडेट करने में त्रुटि",
       "updated": "कार्ड सफलतापूर्वक अपडेट किया गया."
     },
     "common": {
@@ -80,11 +113,14 @@
       "frequency": "आवृत्ति",
       "fund": "निधि",
       "funds": "फंड",
+      "loadingSettings": "दान सेटिंग लोड हो रही हैं…",
       "loginToManage": "मौजूदा दान प्रबंधित करने के लिए लॉग इन करें",
       "make": "दान करो",
       "makeRecurring": "आवर्ती दान करें",
       "method": "तरीका",
       "monthly": "महीने के",
+      "newCard": "नया कार्ड",
+      "noFunds": "इस चर्च के लिए कोई दान फंड कॉन्फ़िगर नहीं किया गया है। कृपया अपने व्यवस्थापक से संपर्क करें।",
       "notes": "Notes",
       "orPayWith": "Or pay with",
       "preview": "दान का पूर्वावलोकन करें",
@@ -95,6 +131,7 @@
       "thankYou": "आपके दान के लिए शुक्रिया!",
       "tooLow": "दान राशि $0.50 से अधिक होनी चाहिए",
       "total": "कुल दान राशि",
+      "useSaved": "इसके बजाय सहेजी गई भुगतान विधि का उपयोग करें",
       "validate": {
         "amount": "अमाउंट $0 नहीं हो सकता.",
         "email": "कृपया अपना ईमेल एड्रेस इंटर करें।",
@@ -111,6 +148,16 @@
       "amount": "मात्रा",
       "fund": "निधि"
     },
+    "interval": {
+      "day": "{} दिन",
+      "days": "{} दिन",
+      "month": "{} महीना",
+      "months": "{} महीने",
+      "week": "{} सप्ताह",
+      "weeks": "{} सप्ताह",
+      "year": "{} वर्ष",
+      "years": "{} वर्ष"
+    },
     "kingdomFunding": {
       "enterBankDetails": "Enter your bank account details",
       "enterCardDetails": "Enter card details",
@@ -123,6 +170,7 @@
       "loadingPaymentForm": "Loading payment form...",
       "memo": "Memo (optional)",
       "missingTokenizationKey": "Missing tokenization key",
+      "nameOnAccount": "खाते पर नाम",
       "payWithBank": "Bank (ACH)",
       "payWithCard": "Card",
       "paymentFormNotAvailable": "Payment form not available",
@@ -145,22 +193,74 @@
       "method": "Method",
       "willAppear": "Donations will appear once a donation has been entered."
     },
+    "payment": {
+      "authError": "प्रमाणीकरण के दौरान एक त्रुटि हुई।",
+      "authFailed": "प्रमाणीकरण विफल रहा।",
+      "authFailedRetry": "प्रमाणीकरण विफल रहा। कृपया पुनः प्रयास करें।",
+      "authNotCompleted": "भुगतान प्रमाणीकरण पूरा नहीं हुआ।",
+      "bankError": "बैंक दान संसाधित करने में त्रुटि",
+      "cardSaveError": "कार्ड सहेजते समय एक त्रुटि हुई।",
+      "failed": "भुगतान विफल रहा",
+      "gatewayUnsupported": "इस गेटवे के लिए Stripe भुगतान प्रोसेसिंग उपलब्ध नहीं है",
+      "loadingOptions": "भुगतान विकल्प लोड हो रहे हैं...",
+      "methodError": "भुगतान विधि में त्रुटि",
+      "methodProcessError": "आपकी भुगतान विधि संसाधित करते समय एक त्रुटि हुई।",
+      "noGateways": "इस चर्च के लिए कोई भुगतान गेटवे उपलब्ध नहीं है।",
+      "notSuccessful": "भुगतान सफल नहीं हुआ।",
+      "onlineUnavailable": "इस चर्च के लिए ऑनलाइन भुगतान उपलब्ध नहीं है।",
+      "processError": "आपका भुगतान संसाधित करते समय एक त्रुटि हुई।",
+      "processingFailed": "भुगतान प्रोसेसिंग विफल रही",
+      "processorUnavailable": "भुगतान प्रोसेसर उपलब्ध नहीं है। कृपया पुनः प्रयास करें।",
+      "saveError": "आपका भुगतान सहेजते समय एक त्रुटि हुई।",
+      "stripeUnavailable": "Stripe उपलब्ध नहीं है",
+      "unavailable": "भुगतान प्रोसेसिंग अनुपलब्ध",
+      "unexpectedErrorShort": "एक अनपेक्षित त्रुटि हुई",
+      "unknownError": "अज्ञात त्रुटि"
+    },
     "paymentMethods": {
       "addBank": "बैंक खाता जोड़ें",
       "addCard": "कार्ड जोड़ें",
+      "addMethod": "भुगतान विधि जोड़ें",
+      "bank": "बैंक",
+      "bankAccount": "बैंक खाता",
+      "bankAccountAch": "बैंक खाता (ACH)",
+      "bankAccountPad": "बैंक खाता (PAD)",
+      "card": "कार्ड",
+      "cardSaved": "कार्ड सफलतापूर्वक सहेजा गया।",
       "confirmDelete": "क्या आप वाकई इस भुगतान विधि को हटाना चाहते हैं?",
+      "creditDebitCard": "क्रेडिट/डेबिट कार्ड",
       "deleteFailed": "भुगतान विधि हटाई नहीं जा सकी। कृपया पुनः प्रयास करें।",
       "deleted": "भुगतान विधि हटा दी गई.",
+      "formNotReady": "कार्ड फ़ॉर्म तैयार नहीं है।",
+      "formNotReadyRetry": "कार्ड फ़ॉर्म तैयार नहीं है। कृपया प्रतीक्षा करें और पुनः प्रयास करें।",
+      "gatewayNotConfigured": "भुगतान विधियाँ जोड़ने के लिए गेटवे कॉन्फ़िगर नहीं है।",
       "inUse": "यह भुगतान विधि एक आवर्ती दान में उपयोग हो रही है। दान को किसी अन्य भुगतान विधि पर ले जाएँ, फिर इसे हटाएँ।",
       "noSavedMethods": "कोई सहेजी गई भुगतान विधि नहीं है।",
+      "saveCard": "कार्ड सहेजें",
+      "saveFailed": "भुगतान विधि सहेजने में विफल",
+      "title": "भुगतान के तरीके",
+      "type": "प्रकार: {}",
       "verify": "खाता सत्यापित करें"
     },
     "paypal": {
       "approved": "PayPal payment approved. Choose Donate to finish your gift.",
-      "captchaRequired": "Please complete the reCAPTCHA verification"
+      "captchaRequired": "Please complete the reCAPTCHA verification",
+      "cardFieldsUnavailable": "PayPal कार्ड फ़ील्ड उपलब्ध नहीं हैं। इसके लिए HTTPS और सक्षम PayPal मर्चेंट आवश्यक है।",
+      "cardFieldsUnavailableRetry": "PayPal कार्ड फ़ील्ड उपलब्ध नहीं हैं। सुनिश्चित करें कि HTTPS और PayPal Hosted Fields सक्षम हैं।",
+      "cardNumber": "कार्ड नंबर",
+      "checkoutFailed": "PayPal चेकआउट विफल रहा",
+      "checkoutUnavailable": "PayPal चेकआउट अनुपलब्ध",
+      "cvv": "CVV",
+      "donateWithPayPal": "PayPal से दान करें",
+      "enterCard": "जारी रखने के लिए कार्ड का पूरा विवरण दर्ज करें।",
+      "expiry": "समाप्ति तिथि",
+      "fieldsNotAvailable": "PayPal Hosted Fields उपलब्ध नहीं हैं",
+      "invalidCard": "कृपया कार्ड की मान्य जानकारी दें",
+      "loadingFields": "PayPal के सुरक्षित कार्ड फ़ील्ड लोड हो रहे हैं…"
     },
     "paystack": {
       "emailRequired": "An email address is required to pay with Paystack.",
+      "loadFailed": "Paystack लोड करने में विफल",
       "paymentFailed": "Payment was not completed.",
       "popupHint": "You'll complete payment in a secure Paystack window. Card, mobile money and bank transfer are accepted.",
       "saveOnlyWithGift": "Payment methods are saved when you give — check \"Save this card\" while making a gift."
@@ -173,13 +273,21 @@
       "funds": "फंड",
       "method": "दान विधि",
       "notes": "टिप्पणियाँ",
+      "oneTimeDonation": "एकमुश्त दान",
+      "recurringCreated": "आवर्ती दान बनाया गया। आपके दान के लिए धन्यवाद।",
+      "recurringDonation": "आवर्ती दान",
       "startingOn": "शुरू",
+      "thankYou": "आपके दान के लिए धन्यवाद।",
+      "title": "दान पूर्वावलोकन",
       "total": "कुल",
       "type": "दान का प्रकार",
       "weekly": "Weekly"
     },
     "recurring": {
       "amount": "मात्रा",
+      "cancelFailed": "आवर्ती दान रद्द करने में विफल। कृपया पुनः प्रयास करें।",
+      "cancelTooltip": "आवर्ती दान रद्द करें",
+      "confirmCancel": "क्या आप वाकई इस आवर्ती दान को रद्द करना चाहते हैं?",
       "confirmPause": "क्या आप वाकई इस आवर्ती दान को रोकना चाहते हैं?",
       "every": "प्रत्येक",
       "interval": "मध्यान्तर",
@@ -193,10 +301,37 @@
       "resumeFailed": "आवर्ती दान फिर से शुरू करने में विफल। कृपया पुनः प्रयास करें।",
       "resumeTooltip": "आवर्ती दान फिर से शुरू करें",
       "resumedMessage": "आवर्ती दान फिर से शुरू किया गया।",
-      "startDate": "आरंभ करने की तिथि"
+      "startDate": "आरंभ करने की तिथि",
+      "title": "आवर्ती दान"
     }
   },
   "eventCalendar": {
+    "addAllGroupEvents": "समूह के सभी कार्यक्रम जोड़ें",
+    "addEvent": "कार्यक्रम जोड़ें",
+    "addGroup": "समूह जोड़ें",
+    "addSpecificEvents": "विशिष्ट कार्यक्रम जोड़ें",
+    "allDates": "सभी तिथियाँ",
+    "allDay": "पूरे दिन",
+    "allDayAria": "कार्यक्रम को पूरे दिन का चिह्नित करें",
+    "cancelLower": "रद्द करें",
+    "clickEventToAdd": "*किसी कार्यक्रम को क्यूरेटेड कैलेंडर में जोड़ने के लिए उस पर क्लिक करें।*",
+    "confirmDelete": "क्या आप वाकई इस कार्यक्रम को हटाना चाहते हैं?",
+    "copied": "क्लिपबोर्ड पर कॉपी किया गया!",
+    "copyIcsLink": "ICS लिंक कॉपी करें",
+    "deleteEvent": "कार्यक्रम हटाएं",
+    "deleteRecurringEvent": "आवर्ती कार्यक्रम हटाएँ",
+    "downloadIcsFile": "ICS फ़ाइल डाउनलोड करें",
+    "editEvent": "कार्यक्रम संपादित करें",
+    "editRecurringEvent": "आवर्ती कार्यक्रम संपादित करें",
+    "endDateAria": "कार्यक्रम की समाप्ति तिथि",
+    "endDateTimeAria": "कार्यक्रम की समाप्ति तिथि और समय",
+    "endTime": "समाप्ति समय",
+    "followingDates": "यह और आगे की सभी तिथियाँ",
+    "justThisDate": "केवल यह तिथि",
+    "noEventsToAdd": "*कोई कार्यक्रम नहीं मिला। क्यूरेटेड कैलेंडर में जोड़ने से पहले कृपया संबंधित समूह में कार्यक्रम जोड़ें।*",
+    "noGroups": "कोई समूह नहीं मिला।",
+    "private": "निजी: ",
+    "privateAria": "कार्यक्रम की गोपनीयता टॉगल करें",
     "recurring": {
       "day": {
         "friday": "शुक्रवार",
@@ -235,7 +370,36 @@
         "third": "तीसरा"
       },
       "toggleWeekday": "साप्ताहिक पुनरावृत्ति के लिए {} टॉगल करें"
-    }
+    },
+    "recurringAria": "कार्यक्रम को आवर्ती चिह्नित करें",
+    "recurringLabel": "आवर्ती",
+    "saveEvent": "कार्यक्रम सहेजें",
+    "selectGroup": "एक समूह चुनें",
+    "startDateAria": "कार्यक्रम की आरंभ तिथि",
+    "startDateTimeAria": "कार्यक्रम की आरंभ तिथि और समय",
+    "startTime": "आरंभ समय",
+    "subscribe": "सब्सक्राइब करें",
+    "subscribeTitle": "कैलेंडर की सदस्यता लें",
+    "subscribeTooltip": "URL कॉपी करें और इसे अपने Google Calendar (या किसी अन्य) में जोड़ें",
+    "title": "शीर्षक",
+    "titleAria": "कार्यक्रम शीर्षक",
+    "titleRequired": "कृपया एक शीर्षक दर्ज करें",
+    "toolbar": {
+      "agenda": "कार्यसूची",
+      "allDay": "पूरा दिन",
+      "back": "वापस",
+      "date": "तारीख",
+      "day": "दिन",
+      "event": "कार्यक्रम",
+      "month": "महीना",
+      "more": "+{} और",
+      "next": "अगला",
+      "noEvents": "इस अवधि में कोई कार्यक्रम नहीं है।",
+      "time": "समय",
+      "today": "आज",
+      "week": "सप्ताह"
+    },
+    "viewEvent": "कार्यक्रम देखें"
   },
   "fileUpload": {
     "file": "File",
@@ -249,10 +413,12 @@
     "confirmDelete": "क्या आप वाकई इस फ़ॉर्म डेटा को हटाना चाहते हैं?",
     "continue": "जारी रखें",
     "editForm": "प्रपत्र संपादित करें",
+    "field": "फ़ील्ड",
     "fileHelp": "PDF, JPG या PNG, अधिकतम 10 MB।",
     "fileTooLarge": "फ़ाइल 10 MB या उससे छोटी होनी चाहिए।",
     "fileTypeError": "कृपया PDF, JPG या PNG फ़ाइल चुनें।",
     "isRequired": "आवश्यक है",
+    "paymentUnsupported": "भुगतान प्रोसेसिंग के लिए भुगतान प्रदाता का एकीकरण आवश्यक है",
     "removeFile": "हटाएं",
     "stepProgress": "{total} में से {current}",
     "submit": "जमा करना",
@@ -264,10 +430,96 @@
   "gallery": {
     "aspectRatio": "आस्पेक्ट अनुपात",
     "confirmDelete": "क्या आप वाकई इस छवि को गैलरी से हटाना चाहते हैं?",
-    "freeForm": "मुफ्त फॉर्म"
+    "deleteImage": "छवि हटाएँ",
+    "freeForm": "मुफ्त फॉर्म",
+    "gallery": "गैलरी",
+    "selectImage": "छवि चुनें",
+    "selectPhoto": "एक फ़ोटो चुनें",
+    "stockPhotos": "स्टॉक फ़ोटो",
+    "upload": "अपलोड करें",
+    "uploadFailed": "छवि की प्रोसेसिंग पूरी हुई, लेकिन अपलोड विफल रहा। हो सकता है कि इस परिवेश में API उपलब्ध न हो।"
   },
   "htmlEditor": {
-    "customHtml": "यह ईमेल कस्टम HTML का उपयोग करता है। इसे संपादित करने के लिए HTML Source का उपयोग करें।"
+    "alignCenter": "बीच में संरेखित करें",
+    "alignLeft": "बाएँ संरेखित करें",
+    "alignRight": "दाएँ संरेखित करें",
+    "appearance": "रूप-रंग",
+    "backgroundColor": "पृष्ठभूमि रंग",
+    "bold": "बोल्ड",
+    "bulletList": "बुलेट सूची",
+    "bulletedList": "बुलेट सूची",
+    "button": "बटन",
+    "clearFormatting": "फ़ॉर्मेटिंग हटाएँ",
+    "code": "कोड",
+    "codeBlock": "कोड ब्लॉक",
+    "customHtml": "यह ईमेल कस्टम HTML का उपयोग करता है। इसे संपादित करने के लिए HTML Source का उपयोग करें।",
+    "customHtmlTitle": "कस्टम HTML",
+    "editLink": "लिंक संपादित करें",
+    "enterHtml": "HTML कोड दर्ज करें...",
+    "fontSize": "फ़ॉन्ट आकार",
+    "formatBold": "टेक्स्ट को बोल्ड करें",
+    "formatItalic": "टेक्स्ट को इटैलिक करें",
+    "formatStrikethrough": "टेक्स्ट को स्ट्राइकथ्रू करें",
+    "formatSubscript": "टेक्स्ट को सबस्क्रिप्ट करें",
+    "formatSuperscript": "टेक्स्ट को सुपरस्क्रिप्ट करें",
+    "formatUnderline": "टेक्स्ट को रेखांकित करें",
+    "fullWidthButton": "पूरी चौड़ाई वाला बटन",
+    "heading": "शीर्षक",
+    "heading1": "शीर्षक 1",
+    "heading2": "शीर्षक 2",
+    "heading3": "शीर्षक 3",
+    "heading4": "शीर्षक 4",
+    "heading5": "शीर्षक 5",
+    "heading6": "शीर्षक 6",
+    "horizontalRule": "क्षैतिज रेखा",
+    "htmlEditor": "HTML संपादक",
+    "htmlSource": "HTML स्रोत",
+    "insertCodeBlock": "कोड ब्लॉक डालें",
+    "insertLink": "लिंक डालें",
+    "italic": "इटैलिक",
+    "justify": "जस्टिफ़ाई करें",
+    "normal": "सामान्य",
+    "numberedList": "क्रमांकित सूची",
+    "openNewWindow": "नई विंडो में खोलें",
+    "preview": "पूर्वावलोकन",
+    "quote": "उद्धरण",
+    "redo": "फिर से करें",
+    "size": "आकार",
+    "sizes": {
+      "large": "बड़ा",
+      "medium": "मध्यम",
+      "small": "छोटा"
+    },
+    "standardLink": "मानक लिंक",
+    "startTyping": "लिखना शुरू करें...",
+    "startTypingHtml": "अपनी HTML सामग्री लिखना शुरू करें...",
+    "strikethrough": "स्ट्राइकथ्रू",
+    "subscript": "सबस्क्रिप्ट",
+    "superscript": "सुपरस्क्रिप्ट",
+    "textColor": "टेक्स्ट रंग",
+    "underline": "रेखांकित",
+    "undo": "पूर्ववत करें",
+    "url": "URL",
+    "variant": "प्रकार",
+    "variants": {
+      "accent": "एक्सेंट",
+      "danger": "खतरा",
+      "dark": "गहरा",
+      "darkAccent": "गहरा एक्सेंट",
+      "info": "जानकारी",
+      "light": "हल्का",
+      "lightAccent": "हल्का एक्सेंट",
+      "primary": "प्राथमिक",
+      "secondary": "माध्यमिक",
+      "success": "सफलता",
+      "transparentAccent": "पारदर्शी एक्सेंट",
+      "transparentDark": "पारदर्शी गहरा",
+      "transparentDarkAccent": "पारदर्शी गहरा एक्सेंट",
+      "transparentLight": "पारदर्शी हल्का",
+      "transparentLightAccent": "पारदर्शी हल्का एक्सेंट",
+      "warning": "चेतावनी"
+    },
+    "visualEditor": "विज़ुअल संपादक"
   },
   "iconPicker": {
     "iconsAvailable": "icons available",
@@ -275,19 +527,32 @@
     "search": "Search icons..."
   },
   "login": {
+    "accessChurch": "अपने चर्च तक पहुँचने के लिए अपना ईमेल और पासवर्ड दर्ज करें",
     "accountExists": "आपके पास पहले से ही एक ChurchApps खाता है। कृपया इसके बजाय उससे साइन इन करें।",
+    "alreadyHaveAccount": "क्या आपका पहले से खाता है?",
+    "backToSignIn": "साइन इन पर वापस जाएं",
+    "churchLogo": "चर्च का लोगो",
+    "churchNameLogo": "{} का लोगो",
+    "codeSentTo": "हमने {} पर 6 अंकों का कोड ईमेल किया है।",
     "continueGoogle": "Continue with Google",
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
+    "createAccountIntro": "अपने चर्च तक पहुँचने के लिए नया खाता बनाएं",
+    "createAccountTitle": "खाता बनाएं",
+    "donate": "दान करें",
     "email": "ईमेल",
     "emailCode": "मुझे ईमेल से कोड भेजें",
     "emailCodeInstructions": "अपना ईमेल दर्ज करें और हम आपको साइन इन करने के लिए 6 अंकों का कोड भेजेंगे।",
     "emailCodeTitle": "कोड से साइन इन करें",
+    "emailForCode": "सत्यापन कोड पाने के लिए अपना ईमेल दर्ज करें",
     "enterCode": "सत्यापन कोड दर्ज करें",
     "enterCodeInstructions": "6 अंकों का वह कोड दर्ज करें जो हमने आपको अभी ईमेल किया है।",
     "expiredLink": "वर्तमान लिंक की समय सीमा समाप्त हो गई है।",
     "forgot": "पासवर्ड भूल गए",
     "goLogin": "Go to Login",
+    "invalidCode": "अमान्य कोड",
+    "linkExpired": "आपके लिंक की समय-सीमा समाप्त हो गई है",
+    "loggedOut": "आप सफलतापूर्वक लॉग आउट हो गए हैं।",
     "login": "लॉग इन करें",
     "mfaCode": "कोड",
     "mfaInstructions": "अपने ऑथेंटिकेटर ऐप से 6 अंकों का कोड, या अपने बैकअप कोड में से कोई एक दर्ज करें।",
@@ -297,18 +562,30 @@
     "noAccountFound": "उस ईमेल से कोई खाता नहीं मिला। जारी रखने के लिए कृपया पंजीकरण करें।",
     "or": "or",
     "password": "पासवर्ड",
+    "recordFound": "हमें {} में आपका रिकॉर्ड मिला। अपना खाता लिंक करने के लिए पंजीकरण पूरा करें।",
     "register": "पंजीकरण करवाना",
     "registerThankYou": "पंजीकरण प्रक्रिया के लिए धन्यवाद! ",
+    "reportBug": "बग की रिपोर्ट करें",
     "requestLink": "एक नया रीसेट लिंक का अनुरोध करें",
     "resendCode": "कोड पुनः भेजें",
+    "resendCodeFailed": "कोड दोबारा भेजने में विफल",
+    "resendCodeIn": "{} सेकंड में कोड दोबारा भेजें",
     "reset": "रीसेट",
+    "resetFailed": "हम आपका पासवर्ड रीसेट नहीं कर सके। कृपया अपना कनेक्शन जाँचें और पुनः प्रयास करें।",
     "resetInstructions": "पासवर्ड रीसेट का अनुरोध करने के लिए अपना ईमेल पता दर्ज करें।",
     "resetPassword": "पासवर्ड रीसेट",
     "resetSent": "Password reset email sent!",
     "sendCode": "कोड भेजें",
+    "sending": "भेजा जा रहा है...",
     "setPassword": "सांकेतिक शब्द लगना",
+    "setPasswordPrompt": "कृपया अपना पासवर्ड सेट करें।",
+    "setPasswordWelcome": "वापसी पर स्वागत है {}। कृपया अपना पासवर्ड सेट करें।",
     "signIn": "दाखिल करना",
+    "signInLink": "साइन इन करें",
     "signInTitle": "साइन इन करें",
+    "tagline": "सेवकाई जो सहयोग से चलती है, बिक्री से नहीं",
+    "togglePassword": "पासवर्ड दृश्यता टॉगल करें",
+    "tooManyRequests": "बहुत अधिक अनुरोध",
     "usePassword": "पासवर्ड से साइन इन करें",
     "validate": {
       "code": "कृपया 6 अंकों का कोड दर्ज करें।",
@@ -329,8 +606,21 @@
   },
   "markdownEditor": {
     "content": "सामग्री",
+    "enterText": "कुछ टेक्स्ट दर्ज करें...",
+    "formatBold": "बोल्ड करें",
+    "formatCode": "कोड के रूप में फ़ॉर्मेट करें",
+    "formatItalics": "इटैलिक करें",
+    "formatUnderline": "रेखांकित करें",
+    "formattingOptions": "फ़ॉर्मेटिंग विकल्प",
+    "fullScreen": "पूर्ण स्क्रीन",
+    "insertImage": "छवि डालें",
+    "largeHeading": "बड़ा शीर्षक",
     "markdownEditor": "Markdown Editor",
-    "markdownGuide": "मार्कडाउन गाइड"
+    "markdownGuide": "मार्कडाउन गाइड",
+    "openNewWindow": "- नई विंडो में खोलें",
+    "smallHeading": "छोटा शीर्षक",
+    "textFormat": "टेक्स्ट फ़ॉर्मेट",
+    "url": "URL"
   },
   "month": {
     "april": "April",
@@ -347,21 +637,36 @@
     "september": "September"
   },
   "notes": {
+    "addNote": "नोट जोड़ें",
+    "cantEditOthers": "आप दूसरों द्वारा भेजा गया संदेश संपादित नहीं कर सकते।",
     "comment": "टिप्पणी",
     "comments": "टिप्पणियाँ",
     "confirmDelete": "यह नोट हटाएँ? इसे पूर्ववत नहीं किया जा सकता।",
     "deletedNote": "हटाया गया नोट",
     "deletedNoteBy": "{name} का नोट, {posted} · हटाया गया {deleted}",
+    "editMessage": "अपना संदेश संपादित करें...",
+    "editNote": "नोट संपादित करें",
+    "edited": "(संपादित)",
     "editedViewHistory": "(संपादित · इतिहास देखें)",
+    "emoji": {
+      "gestures": "हाव-भाव",
+      "hearts": "दिल और प्रतीक",
+      "objects": "वस्तुएँ",
+      "smileys": "स्माइली"
+    },
+    "enableNotifications": "सूचनाएँ चालू करें",
     "formatBold": "बोल्ड",
     "formatBullets": "बुलेट सूची",
     "formatItalic": "इटैलिक",
     "formatNumbered": "क्रमांकित सूची",
+    "muteNotifications": "सूचनाएँ म्यूट करें",
     "notes": "टिप्पणियाँ",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
     "openFile": "Open file",
+    "saveFailed": "संदेश सहेजने में विफल। कृपया पुनः प्रयास करें।",
     "startConversation": "Start a conversation",
+    "typeMessage": "संदेश लिखें...",
     "validate": {
       "content": "कृपया एक नोट दर्ज करें."
     },
@@ -369,6 +674,7 @@
     "viewHistory": "इतिहास देखें"
   },
   "person": {
+    "avatar": "उपयोगकर्ता अवतार",
     "email": "ईमेल",
     "firstName": "पहला नाम",
     "lastName": "उपनाम",
@@ -426,15 +732,23 @@
     "linkCopied": "लिंक कॉपी हो गया",
     "playlists": "प्लेलिस्ट",
     "share": "साझा करें",
+    "shareText": "यह उपदेश देखें: \"{title}\" {url}",
     "unableToShare": "साझा नहीं किया जा सका"
   },
   "stockPhotos": {
     "photoBy": "द्वारा तसवीर:",
-    "providedBy": "स्टॉक तस्वीरें द्वारा प्रदान की गईं"
+    "providedBy": "स्टॉक तस्वीरें द्वारा प्रदान की गईं",
+    "searchTerm": "खोज शब्द"
   },
   "support": {
     "discussions": "सहायता फोरम",
-    "documentation": "दस्तावेज़ीकरण"
+    "documentation": "दस्तावेज़ीकरण",
+    "featuresTour": "सुविधाओं का परिचय",
+    "forum": "फ़ोरम",
+    "getSupport": "सहायता प्राप्त करें",
+    "openHelp": "सहायता खोलें",
+    "reportIssue": "समस्या की रिपोर्ट करें",
+    "viewDocumentation": "दस्तावेज़ीकरण देखें"
   },
   "validation": {
     "date": "कृपया एक मान्य तारीख दर्ज करें",
@@ -447,31 +761,169 @@
     "phone": "कृपया एक मान्य फ़ोन नंबर दर्ज करें",
     "required": "यह फ़ील्ड आवश्यक है"
   },
+  "websiteElement": {
+    "announcement": {
+      "dismiss": "घोषणा बंद करें",
+      "label": "घोषणा",
+      "learnMore": "और जानें"
+    },
+    "box": {
+      "drop": "बॉक्स में जोड़ने के लिए यहाँ छोड़ें",
+      "empty": "बॉक्स: तत्व जोड़ें"
+    },
+    "button": {
+      "label": "बटन लिंक"
+    },
+    "calendar": {
+      "notSelected": "कोई कैलेंडर नहीं चुना गया। कृपया इस तत्व को कॉन्फ़िगर करें।",
+      "unknownType": "अज्ञात कैलेंडर प्रकार: {}"
+    },
+    "campaign": {
+      "donation": "{} दान",
+      "donations": "{} दान",
+      "empty": "अभियान की प्रगति: एक फंड चुनें और लक्ष्य निर्धारित करें",
+      "give": "दान करें",
+      "raised": "{goal} के लक्ष्य में से {raised} एकत्रित"
+    },
+    "carousel": {
+      "drop": "स्लाइड जोड़ने के लिए यहाँ छोड़ें"
+    },
+    "countdown": {
+      "days": "दिन",
+      "hours": "घंटे",
+      "minutes": "मिनट",
+      "seconds": "सेकंड",
+      "starting": "अब शुरू हो रहा है!"
+    },
+    "donateLink": {
+      "custom": "अपनी इच्छित राशि दान करें",
+      "donateAmount": "${} दान करें",
+      "donateNow": "अभी दान करें",
+      "options": "दान विकल्प",
+      "other": "अन्य"
+    },
+    "donation": {
+      "form": "दान फ़ॉर्म",
+      "missingCaptchaKey": "दान फ़ॉर्म लोड नहीं हो सका: reCAPTCHA साइट कुंजी मौजूद नहीं है",
+      "previewNote": "पूर्वावलोकन प्रकाशित पृष्ठ पर उपलब्ध है"
+    },
+    "dropHere": "जोड़ने के लिए यहाँ छोड़ें",
+    "dropZone": "ड्रॉप क्षेत्र: {}",
+    "form": {
+      "fillAgain": "फिर से भरें",
+      "submitted": "आपका फ़ॉर्म सफलतापूर्वक जमा कर दिया गया है।"
+    },
+    "gallery": {
+      "empty": "गैलरी: शुरू करने के लिए फ़ोटो जोड़ें",
+      "next": "अगला",
+      "previous": "पिछला"
+    },
+    "groups": {
+      "allCategories": "सभी श्रेणियाँ",
+      "category": "श्रेणी",
+      "noDescription": "कोई विवरण प्रदान नहीं किया गया।",
+      "noGroups": "कोई समूह नहीं मिला",
+      "noMatches": "आपके फ़िल्टर से कोई समूह मेल नहीं खाता।",
+      "search": "नाम या विवरण से समूह खोजें"
+    },
+    "image": {
+      "closeLightbox": "लाइटबॉक्स बंद करें",
+      "lightbox": "छवि लाइटबॉक्स"
+    },
+    "launcher": {
+      "close": "मेनू बंद करें",
+      "open": "मेनू खोलें"
+    },
+    "podcast": {
+      "artwork": "पॉडकास्ट कलाकृति",
+      "downloadEpisode": "{} डाउनलोड करें",
+      "durationHours": "{hours} घं {minutes} मि",
+      "empty": "पॉडकास्ट: एपिसोड दिखाने के लिए पॉडकास्ट RSS फ़ीड का URL दर्ज करें",
+      "episode": "एपिसोड",
+      "episodeNumber": "एपिसोड {}",
+      "loadError": "पॉडकास्ट फ़ीड लोड नहीं हो सकी",
+      "noEpisodes": "अभी तक कोई एपिसोड नहीं।",
+      "shareEpisode": "{} साझा करें",
+      "shareText": "यह एपिसोड देखें: \"{title}\" {url}",
+      "unavailable": "यह पॉडकास्ट अभी उपलब्ध नहीं है।"
+    },
+    "row": {
+      "drop": "पंक्ति में जोड़ने के लिए यहाँ छोड़ें"
+    },
+    "serviceTimes": {
+      "empty": "सेवा का समय: कोई प्रकाशित सेवा नहीं मिली",
+      "title": "सेवा का समय"
+    },
+    "socialIcons": {
+      "empty": "सोशल आइकन: कम से कम एक प्रोफ़ाइल URL जोड़ें"
+    },
+    "staffGrid": {
+      "empty": "स्टाफ़ ग्रिड: सार्वजनिक सदस्य सूची वाला समूह चुनें"
+    },
+    "stats": {
+      "empty": "आँकड़े: शुरू करने के लिए आइटम जोड़ें"
+    },
+    "stream": {
+      "offline": "ऑफ़लाइन वीडियो प्लेसहोल्डर"
+    },
+    "testimonial": {
+      "empty": "प्रशंसापत्र: शुरू करने के लिए उद्धरण जोड़ें"
+    },
+    "unknownType": "अज्ञात तत्व प्रकार: {}",
+    "video": {
+      "ended": "वर्तमान आराधना सभा समाप्त हो गई है।",
+      "nextService": "अगली आराधना सभा का समय",
+      "sermonVideo": "उपदेश वीडियो"
+    }
+  },
   "wrapper": {
     "allCaughtUp": "आपने सब कुछ देख लिया है!",
+    "back": "वापस",
     "chatWith": "Chat with",
     "clearAll": "सभी साफ़ करें",
     "clearAllNotificationsConfirm": "सभी सूचनाएँ साफ़ करें?",
+    "confirmDeleteConversation": "यह बातचीत हटाएं?",
+    "conversationCount": "{} बातचीत",
+    "conversationsCount": "{} बातचीत",
+    "conversationsIntro": "अपने समुदाय के सदस्यों के साथ सार्थक बातचीत शुरू करें। आपके संदेश यहाँ दिखाई देंगे।",
     "currentChurch": "वर्तमान चर्च",
     "deleteChurch": "Delete",
+    "deleteConversation": "बातचीत हटाएं",
+    "deleteItem": "आइटम हटाएँ",
     "deleteNotification": "सूचना हटाएँ",
     "editAccount": "खाता संपादित करें",
     "editChurchProfile": "चर्च प्रोफ़ाइल संपादित करें",
     "editProfile": "प्रोफ़ाइल संपादित करें",
+    "invalidChurchData": "त्रुटि: चर्च डेटा का प्रारूप अमान्य है",
+    "loadingChurches": "चर्च लोड हो रहे हैं...",
     "logout": "Logout",
     "messages": "Messages",
     "newBadge": "नया",
+    "newConversationHint": "अपनी पहली बातचीत शुरू करने के लिए ऊपर + बटन पर क्लिक करें",
     "newPrivateMessage": "नया निजी संदेश",
+    "noChurches": "कोई चर्च उपलब्ध नहीं",
+    "noConversations": "कोई बातचीत नहीं",
+    "noConversationsYet": "अभी तक कोई बातचीत नहीं",
+    "noMessagePreview": "संदेश का पूर्वावलोकन उपलब्ध नहीं है",
     "noNotifications": "कोई सूचना नहीं",
+    "noPeopleFound": "कोई व्यक्ति नहीं मिला",
     "notifications": "Notifications",
+    "peopleFound": "{} लोग मिले",
+    "personFound": "{} व्यक्ति मिला",
+    "primaryMenu": "मुख्य मेनू",
     "privateConversation": "Private Conversation",
     "privateMessage": "निजी संदेश",
     "profile": "Profile",
+    "searchByName": "नाम से खोजें...",
     "searchForPerson": "किसी व्यक्ति को खोजें",
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
     "switchChurch": "Switch Church",
-    "viewDetails": "विवरण देखें"
+    "tryDifferentName": "किसी दूसरे नाम से खोजकर देखें",
+    "unknown": "अज्ञात",
+    "unknownUser": "अज्ञात उपयोगकर्ता",
+    "viewDetails": "विवरण देखें",
+    "you": "आप:"
   }
 }

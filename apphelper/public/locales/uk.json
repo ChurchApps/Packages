@@ -20,6 +20,8 @@
     "delete": "Видалити",
     "edit": "Edit",
     "error": "Error",
+    "loading": "Завантаження",
+    "no": "Ні",
     "optional": "Необов'язково",
     "pleaseWait": "Будь ласка, зачекайте...",
     "remove": "Видалити",
@@ -27,7 +29,8 @@
     "save": "Зберегти",
     "search": "Пошук",
     "submit": "Submit",
-    "update": "Оновити"
+    "update": "Оновити",
+    "yes": "Так"
   },
   "createPerson": {
     "addNewPerson": "Add a New Person",
@@ -38,28 +41,58 @@
   "donation": {
     "bankForm": {
       "accountNumber": "Номер рахунка",
+      "addNew": "Додати новий банківський рахунок",
       "added": "Банківський рахунок додано. Перевірте свій банківський рахунок, щоб зробити пожертву.",
+      "bothDepositsRequired": "Обидві суми депозитів обов'язкові.",
       "company": "Компанія",
+      "confirmFailed": "Не вдалося підтвердити банківський рахунок",
+      "connect": "Підключити банківський рахунок",
+      "connectError": "Помилка підключення банківського рахунка",
+      "connectSecurely": "Безпечно підключіть свій банківський рахунок за допомогою Stripe Financial Connections.",
+      "connectSecurelyNote": "Вас буде перенаправлено для входу у свій банк і авторизації підключення. Ваші банківські облікові дані ніколи не передаються нам.",
+      "connecting": "Підключення до вашого банку...",
       "firstDeposit": "Перший депозит",
+      "guestConnectNote": "Ви увійдете у свій банк, щоб авторизувати підключення. Ваші облікові дані ніколи не передаються.",
       "holderName": "Account holder name is required.",
       "individual": "Фізична особа",
+      "microDeposits": "Банківський рахунок додано. Перевірте виписку з рахунка на наявність мікродепозитів для підтвердження.",
       "name": "Ім'я власника рахунка",
       "needVerified": "Банківські рахунки повинні бути перевірені перед здійсненням пожертви. Ваш рахунок отримає два невеликих депозити приблизно за 1-3 робочі дні. Вам потрібно буде ввести суми цих депозитів, щоб завершити перевірку рахунка, вибравши посилання перевірки рахунка поруч з вашим банківським рахунком у розділі способи оплати.",
+      "notCompleted": "Підключення банківського рахунка не завершено. Спробуйте ще раз.",
+      "notVerifiedInstantly": "Цей банківський рахунок не вдалося перевірити миттєво. Зробіть пожертву карткою або увійдіть і додайте банківський рахунок у своєму профілі пожертв.",
+      "padConnect": "Безпечно додайте свій канадський банківський рахунок для попередньо авторизованого списання.",
+      "padConnectNote": "Ви введете номер установи, транзитний номер і номер рахунка та приймете мандат на списання. Ваші дані обробляє Stripe.",
       "routingNumber": "Код маршруту",
       "secondDeposit": "Другий депозит",
+      "tokenError": "Помилка створення банківського токена",
+      "tokenFailed": "Не вдалося створити токен",
       "twoDeposits": "Введіть два депозити, які ви отримали на свій рахунок, щоб завершити перевірку банківського рахунка.",
+      "unexpectedStatus": "Неочікуваний статус: {}",
+      "updateError": "Помилка оновлення банківського рахунка",
       "updated": "Банківський рахунок оновлено.",
       "validate": {
         "accountNumber": "Код маршруту та номер рахунка обов'язкові.",
         "holderName": "Ім'я власника рахунка обов'язкове."
       },
-      "verified": "Банківський рахунок перевірено."
+      "verified": "Банківський рахунок перевірено.",
+      "verifyError": "Помилка перевірки банківського рахунка"
+    },
+    "captcha": {
+      "error": "Помилка перевірки reCAPTCHA. Спробуйте ще раз.",
+      "robot": "Перевірку reCAPTCHA не пройдено: виявлено робота. Спробуйте ще раз.",
+      "unexpected": "Неочікувана відповідь перевірки reCAPTCHA: {}"
     },
     "cardForm": {
       "addNew": "Додати нову карту",
       "added": "Карта успішно додана.",
+      "createError": "Помилка створення картки",
+      "createFailed": "Не вдалося створити картку",
+      "elementNotFound": "Елемент картки не знайдено",
       "expirationMonth": "Місяць закінчення:",
+      "expirationRequired": "Місяць і рік закінчення терміну дії не можуть бути порожніми.",
       "expirationYear": "Рік закінчення:",
+      "methodFailed": "Не вдалося створити спосіб оплати",
+      "updateError": "Помилка оновлення картки",
       "updated": "Карта успішно оновлена."
     },
     "common": {
@@ -80,11 +113,14 @@
       "frequency": "Частота",
       "fund": "Фонд",
       "funds": "Фонди",
+      "loadingSettings": "Завантаження налаштувань пожертв…",
       "loginToManage": "Увійдіть, щоб керувати наявними пожертвами",
       "make": "Зробити пожертву",
       "makeRecurring": "Зробити періодичну пожертву",
       "method": "Метод",
       "monthly": "Щомісячно",
+      "newCard": "Нова картка",
+      "noFunds": "Для цієї церкви не налаштовано жодного фонду пожертв. Зверніться до адміністратора.",
       "notes": "Notes",
       "orPayWith": "Or pay with",
       "preview": "Попередній перегляд пожертви",
@@ -95,6 +131,7 @@
       "thankYou": "Дякуємо за вашу пожертву!",
       "tooLow": "Сума пожертви повинна бути більша за $0,50",
       "total": "Загальна сума пожертви",
+      "useSaved": "Використати збережений спосіб оплати",
       "validate": {
         "amount": "Сума не може становити 0 доларів США.",
         "email": "Будь ласка, введіть свою адресу електронної пошти.",
@@ -111,6 +148,16 @@
       "amount": "Сума",
       "fund": "Фонд"
     },
+    "interval": {
+      "day": "{} день",
+      "days": "{} днів",
+      "month": "{} місяць",
+      "months": "{} місяців",
+      "week": "{} тиждень",
+      "weeks": "{} тижнів",
+      "year": "{} рік",
+      "years": "{} років"
+    },
     "kingdomFunding": {
       "enterBankDetails": "Enter your bank account details",
       "enterCardDetails": "Enter card details",
@@ -123,6 +170,7 @@
       "loadingPaymentForm": "Loading payment form...",
       "memo": "Memo (optional)",
       "missingTokenizationKey": "Missing tokenization key",
+      "nameOnAccount": "Ім'я на рахунку",
       "payWithBank": "Bank (ACH)",
       "payWithCard": "Card",
       "paymentFormNotAvailable": "Payment form not available",
@@ -145,22 +193,74 @@
       "method": "Method",
       "willAppear": "Donations will appear once a donation has been entered."
     },
+    "payment": {
+      "authError": "Під час автентифікації сталася помилка.",
+      "authFailed": "Помилка автентифікації.",
+      "authFailedRetry": "Помилка автентифікації. Спробуйте ще раз.",
+      "authNotCompleted": "Автентифікацію платежу не завершено.",
+      "bankError": "Помилка обробки банківської пожертви",
+      "cardSaveError": "Під час збереження картки сталася помилка.",
+      "failed": "Платіж не вдався",
+      "gatewayUnsupported": "Обробка платежів Stripe недоступна для цього платіжного шлюзу",
+      "loadingOptions": "Завантаження варіантів оплати...",
+      "methodError": "Помилка способу оплати",
+      "methodProcessError": "Під час обробки вашого способу оплати сталася помилка.",
+      "noGateways": "Для цієї церкви немає доступних платіжних шлюзів.",
+      "notSuccessful": "Платіж не був успішним.",
+      "onlineUnavailable": "Онлайн-оплата недоступна для цієї церкви.",
+      "processError": "Під час обробки вашого платежу сталася помилка.",
+      "processingFailed": "Не вдалося обробити платіж",
+      "processorUnavailable": "Платіжна система недоступна. Спробуйте ще раз.",
+      "saveError": "Під час збереження вашого платежу сталася помилка.",
+      "stripeUnavailable": "Stripe недоступний",
+      "unavailable": "Обробка платежів недоступна",
+      "unexpectedErrorShort": "Сталася неочікувана помилка",
+      "unknownError": "Невідома помилка"
+    },
     "paymentMethods": {
       "addBank": "Додати банківський рахунок",
       "addCard": "Додати карту",
+      "addMethod": "Додати спосіб оплати",
+      "bank": "Банк",
+      "bankAccount": "Банківський рахунок",
+      "bankAccountAch": "Банківський рахунок (ACH)",
+      "bankAccountPad": "Банківський рахунок (PAD)",
+      "card": "Картка",
+      "cardSaved": "Картку успішно збережено.",
       "confirmDelete": "Ви впевнені, що хочете видалити цей спосіб оплати?",
+      "creditDebitCard": "Кредитна/дебетова картка",
       "deleteFailed": "Не вдалося видалити спосіб оплати. Будь ласка, спробуйте ще раз.",
       "deleted": "Спосіб оплати видалено.",
+      "formNotReady": "Форма картки не готова.",
+      "formNotReadyRetry": "Форма картки не готова. Зачекайте та спробуйте ще раз.",
+      "gatewayNotConfigured": "Платіжний шлюз не налаштовано для додавання способів оплати.",
       "inUse": "Цей спосіб оплати використовується для регулярної пожертви. Перенесіть пожертву на інший спосіб оплати, а потім видаліть цей.",
       "noSavedMethods": "Немає збережених способів оплати.",
+      "saveCard": "Зберегти картку",
+      "saveFailed": "Не вдалося зберегти спосіб оплати",
+      "title": "Способи оплати",
+      "type": "Тип: {}",
       "verify": "Перевірити рахунок"
     },
     "paypal": {
       "approved": "PayPal payment approved. Choose Donate to finish your gift.",
-      "captchaRequired": "Please complete the reCAPTCHA verification"
+      "captchaRequired": "Please complete the reCAPTCHA verification",
+      "cardFieldsUnavailable": "Поля картки PayPal недоступні. Потрібні HTTPS та активований обліковий запис продавця PayPal.",
+      "cardFieldsUnavailableRetry": "Поля картки PayPal недоступні. Переконайтеся, що використовується HTTPS і що PayPal Hosted Fields увімкнено.",
+      "cardNumber": "Номер картки",
+      "checkoutFailed": "Не вдалося оплатити через PayPal",
+      "checkoutUnavailable": "Оплата через PayPal недоступна",
+      "cvv": "CVV",
+      "donateWithPayPal": "Пожертвувати через PayPal",
+      "enterCard": "Введіть повні дані картки, щоб продовжити.",
+      "expiry": "Термін дії",
+      "fieldsNotAvailable": "PayPal Hosted Fields недоступні",
+      "invalidCard": "Укажіть дійсні дані картки",
+      "loadingFields": "Завантаження захищених полів картки PayPal…"
     },
     "paystack": {
       "emailRequired": "An email address is required to pay with Paystack.",
+      "loadFailed": "Не вдалося завантажити Paystack",
       "paymentFailed": "Payment was not completed.",
       "popupHint": "You'll complete payment in a secure Paystack window. Card, mobile money and bank transfer are accepted.",
       "saveOnlyWithGift": "Payment methods are saved when you give — check \"Save this card\" while making a gift."
@@ -173,13 +273,21 @@
       "funds": "Фонди",
       "method": "Метод пожертви",
       "notes": "Примітки",
+      "oneTimeDonation": "Одноразова пожертва",
+      "recurringCreated": "Періодичну пожертву створено. Дякуємо за вашу пожертву.",
+      "recurringDonation": "Періодична пожертва",
       "startingOn": "Починаючи з",
+      "thankYou": "Дякуємо за вашу пожертву.",
+      "title": "Попередній перегляд пожертви",
       "total": "Усього",
       "type": "Тип пожертви",
       "weekly": "Weekly"
     },
     "recurring": {
       "amount": "Сума",
+      "cancelFailed": "Не вдалося скасувати періодичну пожертву. Спробуйте ще раз.",
+      "cancelTooltip": "Скасувати періодичну пожертву",
+      "confirmCancel": "Ви впевнені, що хочете скасувати цю періодичну пожертву?",
       "confirmPause": "Ви впевнені, що хочете призупинити цю періодичну пожертву?",
       "every": "Кожних",
       "interval": "Інтервал",
@@ -193,10 +301,37 @@
       "resumeFailed": "Не вдалося відновити періодичну пожертву. Спробуйте ще раз.",
       "resumeTooltip": "Відновити періодичну пожертву",
       "resumedMessage": "Періодичну пожертву відновлено.",
-      "startDate": "Дата початку"
+      "startDate": "Дата початку",
+      "title": "Періодичні пожертви"
     }
   },
   "eventCalendar": {
+    "addAllGroupEvents": "Додати всі події групи",
+    "addEvent": "Додати подію",
+    "addGroup": "Додати групу",
+    "addSpecificEvents": "Додати конкретні події",
+    "allDates": "Усі дати",
+    "allDay": "Увесь день",
+    "allDayAria": "Позначити подію як таку, що триває весь день",
+    "cancelLower": "скасувати",
+    "clickEventToAdd": "*Натисніть на подію, щоб додати її до добірного календаря.*",
+    "confirmDelete": "Ви впевнені, що хочете видалити цю подію?",
+    "copied": "Скопійовано в буфер обміну!",
+    "copyIcsLink": "Копіювати посилання ICS",
+    "deleteEvent": "Видалити подію",
+    "deleteRecurringEvent": "Видалити повторювану подію",
+    "downloadIcsFile": "Завантажити файл ICS",
+    "editEvent": "Редагувати подію",
+    "editRecurringEvent": "Редагувати повторювану подію",
+    "endDateAria": "Дата завершення події",
+    "endDateTimeAria": "Дата й час завершення події",
+    "endTime": "Час завершення",
+    "followingDates": "Ця та всі наступні дати",
+    "justThisDate": "Лише ця дата",
+    "noEventsToAdd": "*Подій не знайдено. Додайте події до окремої групи, перш ніж додавати їх до добірного календаря.*",
+    "noGroups": "Групи не знайдені.",
+    "private": "Приватна: ",
+    "privateAria": "Перемкнути приватність події",
     "recurring": {
       "day": {
         "friday": "П'ятниця",
@@ -235,7 +370,36 @@
         "third": "третій"
       },
       "toggleWeekday": "Перемкнути {} для щотижневого повторення"
-    }
+    },
+    "recurringAria": "Позначити подію як повторювану",
+    "recurringLabel": "Повторювана",
+    "saveEvent": "Зберегти подію",
+    "selectGroup": "Виберіть групу",
+    "startDateAria": "Дата початку події",
+    "startDateTimeAria": "Дата й час початку події",
+    "startTime": "Час початку",
+    "subscribe": "Підписатися",
+    "subscribeTitle": "Підписатися на календар",
+    "subscribeTooltip": "Скопіюйте URL-адресу та додайте її до свого Google Календаря (або іншого)",
+    "title": "Назва",
+    "titleAria": "Назва події",
+    "titleRequired": "Введіть назву",
+    "toolbar": {
+      "agenda": "Розклад",
+      "allDay": "Увесь день",
+      "back": "Назад",
+      "date": "Дата",
+      "day": "День",
+      "event": "Подія",
+      "month": "Місяць",
+      "more": "ще {}",
+      "next": "Далі",
+      "noEvents": "У цьому діапазоні немає подій.",
+      "time": "Час",
+      "today": "Сьогодні",
+      "week": "Тиждень"
+    },
+    "viewEvent": "Переглянути подію"
   },
   "fileUpload": {
     "file": "File",
@@ -249,10 +413,12 @@
     "confirmDelete": "Ви впевнені, що хочете видалити ці дані форми?",
     "continue": "Продовжити",
     "editForm": "Редагувати форму",
+    "field": "Поле",
     "fileHelp": "PDF, JPG або PNG, до 10 МБ.",
     "fileTooLarge": "Розмір файлу не повинен перевищувати 10 МБ.",
     "fileTypeError": "Виберіть файл PDF, JPG або PNG.",
     "isRequired": "обов'язково",
+    "paymentUnsupported": "Для обробки платежів потрібна інтеграція з платіжним провайдером",
     "removeFile": "Видалити",
     "stepProgress": "{current} з {total}",
     "submit": "Надіслати",
@@ -264,10 +430,96 @@
   "gallery": {
     "aspectRatio": "Співвідношення сторін",
     "confirmDelete": "Ви впевнені, що хочете видалити це зображення з галереї?",
-    "freeForm": "Вільна форма"
+    "deleteImage": "Видалити зображення",
+    "freeForm": "Вільна форма",
+    "gallery": "Галерея",
+    "selectImage": "Вибрати зображення",
+    "selectPhoto": "Виберіть фото",
+    "stockPhotos": "Стокові фото",
+    "upload": "Завантажити",
+    "uploadFailed": "Зображення оброблено, але завантажити його не вдалося. Можливо, API недоступний у цьому середовищі."
   },
   "htmlEditor": {
-    "customHtml": "У цьому листі використовується користувацький HTML. Для редагування скористайтеся HTML Source."
+    "alignCenter": "Вирівняти по центру",
+    "alignLeft": "Вирівняти ліворуч",
+    "alignRight": "Вирівняти праворуч",
+    "appearance": "Вигляд",
+    "backgroundColor": "Колір фону",
+    "bold": "Жирний",
+    "bulletList": "Маркований список",
+    "bulletedList": "Маркований список",
+    "button": "Кнопка",
+    "clearFormatting": "Очистити форматування",
+    "code": "Код",
+    "codeBlock": "Блок коду",
+    "customHtml": "У цьому листі використовується користувацький HTML. Для редагування скористайтеся HTML Source.",
+    "customHtmlTitle": "Власний HTML",
+    "editLink": "Редагувати посилання",
+    "enterHtml": "Введіть HTML-код...",
+    "fontSize": "Розмір шрифту",
+    "formatBold": "Зробити текст жирним",
+    "formatItalic": "Зробити текст курсивним",
+    "formatStrikethrough": "Закреслити текст",
+    "formatSubscript": "Зробити текст нижнім індексом",
+    "formatSuperscript": "Зробити текст верхнім індексом",
+    "formatUnderline": "Підкреслити текст",
+    "fullWidthButton": "Кнопка на всю ширину",
+    "heading": "Заголовок",
+    "heading1": "Заголовок 1",
+    "heading2": "Заголовок 2",
+    "heading3": "Заголовок 3",
+    "heading4": "Заголовок 4",
+    "heading5": "Заголовок 5",
+    "heading6": "Заголовок 6",
+    "horizontalRule": "Горизонтальна лінія",
+    "htmlEditor": "Редактор HTML",
+    "htmlSource": "Джерело HTML",
+    "insertCodeBlock": "Вставити блок коду",
+    "insertLink": "Вставити посилання",
+    "italic": "Курсив",
+    "justify": "Вирівняти по ширині",
+    "normal": "Звичайний",
+    "numberedList": "Нумерований список",
+    "openNewWindow": "Відкрити в новому вікні",
+    "preview": "Попередній перегляд",
+    "quote": "Цитата",
+    "redo": "Повторити",
+    "size": "Розмір",
+    "sizes": {
+      "large": "Великий",
+      "medium": "Середній",
+      "small": "Малий"
+    },
+    "standardLink": "Стандартне посилання",
+    "startTyping": "Почніть вводити текст...",
+    "startTypingHtml": "Почніть вводити HTML-вміст...",
+    "strikethrough": "Закреслений",
+    "subscript": "Нижній індекс",
+    "superscript": "Верхній індекс",
+    "textColor": "Колір тексту",
+    "underline": "Підкреслений",
+    "undo": "Скасувати дію",
+    "url": "URL",
+    "variant": "Варіант",
+    "variants": {
+      "accent": "Акцент",
+      "danger": "Небезпека",
+      "dark": "Темний",
+      "darkAccent": "Темний акцент",
+      "info": "Інформація",
+      "light": "Світлий",
+      "lightAccent": "Світлий акцент",
+      "primary": "Основний",
+      "secondary": "Додатковий",
+      "success": "Успіх",
+      "transparentAccent": "Прозорий акцент",
+      "transparentDark": "Прозорий темний",
+      "transparentDarkAccent": "Прозорий темний акцент",
+      "transparentLight": "Прозорий світлий",
+      "transparentLightAccent": "Прозорий світлий акцент",
+      "warning": "Попередження"
+    },
+    "visualEditor": "Візуальний редактор"
   },
   "iconPicker": {
     "iconsAvailable": "icons available",
@@ -275,19 +527,32 @@
     "search": "Search icons..."
   },
   "login": {
+    "accessChurch": "Введіть свою електронну пошту та пароль, щоб отримати доступ до своєї церкви",
     "accountExists": "У вас уже є обліковий запис ChurchApps. Увійдіть за його допомогою.",
+    "alreadyHaveAccount": "Уже маєте обліковий запис?",
+    "backToSignIn": "Назад до входу",
+    "churchLogo": "Логотип церкви",
+    "churchNameLogo": "Логотип {}",
+    "codeSentTo": "Ми надіслали 6-значний код на {}.",
     "continueGoogle": "Continue with Google",
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
+    "createAccountIntro": "Створіть новий обліковий запис, щоб отримати доступ до своєї церкви",
+    "createAccountTitle": "Створити обліковий запис",
+    "donate": "Пожертвувати",
     "email": "Email",
     "emailCode": "Надіслати код на пошту",
     "emailCodeInstructions": "Введіть свою електронну адресу, і ми надішлемо вам 6-значний код для входу.",
     "emailCodeTitle": "Вхід за допомогою коду",
+    "emailForCode": "Введіть свою електронну пошту, щоб отримати код підтвердження",
     "enterCode": "Введіть код підтвердження",
     "enterCodeInstructions": "Введіть 6-значний код, який ми щойно надіслали вам електронною поштою.",
     "expiredLink": "Поточне посилання закінчилось.",
     "forgot": "Забув пароль",
     "goLogin": "Go to Login",
+    "invalidCode": "Недійсний код",
+    "linkExpired": "Термін дії вашого посилання закінчився",
+    "loggedOut": "Ви успішно вийшли.",
     "login": "Вхід",
     "mfaCode": "Код",
     "mfaInstructions": "Введіть 6-значний код із застосунку автентифікації або один із резервних кодів.",
@@ -297,18 +562,30 @@
     "noAccountFound": "Обліковий запис із цією електронною адресою не знайдено. Зареєструйтеся, щоб продовжити.",
     "or": "or",
     "password": "Пароль",
+    "recordFound": "Ми знайшли ваш запис у {}. Завершіть реєстрацію, щоб прив'язати свій обліковий запис.",
     "register": "Зареєструватися",
     "registerThankYou": "Дякуємо за реєстрацію! Будь ласка, перевірте свою електронну пошту, щоб перевірити свій обліковий запис.",
+    "reportBug": "Повідомити про помилку",
     "requestLink": "Запросити нове посилання скидання",
     "resendCode": "Надіслати код повторно",
+    "resendCodeFailed": "Не вдалося повторно надіслати код",
+    "resendCodeIn": "Надіслати код повторно через {} с",
     "reset": "Скинути",
+    "resetFailed": "Не вдалося скинути ваш пароль. Перевірте з'єднання та спробуйте ще раз.",
     "resetInstructions": "Введіть свою адресу електронної пошти, щоб запросити скидання пароля.",
     "resetPassword": "Скинути пароль",
     "resetSent": "Password reset email sent!",
     "sendCode": "Надіслати код",
+    "sending": "Надсилання...",
     "setPassword": "Встановити пароль",
+    "setPasswordPrompt": "Установіть свій пароль.",
+    "setPasswordWelcome": "З поверненням, {}. Установіть свій пароль.",
     "signIn": "Вхід",
+    "signInLink": "Увійти",
     "signInTitle": "Будь ласка, увійдіть",
+    "tagline": "Служіння, яке підтримують, а не продають",
+    "togglePassword": "перемкнути видимість пароля",
+    "tooManyRequests": "Забагато запитів",
     "usePassword": "Увійти з паролем",
     "validate": {
       "code": "Введіть 6-значний код.",
@@ -329,8 +606,21 @@
   },
   "markdownEditor": {
     "content": "Вміст",
+    "enterText": "Введіть текст...",
+    "formatBold": "Форматувати жирним",
+    "formatCode": "Форматувати як код",
+    "formatItalics": "Форматувати курсивом",
+    "formatUnderline": "Форматувати підкресленням",
+    "formattingOptions": "Параметри форматування",
+    "fullScreen": "На весь екран",
+    "insertImage": "Вставити зображення",
+    "largeHeading": "Великий заголовок",
     "markdownEditor": "Markdown Editor",
-    "markdownGuide": "Посібник Markdown"
+    "markdownGuide": "Посібник Markdown",
+    "openNewWindow": "- Відкрити в новому вікні",
+    "smallHeading": "Малий заголовок",
+    "textFormat": "Формат тексту",
+    "url": "URL"
   },
   "month": {
     "april": "April",
@@ -347,21 +637,36 @@
     "september": "September"
   },
   "notes": {
+    "addNote": "Додати нотатку",
+    "cantEditOthers": "Ви не можете редагувати повідомлення, надіслане іншими.",
     "comment": "коментар",
     "comments": "коментарі",
     "confirmDelete": "Видалити цю нотатку? Цю дію не можна скасувати.",
     "deletedNote": "Видалена нотатка",
     "deletedNoteBy": "Нотатка від {name}, {posted} · видалено {deleted}",
+    "editMessage": "Відредагуйте своє повідомлення...",
+    "editNote": "Редагувати нотатку",
+    "edited": "(змінено)",
     "editedViewHistory": "(змінено · переглянути історію)",
+    "emoji": {
+      "gestures": "Жести",
+      "hearts": "Серця та символи",
+      "objects": "Предмети",
+      "smileys": "Смайлики"
+    },
+    "enableNotifications": "Увімкнути сповіщення",
     "formatBold": "Жирний",
     "formatBullets": "Маркований список",
     "formatItalic": "Курсив",
     "formatNumbered": "Нумерований список",
+    "muteNotifications": "Вимкнути сповіщення",
     "notes": "Примітки",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
     "openFile": "Open file",
+    "saveFailed": "Не вдалося зберегти повідомлення. Спробуйте ще раз.",
     "startConversation": "Start a conversation",
+    "typeMessage": "Введіть повідомлення...",
     "validate": {
       "content": "Будь ласка, введіть примітку."
     },
@@ -369,6 +674,7 @@
     "viewHistory": "Переглянути історію"
   },
   "person": {
+    "avatar": "Аватар користувача",
     "email": "Email",
     "firstName": "Ім'я",
     "lastName": "Прізвище",
@@ -426,15 +732,23 @@
     "linkCopied": "Посилання скопійовано",
     "playlists": "Плейлисти",
     "share": "Поділитися",
+    "shareText": "Перегляньте цю проповідь: \"{title}\" {url}",
     "unableToShare": "Не вдалося поділитися"
   },
   "stockPhotos": {
     "photoBy": "Фото від:",
-    "providedBy": "Стокові фотографії надані"
+    "providedBy": "Стокові фотографії надані",
+    "searchTerm": "Пошуковий запит"
   },
   "support": {
     "discussions": "Форум підтримки",
-    "documentation": "Документація"
+    "documentation": "Документація",
+    "featuresTour": "Огляд можливостей",
+    "forum": "Форум",
+    "getSupport": "Отримати підтримку",
+    "openHelp": "Відкрити довідку підтримки",
+    "reportIssue": "Повідомити про проблему",
+    "viewDocumentation": "Переглянути документацію"
   },
   "validation": {
     "date": "Введіть дійсну дату",
@@ -447,31 +761,169 @@
     "phone": "Введіть дійсний номер телефону",
     "required": "Це поле є обов'язковим"
   },
+  "websiteElement": {
+    "announcement": {
+      "dismiss": "Закрити оголошення",
+      "label": "Оголошення",
+      "learnMore": "Докладніше"
+    },
+    "box": {
+      "drop": "Перетягніть сюди, щоб додати до блоку",
+      "empty": "Блок: додайте елементи"
+    },
+    "button": {
+      "label": "Посилання кнопки"
+    },
+    "calendar": {
+      "notSelected": "Календар не вибрано. Налаштуйте цей елемент.",
+      "unknownType": "Невідомий тип календаря: {}"
+    },
+    "campaign": {
+      "donation": "{} пожертва",
+      "donations": "Пожертв: {}",
+      "empty": "Прогрес кампанії: виберіть фонд і встановіть ціль",
+      "give": "Пожертвувати",
+      "raised": "Зібрано {raised} із цілі {goal}"
+    },
+    "carousel": {
+      "drop": "Перетягніть сюди, щоб додати слайд"
+    },
+    "countdown": {
+      "days": "Дні",
+      "hours": "Години",
+      "minutes": "Хвилини",
+      "seconds": "Секунди",
+      "starting": "Починаємо зараз!"
+    },
+    "donateLink": {
+      "custom": "Пожертвувати довільну суму",
+      "donateAmount": "Пожертвувати ${}",
+      "donateNow": "ПОЖЕРТВУВАТИ ЗАРАЗ",
+      "options": "Варіанти пожертви",
+      "other": "Інше"
+    },
+    "donation": {
+      "form": "Форма пожертви",
+      "missingCaptchaKey": "Не вдалося завантажити форму пожертви: відсутній ключ сайту reCAPTCHA",
+      "previewNote": "Попередній перегляд доступний на опублікованій сторінці"
+    },
+    "dropHere": "Перетягніть сюди, щоб додати",
+    "dropZone": "Зона перетягування: {}",
+    "form": {
+      "fillAgain": "Заповнити знову",
+      "submitted": "Вашу форму успішно надіслано."
+    },
+    "gallery": {
+      "empty": "Галерея: додайте фото, щоб почати",
+      "next": "Далі",
+      "previous": "Назад"
+    },
+    "groups": {
+      "allCategories": "Усі категорії",
+      "category": "Категорія",
+      "noDescription": "Опис не надано.",
+      "noGroups": "Груп не знайдено",
+      "noMatches": "Жодна група не відповідає вашим фільтрам.",
+      "search": "Пошук груп за назвою або описом"
+    },
+    "image": {
+      "closeLightbox": "Закрити збільшене зображення",
+      "lightbox": "Збільшене зображення"
+    },
+    "launcher": {
+      "close": "Закрити меню",
+      "open": "Відкрити меню"
+    },
+    "podcast": {
+      "artwork": "Обкладинка подкасту",
+      "downloadEpisode": "Завантажити {}",
+      "durationHours": "{hours} год {minutes} хв",
+      "empty": "Подкаст: введіть URL-адресу RSS-стрічки подкасту, щоб показати випуски",
+      "episode": "випуск",
+      "episodeNumber": "Випуск {}",
+      "loadError": "Не вдалося завантажити стрічку подкасту",
+      "noEpisodes": "Випусків ще немає.",
+      "shareEpisode": "Поділитися {}",
+      "shareText": "Перегляньте цей випуск: \"{title}\" {url}",
+      "unavailable": "Цей подкаст зараз недоступний."
+    },
+    "row": {
+      "drop": "Перетягніть сюди, щоб додати до рядка"
+    },
+    "serviceTimes": {
+      "empty": "Час служінь: опублікованих служінь не знайдено",
+      "title": "Час служінь"
+    },
+    "socialIcons": {
+      "empty": "Іконки соцмереж: додайте принаймні одну URL-адресу профілю"
+    },
+    "staffGrid": {
+      "empty": "Сітка команди: виберіть групу з публічним списком учасників"
+    },
+    "stats": {
+      "empty": "Статистика: додайте елементи, щоб почати"
+    },
+    "stream": {
+      "offline": "Заповнювач офлайн-відео"
+    },
+    "testimonial": {
+      "empty": "Свідчення: додайте цитати, щоб почати"
+    },
+    "unknownType": "Невідомий тип елемента: {}",
+    "video": {
+      "ended": "Поточне служіння завершено.",
+      "nextService": "Час наступного служіння",
+      "sermonVideo": "Відео проповіді"
+    }
+  },
   "wrapper": {
     "allCaughtUp": "Ви все переглянули!",
+    "back": "Назад",
     "chatWith": "Chat with",
     "clearAll": "Очистити все",
     "clearAllNotificationsConfirm": "Очистити всі сповіщення?",
+    "confirmDeleteConversation": "Видалити цю розмову?",
+    "conversationCount": "{} розмова",
+    "conversationsCount": "Розмов: {}",
+    "conversationsIntro": "Почніть змістовні розмови з членами своєї спільноти. Ваші повідомлення з'являться тут.",
     "currentChurch": "Поточна церква",
     "deleteChurch": "Delete",
+    "deleteConversation": "Видалити розмову",
+    "deleteItem": "Видалити елемент",
     "deleteNotification": "Видалити сповіщення",
     "editAccount": "Редагувати обліковий запис",
     "editChurchProfile": "Редагувати профіль у церкві",
     "editProfile": "Редагувати профіль",
+    "invalidChurchData": "Помилка: недійсний формат даних церкви",
+    "loadingChurches": "Завантаження церков...",
     "logout": "Logout",
     "messages": "Messages",
     "newBadge": "Нове",
+    "newConversationHint": "Натисніть кнопку + вище, щоб почати першу розмову",
     "newPrivateMessage": "Нове приватне повідомлення",
+    "noChurches": "Немає доступних церков",
+    "noConversations": "Немає розмов",
+    "noConversationsYet": "Розмов ще немає",
+    "noMessagePreview": "Попередній перегляд повідомлення недоступний",
     "noNotifications": "Немає сповіщень",
+    "noPeopleFound": "Людей не знайдено",
     "notifications": "Notifications",
+    "peopleFound": "Знайдено людей: {}",
+    "personFound": "Знайдено {} особу",
+    "primaryMenu": "Головне меню",
     "privateConversation": "Private Conversation",
     "privateMessage": "Приватне повідомлення",
     "profile": "Profile",
+    "searchByName": "Пошук за ім'ям...",
     "searchForPerson": "Пошук особи",
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
     "switchChurch": "Switch Church",
-    "viewDetails": "Докладніше"
+    "tryDifferentName": "Спробуйте пошукати за іншим ім'ям",
+    "unknown": "Невідомо",
+    "unknownUser": "Невідомий користувач",
+    "viewDetails": "Докладніше",
+    "you": "Ви:"
   }
 }

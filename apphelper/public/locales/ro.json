@@ -20,6 +20,8 @@
     "delete": "Șterge",
     "edit": "Editează",
     "error": "Eroare",
+    "loading": "Se încarcă",
+    "no": "Nu",
     "optional": "Opțional",
     "pleaseWait": "Vă rugăm să așteptați...",
     "remove": "Elimină",
@@ -27,7 +29,8 @@
     "save": "Salvează",
     "search": "Caută",
     "submit": "Trimite",
-    "update": "Actualizează"
+    "update": "Actualizează",
+    "yes": "Da"
   },
   "createPerson": {
     "addNewPerson": "Adăugați o persoană nouă",
@@ -38,28 +41,58 @@
   "donation": {
     "bankForm": {
       "accountNumber": "Numărul contului",
+      "addNew": "Adaugă un cont bancar nou",
       "added": "Cont bancar adăugat. Verificați contul bancar pentru a face o donație.",
+      "bothDepositsRequired": "Ambele sume ale depunerilor sunt obligatorii.",
       "company": "Companie",
+      "confirmFailed": "Contul bancar nu a putut fi confirmat",
+      "connect": "Conectează contul bancar",
+      "connectError": "Eroare la conectarea contului bancar",
+      "connectSecurely": "Conectați în siguranță contul bancar folosind Stripe Financial Connections.",
+      "connectSecurelyNote": "Veți fi redirecționat pentru a vă conecta la bancă și a autoriza conexiunea. Datele de autentificare bancare nu ne sunt niciodată comunicate.",
+      "connecting": "Se conectează la banca dumneavoastră...",
       "firstDeposit": "Prima depunere",
+      "guestConnectNote": "Vă veți conecta la bancă pentru a autoriza conexiunea. Datele de autentificare nu sunt niciodată comunicate.",
       "holderName": "Numele titularului contului este obligatoriu.",
       "individual": "Persoană fizică",
+      "microDeposits": "Cont bancar adăugat. Verificați extrasul de cont pentru micile depuneri necesare verificării.",
       "name": "Numele titularului contului",
       "needVerified": "Conturile bancare vor trebui verificate înainte de a face donații. Contul dumneavoastră va primi două mici depuneri în aproximativ 1-3 zile lucrătoare. Va trebui să introduceți acele sume de depunere pentru a termina verificarea contului selectând link-ul de verificare a contului lângă contul bancar din secțiunea metodelor de plată.",
+      "notCompleted": "Conectarea contului bancar nu a fost finalizată. Vă rugăm să încercați din nou.",
+      "notVerifiedInstantly": "Acest cont bancar nu a putut fi verificat instantaneu. Donați cu cardul sau conectați-vă și adăugați contul bancar în profilul de donații.",
+      "padConnect": "Adăugați în siguranță contul bancar canadian pentru debitare preautorizată.",
+      "padConnectNote": "Veți introduce numărul instituției, numărul de tranzit și numărul contului și veți accepta un mandat de debitare. Datele sunt gestionate de Stripe.",
       "routingNumber": "Cod de rutare",
       "secondDeposit": "A doua depunere",
+      "tokenError": "Eroare la crearea tokenului bancar",
+      "tokenFailed": "Tokenul nu a putut fi creat",
       "twoDeposits": "Introduceți cele două depuneri pe care le-ați primit în cont pentru a termina verificarea contului bancar.",
+      "unexpectedStatus": "Stare neașteptată: {}",
+      "updateError": "Eroare la actualizarea contului bancar",
       "updated": "Cont bancar actualizat.",
       "validate": {
         "accountNumber": "Sunt necesare codul de rutare și numărul contului.",
         "holderName": "Este necesar numele titularului contului."
       },
-      "verified": "Cont bancar verificat."
+      "verified": "Cont bancar verificat.",
+      "verifyError": "Eroare la verificarea contului bancar"
+    },
+    "captcha": {
+      "error": "Eroare la verificarea reCAPTCHA. Vă rugăm să încercați din nou.",
+      "robot": "Verificarea reCAPTCHA a eșuat: a fost detectat un robot. Vă rugăm să încercați din nou.",
+      "unexpected": "Răspuns neașteptat la verificarea reCAPTCHA: {}"
     },
     "cardForm": {
       "addNew": "Adaugă un card nou",
       "added": "Cardul a fost adăugat.",
+      "createError": "Eroare la crearea cardului",
+      "createFailed": "Crearea cardului a eșuat",
+      "elementNotFound": "Elementul cardului nu a fost găsit",
       "expirationMonth": "Luna expirării:",
+      "expirationRequired": "Luna și anul expirării nu pot fi necompletate.",
       "expirationYear": "Anul expirării:",
+      "methodFailed": "Metoda de plată nu a putut fi creată",
+      "updateError": "Eroare la actualizarea cardului",
       "updated": "Cardul a fost actualizat."
     },
     "common": {
@@ -80,11 +113,14 @@
       "frequency": "Frecvență",
       "fund": "Fond",
       "funds": "Fonduri",
+      "loadingSettings": "Se încarcă setările pentru donații…",
       "loginToManage": "Conectați-vă pentru a gestiona donațiile existente",
       "make": "Faceți o donație",
       "makeRecurring": "Faceți o donație recurentă",
       "method": "Metodă",
       "monthly": "Lunar",
+      "newCard": "Card nou",
+      "noFunds": "Nu au fost configurate fonduri de donații pentru această biserică. Vă rugăm să contactați administratorul.",
       "notes": "Note",
       "orPayWith": "Sau plătiți cu",
       "preview": "Previzualizare donație",
@@ -95,6 +131,7 @@
       "thankYou": "Mulțumim pentru donația dumneavoastră!",
       "tooLow": "Suma donației trebuie să fie mai mare de 0,50 USD",
       "total": "Suma totală a donației",
+      "useSaved": "Folosește o metodă de plată salvată",
       "validate": {
         "amount": "Suma nu poate fi 0 USD.",
         "email": "Vă rugăm să introduceți adresa de email.",
@@ -111,6 +148,16 @@
       "amount": "Suma",
       "fund": "Fond"
     },
+    "interval": {
+      "day": "{} zi",
+      "days": "{} zile",
+      "month": "{} lună",
+      "months": "{} luni",
+      "week": "{} săptămână",
+      "weeks": "{} săptămâni",
+      "year": "{} an",
+      "years": "{} ani"
+    },
     "kingdomFunding": {
       "enterBankDetails": "Introduceți datele contului bancar",
       "enterCardDetails": "Introduceți datele cardului",
@@ -123,6 +170,7 @@
       "loadingPaymentForm": "Se încarcă formularul de plată...",
       "memo": "Mențiune (opțional)",
       "missingTokenizationKey": "Lipsește cheia de tokenizare",
+      "nameOnAccount": "Numele titularului contului",
       "payWithBank": "Bancă (ACH)",
       "payWithCard": "Card",
       "paymentFormNotAvailable": "Formularul de plată nu este disponibil",
@@ -145,22 +193,74 @@
       "method": "Metodă",
       "willAppear": "Donațiile vor apărea după ce este înregistrată o donație."
     },
+    "payment": {
+      "authError": "A apărut o eroare în timpul autentificării.",
+      "authFailed": "Autentificarea a eșuat.",
+      "authFailedRetry": "Autentificarea a eșuat. Vă rugăm să încercați din nou.",
+      "authNotCompleted": "Autentificarea plății nu a fost finalizată.",
+      "bankError": "Eroare la procesarea donației bancare",
+      "cardSaveError": "A apărut o eroare la salvarea cardului.",
+      "failed": "Plata a eșuat",
+      "gatewayUnsupported": "Procesarea plăților Stripe nu este disponibilă pentru acest procesator",
+      "loadingOptions": "Se încarcă opțiunile de plată...",
+      "methodError": "Eroare la metoda de plată",
+      "methodProcessError": "A apărut o eroare la procesarea metodei de plată.",
+      "noGateways": "Nu există procesatori de plăți disponibili pentru această biserică.",
+      "notSuccessful": "Plata nu a reușit.",
+      "onlineUnavailable": "Plata online nu este disponibilă pentru această biserică.",
+      "processError": "A apărut o eroare la procesarea plății.",
+      "processingFailed": "Procesarea plății a eșuat",
+      "processorUnavailable": "Procesatorul de plăți nu este disponibil. Vă rugăm să încercați din nou.",
+      "saveError": "A apărut o eroare la salvarea plății.",
+      "stripeUnavailable": "Stripe nu este disponibil",
+      "unavailable": "Procesarea plăților nu este disponibilă",
+      "unexpectedErrorShort": "A apărut o eroare neașteptată",
+      "unknownError": "Eroare necunoscută"
+    },
     "paymentMethods": {
       "addBank": "Adaugă cont bancar",
       "addCard": "Adaugă card",
+      "addMethod": "Adaugă o metodă de plată",
+      "bank": "Bancă",
+      "bankAccount": "Cont bancar",
+      "bankAccountAch": "Cont bancar (ACH)",
+      "bankAccountPad": "Cont bancar (PAD)",
+      "card": "Card",
+      "cardSaved": "Cardul a fost salvat.",
       "confirmDelete": "Sigur doriți să ștergeți această metodă de plată?",
+      "creditDebitCard": "Card de credit/debit",
       "deleteFailed": "Metoda de plată nu a putut fi ștearsă. Vă rugăm să încercați din nou.",
       "deleted": "Metodă de plată ștearsă.",
+      "formNotReady": "Formularul cardului nu este gata.",
+      "formNotReadyRetry": "Formularul cardului nu este gata. Așteptați și încercați din nou.",
+      "gatewayNotConfigured": "Procesatorul de plăți nu este configurat pentru adăugarea metodelor de plată.",
       "inUse": "Această metodă de plată este folosită de o donație recurentă. Mutați donația pe o altă metodă de plată, apoi ștergeți-o pe aceasta.",
       "noSavedMethods": "Nu există metode de plată salvate.",
+      "saveCard": "Salvează cardul",
+      "saveFailed": "Metoda de plată nu a putut fi salvată",
+      "title": "Metode de plată",
+      "type": "Tip: {}",
       "verify": "Verifică contul"
     },
     "paypal": {
       "approved": "Plata PayPal a fost aprobată. Alegeți Donează pentru a finaliza donația.",
-      "captchaRequired": "Vă rugăm să finalizați verificarea reCAPTCHA"
+      "captchaRequired": "Vă rugăm să finalizați verificarea reCAPTCHA",
+      "cardFieldsUnavailable": "Câmpurile PayPal pentru card nu sunt disponibile. Sunt necesare HTTPS și un cont de comerciant PayPal activat.",
+      "cardFieldsUnavailableRetry": "Câmpurile PayPal pentru card nu sunt disponibile. Asigurați-vă că folosiți HTTPS și că PayPal Hosted Fields este activat.",
+      "cardNumber": "Numărul cardului",
+      "checkoutFailed": "Plata prin PayPal a eșuat",
+      "checkoutUnavailable": "Plata prin PayPal nu este disponibilă",
+      "cvv": "CVV",
+      "donateWithPayPal": "Donează cu PayPal",
+      "enterCard": "Introduceți toate datele cardului pentru a continua.",
+      "expiry": "Data expirării",
+      "fieldsNotAvailable": "PayPal Hosted Fields nu este disponibil",
+      "invalidCard": "Introduceți date valide ale cardului",
+      "loadingFields": "Se încarcă câmpurile securizate PayPal pentru card…"
     },
     "paystack": {
       "emailRequired": "Pentru plata cu Paystack este necesară o adresă de e-mail.",
+      "loadFailed": "Paystack nu a putut fi încărcat",
       "paymentFailed": "Plata nu a fost finalizată.",
       "popupHint": "Plata se finalizează într-o fereastră securizată Paystack. Se acceptă card, mobile money și transfer bancar.",
       "saveOnlyWithGift": "Metodele de plată se salvează când donați: bifați „Salvează acest card” în timpul donației."
@@ -173,13 +273,21 @@
       "funds": "Fonduri",
       "method": "Metoda de donație",
       "notes": "Note",
+      "oneTimeDonation": "Donație unică",
+      "recurringCreated": "Donația recurentă a fost creată. Vă mulțumim pentru donație.",
+      "recurringDonation": "Donație recurentă",
       "startingOn": "Începând cu",
+      "thankYou": "Vă mulțumim pentru donație.",
+      "title": "Previzualizarea donației",
       "total": "Total",
       "type": "Tip de donație",
       "weekly": "Săptămânal"
     },
     "recurring": {
       "amount": "Suma",
+      "cancelFailed": "Anularea donației recurente a eșuat. Vă rugăm să încercați din nou.",
+      "cancelTooltip": "Anulează donația recurentă",
+      "confirmCancel": "Sigur doriți să anulați această donație recurentă?",
       "confirmPause": "Sigur doriți să suspendați această donație recurentă?",
       "every": "La fiecare",
       "interval": "Interval",
@@ -193,10 +301,37 @@
       "resumeFailed": "Reluarea donației recurente a eșuat. Vă rugăm să încercați din nou.",
       "resumeTooltip": "Reluare donație recurentă",
       "resumedMessage": "Donație recurentă reluată.",
-      "startDate": "Data de început"
+      "startDate": "Data de început",
+      "title": "Donații recurente"
     }
   },
   "eventCalendar": {
+    "addAllGroupEvents": "Adaugă toate evenimentele grupului",
+    "addEvent": "Adaugă eveniment",
+    "addGroup": "Adaugă un grup",
+    "addSpecificEvents": "Adaugă anumite evenimente",
+    "allDates": "Toate datele",
+    "allDay": "Toată ziua",
+    "allDayAria": "Marchează evenimentul ca durând toată ziua",
+    "cancelLower": "anulează",
+    "clickEventToAdd": "*Faceți clic pe un eveniment pentru a-l adăuga în calendarul selectat.*",
+    "confirmDelete": "Sigur doriți să ștergeți acest eveniment?",
+    "copied": "Copiat în clipboard!",
+    "copyIcsLink": "Copiază linkul ICS",
+    "deleteEvent": "Șterge evenimentul",
+    "deleteRecurringEvent": "Șterge evenimentul recurent",
+    "downloadIcsFile": "Descarcă fișierul ICS",
+    "editEvent": "Editează evenimentul",
+    "editRecurringEvent": "Editează evenimentul recurent",
+    "endDateAria": "Data de sfârșit a evenimentului",
+    "endDateTimeAria": "Data și ora de sfârșit ale evenimentului",
+    "endTime": "Ora de sfârșit",
+    "followingDates": "Aceasta și toate datele următoare",
+    "justThisDate": "Doar această dată",
+    "noEventsToAdd": "*Nu s-au găsit evenimente. Adăugați evenimente în grupul respectiv înainte de a le adăuga în calendarul selectat.*",
+    "noGroups": "Nu s-au găsit grupuri.",
+    "private": "Privat: ",
+    "privateAria": "Comută confidențialitatea evenimentului",
     "recurring": {
       "day": {
         "friday": "Vineri",
@@ -235,7 +370,36 @@
         "third": "a treia"
       },
       "toggleWeekday": "Comutați {} pentru repetiția săptămânală"
-    }
+    },
+    "recurringAria": "Marchează evenimentul ca recurent",
+    "recurringLabel": "Recurent",
+    "saveEvent": "Salvează evenimentul",
+    "selectGroup": "Selectează un grup",
+    "startDateAria": "Data de început a evenimentului",
+    "startDateTimeAria": "Data și ora de început ale evenimentului",
+    "startTime": "Ora de început",
+    "subscribe": "Abonare",
+    "subscribeTitle": "Abonează-te la calendar",
+    "subscribeTooltip": "Copiați adresa URL și adăugați-o în Google Calendar (sau în alt calendar)",
+    "title": "Titlu",
+    "titleAria": "Titlul evenimentului",
+    "titleRequired": "Introduceți un titlu",
+    "toolbar": {
+      "agenda": "Agendă",
+      "allDay": "Toată ziua",
+      "back": "Înapoi",
+      "date": "Data",
+      "day": "Zi",
+      "event": "Eveniment",
+      "month": "Lună",
+      "more": "încă {}",
+      "next": "Următorul",
+      "noEvents": "Nu există evenimente în acest interval.",
+      "time": "Ora",
+      "today": "Astăzi",
+      "week": "Săptămână"
+    },
+    "viewEvent": "Vezi evenimentul"
   },
   "fileUpload": {
     "file": "Fișier",
@@ -249,10 +413,12 @@
     "confirmDelete": "Sigur doriți să ștergeți datele acestui formular?",
     "continue": "Continuă",
     "editForm": "Editare formular",
+    "field": "Câmp",
     "fileHelp": "PDF, JPG sau PNG, până la 10 MB.",
     "fileTooLarge": "Fișierul trebuie să aibă cel mult 10 MB.",
     "fileTypeError": "Vă rugăm să alegeți un fișier PDF, JPG sau PNG.",
     "isRequired": "este necesar",
+    "paymentUnsupported": "Procesarea plăților necesită integrarea cu un furnizor de plăți",
     "removeFile": "Eliminați",
     "stepProgress": "{current} din {total}",
     "submit": "Trimite",
@@ -264,10 +430,96 @@
   "gallery": {
     "aspectRatio": "Proporție de aspect",
     "confirmDelete": "Sigur doriți să ștergeți această imagine din galerie?",
-    "freeForm": "Formă liberă"
+    "deleteImage": "Șterge imaginea",
+    "freeForm": "Formă liberă",
+    "gallery": "Galerie",
+    "selectImage": "Selectează imaginea",
+    "selectPhoto": "Selectează o fotografie",
+    "stockPhotos": "Fotografii de stoc",
+    "upload": "Încarcă",
+    "uploadFailed": "Procesarea imaginii s-a încheiat, dar încărcarea a eșuat. Este posibil ca API-ul să nu fie disponibil în acest mediu."
   },
   "htmlEditor": {
-    "customHtml": "Acest e-mail folosește HTML personalizat. Folosiți HTML Source pentru a-l edita."
+    "alignCenter": "Aliniază la centru",
+    "alignLeft": "Aliniază la stânga",
+    "alignRight": "Aliniază la dreapta",
+    "appearance": "Aspect",
+    "backgroundColor": "Culoarea fundalului",
+    "bold": "Aldin",
+    "bulletList": "Listă cu buline",
+    "bulletedList": "Listă cu buline",
+    "button": "Buton",
+    "clearFormatting": "Șterge formatarea",
+    "code": "Cod",
+    "codeBlock": "Bloc de cod",
+    "customHtml": "Acest e-mail folosește HTML personalizat. Folosiți HTML Source pentru a-l edita.",
+    "customHtmlTitle": "HTML personalizat",
+    "editLink": "Editează linkul",
+    "enterHtml": "Introduceți codul HTML...",
+    "fontSize": "Mărimea fontului",
+    "formatBold": "Formatează textul ca aldin",
+    "formatItalic": "Formatează textul ca cursiv",
+    "formatStrikethrough": "Formatează textul ca tăiat",
+    "formatSubscript": "Formatează textul ca indice",
+    "formatSuperscript": "Formatează textul ca exponent",
+    "formatUnderline": "Formatează textul ca subliniat",
+    "fullWidthButton": "Buton pe toată lățimea",
+    "heading": "Titlu",
+    "heading1": "Titlu 1",
+    "heading2": "Titlu 2",
+    "heading3": "Titlu 3",
+    "heading4": "Titlu 4",
+    "heading5": "Titlu 5",
+    "heading6": "Titlu 6",
+    "horizontalRule": "Linie orizontală",
+    "htmlEditor": "Editor HTML",
+    "htmlSource": "Sursă HTML",
+    "insertCodeBlock": "Inserează bloc de cod",
+    "insertLink": "Inserează link",
+    "italic": "Cursiv",
+    "justify": "Aliniere stânga-dreapta",
+    "normal": "Normal",
+    "numberedList": "Listă numerotată",
+    "openNewWindow": "Deschide într-o fereastră nouă",
+    "preview": "Previzualizare",
+    "quote": "Citat",
+    "redo": "Refă",
+    "size": "Mărime",
+    "sizes": {
+      "large": "Mare",
+      "medium": "Mediu",
+      "small": "Mic"
+    },
+    "standardLink": "Link standard",
+    "startTyping": "Începeți să scrieți...",
+    "startTypingHtml": "Începeți să scrieți conținutul HTML...",
+    "strikethrough": "Tăiat",
+    "subscript": "Indice",
+    "superscript": "Exponent",
+    "textColor": "Culoarea textului",
+    "underline": "Subliniat",
+    "undo": "Anulează acțiunea",
+    "url": "URL",
+    "variant": "Variantă",
+    "variants": {
+      "accent": "Accent",
+      "danger": "Pericol",
+      "dark": "Închis",
+      "darkAccent": "Accent închis",
+      "info": "Informații",
+      "light": "Deschis",
+      "lightAccent": "Accent deschis",
+      "primary": "Principal",
+      "secondary": "Secundară",
+      "success": "Reușit",
+      "transparentAccent": "Accent transparent",
+      "transparentDark": "Închis transparent",
+      "transparentDarkAccent": "Accent închis transparent",
+      "transparentLight": "Deschis transparent",
+      "transparentLightAccent": "Accent deschis transparent",
+      "warning": "Avertisment"
+    },
+    "visualEditor": "Editor vizual"
   },
   "iconPicker": {
     "iconsAvailable": "pictograme disponibile",
@@ -275,19 +527,32 @@
     "search": "Căutați pictograme..."
   },
   "login": {
+    "accessChurch": "Introduceți e-mailul și parola pentru a accesa biserica dumneavoastră",
     "accountExists": "Aveți deja un cont ChurchApps. Vă rugăm să vă conectați cu acesta.",
+    "alreadyHaveAccount": "Aveți deja cont?",
+    "backToSignIn": "Înapoi la conectare",
+    "churchLogo": "Sigla bisericii",
+    "churchNameLogo": "Sigla {}",
+    "codeSentTo": "V-am trimis pe e-mail un cod din 6 cifre la {}.",
     "continueGoogle": "Continuă cu Google",
     "continueMicrosoft": "Continuă cu Microsoft",
     "createAccount": "Creați un cont",
+    "createAccountIntro": "Creați un cont nou pentru a accesa biserica dumneavoastră",
+    "createAccountTitle": "Creează contul",
+    "donate": "Donează",
     "email": "E-mail",
     "emailCode": "Trimite-mi un cod prin e-mail",
     "emailCodeInstructions": "Introduceți adresa de e-mail și vă vom trimite un cod de 6 cifre pentru autentificare.",
     "emailCodeTitle": "Autentificare cu un cod",
+    "emailForCode": "Introduceți e-mailul pentru a primi un cod de verificare",
     "enterCode": "Introduceți codul de verificare",
     "enterCodeInstructions": "Introduceți codul de 6 cifre pe care tocmai vi l-am trimis prin e-mail.",
     "expiredLink": "Linkul curent a expirat.",
     "forgot": "Ați uitat parola",
     "goLogin": "Mergi la conectare",
+    "invalidCode": "Cod nevalid",
+    "linkExpired": "Linkul dumneavoastră a expirat",
+    "loggedOut": "V-ați deconectat cu succes.",
     "login": "Conectare",
     "mfaCode": "Cod",
     "mfaInstructions": "Introduceți codul de 6 cifre din aplicația de autentificare sau unul dintre codurile de rezervă.",
@@ -297,18 +562,30 @@
     "noAccountFound": "Nu a fost găsit niciun cont cu acel e-mail. Înregistrați-vă pentru a continua.",
     "or": "sau",
     "password": "Parolă",
+    "recordFound": "Am găsit înregistrarea dumneavoastră la {}. Finalizați înregistrarea pentru a vă asocia contul.",
     "register": "Înregistrare",
     "registerThankYou": "Vă mulțumim pentru înregistrare! Vă rugăm să verificați email-ul pentru a vă verifica contul.",
+    "reportBug": "Raportează o eroare",
     "requestLink": "Cereți un nou link de resetare",
     "resendCode": "Retrimite codul",
+    "resendCodeFailed": "Codul nu a putut fi retrimis",
+    "resendCodeIn": "Retrimite codul în {} s",
     "reset": "Resetare",
+    "resetFailed": "Nu v-am putut reseta parola. Verificați conexiunea și încercați din nou.",
     "resetInstructions": "Introduceți adresa de email pentru a cere o resetare a parolei.",
     "resetPassword": "Resetare parolă",
     "resetSent": "E-mailul pentru resetarea parolei a fost trimis!",
     "sendCode": "Trimite codul",
+    "sending": "Se trimite...",
     "setPassword": "Stabilire parolă",
+    "setPasswordPrompt": "Vă rugăm să vă setați parola.",
+    "setPasswordWelcome": "Bine ați revenit, {}. Vă rugăm să vă setați parola.",
     "signIn": "Conectare",
+    "signInLink": "Conectați-vă",
     "signInTitle": "Vă rugăm să conectați-vă",
+    "tagline": "O lucrare susținută, nu vândută",
+    "togglePassword": "arată sau ascunde parola",
+    "tooManyRequests": "Prea multe solicitări",
     "usePassword": "Autentificare cu parolă",
     "validate": {
       "code": "Introduceți codul de 6 cifre.",
@@ -329,8 +606,21 @@
   },
   "markdownEditor": {
     "content": "Conținut",
+    "enterText": "Introduceți un text...",
+    "formatBold": "Formatează ca aldin",
+    "formatCode": "Formatează ca cod",
+    "formatItalics": "Formatează ca cursiv",
+    "formatUnderline": "Formatează ca subliniat",
+    "formattingOptions": "Opțiuni de formatare",
+    "fullScreen": "Ecran complet",
+    "insertImage": "Inserează imagine",
+    "largeHeading": "Titlu mare",
     "markdownEditor": "Markdown Editor",
-    "markdownGuide": "Ghid Markdown"
+    "markdownGuide": "Ghid Markdown",
+    "openNewWindow": "- Deschide într-o fereastră nouă",
+    "smallHeading": "Titlu mic",
+    "textFormat": "Formatul textului",
+    "url": "URL"
   },
   "month": {
     "april": "aprilie",
@@ -347,21 +637,36 @@
     "september": "septembrie"
   },
   "notes": {
+    "addNote": "Adaugă o notă",
+    "cantEditOthers": "Nu puteți edita mesajele trimise de alte persoane.",
     "comment": "comentariu",
     "comments": "comentarii",
     "confirmDelete": "Ștergeți această notă? Acțiunea nu poate fi anulată.",
     "deletedNote": "Notă ștearsă",
     "deletedNoteBy": "Notă de {name}, {posted} · ștearsă {deleted}",
+    "editMessage": "Editați mesajul...",
+    "editNote": "Editează nota",
+    "edited": "(editat)",
     "editedViewHistory": "(editată · vezi istoricul)",
+    "emoji": {
+      "gestures": "Gesturi",
+      "hearts": "Inimi și simboluri",
+      "objects": "Obiecte",
+      "smileys": "Fețe zâmbitoare"
+    },
+    "enableNotifications": "Activează notificările",
     "formatBold": "Aldin",
     "formatBullets": "Listă cu buline",
     "formatItalic": "Cursiv",
     "formatNumbered": "Listă numerotată",
+    "muteNotifications": "Dezactivează sunetul notificărilor",
     "notes": "Note",
     "notifyOff": "Notificări oprite",
     "notifyOn": "Notificări pornite",
     "openFile": "Deschide fișierul",
+    "saveFailed": "Mesajul nu a putut fi salvat. Vă rugăm să încercați din nou.",
     "startConversation": "Începeți o conversație",
+    "typeMessage": "Scrieți un mesaj...",
     "validate": {
       "content": "Vă rugăm să introduceți o notă."
     },
@@ -369,6 +674,7 @@
     "viewHistory": "Vezi istoricul"
   },
   "person": {
+    "avatar": "Avatarul utilizatorului",
     "email": "E-mail",
     "firstName": "Prenume",
     "lastName": "Nume de familie",
@@ -426,15 +732,23 @@
     "linkCopied": "Link copiat",
     "playlists": "Liste de redare",
     "share": "Distribuie",
+    "shareText": "Urmăriți această predică: \"{title}\" {url}",
     "unableToShare": "Nu se poate distribui"
   },
   "stockPhotos": {
     "photoBy": "Fotografie de:",
-    "providedBy": "Fotografii de stoc furnizate de"
+    "providedBy": "Fotografii de stoc furnizate de",
+    "searchTerm": "Termen de căutare"
   },
   "support": {
     "discussions": "Forum de asistență",
-    "documentation": "Documentație"
+    "documentation": "Documentație",
+    "featuresTour": "Turul funcțiilor",
+    "forum": "Forum",
+    "getSupport": "Obține asistență",
+    "openHelp": "Deschide ajutorul",
+    "reportIssue": "Raportează o problemă",
+    "viewDocumentation": "Vezi documentația"
   },
   "validation": {
     "date": "Introduceți o dată validă",
@@ -447,31 +761,169 @@
     "phone": "Introduceți un număr de telefon valid",
     "required": "Acest câmp este obligatoriu"
   },
+  "websiteElement": {
+    "announcement": {
+      "dismiss": "Închide anunțul",
+      "label": "Anunț",
+      "learnMore": "Află mai multe"
+    },
+    "box": {
+      "drop": "Plasați aici pentru a adăuga în casetă",
+      "empty": "Casetă: adăugați elemente"
+    },
+    "button": {
+      "label": "Link buton"
+    },
+    "calendar": {
+      "notSelected": "Niciun calendar selectat. Vă rugăm să configurați acest element.",
+      "unknownType": "Tip de calendar necunoscut: {}"
+    },
+    "campaign": {
+      "donation": "{} donație",
+      "donations": "{} donații",
+      "empty": "Progresul campaniei: selectați un fond și stabiliți un obiectiv",
+      "give": "Donează",
+      "raised": "{raised} strânși din obiectivul de {goal}"
+    },
+    "carousel": {
+      "drop": "Plasați aici pentru a adăuga un diapozitiv"
+    },
+    "countdown": {
+      "days": "Zile",
+      "hours": "Ore",
+      "minutes": "Minute",
+      "seconds": "Secunde",
+      "starting": "Începe acum!"
+    },
+    "donateLink": {
+      "custom": "Donează altă sumă",
+      "donateAmount": "Donează ${}",
+      "donateNow": "DONEAZĂ ACUM",
+      "options": "Opțiuni de donație",
+      "other": "Alta"
+    },
+    "donation": {
+      "form": "Formular de donație",
+      "missingCaptchaKey": "Formularul de donație nu poate fi încărcat: lipsește cheia de site reCAPTCHA",
+      "previewNote": "Previzualizarea este disponibilă pe pagina publicată"
+    },
+    "dropHere": "Plasați aici pentru a adăuga",
+    "dropZone": "Zonă de plasare: {}",
+    "form": {
+      "fillAgain": "Completează din nou",
+      "submitted": "Formularul a fost trimis cu succes."
+    },
+    "gallery": {
+      "empty": "Galerie: adăugați fotografii pentru a începe",
+      "next": "Următorul",
+      "previous": "Anterior"
+    },
+    "groups": {
+      "allCategories": "Toate categoriile",
+      "category": "Categorie",
+      "noDescription": "Nu există descriere.",
+      "noGroups": "Nu s-au găsit grupuri",
+      "noMatches": "Niciun grup nu corespunde filtrelor.",
+      "search": "Căutați grupuri după nume sau descriere"
+    },
+    "image": {
+      "closeLightbox": "Închide imaginea mărită",
+      "lightbox": "Imagine mărită"
+    },
+    "launcher": {
+      "close": "Închide meniul",
+      "open": "Deschide meniul"
+    },
+    "podcast": {
+      "artwork": "Coperta podcastului",
+      "downloadEpisode": "Descarcă {}",
+      "durationHours": "{hours} h {minutes} min",
+      "empty": "Podcast: introduceți adresa URL a unui flux RSS de podcast pentru a afișa episoadele",
+      "episode": "episod",
+      "episodeNumber": "Episodul {}",
+      "loadError": "Fluxul podcastului nu poate fi încărcat",
+      "noEpisodes": "Nu există încă episoade.",
+      "shareEpisode": "Distribuie {}",
+      "shareText": "Ascultați acest episod: \"{title}\" {url}",
+      "unavailable": "Acest podcast nu este disponibil momentan."
+    },
+    "row": {
+      "drop": "Plasați aici pentru a adăuga în rând"
+    },
+    "serviceTimes": {
+      "empty": "Programul serviciilor: nu s-au găsit servicii publicate",
+      "title": "Programul serviciilor"
+    },
+    "socialIcons": {
+      "empty": "Pictograme sociale: adăugați cel puțin o adresă URL de profil"
+    },
+    "staffGrid": {
+      "empty": "Grila echipei: selectați un grup cu listă publică de membri"
+    },
+    "stats": {
+      "empty": "Statistici: adăugați elemente pentru a începe"
+    },
+    "stream": {
+      "offline": "Imagine afișată când transmisiunea nu este activă"
+    },
+    "testimonial": {
+      "empty": "Mărturii: adăugați citate pentru a începe"
+    },
+    "unknownType": "Tip de element necunoscut: {}",
+    "video": {
+      "ended": "Serviciul curent s-a încheiat.",
+      "nextService": "Ora următorului serviciu",
+      "sermonVideo": "Videoclipul predicii"
+    }
+  },
   "wrapper": {
     "allCaughtUp": "Ați văzut tot!",
+    "back": "Înapoi",
     "chatWith": "Chat cu",
     "clearAll": "Șterge tot",
     "clearAllNotificationsConfirm": "Ștergeți toate notificările?",
+    "confirmDeleteConversation": "Ștergeți această conversație?",
+    "conversationCount": "{} conversație",
+    "conversationsCount": "{} conversații",
+    "conversationsIntro": "Începeți conversații valoroase cu membrii comunității dumneavoastră. Mesajele vor apărea aici.",
     "currentChurch": "Biserica curentă",
     "deleteChurch": "Șterge",
+    "deleteConversation": "Șterge conversația",
+    "deleteItem": "Șterge elementul",
     "deleteNotification": "Șterge notificarea",
     "editAccount": "Editează contul",
     "editChurchProfile": "Editează profilul bisericii",
     "editProfile": "Editează profilul",
+    "invalidChurchData": "Eroare: format nevalid al datelor bisericii",
+    "loadingChurches": "Se încarcă bisericile...",
     "logout": "Deconectare",
     "messages": "Mesaje",
     "newBadge": "Nou",
+    "newConversationHint": "Apăsați butonul + de mai sus pentru a începe prima conversație",
     "newPrivateMessage": "Mesaj privat nou",
+    "noChurches": "Nu există biserici disponibile",
+    "noConversations": "Nicio conversație",
+    "noConversationsYet": "Nicio conversație încă",
+    "noMessagePreview": "Previzualizarea mesajului nu este disponibilă",
     "noNotifications": "Nu există notificări",
+    "noPeopleFound": "Nu s-au găsit persoane",
     "notifications": "Notificări",
+    "peopleFound": "{} persoane găsite",
+    "personFound": "{} persoană găsită",
+    "primaryMenu": "Meniu principal",
     "privateConversation": "Conversație privată",
     "privateMessage": "Mesaj privat",
     "profile": "Profil",
+    "searchByName": "Căutați după nume...",
     "searchForPerson": "Căutare persoană",
     "support": "Asistență",
     "sureRemoveChurch": "Sigur doriți să ștergeți această biserică? Nu veți mai fi membru al {}.",
     "switchApp": "Schimbă aplicația",
     "switchChurch": "Schimbă biserica",
-    "viewDetails": "Vezi detaliile"
+    "tryDifferentName": "Încercați să căutați alt nume",
+    "unknown": "Necunoscut",
+    "unknownUser": "Utilizator necunoscut",
+    "viewDetails": "Vezi detaliile",
+    "you": "Dumneavoastră:"
   }
 }

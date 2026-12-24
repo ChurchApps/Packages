@@ -20,6 +20,8 @@
     "delete": "Ištrinti",
     "edit": "Edit",
     "error": "Error",
+    "loading": "Įkeliama",
+    "no": "Ne",
     "optional": "Neprivaloma",
     "pleaseWait": "Prašome palaukti...",
     "remove": "Pašalinti",
@@ -27,7 +29,8 @@
     "save": "Išsaugoti",
     "search": "Paieška",
     "submit": "Submit",
-    "update": "Atnaujinti"
+    "update": "Atnaujinti",
+    "yes": "Taip"
   },
   "createPerson": {
     "addNewPerson": "Add a New Person",
@@ -38,28 +41,58 @@
   "donation": {
     "bankForm": {
       "accountNumber": "Sąskaitos numeris",
+      "addNew": "Pridėti naują banko sąskaitą",
       "added": "Banko sąskaita pridėta. Patvirtinkite banko sąskaitą, kad atliktumėte auką.",
+      "bothDepositsRequired": "Būtina nurodyti abi indėlių sumas.",
       "company": "Įmonė",
+      "confirmFailed": "Nepavyko patvirtinti banko sąskaitos",
+      "connect": "Susieti banko sąskaitą",
+      "connectError": "Klaida susiejant banko sąskaitą",
+      "connectSecurely": "Saugiai susiekite savo banko sąskaitą naudodami Stripe Financial Connections.",
+      "connectSecurelyNote": "Būsite nukreipti prisijungti prie savo banko ir patvirtinti susiejimą. Jūsų banko prisijungimo duomenys niekada su mumis nebendrinami.",
+      "connecting": "Jungiamasi prie jūsų banko...",
       "firstDeposit": "Pirmas indėlis",
+      "guestConnectNote": "Prisijungsite prie savo banko, kad patvirtintumėte susiejimą. Jūsų prisijungimo duomenys niekada nebendrinami.",
       "holderName": "Account holder name is required.",
       "individual": "Asmeninis",
+      "microDeposits": "Banko sąskaita pridėta. Patikrinkite banko išrašą, ar gavote mažus indėlius, skirtus patvirtinimui.",
       "name": "Sąskaitos savininko vardas",
       "needVerified": "Banko sąskaitos turi būti patvirtintos prieš atliekant aukas. Jūsų sąskaita per maždaug 1-3 darbo dienas gaus du mažus indėlius. Turėsite įvesti šias indėlio sumas, kad baigtusite sąskaitos patvirtinimą, pasirinkdami patvirtinimo saitą šalia banko sąskaitos mokėjimo būdų skyriuje.",
+      "notCompleted": "Banko sąskaitos susiejimas nebaigtas. Bandykite dar kartą.",
+      "notVerifiedInstantly": "Šios banko sąskaitos nepavyko patvirtinti iš karto. Aukokite kortele arba prisijunkite ir pridėkite banko sąskaitą savo aukojimo profilyje.",
+      "padConnect": "Saugiai pridėkite savo Kanados banko sąskaitą iš anksto patvirtintam nurašymui.",
+      "padConnectNote": "Įvesite įstaigos, tranzito ir sąskaitos numerius bei sutiksite su debeto įgaliojimu. Jūsų duomenis tvarko Stripe.",
       "routingNumber": "Marsruterizavimo numeris",
       "secondDeposit": "Antrasis indėlis",
+      "tokenError": "Klaida kuriant banko prieigos raktą",
+      "tokenFailed": "Nepavyko sukurti prieigos rakto",
       "twoDeposits": "Įveskite du indėlius, kuriuos gavote savo sąskaitoje, kad baigtumėte banko sąskaitos patvirtinimą.",
+      "unexpectedStatus": "Netikėta būsena: {}",
+      "updateError": "Klaida atnaujinant banko sąskaitą",
       "updated": "Banko sąskaita atnaujinta.",
       "validate": {
         "accountNumber": "Reikalingas marsruterizavimo ir sąskaitos numeris.",
         "holderName": "Reikalingas sąskaitos savininko vardas."
       },
-      "verified": "Banko sąskaita patvirtinta."
+      "verified": "Banko sąskaita patvirtinta.",
+      "verifyError": "Klaida tikrinant banko sąskaitą"
+    },
+    "captcha": {
+      "error": "reCAPTCHA patvirtinimo klaida. Bandykite dar kartą.",
+      "robot": "reCAPTCHA patvirtinimas nepavyko – aptiktas robotas. Bandykite dar kartą.",
+      "unexpected": "Netikėtas reCAPTCHA patvirtinimo atsakymas: {}"
     },
     "cardForm": {
       "addNew": "Pridėti naują kortelę",
       "added": "Kortelė sėkmingai pridėta.",
+      "createError": "Klaida kuriant kortelę",
+      "createFailed": "Kortelės sukurti nepavyko",
+      "elementNotFound": "Kortelės elementas nerastas",
       "expirationMonth": "Galiojimo pabaiga (mėnuo):",
+      "expirationRequired": "Galiojimo pabaigos mėnuo ir metai negali būti tušti.",
       "expirationYear": "Galiojimo pabaiga (metai):",
+      "methodFailed": "Nepavyko sukurti mokėjimo būdo",
+      "updateError": "Klaida atnaujinant kortelę",
       "updated": "Kortelė sėkmingai atnaujinta."
     },
     "common": {
@@ -80,11 +113,14 @@
       "frequency": "Dažnumas",
       "fund": "Fondas",
       "funds": "Fondai",
+      "loadingSettings": "Įkeliami aukojimo nustatymai…",
       "loginToManage": "Prisijunkite, kad galėtumėte tvarkyti esamas aukas",
       "make": "Padaryk auką",
       "makeRecurring": "Padaryk pasikartojančią auką",
       "method": "Metodas",
       "monthly": "Kas mėnesį",
+      "newCard": "Nauja kortelė",
+      "noFunds": "Šiai bažnyčiai nesukonfigūruota aukų fondų. Susisiekite su administratoriumi.",
       "notes": "Notes",
       "orPayWith": "Or pay with",
       "preview": "Peržiūrėti auką",
@@ -95,6 +131,7 @@
       "thankYou": "Ačiū už auką!",
       "tooLow": "Aukos suma turi būti didesnė nei 0,50 USD",
       "total": "Bendra aukos suma",
+      "useSaved": "Naudoti išsaugotą mokėjimo būdą",
       "validate": {
         "amount": "Suma negali būti $0.",
         "email": "Prašome įvesti savo el. pašto adresą.",
@@ -111,6 +148,16 @@
       "amount": "Suma",
       "fund": "Fondas"
     },
+    "interval": {
+      "day": "{} diena",
+      "days": "{} d.",
+      "month": "{} mėnuo",
+      "months": "{} mėn.",
+      "week": "{} savaitė",
+      "weeks": "{} sav.",
+      "year": "{} metai",
+      "years": "{} m."
+    },
     "kingdomFunding": {
       "enterBankDetails": "Enter your bank account details",
       "enterCardDetails": "Enter card details",
@@ -123,6 +170,7 @@
       "loadingPaymentForm": "Loading payment form...",
       "memo": "Memo (optional)",
       "missingTokenizationKey": "Missing tokenization key",
+      "nameOnAccount": "Sąskaitos savininko vardas",
       "payWithBank": "Bank (ACH)",
       "payWithCard": "Card",
       "paymentFormNotAvailable": "Payment form not available",
@@ -145,22 +193,74 @@
       "method": "Method",
       "willAppear": "Donations will appear once a donation has been entered."
     },
+    "payment": {
+      "authError": "Autentifikuojant įvyko klaida.",
+      "authFailed": "Autentifikuoti nepavyko.",
+      "authFailedRetry": "Autentifikuoti nepavyko. Bandykite dar kartą.",
+      "authNotCompleted": "Mokėjimo autentifikavimas nebaigtas.",
+      "bankError": "Klaida apdorojant banko auką",
+      "cardSaveError": "Išsaugant kortelę įvyko klaida.",
+      "failed": "Mokėjimas nepavyko",
+      "gatewayUnsupported": "Stripe mokėjimų apdorojimas šiam mokėjimo sietuvui neprieinamas",
+      "loadingOptions": "Įkeliamos mokėjimo parinktys...",
+      "methodError": "Mokėjimo būdo klaida",
+      "methodProcessError": "Apdorojant mokėjimo būdą įvyko klaida.",
+      "noGateways": "Šiai bažnyčiai nėra prieinamų mokėjimo sietuvų.",
+      "notSuccessful": "Mokėjimas nebuvo sėkmingas.",
+      "onlineUnavailable": "Mokėjimas internetu šiai bažnyčiai neprieinamas.",
+      "processError": "Apdorojant mokėjimą įvyko klaida.",
+      "processingFailed": "Mokėjimo apdoroti nepavyko",
+      "processorUnavailable": "Mokėjimų apdorojimo paslauga neprieinama. Bandykite dar kartą.",
+      "saveError": "Išsaugant mokėjimą įvyko klaida.",
+      "stripeUnavailable": "Stripe neprieinama",
+      "unavailable": "Mokėjimų apdorojimas neprieinamas",
+      "unexpectedErrorShort": "Įvyko netikėta klaida",
+      "unknownError": "Nežinoma klaida"
+    },
     "paymentMethods": {
       "addBank": "Pridėti banko sąskaitą",
       "addCard": "Pridėti kortelę",
+      "addMethod": "Pridėti mokėjimo būdą",
+      "bank": "Bankas",
+      "bankAccount": "Banko sąskaita",
+      "bankAccountAch": "Banko sąskaita (ACH)",
+      "bankAccountPad": "Banko sąskaita (PAD)",
+      "card": "Kortelė",
+      "cardSaved": "Kortelė sėkmingai išsaugota.",
       "confirmDelete": "Ar tikrai norite ištrinti šį mokėjimo būdą?",
+      "creditDebitCard": "Kredito / debeto kortelė",
       "deleteFailed": "Nepavyko ištrinti mokėjimo būdo. Bandykite dar kartą.",
       "deleted": "Mokėjimo būdas ištrintas.",
+      "formNotReady": "Kortelės forma dar neparengta.",
+      "formNotReadyRetry": "Kortelės forma dar neparengta. Palaukite ir bandykite dar kartą.",
+      "gatewayNotConfigured": "Mokėjimo sietuvas nesukonfigūruotas mokėjimo būdams pridėti.",
       "inUse": "Šis mokėjimo būdas naudojamas pasikartojančiai aukai. Perkelkite auką į kitą mokėjimo būdą, tada ištrinkite šį.",
       "noSavedMethods": "Nėra išsaugotų mokėjimo būdų.",
+      "saveCard": "Išsaugoti kortelę",
+      "saveFailed": "Nepavyko išsaugoti mokėjimo būdo",
+      "title": "Mokėjimo būdai",
+      "type": "Tipas: {}",
       "verify": "Patvirtinti sąskaitą"
     },
     "paypal": {
       "approved": "PayPal payment approved. Choose Donate to finish your gift.",
-      "captchaRequired": "Please complete the reCAPTCHA verification"
+      "captchaRequired": "Please complete the reCAPTCHA verification",
+      "cardFieldsUnavailable": "PayPal kortelės laukai neprieinami. Reikia HTTPS ir įjungtos PayPal prekybininko paskyros.",
+      "cardFieldsUnavailableRetry": "PayPal kortelės laukai neprieinami. Įsitikinkite, kad įjungti HTTPS ir PayPal Hosted Fields.",
+      "cardNumber": "Kortelės numeris",
+      "checkoutFailed": "PayPal mokėjimas nepavyko",
+      "checkoutUnavailable": "PayPal mokėjimas neprieinamas",
+      "cvv": "CVV",
+      "donateWithPayPal": "Aukoti per PayPal",
+      "enterCard": "Norėdami tęsti, įveskite visus kortelės duomenis.",
+      "expiry": "Galiojimo pabaiga",
+      "fieldsNotAvailable": "PayPal Hosted Fields neprieinami",
+      "invalidCard": "Pateikite galiojančius kortelės duomenis",
+      "loadingFields": "Įkeliami saugūs PayPal kortelės laukai…"
     },
     "paystack": {
       "emailRequired": "An email address is required to pay with Paystack.",
+      "loadFailed": "Nepavyko įkelti Paystack",
       "paymentFailed": "Payment was not completed.",
       "popupHint": "You'll complete payment in a secure Paystack window. Card, mobile money and bank transfer are accepted.",
       "saveOnlyWithGift": "Payment methods are saved when you give — check \"Save this card\" while making a gift."
@@ -173,13 +273,21 @@
       "funds": "Fondai",
       "method": "Aukos metodas",
       "notes": "Pastabos",
+      "oneTimeDonation": "Vienkartinė auka",
+      "recurringCreated": "Pasikartojanti auka sukurta. Ačiū už jūsų auką.",
+      "recurringDonation": "Pasikartojanti auka",
       "startingOn": "Pradedant nuo",
+      "thankYou": "Ačiū už jūsų auką.",
+      "title": "Aukos peržiūra",
       "total": "Iš viso",
       "type": "Aukos tipas",
       "weekly": "Weekly"
     },
     "recurring": {
       "amount": "Suma",
+      "cancelFailed": "Nepavyko atšaukti pasikartojančios aukos. Bandykite dar kartą.",
+      "cancelTooltip": "Atšaukti pasikartojančią auką",
+      "confirmCancel": "Ar tikrai norite atšaukti šią pasikartojančią auką?",
       "confirmPause": "Ar tikrai norite pristabdyti šią pasikartojančią auką?",
       "every": "Kiekvienas",
       "interval": "Intervalas",
@@ -193,10 +301,37 @@
       "resumeFailed": "Nepavyko atnaujinti pasikartojančios aukos. Bandykite dar kartą.",
       "resumeTooltip": "Atnaujinti pasikartojančią auką",
       "resumedMessage": "Pasikartojanti auka atnaujinta.",
-      "startDate": "Pradžios data"
+      "startDate": "Pradžios data",
+      "title": "Pasikartojančios aukos"
     }
   },
   "eventCalendar": {
+    "addAllGroupEvents": "Pridėti visus grupės renginius",
+    "addEvent": "Pridėti renginį",
+    "addGroup": "Pridėti grupę",
+    "addSpecificEvents": "Pridėti konkrečius renginius",
+    "allDates": "Visos datos",
+    "allDay": "Visą dieną",
+    "allDayAria": "Pažymėti renginį kaip visos dienos",
+    "cancelLower": "atšaukti",
+    "clickEventToAdd": "*Spustelėkite renginį, kad pridėtumėte jį prie sudaryto kalendoriaus.*",
+    "confirmDelete": "Ar tikrai norite panaikinti šį renginį?",
+    "copied": "Nukopijuota į iškarpinę!",
+    "copyIcsLink": "Kopijuoti ICS nuorodą",
+    "deleteEvent": "Ištrinti renginį",
+    "deleteRecurringEvent": "Ištrinti pasikartojantį renginį",
+    "downloadIcsFile": "Atsisiųsti ICS failą",
+    "editEvent": "Redaguoti renginį",
+    "editRecurringEvent": "Redaguoti pasikartojantį renginį",
+    "endDateAria": "Renginio pabaigos data",
+    "endDateTimeAria": "Renginio pabaigos data ir laikas",
+    "endTime": "Pabaigos laikas",
+    "followingDates": "Šią ir visas vėlesnes datas",
+    "justThisDate": "Tik šią datą",
+    "noEventsToAdd": "*Renginių nerasta. Prieš pridėdami prie sudaryto kalendoriaus, pridėkite renginių prie atskiros grupės.*",
+    "noGroups": "Grupių nerasta.",
+    "private": "Privatus: ",
+    "privateAria": "Perjungti renginio privatumą",
     "recurring": {
       "day": {
         "friday": "Penktadienis",
@@ -235,7 +370,36 @@
         "third": "trečią"
       },
       "toggleWeekday": "Perjungti {} savaitiniam pasikartojimui"
-    }
+    },
+    "recurringAria": "Pažymėti renginį kaip pasikartojantį",
+    "recurringLabel": "Pasikartojantis",
+    "saveEvent": "Išsaugoti renginį",
+    "selectGroup": "Pasirinkite grupę",
+    "startDateAria": "Renginio pradžios data",
+    "startDateTimeAria": "Renginio pradžios data ir laikas",
+    "startTime": "Pradžios laikas",
+    "subscribe": "Prenumeruoti",
+    "subscribeTitle": "Prenumeruoti kalendorių",
+    "subscribeTooltip": "Nukopijuokite URL ir pridėkite jį prie savo Google kalendoriaus (ar kito)",
+    "title": "Pavadinimas",
+    "titleAria": "Renginio pavadinimas",
+    "titleRequired": "Įveskite pavadinimą",
+    "toolbar": {
+      "agenda": "Darbotvarkė",
+      "allDay": "Visa diena",
+      "back": "Atgal",
+      "date": "Data",
+      "day": "Diena",
+      "event": "Renginys",
+      "month": "Mėnuo",
+      "more": "+ dar {}",
+      "next": "Kitas",
+      "noEvents": "Šiame intervale renginių nėra.",
+      "time": "Laikas",
+      "today": "Šiandien",
+      "week": "Savaitė"
+    },
+    "viewEvent": "Peržiūrėti renginį"
   },
   "fileUpload": {
     "file": "File",
@@ -249,10 +413,12 @@
     "confirmDelete": "Ar tikrai norite ištrinti šiuos formos duomenis?",
     "continue": "Tęsti",
     "editForm": "Redaguoti formą",
+    "field": "Laukas",
     "fileHelp": "PDF, JPG arba PNG, iki 10 MB.",
     "fileTooLarge": "Failas turi būti ne didesnis nei 10 MB.",
     "fileTypeError": "Pasirinkite PDF, JPG arba PNG failą.",
     "isRequired": "reikalinga",
+    "paymentUnsupported": "Mokėjimams apdoroti reikia mokėjimo paslaugų teikėjo integracijos",
     "removeFile": "Pašalinti",
     "stepProgress": "{current} iš {total}",
     "submit": "Pateikti",
@@ -264,10 +430,96 @@
   "gallery": {
     "aspectRatio": "Vaizdo santykis",
     "confirmDelete": "Ar tikrai norite ištrinti šią nuotrauką iš galerijos?",
-    "freeForm": "Laisva forma"
+    "deleteImage": "Ištrinti paveikslėlį",
+    "freeForm": "Laisva forma",
+    "gallery": "Galerija",
+    "selectImage": "Pasirinkti paveikslėlį",
+    "selectPhoto": "Pasirinkite nuotrauką",
+    "stockPhotos": "Nuotraukų banko nuotraukos",
+    "upload": "Įkelti",
+    "uploadFailed": "Paveikslėlis apdorotas, tačiau įkelti nepavyko. API šioje aplinkoje gali būti neprieinama."
   },
   "htmlEditor": {
-    "customHtml": "Šis el. laiškas naudoja pasirinktinį HTML. Norėdami jį redaguoti, naudokite HTML Source."
+    "alignCenter": "Lygiuoti centre",
+    "alignLeft": "Lygiuoti kairėje",
+    "alignRight": "Lygiuoti dešinėje",
+    "appearance": "Išvaizda",
+    "backgroundColor": "Fono spalva",
+    "bold": "Paryškintas",
+    "bulletList": "Ženklinamasis sąrašas",
+    "bulletedList": "Ženklinamasis sąrašas",
+    "button": "Mygtukas",
+    "clearFormatting": "Išvalyti formatavimą",
+    "code": "Kodas",
+    "codeBlock": "Kodo blokas",
+    "customHtml": "Šis el. laiškas naudoja pasirinktinį HTML. Norėdami jį redaguoti, naudokite HTML Source.",
+    "customHtmlTitle": "Pasirinktinis HTML",
+    "editLink": "Redaguoti nuorodą",
+    "enterHtml": "Įveskite HTML kodą...",
+    "fontSize": "Šrifto dydis",
+    "formatBold": "Formatuoti tekstą paryškintai",
+    "formatItalic": "Formatuoti tekstą kursyvu",
+    "formatStrikethrough": "Formatuoti tekstą perbrauktai",
+    "formatSubscript": "Formatuoti tekstą kaip apatinį indeksą",
+    "formatSuperscript": "Formatuoti tekstą kaip viršutinį indeksą",
+    "formatUnderline": "Formatuoti tekstą pabrauktai",
+    "fullWidthButton": "Viso pločio mygtukas",
+    "heading": "Antraštė",
+    "heading1": "1 antraštė",
+    "heading2": "2 antraštė",
+    "heading3": "3 antraštė",
+    "heading4": "4 antraštė",
+    "heading5": "5 antraštė",
+    "heading6": "6 antraštė",
+    "horizontalRule": "Horizontali linija",
+    "htmlEditor": "HTML rengyklė",
+    "htmlSource": "HTML šaltinis",
+    "insertCodeBlock": "Įterpti kodo bloką",
+    "insertLink": "Įterpti nuorodą",
+    "italic": "Kursyvas",
+    "justify": "Lygiuoti abipusiai",
+    "normal": "Įprastas",
+    "numberedList": "Numeruotas sąrašas",
+    "openNewWindow": "Atidaryti naujame lange",
+    "preview": "Peržiūra",
+    "quote": "Citata",
+    "redo": "Perdaryti",
+    "size": "Dydis",
+    "sizes": {
+      "large": "Didelis",
+      "medium": "Vidutinis",
+      "small": "Mažas"
+    },
+    "standardLink": "Standartinė nuoroda",
+    "startTyping": "Pradėkite rašyti...",
+    "startTypingHtml": "Pradėkite rašyti HTML turinį...",
+    "strikethrough": "Perbrauktas",
+    "subscript": "Apatinis indeksas",
+    "superscript": "Viršutinis indeksas",
+    "textColor": "Teksto spalva",
+    "underline": "Pabrauktas",
+    "undo": "Anuliuoti",
+    "url": "URL",
+    "variant": "Variantas",
+    "variants": {
+      "accent": "Akcentas",
+      "danger": "Pavojus",
+      "dark": "Tamsi",
+      "darkAccent": "Tamsus akcentas",
+      "info": "Informacija",
+      "light": "Šviesi",
+      "lightAccent": "Šviesus akcentas",
+      "primary": "Pagrindinis",
+      "secondary": "Antrinis",
+      "success": "Sėkmė",
+      "transparentAccent": "Skaidrus akcentas",
+      "transparentDark": "Skaidri tamsi",
+      "transparentDarkAccent": "Skaidrus tamsus akcentas",
+      "transparentLight": "Skaidri šviesi",
+      "transparentLightAccent": "Skaidrus šviesus akcentas",
+      "warning": "Įspėjimas"
+    },
+    "visualEditor": "Vaizdinė rengyklė"
   },
   "iconPicker": {
     "iconsAvailable": "icons available",
@@ -275,19 +527,32 @@
     "search": "Search icons..."
   },
   "login": {
+    "accessChurch": "Įveskite el. paštą ir slaptažodį, kad pasiektumėte savo bažnyčią",
     "accountExists": "Jūs jau turite ChurchApps paskyrą. Prisijunkite su ja.",
+    "alreadyHaveAccount": "Jau turite paskyrą?",
+    "backToSignIn": "Grįžti į prisijungimą",
+    "churchLogo": "Bažnyčios logotipas",
+    "churchNameLogo": "{} logotipas",
+    "codeSentTo": "6 skaitmenų kodą išsiuntėme adresu {}.",
     "continueGoogle": "Continue with Google",
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
+    "createAccountIntro": "Sukurkite naują paskyrą, kad pasiektumėte savo bažnyčią",
+    "createAccountTitle": "Sukurti paskyrą",
+    "donate": "Aukoti",
     "email": "El. paštas",
     "emailCode": "Atsiųsti kodą el. paštu",
     "emailCodeInstructions": "Įveskite savo el. pašto adresą ir atsiųsime 6 skaitmenų prisijungimo kodą.",
     "emailCodeTitle": "Prisijungti su kodu",
+    "emailForCode": "Įveskite el. paštą, kad gautumėte patvirtinimo kodą",
     "enterCode": "Enter Verification Code",
     "enterCodeInstructions": "Enter the 6-digit code we just emailed you.",
     "expiredLink": "Dabartinė nuoroda yra pasibaigusi.",
     "forgot": "Pamiršote slaptažodį",
     "goLogin": "Go to Login",
+    "invalidCode": "Netinkamas kodas",
+    "linkExpired": "Jūsų nuorodos galiojimas baigėsi",
+    "loggedOut": "Sėkmingai atsijungėte.",
     "login": "Prisijungti",
     "mfaCode": "Kodas",
     "mfaInstructions": "Įveskite 6 skaitmenų kodą iš autentifikavimo programėlės arba vieną iš atsarginių kodų.",
@@ -297,18 +562,30 @@
     "noAccountFound": "No account was found with that email. Please register to continue.",
     "or": "or",
     "password": "Slaptažodis",
+    "recordFound": "Radome jūsų įrašą čia: {}. Užbaikite registraciją, kad susietumėte savo paskyrą.",
     "register": "Registruotis",
     "registerThankYou": "Ačiū, kad užsiregistravote! Patikrinkite savo el. paštą, kad patvirtintumėte savo sąskaitą.",
+    "reportBug": "Pranešti apie klaidą",
     "requestLink": "Paprašyti naujo nustatymo ryšio",
     "resendCode": "Resend code",
+    "resendCodeFailed": "Nepavyko iš naujo išsiųsti kodo",
+    "resendCodeIn": "Siųsti kodą iš naujo po {} s",
     "reset": "Iš naujo nustatyti",
+    "resetFailed": "Nepavyko iš naujo nustatyti slaptažodžio. Patikrinkite ryšį ir bandykite dar kartą.",
     "resetInstructions": "Įveskite savo el. pašto adresą, norėdami paprašyti slaptažodžio atstatymo.",
     "resetPassword": "Iš naujo nustatyti slaptažodį",
     "resetSent": "Password reset email sent!",
     "sendCode": "Siųsti kodą",
+    "sending": "Siunčiama...",
     "setPassword": "Nustatyti slaptažodį",
+    "setPasswordPrompt": "Nustatykite savo slaptažodį.",
+    "setPasswordWelcome": "Sveiki sugrįžę, {}. Nustatykite savo slaptažodį.",
     "signIn": "Prisijungti",
+    "signInLink": "Prisijungti",
     "signInTitle": "Prašome prisijungti",
+    "tagline": "Tarnystė, kuri remiama, o ne parduodama",
+    "togglePassword": "perjungti slaptažodžio matomumą",
+    "tooManyRequests": "Per daug užklausų",
     "usePassword": "Prisijungti su slaptažodžiu",
     "validate": {
       "code": "Please enter the 6-digit code.",
@@ -329,8 +606,21 @@
   },
   "markdownEditor": {
     "content": "Turinys",
+    "enterText": "Įveskite tekstą...",
+    "formatBold": "Formatuoti paryškintai",
+    "formatCode": "Formatuoti kaip kodą",
+    "formatItalics": "Formatuoti kursyvu",
+    "formatUnderline": "Formatuoti pabrauktai",
+    "formattingOptions": "Formatavimo parinktys",
+    "fullScreen": "Visas ekranas",
+    "insertImage": "Įterpti paveikslėlį",
+    "largeHeading": "Didelė antraštė",
     "markdownEditor": "Markdown Editor",
-    "markdownGuide": "Markdown vadovas"
+    "markdownGuide": "Markdown vadovas",
+    "openNewWindow": "- Atidaryti naujame lange",
+    "smallHeading": "Maža antraštė",
+    "textFormat": "Teksto formatas",
+    "url": "URL"
   },
   "month": {
     "april": "April",
@@ -347,21 +637,36 @@
     "september": "September"
   },
   "notes": {
+    "addNote": "Pridėti pastabą",
+    "cantEditOthers": "Negalite redaguoti kitų išsiųstų žinučių.",
     "comment": "komentaras",
     "comments": "komentarai",
     "confirmDelete": "Ištrinti šią pastabą? Šio veiksmo negalima atšaukti.",
     "deletedNote": "Ištrinta pastaba",
     "deletedNoteBy": "{name} pastaba, {posted} · ištrinta {deleted}",
+    "editMessage": "Redaguokite savo žinutę...",
+    "editNote": "Redaguoti pastabą",
+    "edited": "(redaguota)",
     "editedViewHistory": "(redaguota · peržiūrėti istoriją)",
+    "emoji": {
+      "gestures": "Gestai",
+      "hearts": "Širdelės ir simboliai",
+      "objects": "Daiktai",
+      "smileys": "Šypsenėlės"
+    },
+    "enableNotifications": "Įjungti pranešimus",
     "formatBold": "Paryškintas",
     "formatBullets": "Ženklinamasis sąrašas",
     "formatItalic": "Kursyvas",
     "formatNumbered": "Numeruotas sąrašas",
+    "muteNotifications": "Nutildyti pranešimus",
     "notes": "Pastabos",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
     "openFile": "Open file",
+    "saveFailed": "Nepavyko išsaugoti žinutės. Bandykite dar kartą.",
     "startConversation": "Start a conversation",
+    "typeMessage": "Rašykite žinutę...",
     "validate": {
       "content": "Prašome įvesti pastabą."
     },
@@ -369,6 +674,7 @@
     "viewHistory": "Peržiūrėti istoriją"
   },
   "person": {
+    "avatar": "Naudotojo avataras",
     "email": "El. paštas",
     "firstName": "Vardas",
     "lastName": "Pavardė",
@@ -426,15 +732,23 @@
     "linkCopied": "Nuoroda nukopijuota",
     "playlists": "Grojaraščiai",
     "share": "Bendrinti",
+    "shareText": "Peržiūrėkite šį pamokslą: \"{title}\" {url}",
     "unableToShare": "Nepavyko bendrinti"
   },
   "stockPhotos": {
     "photoBy": "Nuotrauka iš:",
-    "providedBy": "Akcijų nuotraukos teikia"
+    "providedBy": "Akcijų nuotraukos teikia",
+    "searchTerm": "Paieškos žodis"
   },
   "support": {
     "discussions": "Palaikymo forumas",
-    "documentation": "Dokumentacija"
+    "documentation": "Dokumentacija",
+    "featuresTour": "Funkcijų apžvalga",
+    "forum": "Forumas",
+    "getSupport": "Gauti pagalbą",
+    "openHelp": "Atidaryti pagalbą",
+    "reportIssue": "Pranešti apie problemą",
+    "viewDocumentation": "Peržiūrėti dokumentaciją"
   },
   "validation": {
     "date": "Įveskite galiojančią datą",
@@ -447,31 +761,169 @@
     "phone": "Įveskite galiojantį telefono numerį",
     "required": "Šis laukas yra privalomas"
   },
+  "websiteElement": {
+    "announcement": {
+      "dismiss": "Uždaryti skelbimą",
+      "label": "Skelbimas",
+      "learnMore": "Sužinoti daugiau"
+    },
+    "box": {
+      "drop": "Numeskite čia, kad pridėtumėte į langelį",
+      "empty": "Langelis: pridėkite elementų"
+    },
+    "button": {
+      "label": "Mygtuko nuoroda"
+    },
+    "calendar": {
+      "notSelected": "Nepasirinktas joks kalendorius. Sukonfigūruokite šį elementą.",
+      "unknownType": "Nežinomas kalendoriaus tipas: {}"
+    },
+    "campaign": {
+      "donation": "{} auka",
+      "donations": "Aukų: {}",
+      "empty": "Kampanijos eiga: pasirinkite fondą ir nustatykite tikslą",
+      "give": "Aukoti",
+      "raised": "Surinkta {raised} iš {goal} tikslo"
+    },
+    "carousel": {
+      "drop": "Numeskite čia, kad pridėtumėte skaidrę"
+    },
+    "countdown": {
+      "days": "Dienos",
+      "hours": "Valandos",
+      "minutes": "Minutės",
+      "seconds": "Sekundės",
+      "starting": "Prasideda dabar!"
+    },
+    "donateLink": {
+      "custom": "Aukoti pasirinktą sumą",
+      "donateAmount": "Aukoti ${}",
+      "donateNow": "AUKOTI DABAR",
+      "options": "Aukojimo parinktys",
+      "other": "Kita"
+    },
+    "donation": {
+      "form": "Aukojimo forma",
+      "missingCaptchaKey": "Nepavyko įkelti aukojimo formos: trūksta reCAPTCHA svetainės rakto",
+      "previewNote": "Peržiūra galima paskelbtame puslapyje"
+    },
+    "dropHere": "Numeskite čia, kad pridėtumėte",
+    "dropZone": "Numetimo sritis: {}",
+    "form": {
+      "fillAgain": "Pildyti iš naujo",
+      "submitted": "Jūsų forma sėkmingai pateikta."
+    },
+    "gallery": {
+      "empty": "Galerija: pridėkite nuotraukų, kad pradėtumėte",
+      "next": "Kitas",
+      "previous": "Ankstesnis"
+    },
+    "groups": {
+      "allCategories": "Visos kategorijos",
+      "category": "Kategorija",
+      "noDescription": "Aprašymas nepateiktas.",
+      "noGroups": "Grupių nerasta",
+      "noMatches": "Jūsų filtrus atitinkančių grupių nėra.",
+      "search": "Ieškokite grupių pagal pavadinimą arba aprašymą"
+    },
+    "image": {
+      "closeLightbox": "Uždaryti vaizdo peržiūrą",
+      "lightbox": "Vaizdo peržiūra"
+    },
+    "launcher": {
+      "close": "Uždaryti meniu",
+      "open": "Atidaryti meniu"
+    },
+    "podcast": {
+      "artwork": "Tinklalaidės viršelis",
+      "downloadEpisode": "Atsisiųsti {}",
+      "durationHours": "{hours} val. {minutes} min.",
+      "empty": "Tinklalaidė: įveskite tinklalaidės RSS srauto URL, kad būtų rodomi epizodai",
+      "episode": "epizodas",
+      "episodeNumber": "{} epizodas",
+      "loadError": "Nepavyko įkelti tinklalaidės srauto",
+      "noEpisodes": "Epizodų dar nėra.",
+      "shareEpisode": "Bendrinti {}",
+      "shareText": "Paklausykite šio epizodo: \"{title}\" {url}",
+      "unavailable": "Ši tinklalaidė šiuo metu neprieinama."
+    },
+    "row": {
+      "drop": "Numeskite čia, kad pridėtumėte į eilutę"
+    },
+    "serviceTimes": {
+      "empty": "Pamaldų laikai: paskelbtų pamaldų nerasta",
+      "title": "Pamaldų laikai"
+    },
+    "socialIcons": {
+      "empty": "Socialinių tinklų piktogramos: pridėkite bent vieną profilio URL"
+    },
+    "staffGrid": {
+      "empty": "Darbuotojų tinklelis: pasirinkite grupę su viešu narių sąrašu"
+    },
+    "stats": {
+      "empty": "Statistika: pridėkite elementų, kad pradėtumėte"
+    },
+    "stream": {
+      "offline": "Vaizdo įrašo nepasiekiamumo žymė"
+    },
+    "testimonial": {
+      "empty": "Atsiliepimai: pridėkite citatų, kad pradėtumėte"
+    },
+    "unknownType": "Nežinomas elemento tipas: {}",
+    "video": {
+      "ended": "Dabartinės pamaldos baigėsi.",
+      "nextService": "Kitų pamaldų laikas",
+      "sermonVideo": "Pamokslo vaizdo įrašas"
+    }
+  },
   "wrapper": {
     "allCaughtUp": "Viską peržiūrėjote!",
+    "back": "Atgal",
     "chatWith": "Chat with",
     "clearAll": "Išvalyti viską",
     "clearAllNotificationsConfirm": "Išvalyti visus pranešimus?",
+    "confirmDeleteConversation": "Ištrinti šį pokalbį?",
+    "conversationCount": "{} pokalbis",
+    "conversationsCount": "Pokalbių: {}",
+    "conversationsIntro": "Pradėkite prasmingus pokalbius su savo bendruomenės nariais. Jūsų žinutės bus rodomos čia.",
     "currentChurch": "Dabartinė bažnyčia",
     "deleteChurch": "Delete",
+    "deleteConversation": "Ištrinti pokalbį",
+    "deleteItem": "Ištrinti elementą",
     "deleteNotification": "Ištrinti pranešimą",
     "editAccount": "Redaguoti paskyrą",
     "editChurchProfile": "Redaguoti bažnyčios profilį",
     "editProfile": "Redaguoti profilį",
+    "invalidChurchData": "Klaida: netinkamas bažnyčios duomenų formatas",
+    "loadingChurches": "Įkeliamos bažnyčios...",
     "logout": "Logout",
     "messages": "Messages",
     "newBadge": "Nauja",
+    "newConversationHint": "Spustelėkite viršuje esantį mygtuką +, kad pradėtumėte pirmąjį pokalbį",
     "newPrivateMessage": "Nauja privati žinutė",
+    "noChurches": "Nėra prieinamų bažnyčių",
+    "noConversations": "Pokalbių nėra",
+    "noConversationsYet": "Pokalbių dar nėra",
+    "noMessagePreview": "Žinutės peržiūra negalima",
     "noNotifications": "Pranešimų nėra",
+    "noPeopleFound": "Žmonių nerasta",
     "notifications": "Notifications",
+    "peopleFound": "Rasta žmonių: {}",
+    "personFound": "Rastas {} žmogus",
+    "primaryMenu": "Pagrindinis meniu",
     "privateConversation": "Private Conversation",
     "privateMessage": "Privati žinutė",
     "profile": "Profile",
+    "searchByName": "Ieškoti pagal vardą...",
     "searchForPerson": "Ieškoti asmens",
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
     "switchChurch": "Switch Church",
-    "viewDetails": "Peržiūrėti išsamiau"
+    "tryDifferentName": "Pabandykite ieškoti kitu vardu",
+    "unknown": "Nežinoma",
+    "unknownUser": "Nežinomas naudotojas",
+    "viewDetails": "Peržiūrėti išsamiau",
+    "you": "Jūs:"
   }
 }

@@ -20,6 +20,8 @@
     "delete": "Xóa",
     "edit": "Edit",
     "error": "Error",
+    "loading": "Đang tải",
+    "no": "Không",
     "optional": "Tùy chọn",
     "pleaseWait": "Vui lòng đợi...",
     "remove": "Xóa",
@@ -27,7 +29,8 @@
     "save": "Lưu",
     "search": "Tìm kiếm",
     "submit": "Submit",
-    "update": "Cập nhật"
+    "update": "Cập nhật",
+    "yes": "Có"
   },
   "createPerson": {
     "addNewPerson": "Add a New Person",
@@ -38,28 +41,58 @@
   "donation": {
     "bankForm": {
       "accountNumber": "Số tài khoản",
+      "addNew": "Thêm tài khoản ngân hàng mới",
       "added": "Đã thêm tài khoản ngân hàng. Xác minh tài khoản ngân hàng của bạn để quyên góp.",
+      "bothDepositsRequired": "Cần nhập cả hai số tiền gửi.",
       "company": "Công ty",
+      "confirmFailed": "Không thể xác nhận tài khoản ngân hàng",
+      "connect": "Kết nối tài khoản ngân hàng",
+      "connectError": "Lỗi khi kết nối tài khoản ngân hàng",
+      "connectSecurely": "Kết nối an toàn tài khoản ngân hàng của bạn bằng Stripe Financial Connections.",
+      "connectSecurelyNote": "Bạn sẽ được chuyển hướng để đăng nhập vào ngân hàng và cho phép kết nối. Thông tin đăng nhập ngân hàng của bạn không bao giờ được chia sẻ với chúng tôi.",
+      "connecting": "Đang kết nối với ngân hàng của bạn...",
       "firstDeposit": "Khoản tiền gửi đầu tiên",
+      "guestConnectNote": "Bạn sẽ đăng nhập vào ngân hàng để cho phép kết nối. Thông tin đăng nhập của bạn không bao giờ được chia sẻ.",
       "holderName": "Account holder name is required.",
       "individual": "Cá nhân",
+      "microDeposits": "Đã thêm tài khoản ngân hàng. Vui lòng kiểm tra sao kê ngân hàng để tìm các khoản tiền gửi nhỏ dùng cho việc xác minh.",
       "name": "Tên chủ tài khoản",
       "needVerified": "Các tài khoản ngân hàng sẽ cần được xác minh trước khi quyên góp. Tài khoản của bạn sẽ nhận được hai khoản tiền gửi nhỏ trong khoảng 1-3 ngày làm việc. Bạn sẽ cần nhập số tiền của những khoản tiền gửi đó để hoàn tất xác minh tài khoản bằng cách chọn liên kết xác minh tài khoản bên cạnh tài khoản ngân hàng của bạn trong phần phương thức thanh toán.",
+      "notCompleted": "Kết nối tài khoản ngân hàng chưa hoàn tất. Vui lòng thử lại.",
+      "notVerifiedInstantly": "Không thể xác minh ngay tài khoản ngân hàng này. Vui lòng quyên góp bằng thẻ, hoặc đăng nhập và thêm tài khoản ngân hàng trong hồ sơ quyên góp của bạn.",
+      "padConnect": "Thêm an toàn tài khoản ngân hàng Canada của bạn để ghi nợ được ủy quyền trước.",
+      "padConnectNote": "Bạn sẽ nhập số tổ chức, số chi nhánh và số tài khoản, rồi chấp nhận ủy quyền ghi nợ. Thông tin của bạn do Stripe xử lý.",
       "routingNumber": "Mã định tuyến",
       "secondDeposit": "Khoản tiền gửi thứ hai",
+      "tokenError": "Lỗi khi tạo mã token ngân hàng",
+      "tokenFailed": "Không thể tạo mã token",
       "twoDeposits": "Nhập hai khoản tiền gửi mà bạn nhận được trên tài khoản của mình để hoàn tất xác minh tài khoản ngân hàng.",
+      "unexpectedStatus": "Trạng thái không mong đợi: {}",
+      "updateError": "Lỗi khi cập nhật tài khoản ngân hàng",
       "updated": "Đã cập nhật tài khoản ngân hàng.",
       "validate": {
         "accountNumber": "Mã định tuyến và số tài khoản là bắt buộc.",
         "holderName": "Tên chủ tài khoản là bắt buộc."
       },
-      "verified": "Tài khoản ngân hàng đã được xác minh."
+      "verified": "Tài khoản ngân hàng đã được xác minh.",
+      "verifyError": "Lỗi khi xác minh tài khoản ngân hàng"
+    },
+    "captcha": {
+      "error": "Lỗi xác minh reCAPTCHA. Vui lòng thử lại.",
+      "robot": "Xác minh reCAPTCHA thất bại - bị phát hiện là robot. Vui lòng thử lại.",
+      "unexpected": "Phản hồi không mong đợi khi xác minh reCAPTCHA: {}"
     },
     "cardForm": {
       "addNew": "Thêm thẻ mới",
       "added": "Thẻ được thêm thành công.",
+      "createError": "Lỗi khi tạo thẻ",
+      "createFailed": "Tạo thẻ thất bại",
+      "elementNotFound": "Không tìm thấy phần tử thẻ",
       "expirationMonth": "Tháng hết hạn:",
+      "expirationRequired": "Tháng và năm hết hạn không được để trống.",
       "expirationYear": "Năm hết hạn:",
+      "methodFailed": "Không thể tạo phương thức thanh toán",
+      "updateError": "Lỗi khi cập nhật thẻ",
       "updated": "Thẻ được cập nhật thành công."
     },
     "common": {
@@ -80,11 +113,14 @@
       "frequency": "Tần suất",
       "fund": "Quỹ",
       "funds": "Quỹ",
+      "loadingSettings": "Đang tải cài đặt quyên góp…",
       "loginToManage": "Đăng nhập để quản lý các khoản dâng hiến hiện có",
       "make": "Quyên góp",
       "makeRecurring": "Thực hiện quyên góp định kỳ",
       "method": "Phương pháp",
       "monthly": "Hàng tháng",
+      "newCard": "Thẻ mới",
+      "noFunds": "Hội thánh này chưa thiết lập quỹ quyên góp nào. Vui lòng liên hệ quản trị viên của bạn.",
       "notes": "Notes",
       "orPayWith": "Or pay with",
       "preview": "Xem trước quyên góp",
@@ -95,6 +131,7 @@
       "thankYou": "Cảm ơn bạn vì quyên góp!",
       "tooLow": "Số tiền quyên góp phải lớn hơn $0,50",
       "total": "Tổng số tiền quyên góp",
+      "useSaved": "Dùng phương thức thanh toán đã lưu",
       "validate": {
         "amount": "Số tiền không thể là 0 đô la.",
         "email": "Vui lòng nhập địa chỉ email của bạn.",
@@ -111,6 +148,16 @@
       "amount": "Số tiền",
       "fund": "Quỹ"
     },
+    "interval": {
+      "day": "{} ngày",
+      "days": "{} ngày",
+      "month": "{} tháng",
+      "months": "{} tháng",
+      "week": "{} tuần",
+      "weeks": "{} tuần",
+      "year": "{} năm",
+      "years": "{} năm"
+    },
     "kingdomFunding": {
       "enterBankDetails": "Enter your bank account details",
       "enterCardDetails": "Enter card details",
@@ -123,6 +170,7 @@
       "loadingPaymentForm": "Loading payment form...",
       "memo": "Memo (optional)",
       "missingTokenizationKey": "Missing tokenization key",
+      "nameOnAccount": "Tên trên tài khoản",
       "payWithBank": "Bank (ACH)",
       "payWithCard": "Card",
       "paymentFormNotAvailable": "Payment form not available",
@@ -145,22 +193,74 @@
       "method": "Method",
       "willAppear": "Donations will appear once a donation has been entered."
     },
+    "payment": {
+      "authError": "Đã xảy ra lỗi trong quá trình xác thực.",
+      "authFailed": "Xác thực thất bại.",
+      "authFailedRetry": "Xác thực thất bại. Vui lòng thử lại.",
+      "authNotCompleted": "Xác thực thanh toán chưa hoàn tất.",
+      "bankError": "Lỗi khi xử lý khoản quyên góp qua ngân hàng",
+      "cardSaveError": "Đã xảy ra lỗi khi lưu thẻ.",
+      "failed": "Thanh toán thất bại",
+      "gatewayUnsupported": "Cổng thanh toán này không hỗ trợ xử lý thanh toán qua Stripe",
+      "loadingOptions": "Đang tải các tùy chọn thanh toán...",
+      "methodError": "Lỗi phương thức thanh toán",
+      "methodProcessError": "Đã xảy ra lỗi khi xử lý phương thức thanh toán của bạn.",
+      "noGateways": "Hội thánh này không có cổng thanh toán nào khả dụng.",
+      "notSuccessful": "Thanh toán không thành công.",
+      "onlineUnavailable": "Hội thánh này không hỗ trợ thanh toán trực tuyến.",
+      "processError": "Đã xảy ra lỗi khi xử lý thanh toán của bạn.",
+      "processingFailed": "Xử lý thanh toán thất bại",
+      "processorUnavailable": "Bộ xử lý thanh toán không khả dụng. Vui lòng thử lại.",
+      "saveError": "Đã xảy ra lỗi khi lưu thanh toán của bạn.",
+      "stripeUnavailable": "Stripe không khả dụng",
+      "unavailable": "Không thể xử lý thanh toán",
+      "unexpectedErrorShort": "Đã xảy ra lỗi không mong đợi",
+      "unknownError": "Lỗi không xác định"
+    },
     "paymentMethods": {
       "addBank": "Thêm tài khoản ngân hàng",
       "addCard": "Thêm thẻ",
+      "addMethod": "Thêm phương thức thanh toán",
+      "bank": "Ngân hàng",
+      "bankAccount": "Tài khoản ngân hàng",
+      "bankAccountAch": "Tài khoản ngân hàng (ACH)",
+      "bankAccountPad": "Tài khoản ngân hàng (PAD)",
+      "card": "Thẻ",
+      "cardSaved": "Đã lưu thẻ thành công.",
       "confirmDelete": "Bạn có chắc chắn muốn xóa phương thức thanh toán này không?",
+      "creditDebitCard": "Thẻ tín dụng/ghi nợ",
       "deleteFailed": "Không thể xóa phương thức thanh toán. Vui lòng thử lại.",
       "deleted": "Đã xóa phương thức thanh toán.",
+      "formNotReady": "Biểu mẫu thẻ chưa sẵn sàng.",
+      "formNotReadyRetry": "Biểu mẫu thẻ chưa sẵn sàng. Vui lòng đợi rồi thử lại.",
+      "gatewayNotConfigured": "Cổng thanh toán chưa được cấu hình để thêm phương thức thanh toán.",
       "inUse": "Phương thức thanh toán này đang được dùng cho một khoản dâng định kỳ. Hãy chuyển khoản dâng sang phương thức thanh toán khác, sau đó xóa phương thức này.",
       "noSavedMethods": "Không có phương thức thanh toán đã lưu.",
+      "saveCard": "Lưu thẻ",
+      "saveFailed": "Không thể lưu phương thức thanh toán",
+      "title": "Phương thức thanh toán",
+      "type": "Loại: {}",
       "verify": "Xác minh tài khoản"
     },
     "paypal": {
       "approved": "PayPal payment approved. Choose Donate to finish your gift.",
-      "captchaRequired": "Please complete the reCAPTCHA verification"
+      "captchaRequired": "Please complete the reCAPTCHA verification",
+      "cardFieldsUnavailable": "Các trường thẻ PayPal không khả dụng. Cần có HTTPS và tài khoản người bán PayPal đã được kích hoạt.",
+      "cardFieldsUnavailableRetry": "Các trường thẻ PayPal không khả dụng. Hãy đảm bảo dùng HTTPS và đã bật PayPal Hosted Fields.",
+      "cardNumber": "Số thẻ",
+      "checkoutFailed": "Thanh toán PayPal thất bại",
+      "checkoutUnavailable": "Thanh toán PayPal không khả dụng",
+      "cvv": "CVV",
+      "donateWithPayPal": "Quyên góp bằng PayPal",
+      "enterCard": "Nhập đầy đủ thông tin thẻ để tiếp tục.",
+      "expiry": "Ngày hết hạn",
+      "fieldsNotAvailable": "PayPal Hosted Fields không khả dụng",
+      "invalidCard": "Vui lòng cung cấp thông tin thẻ hợp lệ",
+      "loadingFields": "Đang tải các trường thẻ bảo mật của PayPal…"
     },
     "paystack": {
       "emailRequired": "An email address is required to pay with Paystack.",
+      "loadFailed": "Không thể tải Paystack",
       "paymentFailed": "Payment was not completed.",
       "popupHint": "You'll complete payment in a secure Paystack window. Card, mobile money and bank transfer are accepted.",
       "saveOnlyWithGift": "Payment methods are saved when you give — check \"Save this card\" while making a gift."
@@ -173,13 +273,21 @@
       "funds": "Quỹ",
       "method": "Phương thức quyên góp",
       "notes": "Ghi chú",
+      "oneTimeDonation": "Quyên góp một lần",
+      "recurringCreated": "Đã tạo quyên góp định kỳ. Cảm ơn bạn đã quyên góp.",
+      "recurringDonation": "Quyên góp định kỳ",
       "startingOn": "Bắt đầu từ",
+      "thankYou": "Cảm ơn bạn đã quyên góp.",
+      "title": "Xem trước quyên góp",
       "total": "Tổng",
       "type": "Loại quyên góp",
       "weekly": "Weekly"
     },
     "recurring": {
       "amount": "Số tiền",
+      "cancelFailed": "Không thể hủy quyên góp định kỳ. Vui lòng thử lại.",
+      "cancelTooltip": "Hủy quyên góp định kỳ",
+      "confirmCancel": "Bạn có chắc chắn muốn hủy khoản quyên góp định kỳ này không?",
       "confirmPause": "Bạn có chắc chắn muốn tạm dừng quyên góp định kỳ này không?",
       "every": "Mỗi",
       "interval": "Khoảng thời gian",
@@ -193,10 +301,37 @@
       "resumeFailed": "Không thể tiếp tục quyên góp định kỳ. Vui lòng thử lại.",
       "resumeTooltip": "Tiếp tục quyên góp định kỳ",
       "resumedMessage": "Quyên góp định kỳ đã được tiếp tục.",
-      "startDate": "Ngày bắt đầu"
+      "startDate": "Ngày bắt đầu",
+      "title": "Các khoản quyên góp định kỳ"
     }
   },
   "eventCalendar": {
+    "addAllGroupEvents": "Thêm tất cả sự kiện của nhóm",
+    "addEvent": "Thêm sự kiện",
+    "addGroup": "Thêm nhóm",
+    "addSpecificEvents": "Thêm sự kiện cụ thể",
+    "allDates": "Tất cả các ngày",
+    "allDay": "Cả ngày",
+    "allDayAria": "Đánh dấu sự kiện là cả ngày",
+    "cancelLower": "hủy",
+    "clickEventToAdd": "*Nhấp vào một sự kiện để thêm vào Lịch tuyển chọn.*",
+    "confirmDelete": "Bạn có chắc chắn muốn xóa sự kiện này không?",
+    "copied": "Đã sao chép vào bộ nhớ tạm!",
+    "copyIcsLink": "Sao chép liên kết ICS",
+    "deleteEvent": "Xóa sự kiện",
+    "deleteRecurringEvent": "Xóa sự kiện định kỳ",
+    "downloadIcsFile": "Tải xuống tệp ICS",
+    "editEvent": "Chỉnh sửa sự kiện",
+    "editRecurringEvent": "Chỉnh sửa sự kiện định kỳ",
+    "endDateAria": "Ngày kết thúc sự kiện",
+    "endDateTimeAria": "Ngày và giờ kết thúc sự kiện",
+    "endTime": "Giờ kết thúc",
+    "followingDates": "Ngày này và tất cả các ngày sau",
+    "justThisDate": "Chỉ ngày này",
+    "noEventsToAdd": "*Không tìm thấy sự kiện nào. Vui lòng thêm sự kiện vào từng nhóm trước khi thêm vào Lịch tuyển chọn.*",
+    "noGroups": "Không tìm thấy nhóm nào.",
+    "private": "Riêng tư: ",
+    "privateAria": "Bật/tắt chế độ riêng tư của sự kiện",
     "recurring": {
       "day": {
         "friday": "Thứ Sáu",
@@ -235,7 +370,36 @@
         "third": "thứ ba"
       },
       "toggleWeekday": "Bật/tắt {} cho lặp lại hàng tuần"
-    }
+    },
+    "recurringAria": "Đánh dấu sự kiện là định kỳ",
+    "recurringLabel": "Định kỳ",
+    "saveEvent": "Lưu sự kiện",
+    "selectGroup": "Chọn một nhóm",
+    "startDateAria": "Ngày bắt đầu sự kiện",
+    "startDateTimeAria": "Ngày và giờ bắt đầu sự kiện",
+    "startTime": "Giờ bắt đầu",
+    "subscribe": "Đăng ký theo dõi",
+    "subscribeTitle": "Đăng ký theo dõi lịch",
+    "subscribeTooltip": "Sao chép URL và thêm vào Google Lịch của bạn (hoặc lịch khác)",
+    "title": "Tiêu đề",
+    "titleAria": "Tiêu đề sự kiện",
+    "titleRequired": "Vui lòng nhập tiêu đề",
+    "toolbar": {
+      "agenda": "Lịch trình",
+      "allDay": "Cả ngày",
+      "back": "Quay lại",
+      "date": "Ngày",
+      "day": "Ngày",
+      "event": "Sự kiện",
+      "month": "Tháng",
+      "more": "+{} nữa",
+      "next": "Tiếp theo",
+      "noEvents": "Không có sự kiện nào trong khoảng thời gian này.",
+      "time": "Thời gian",
+      "today": "Hôm nay",
+      "week": "Tuần"
+    },
+    "viewEvent": "Xem sự kiện"
   },
   "fileUpload": {
     "file": "File",
@@ -249,10 +413,12 @@
     "confirmDelete": "Bạn có chắc chắn muốn xóa dữ liệu biểu mẫu này không?",
     "continue": "Tiếp tục",
     "editForm": "Chỉnh sửa biểu mẫu",
+    "field": "Trường",
     "fileHelp": "PDF, JPG hoặc PNG, tối đa 10 MB.",
     "fileTooLarge": "Tệp phải có dung lượng 10 MB trở xuống.",
     "fileTypeError": "Vui lòng chọn tệp PDF, JPG hoặc PNG.",
     "isRequired": "là bắt buộc",
+    "paymentUnsupported": "Việc xử lý thanh toán cần tích hợp với nhà cung cấp thanh toán",
     "removeFile": "Xóa",
     "stepProgress": "{current} / {total}",
     "submit": "Gửi",
@@ -264,10 +430,96 @@
   "gallery": {
     "aspectRatio": "Tỉ lệ khung hình",
     "confirmDelete": "Bạn có chắc chắn muốn xóa hình ảnh này khỏi thư viện không?",
-    "freeForm": "Hình thức tự do"
+    "deleteImage": "Xóa hình ảnh",
+    "freeForm": "Hình thức tự do",
+    "gallery": "Thư viện ảnh",
+    "selectImage": "Chọn hình ảnh",
+    "selectPhoto": "Chọn ảnh",
+    "stockPhotos": "Kho ảnh có sẵn",
+    "upload": "Tải lên",
+    "uploadFailed": "Đã xử lý xong hình ảnh nhưng tải lên thất bại. API có thể không khả dụng trong môi trường này."
   },
   "htmlEditor": {
-    "customHtml": "Email này sử dụng HTML tùy chỉnh. Hãy dùng HTML Source để chỉnh sửa."
+    "alignCenter": "Căn giữa",
+    "alignLeft": "Căn trái",
+    "alignRight": "Căn phải",
+    "appearance": "Giao diện",
+    "backgroundColor": "Màu nền",
+    "bold": "Đậm",
+    "bulletList": "Danh sách dấu đầu dòng",
+    "bulletedList": "Danh sách dấu đầu dòng",
+    "button": "Nút",
+    "clearFormatting": "Xóa định dạng",
+    "code": "Mã",
+    "codeBlock": "Khối mã",
+    "customHtml": "Email này sử dụng HTML tùy chỉnh. Hãy dùng HTML Source để chỉnh sửa.",
+    "customHtmlTitle": "HTML tùy chỉnh",
+    "editLink": "Chỉnh sửa liên kết",
+    "enterHtml": "Nhập mã HTML...",
+    "fontSize": "Cỡ chữ",
+    "formatBold": "Định dạng chữ đậm",
+    "formatItalic": "Định dạng chữ nghiêng",
+    "formatStrikethrough": "Định dạng chữ gạch ngang",
+    "formatSubscript": "Định dạng chỉ số dưới",
+    "formatSuperscript": "Định dạng chỉ số trên",
+    "formatUnderline": "Định dạng chữ gạch chân",
+    "fullWidthButton": "Nút rộng toàn phần",
+    "heading": "Tiêu đề",
+    "heading1": "Tiêu đề 1",
+    "heading2": "Tiêu đề 2",
+    "heading3": "Tiêu đề 3",
+    "heading4": "Tiêu đề 4",
+    "heading5": "Tiêu đề 5",
+    "heading6": "Tiêu đề 6",
+    "horizontalRule": "Đường kẻ ngang",
+    "htmlEditor": "Trình soạn thảo HTML",
+    "htmlSource": "Mã nguồn HTML",
+    "insertCodeBlock": "Chèn khối mã",
+    "insertLink": "Chèn liên kết",
+    "italic": "Nghiêng",
+    "justify": "Căn đều hai bên",
+    "normal": "Bình thường",
+    "numberedList": "Danh sách đánh số",
+    "openNewWindow": "Mở trong cửa sổ mới",
+    "preview": "Xem trước",
+    "quote": "Trích dẫn",
+    "redo": "Làm lại",
+    "size": "Kích thước",
+    "sizes": {
+      "large": "Lớn",
+      "medium": "Vừa",
+      "small": "Nhỏ"
+    },
+    "standardLink": "Liên kết tiêu chuẩn",
+    "startTyping": "Bắt đầu nhập...",
+    "startTypingHtml": "Bắt đầu nhập nội dung HTML của bạn...",
+    "strikethrough": "Gạch ngang",
+    "subscript": "Chỉ số dưới",
+    "superscript": "Chỉ số trên",
+    "textColor": "Màu Văn bản",
+    "underline": "Gạch chân",
+    "undo": "Hoàn tác",
+    "url": "URL",
+    "variant": "Biến thể",
+    "variants": {
+      "accent": "Nhấn",
+      "danger": "Nguy hiểm",
+      "dark": "Tối",
+      "darkAccent": "Nhấn tối",
+      "info": "Thông tin",
+      "light": "Sáng",
+      "lightAccent": "Nhấn sáng",
+      "primary": "Chính",
+      "secondary": "Phụ",
+      "success": "Thành công",
+      "transparentAccent": "Nhấn trong suốt",
+      "transparentDark": "Tối trong suốt",
+      "transparentDarkAccent": "Nhấn tối trong suốt",
+      "transparentLight": "Sáng trong suốt",
+      "transparentLightAccent": "Nhấn sáng trong suốt",
+      "warning": "Cảnh báo"
+    },
+    "visualEditor": "Trình soạn thảo trực quan"
   },
   "iconPicker": {
     "iconsAvailable": "icons available",
@@ -275,19 +527,32 @@
     "search": "Search icons..."
   },
   "login": {
+    "accessChurch": "Nhập email và mật khẩu để truy cập hội thánh của bạn",
     "accountExists": "Bạn đã có tài khoản ChurchApps. Vui lòng đăng nhập bằng tài khoản đó.",
+    "alreadyHaveAccount": "Đã có tài khoản?",
+    "backToSignIn": "Quay lại đăng nhập",
+    "churchLogo": "Logo hội thánh",
+    "churchNameLogo": "Logo {}",
+    "codeSentTo": "Chúng tôi đã gửi mã gồm 6 chữ số đến {}.",
     "continueGoogle": "Continue with Google",
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
+    "createAccountIntro": "Tạo tài khoản mới để truy cập hội thánh của bạn",
+    "createAccountTitle": "Tạo tài khoản",
+    "donate": "Quyên góp",
     "email": "Email",
     "emailCode": "Gửi mã cho tôi qua email",
     "emailCodeInstructions": "Nhập email của bạn và chúng tôi sẽ gửi cho bạn mã gồm 6 chữ số để đăng nhập.",
     "emailCodeTitle": "Đăng nhập bằng mã",
+    "emailForCode": "Nhập email của bạn để nhận mã xác minh",
     "enterCode": "Nhập mã xác minh",
     "enterCodeInstructions": "Nhập mã 6 chữ số mà chúng tôi vừa gửi qua email.",
     "expiredLink": "Liên kết hiện tại đã hết hạn.",
     "forgot": "Quên mật khẩu",
     "goLogin": "Go to Login",
+    "invalidCode": "Mã không hợp lệ",
+    "linkExpired": "Liên kết của bạn đã hết hạn",
+    "loggedOut": "Bạn đã đăng xuất thành công.",
     "login": "Đăng nhập",
     "mfaCode": "Mã",
     "mfaInstructions": "Nhập mã 6 chữ số từ ứng dụng xác thực của bạn hoặc một trong các mã dự phòng.",
@@ -297,18 +562,30 @@
     "noAccountFound": "Không tìm thấy tài khoản nào với email đó. Vui lòng đăng ký để tiếp tục.",
     "or": "or",
     "password": "Mật khẩu",
+    "recordFound": "Chúng tôi đã tìm thấy hồ sơ của bạn tại {}. Hãy hoàn tất đăng ký để liên kết tài khoản của bạn.",
     "register": "Đăng ký",
     "registerThankYou": "Cảm ơn bạn đã đăng ký! Vui lòng kiểm tra email của bạn để xác minh tài khoản của bạn.",
+    "reportBug": "Báo lỗi",
     "requestLink": "Yêu cầu liên kết đặt lại mới",
     "resendCode": "Gửi lại mã",
+    "resendCodeFailed": "Không thể gửi lại mã",
+    "resendCodeIn": "Gửi lại mã sau {} giây",
     "reset": "Đặt lại",
+    "resetFailed": "Chúng tôi không thể đặt lại mật khẩu của bạn. Vui lòng kiểm tra kết nối và thử lại.",
     "resetInstructions": "Nhập địa chỉ email của bạn để yêu cầu đặt lại mật khẩu.",
     "resetPassword": "Đặt lại mật khẩu",
     "resetSent": "Password reset email sent!",
     "sendCode": "Gửi mã",
+    "sending": "Đang gửi...",
     "setPassword": "Đặt mật khẩu",
+    "setPasswordPrompt": "Vui lòng đặt mật khẩu của bạn.",
+    "setPasswordWelcome": "Chào mừng trở lại, {}. Vui lòng đặt mật khẩu của bạn.",
     "signIn": "Đăng nhập",
+    "signInLink": "Đăng nhập",
     "signInTitle": "Vui lòng đăng nhập",
+    "tagline": "Mục vụ được ủng hộ, không phải để bán",
+    "togglePassword": "bật/tắt hiển thị mật khẩu",
+    "tooManyRequests": "Quá nhiều yêu cầu",
     "usePassword": "Đăng nhập bằng mật khẩu",
     "validate": {
       "code": "Vui lòng nhập mã 6 chữ số.",
@@ -329,8 +606,21 @@
   },
   "markdownEditor": {
     "content": "Nội dung",
+    "enterText": "Nhập văn bản...",
+    "formatBold": "Định dạng đậm",
+    "formatCode": "Định dạng mã",
+    "formatItalics": "Định dạng nghiêng",
+    "formatUnderline": "Định dạng gạch chân",
+    "formattingOptions": "Tùy chọn định dạng",
+    "fullScreen": "Toàn màn hình",
+    "insertImage": "Chèn hình ảnh",
+    "largeHeading": "Tiêu đề lớn",
     "markdownEditor": "Markdown Editor",
-    "markdownGuide": "Hướng dẫn Markdown"
+    "markdownGuide": "Hướng dẫn Markdown",
+    "openNewWindow": "- Mở trong cửa sổ mới",
+    "smallHeading": "Tiêu đề nhỏ",
+    "textFormat": "Định dạng văn bản",
+    "url": "URL"
   },
   "month": {
     "april": "April",
@@ -347,21 +637,36 @@
     "september": "September"
   },
   "notes": {
+    "addNote": "Thêm ghi chú",
+    "cantEditOthers": "Bạn không thể chỉnh sửa tin nhắn do người khác gửi.",
     "comment": "bình luận",
     "comments": "bình luận",
     "confirmDelete": "Xóa ghi chú này? Thao tác này không thể hoàn tác.",
     "deletedNote": "Ghi chú đã xóa",
     "deletedNoteBy": "Ghi chú của {name}, {posted} · đã xóa {deleted}",
+    "editMessage": "Chỉnh sửa tin nhắn của bạn...",
+    "editNote": "Chỉnh sửa ghi chú",
+    "edited": "(đã chỉnh sửa)",
     "editedViewHistory": "(đã chỉnh sửa · xem lịch sử)",
+    "emoji": {
+      "gestures": "Cử chỉ",
+      "hearts": "Trái tim & Biểu tượng",
+      "objects": "Đồ vật",
+      "smileys": "Mặt cười"
+    },
+    "enableNotifications": "Bật thông báo",
     "formatBold": "Đậm",
     "formatBullets": "Danh sách dấu đầu dòng",
     "formatItalic": "Nghiêng",
     "formatNumbered": "Danh sách đánh số",
+    "muteNotifications": "Tắt thông báo",
     "notes": "Ghi chú",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
     "openFile": "Open file",
+    "saveFailed": "Không thể lưu tin nhắn. Vui lòng thử lại.",
     "startConversation": "Start a conversation",
+    "typeMessage": "Nhập tin nhắn...",
     "validate": {
       "content": "Vui lòng nhập ghi chú."
     },
@@ -369,6 +674,7 @@
     "viewHistory": "Xem lịch sử"
   },
   "person": {
+    "avatar": "Ảnh đại diện người dùng",
     "email": "Email",
     "firstName": "Tên",
     "lastName": "Họ",
@@ -426,15 +732,23 @@
     "linkCopied": "Đã sao chép liên kết",
     "playlists": "Danh sách phát",
     "share": "Chia sẻ",
+    "shareText": "Hãy xem bài giảng này: \"{title}\" {url}",
     "unableToShare": "Không thể chia sẻ"
   },
   "stockPhotos": {
     "photoBy": "Ảnh của:",
-    "providedBy": "Ảnh kho được cung cấp bởi"
+    "providedBy": "Ảnh kho được cung cấp bởi",
+    "searchTerm": "Từ khóa tìm kiếm"
   },
   "support": {
     "discussions": "Diễn đàn hỗ trợ",
-    "documentation": "Tài liệu"
+    "documentation": "Tài liệu",
+    "featuresTour": "Giới thiệu tính năng",
+    "forum": "Diễn đàn",
+    "getSupport": "Nhận hỗ trợ",
+    "openHelp": "Mở trợ giúp hỗ trợ",
+    "reportIssue": "Báo cáo sự cố",
+    "viewDocumentation": "Xem tài liệu"
   },
   "validation": {
     "date": "Vui lòng nhập ngày hợp lệ",
@@ -447,31 +761,169 @@
     "phone": "Vui lòng nhập số điện thoại hợp lệ",
     "required": "Trường này là bắt buộc"
   },
+  "websiteElement": {
+    "announcement": {
+      "dismiss": "Đóng thông báo",
+      "label": "Thông báo",
+      "learnMore": "Tìm hiểu thêm"
+    },
+    "box": {
+      "drop": "Thả vào đây để thêm vào hộp",
+      "empty": "Hộp: Thêm phần tử"
+    },
+    "button": {
+      "label": "Liên kết nút"
+    },
+    "calendar": {
+      "notSelected": "Chưa chọn lịch nào. Vui lòng cấu hình phần tử này.",
+      "unknownType": "Loại lịch không xác định: {}"
+    },
+    "campaign": {
+      "donation": "{} lượt quyên góp",
+      "donations": "{} lượt quyên góp",
+      "empty": "Tiến độ chiến dịch: chọn quỹ và đặt mục tiêu",
+      "give": "Quyên góp",
+      "raised": "Đã quyên góp được {raised} trên mục tiêu {goal}"
+    },
+    "carousel": {
+      "drop": "Thả vào đây để thêm trang chiếu"
+    },
+    "countdown": {
+      "days": "Ngày",
+      "hours": "Giờ",
+      "minutes": "Phút",
+      "seconds": "Giây",
+      "starting": "Bắt đầu ngay bây giờ!"
+    },
+    "donateLink": {
+      "custom": "Quyên góp số tiền tùy chọn",
+      "donateAmount": "Quyên góp ${}",
+      "donateNow": "QUYÊN GÓP NGAY",
+      "options": "Tùy chọn quyên góp",
+      "other": "Khác"
+    },
+    "donation": {
+      "form": "Biểu mẫu quyên góp",
+      "missingCaptchaKey": "Không thể tải biểu mẫu quyên góp: thiếu khóa trang web reCAPTCHA",
+      "previewNote": "Có thể xem trước trên trang đã xuất bản"
+    },
+    "dropHere": "Thả vào đây để thêm",
+    "dropZone": "Vùng thả: {}",
+    "form": {
+      "fillAgain": "Điền lại",
+      "submitted": "Biểu mẫu của bạn đã được gửi thành công."
+    },
+    "gallery": {
+      "empty": "Thư viện ảnh: thêm ảnh để bắt đầu",
+      "next": "Tiếp theo",
+      "previous": "Trước"
+    },
+    "groups": {
+      "allCategories": "Tất cả danh mục",
+      "category": "Danh mục",
+      "noDescription": "Không có mô tả.",
+      "noGroups": "Không tìm thấy nhóm nào",
+      "noMatches": "Không có nhóm nào khớp với bộ lọc của bạn.",
+      "search": "Tìm nhóm theo tên hoặc mô tả"
+    },
+    "image": {
+      "closeLightbox": "Đóng ảnh phóng to",
+      "lightbox": "Ảnh phóng to"
+    },
+    "launcher": {
+      "close": "Đóng menu",
+      "open": "Mở menu"
+    },
+    "podcast": {
+      "artwork": "Ảnh bìa podcast",
+      "downloadEpisode": "Tải xuống {}",
+      "durationHours": "{hours} giờ {minutes} phút",
+      "empty": "Podcast: nhập URL nguồn cấp RSS của podcast để hiển thị các tập",
+      "episode": "tập",
+      "episodeNumber": "Tập {}",
+      "loadError": "Không thể tải nguồn cấp podcast",
+      "noEpisodes": "Chưa có tập nào.",
+      "shareEpisode": "Chia sẻ {}",
+      "shareText": "Hãy nghe tập này: \"{title}\" {url}",
+      "unavailable": "Podcast này hiện không khả dụng."
+    },
+    "row": {
+      "drop": "Thả vào đây để thêm vào hàng"
+    },
+    "serviceTimes": {
+      "empty": "Giờ nhóm: không tìm thấy buổi nhóm nào đã xuất bản",
+      "title": "Giờ nhóm"
+    },
+    "socialIcons": {
+      "empty": "Biểu tượng mạng xã hội: thêm ít nhất một URL hồ sơ"
+    },
+    "staffGrid": {
+      "empty": "Lưới nhân sự: chọn một nhóm có danh sách thành viên công khai"
+    },
+    "stats": {
+      "empty": "Thống kê: thêm mục để bắt đầu"
+    },
+    "stream": {
+      "offline": "Trình giữ chỗ video ngoại tuyến"
+    },
+    "testimonial": {
+      "empty": "Lời chứng: thêm trích dẫn để bắt đầu"
+    },
+    "unknownType": "Loại phần tử không xác định: {}",
+    "video": {
+      "ended": "Buổi nhóm hiện tại đã kết thúc.",
+      "nextService": "Thời gian buổi nhóm tiếp theo",
+      "sermonVideo": "Video bài giảng"
+    }
+  },
   "wrapper": {
     "allCaughtUp": "Bạn đã xem hết!",
+    "back": "Quay lại",
     "chatWith": "Chat with",
     "clearAll": "Xóa tất cả",
     "clearAllNotificationsConfirm": "Xóa tất cả thông báo?",
+    "confirmDeleteConversation": "Xóa cuộc trò chuyện này?",
+    "conversationCount": "{} cuộc trò chuyện",
+    "conversationsCount": "{} cuộc trò chuyện",
+    "conversationsIntro": "Bắt đầu những cuộc trò chuyện ý nghĩa với các thành viên trong cộng đồng của bạn. Tin nhắn của bạn sẽ xuất hiện ở đây.",
     "currentChurch": "Hội thánh hiện tại",
     "deleteChurch": "Delete",
+    "deleteConversation": "Xóa cuộc trò chuyện",
+    "deleteItem": "Xóa mục",
     "deleteNotification": "Xóa thông báo",
     "editAccount": "Chỉnh sửa tài khoản",
     "editChurchProfile": "Chỉnh sửa hồ sơ hội thánh",
     "editProfile": "Chỉnh sửa hồ sơ",
+    "invalidChurchData": "Lỗi: Định dạng dữ liệu hội thánh không hợp lệ",
+    "loadingChurches": "Đang tải các hội thánh...",
     "logout": "Logout",
     "messages": "Messages",
     "newBadge": "Mới",
+    "newConversationHint": "Nhấp vào nút + ở trên để bắt đầu cuộc trò chuyện đầu tiên của bạn",
     "newPrivateMessage": "Tin nhắn riêng tư mới",
+    "noChurches": "Không có hội thánh nào",
+    "noConversations": "Không có cuộc trò chuyện nào",
+    "noConversationsYet": "Chưa có cuộc trò chuyện nào",
+    "noMessagePreview": "Không có bản xem trước tin nhắn",
     "noNotifications": "Không có thông báo",
+    "noPeopleFound": "Không tìm thấy người nào",
     "notifications": "Notifications",
+    "peopleFound": "Tìm thấy {} người",
+    "personFound": "Tìm thấy {} người",
+    "primaryMenu": "Menu chính",
     "privateConversation": "Private Conversation",
     "privateMessage": "Tin nhắn riêng tư",
     "profile": "Profile",
+    "searchByName": "Tìm theo tên...",
     "searchForPerson": "Tìm kiếm một người",
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
     "switchChurch": "Switch Church",
-    "viewDetails": "Xem chi tiết"
+    "tryDifferentName": "Thử tìm bằng tên khác",
+    "unknown": "Không xác định",
+    "unknownUser": "Người dùng không xác định",
+    "viewDetails": "Xem chi tiết",
+    "you": "Bạn:"
   }
 }

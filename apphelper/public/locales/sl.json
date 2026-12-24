@@ -20,6 +20,8 @@
     "delete": "Izbriši",
     "edit": "Edit",
     "error": "Error",
+    "loading": "Nalaganje",
+    "no": "Ne",
     "optional": "Neobvezno",
     "pleaseWait": "Prosim čakajte...",
     "remove": "Odstrani",
@@ -27,7 +29,8 @@
     "save": "Shrani",
     "search": "Iskanje",
     "submit": "Submit",
-    "update": "Posodobi"
+    "update": "Posodobi",
+    "yes": "Da"
   },
   "createPerson": {
     "addNewPerson": "Add a New Person",
@@ -38,28 +41,58 @@
   "donation": {
     "bankForm": {
       "accountNumber": "Številka računa",
+      "addNew": "Dodaj nov bančni račun",
       "added": "Bančni račun dodan. Preverite svoj bančni račun, da lahko darujete.",
+      "bothDepositsRequired": "Oba zneska vlog sta obvezna.",
       "company": "Podjetje",
+      "confirmFailed": "Bančnega računa ni bilo mogoče potrditi",
+      "connect": "Poveži bančni račun",
+      "connectError": "Napaka pri povezovanju bančnega računa",
+      "connectSecurely": "Varno povežite svoj bančni račun s storitvijo Stripe Financial Connections.",
+      "connectSecurelyNote": "Preusmerjeni boste na prijavo v svojo banko, kjer boste odobrili povezavo. Vaši bančni prijavni podatki se nikoli ne delijo z nami.",
+      "connecting": "Povezovanje z vašo banko...",
       "firstDeposit": "Prva pologu",
+      "guestConnectNote": "Prijavili se boste v svojo banko in odobrili povezavo. Vaši prijavni podatki se nikoli ne delijo.",
       "holderName": "Account holder name is required.",
       "individual": "Oseba",
+      "microDeposits": "Bančni račun dodan. Za preverjanje poiščite majhni vplati na svojem bančnem izpisku.",
       "name": "Ime imetnika računa",
       "needVerified": "Bančni računi se morajo preveriti pred darovanjem. Vaš račun bo prejel dve majhni vplati v približno 1-3 delovnih dneh. Vnesti morate zneska teh vlog, da dokončate preverjanje računa z izbiro povezave za preverjanje računa ob vašem bančnem računu v razdelku način plačila.",
+      "notCompleted": "Povezovanje bančnega računa ni bilo dokončano. Prosim poskusite znova.",
+      "notVerifiedInstantly": "Tega bančnega računa ni bilo mogoče takoj preveriti. Darujte s kartico ali pa se prijavite in dodajte bančni račun v svojem profilu za darovanje.",
+      "padConnect": "Varno dodajte svoj kanadski bančni račun za vnaprej odobreno bremenitev.",
+      "padConnectNote": "Vnesli boste številko ustanove, tranzitno številko in številko računa ter sprejeli pooblastilo za bremenitev. Vaše podatke obdeluje Stripe.",
       "routingNumber": "Usmerjevalna koda",
       "secondDeposit": "Druga pologu",
+      "tokenError": "Napaka pri ustvarjanju bančnega žetona",
+      "tokenFailed": "Žetona ni bilo mogoče ustvariti",
       "twoDeposits": "Vnesite dve vlogi, ki ste ju prejeli na svoj račun, da dokončate preverjanje bančnega računa.",
+      "unexpectedStatus": "Nepričakovano stanje: {}",
+      "updateError": "Napaka pri posodabljanju bančnega računa",
       "updated": "Bančni račun posodobljen.",
       "validate": {
         "accountNumber": "Usmerjevalna koda in številka računa sta obvezni.",
         "holderName": "Ime imetnika računa je obvezno."
       },
-      "verified": "Bančni račun preverjen."
+      "verified": "Bančni račun preverjen.",
+      "verifyError": "Napaka pri preverjanju bančnega računa"
+    },
+    "captcha": {
+      "error": "Napaka pri preverjanju reCAPTCHA. Prosim poskusite znova.",
+      "robot": "Preverjanje reCAPTCHA ni uspelo – zaznan je bil robot. Prosim poskusite znova.",
+      "unexpected": "Nepričakovan odgovor preverjanja reCAPTCHA: {}"
     },
     "cardForm": {
       "addNew": "Dodaj novo kartico",
       "added": "Kartica uspešno dodana.",
+      "createError": "Napaka pri ustvarjanju kartice",
+      "createFailed": "Ustvarjanje kartice ni uspelo",
+      "elementNotFound": "Element kartice ni bil najden",
       "expirationMonth": "Mesec poteka:",
+      "expirationRequired": "Mesec in leto poteka ne smeta biti prazna.",
       "expirationYear": "Leto poteka:",
+      "methodFailed": "Načina plačila ni bilo mogoče ustvariti",
+      "updateError": "Napaka pri posodabljanju kartice",
       "updated": "Kartica uspešno posodobljena."
     },
     "common": {
@@ -80,11 +113,14 @@
       "frequency": "Pogostost",
       "fund": "Sklad",
       "funds": "Sredstva",
+      "loadingSettings": "Nalaganje nastavitev donacij…",
       "loginToManage": "Prijavite se za upravljanje obstoječih darov",
       "make": "Naredi donacijo",
       "makeRecurring": "Naredi ponavljajočo se donacijo",
       "method": "Metoda",
       "monthly": "Mesečno",
+      "newCard": "Nova kartica",
+      "noFunds": "Za to cerkev ni nastavljen noben sklad za donacije. Obrnite se na skrbnika.",
       "notes": "Notes",
       "orPayWith": "Or pay with",
       "preview": "Predogled donacije",
@@ -95,6 +131,7 @@
       "thankYou": "Hvala za vašo donacijo!",
       "tooLow": "Znesek donacije mora biti večji od 0,50 USD",
       "total": "Skupni znesek donacije",
+      "useSaved": "Raje uporabi shranjen način plačila",
       "validate": {
         "amount": "Znesek ne more biti 0 USD.",
         "email": "Prosim vnesite svoj e-naslov.",
@@ -111,6 +148,16 @@
       "amount": "Znesek",
       "fund": "Sklad"
     },
+    "interval": {
+      "day": "{} dan",
+      "days": "{} dni",
+      "month": "{} mesec",
+      "months": "{} mes.",
+      "week": "{} teden",
+      "weeks": "{} ted.",
+      "year": "{} leto",
+      "years": "{} let"
+    },
     "kingdomFunding": {
       "enterBankDetails": "Enter your bank account details",
       "enterCardDetails": "Enter card details",
@@ -123,6 +170,7 @@
       "loadingPaymentForm": "Loading payment form...",
       "memo": "Memo (optional)",
       "missingTokenizationKey": "Missing tokenization key",
+      "nameOnAccount": "Ime imetnika računa",
       "payWithBank": "Bank (ACH)",
       "payWithCard": "Card",
       "paymentFormNotAvailable": "Payment form not available",
@@ -145,22 +193,74 @@
       "method": "Method",
       "willAppear": "Donations will appear once a donation has been entered."
     },
+    "payment": {
+      "authError": "Med preverjanjem pristnosti je prišlo do napake.",
+      "authFailed": "Preverjanje pristnosti ni uspelo.",
+      "authFailedRetry": "Preverjanje pristnosti ni uspelo. Prosim poskusite znova.",
+      "authNotCompleted": "Preverjanje pristnosti plačila ni bilo dokončano.",
+      "bankError": "Napaka pri obdelavi bančne donacije",
+      "cardSaveError": "Pri shranjevanju kartice je prišlo do napake.",
+      "failed": "Plačilo ni uspelo",
+      "gatewayUnsupported": "Obdelava plačil Stripe ni na voljo za ta plačilni prehod",
+      "loadingOptions": "Nalaganje možnosti plačila...",
+      "methodError": "Napaka načina plačila",
+      "methodProcessError": "Pri obdelavi vašega načina plačila je prišlo do napake.",
+      "noGateways": "Za to cerkev ni na voljo noben plačilni prehod.",
+      "notSuccessful": "Plačilo ni bilo uspešno.",
+      "onlineUnavailable": "Spletno plačilo za to cerkev ni na voljo.",
+      "processError": "Pri obdelavi vašega plačila je prišlo do napake.",
+      "processingFailed": "Obdelava plačila ni uspela",
+      "processorUnavailable": "Obdelovalec plačil ni na voljo. Prosim poskusite znova.",
+      "saveError": "Pri shranjevanju vašega plačila je prišlo do napake.",
+      "stripeUnavailable": "Stripe ni na voljo",
+      "unavailable": "Obdelava plačil ni na voljo",
+      "unexpectedErrorShort": "Prišlo je do nepričakovane napake",
+      "unknownError": "Neznana napaka"
+    },
     "paymentMethods": {
       "addBank": "Dodaj bančni račun",
       "addCard": "Dodaj kartico",
+      "addMethod": "Dodaj način plačila",
+      "bank": "Banka",
+      "bankAccount": "Bančni račun",
+      "bankAccountAch": "Bančni račun (ACH)",
+      "bankAccountPad": "Bančni račun (PAD)",
+      "card": "Kartica",
+      "cardSaved": "Kartica uspešno shranjena.",
       "confirmDelete": "Ali ste prepričani, da želite izbrisati ta način plačila?",
+      "creditDebitCard": "Kreditna/debetna kartica",
       "deleteFailed": "Načina plačila ni bilo mogoče izbrisati. Poskusite znova.",
       "deleted": "Način plačila izbrisan.",
+      "formNotReady": "Obrazec za kartico ni pripravljen.",
+      "formNotReadyRetry": "Obrazec za kartico ni pripravljen. Počakajte in poskusite znova.",
+      "gatewayNotConfigured": "Plačilni prehod ni nastavljen za dodajanje načinov plačila.",
       "inUse": "Ta način plačila uporablja ponavljajoči se dar. Dar prestavite na drug način plačila in nato izbrišite tega.",
       "noSavedMethods": "Ni shranjenih načinov plačila.",
+      "saveCard": "Shrani kartico",
+      "saveFailed": "Načina plačila ni bilo mogoče shraniti",
+      "title": "Načini plačila",
+      "type": "Vrsta: {}",
       "verify": "Preveri račun"
     },
     "paypal": {
       "approved": "PayPal payment approved. Choose Donate to finish your gift.",
-      "captchaRequired": "Please complete the reCAPTCHA verification"
+      "captchaRequired": "Please complete the reCAPTCHA verification",
+      "cardFieldsUnavailable": "Polja za kartico PayPal niso na voljo. Potrebna sta HTTPS in omogočen trgovski račun PayPal.",
+      "cardFieldsUnavailableRetry": "Polja za kartico PayPal niso na voljo. Preverite, da se uporablja HTTPS in da so omogočena polja PayPal Hosted Fields.",
+      "cardNumber": "Številka kartice",
+      "checkoutFailed": "Plačilo s PayPal ni uspelo",
+      "checkoutUnavailable": "Plačilo s PayPal ni na voljo",
+      "cvv": "CVV",
+      "donateWithPayPal": "Doniraj s PayPal",
+      "enterCard": "Za nadaljevanje vnesite vse podatke o kartici.",
+      "expiry": "Datum poteka",
+      "fieldsNotAvailable": "PayPal Hosted Fields niso na voljo",
+      "invalidCard": "Vnesite veljavne podatke o kartici",
+      "loadingFields": "Nalaganje varnih polj za kartico PayPal…"
     },
     "paystack": {
       "emailRequired": "An email address is required to pay with Paystack.",
+      "loadFailed": "Paystack ni bilo mogoče naložiti",
       "paymentFailed": "Payment was not completed.",
       "popupHint": "You'll complete payment in a secure Paystack window. Card, mobile money and bank transfer are accepted.",
       "saveOnlyWithGift": "Payment methods are saved when you give — check \"Save this card\" while making a gift."
@@ -173,13 +273,21 @@
       "funds": "Sredstva",
       "method": "Način donacije",
       "notes": "Opombe",
+      "oneTimeDonation": "Enkratna donacija",
+      "recurringCreated": "Ponavljajoča se donacija je ustvarjena. Hvala za vašo donacijo.",
+      "recurringDonation": "Ponavljajoča se donacija",
       "startingOn": "Začenši od",
+      "thankYou": "Hvala za vašo donacijo.",
+      "title": "Predogled donacije",
       "total": "Skupaj",
       "type": "Vrsta donacije",
       "weekly": "Weekly"
     },
     "recurring": {
       "amount": "Znesek",
+      "cancelFailed": "Preklic ponavljajoče se donacije ni uspel. Prosim poskusite znova.",
+      "cancelTooltip": "Prekliči ponavljajočo se donacijo",
+      "confirmCancel": "Ali ste prepričani, da želite preklicati to ponavljajočo se donacijo?",
       "confirmPause": "Ali ste prepričani, da želite zaustaviti to ponavljajočo se donacijo?",
       "every": "Vsaka",
       "interval": "Interval",
@@ -193,10 +301,37 @@
       "resumeFailed": "Nadaljevanje ponavljajoče se donacije ni uspelo. Prosim poskusite znova.",
       "resumeTooltip": "Nadaljuj ponavljajočo se donacijo",
       "resumedMessage": "Ponavljajoča se donacija nadaljevana.",
-      "startDate": "Datum začetka"
+      "startDate": "Datum začetka",
+      "title": "Ponavljajoče se donacije"
     }
   },
   "eventCalendar": {
+    "addAllGroupEvents": "Dodaj vse dogodke skupine",
+    "addEvent": "Dodaj dogodek",
+    "addGroup": "Dodaj skupino",
+    "addSpecificEvents": "Dodaj določene dogodke",
+    "allDates": "Vsi datumi",
+    "allDay": "Ves dan",
+    "allDayAria": "Označi dogodek kot celodnevni",
+    "cancelLower": "prekliči",
+    "clickEventToAdd": "*Kliknite dogodek, da ga dodate v izbrani koledar.*",
+    "confirmDelete": "Ali ste prepričani, da želite izbrisati ta dogodek?",
+    "copied": "Kopirano v odložišče!",
+    "copyIcsLink": "Kopiraj ICS povezavo",
+    "deleteEvent": "Izbriši dogodek",
+    "deleteRecurringEvent": "Izbriši ponavljajoči se dogodek",
+    "downloadIcsFile": "Prenesi datoteko ICS",
+    "editEvent": "Uredi dogodek",
+    "editRecurringEvent": "Uredi ponavljajoči se dogodek",
+    "endDateAria": "Datum konca dogodka",
+    "endDateTimeAria": "Datum in čas konca dogodka",
+    "endTime": "Čas konca",
+    "followingDates": "Ta in vsi naslednji datumi",
+    "justThisDate": "Samo ta datum",
+    "noEventsToAdd": "*Ni najdenih dogodkov. Preden jih dodate v izbrani koledar, dodajte dogodke posamezni skupini.*",
+    "noGroups": "Ni najdenih skupin.",
+    "private": "Zasebno: ",
+    "privateAria": "Preklopi zasebnost dogodka",
     "recurring": {
       "day": {
         "friday": "Petek",
@@ -235,7 +370,36 @@
         "third": "tretji"
       },
       "toggleWeekday": "Preklopi {} za tedensko ponavljanje"
-    }
+    },
+    "recurringAria": "Označi dogodek kot ponavljajoči se",
+    "recurringLabel": "Ponavljajoči",
+    "saveEvent": "Shrani dogodek",
+    "selectGroup": "Izberite skupino",
+    "startDateAria": "Datum začetka dogodka",
+    "startDateTimeAria": "Datum in čas začetka dogodka",
+    "startTime": "Čas začetka",
+    "subscribe": "Naroči se",
+    "subscribeTitle": "Naroči se na koledar",
+    "subscribeTooltip": "Kopirajte URL in ga dodajte v Google Koledar (ali drugega)",
+    "title": "Naslov",
+    "titleAria": "Naslov dogodka",
+    "titleRequired": "Vnesite naslov",
+    "toolbar": {
+      "agenda": "Dnevni red",
+      "allDay": "Ves dan",
+      "back": "Nazaj",
+      "date": "Datum",
+      "day": "Dan",
+      "event": "Dogodek",
+      "month": "Mesec",
+      "more": "še {}",
+      "next": "Naslednji",
+      "noEvents": "V tem obdobju ni dogodkov.",
+      "time": "Čas",
+      "today": "Danes",
+      "week": "Teden"
+    },
+    "viewEvent": "Prikaži dogodek"
   },
   "fileUpload": {
     "file": "File",
@@ -249,10 +413,12 @@
     "confirmDelete": "Ali ste prepričani, da želite izbrisati te podatke obrazca?",
     "continue": "Nadaljuj",
     "editForm": "Uredi obrazec",
+    "field": "Polje",
     "fileHelp": "PDF, JPG ali PNG, do 10 MB.",
     "fileTooLarge": "Datoteka je lahko velika največ 10 MB.",
     "fileTypeError": "Izberite datoteko PDF, JPG ali PNG.",
     "isRequired": "je obvezno",
+    "paymentUnsupported": "Obdelava plačil zahteva integracijo s ponudnikom plačil",
     "removeFile": "Odstrani",
     "stepProgress": "{current} od {total}",
     "submit": "Pošlji",
@@ -264,10 +430,96 @@
   "gallery": {
     "aspectRatio": "Razmerje stranic",
     "confirmDelete": "Ali ste prepričani, da želite izbrisati to sliko iz galerije?",
-    "freeForm": "Prosta oblika"
+    "deleteImage": "Izbriši sliko",
+    "freeForm": "Prosta oblika",
+    "gallery": "Galerija",
+    "selectImage": "Izberi sliko",
+    "selectPhoto": "Izberite fotografijo",
+    "stockPhotos": "Fotografije iz zbirke",
+    "upload": "Naloži",
+    "uploadFailed": "Obdelava slike je končana, vendar nalaganje ni uspelo. API morda ni na voljo v tem okolju."
   },
   "htmlEditor": {
-    "customHtml": "To e-poštno sporočilo uporablja prilagojen HTML. Za urejanje uporabite HTML Source."
+    "alignCenter": "Poravnaj na sredino",
+    "alignLeft": "Poravnaj levo",
+    "alignRight": "Poravnaj desno",
+    "appearance": "Videz",
+    "backgroundColor": "Barva ozadja",
+    "bold": "Krepko",
+    "bulletList": "Seznam z oznakami",
+    "bulletedList": "Seznam z oznakami",
+    "button": "Gumb",
+    "clearFormatting": "Počisti oblikovanje",
+    "code": "Koda",
+    "codeBlock": "Blok kode",
+    "customHtml": "To e-poštno sporočilo uporablja prilagojen HTML. Za urejanje uporabite HTML Source.",
+    "customHtmlTitle": "HTML po meri",
+    "editLink": "Uredi povezavo",
+    "enterHtml": "Vnesite kodo HTML...",
+    "fontSize": "Velikost pisave",
+    "formatBold": "Oblikuj besedilo krepko",
+    "formatItalic": "Oblikuj besedilo ležeče",
+    "formatStrikethrough": "Oblikuj besedilo kot prečrtano",
+    "formatSubscript": "Oblikuj besedilo kot podpisano",
+    "formatSuperscript": "Oblikuj besedilo kot nadpisano",
+    "formatUnderline": "Oblikuj besedilo kot podčrtano",
+    "fullWidthButton": "Gumb polne širine",
+    "heading": "Naslov",
+    "heading1": "Naslov 1",
+    "heading2": "Naslov 2",
+    "heading3": "Naslov 3",
+    "heading4": "Naslov 4",
+    "heading5": "Naslov 5",
+    "heading6": "Naslov 6",
+    "horizontalRule": "Vodoravna črta",
+    "htmlEditor": "Urejevalnik HTML",
+    "htmlSource": "Izvorna koda HTML",
+    "insertCodeBlock": "Vstavi blok kode",
+    "insertLink": "Vstavi povezavo",
+    "italic": "Ležeče",
+    "justify": "Obojestranska poravnava",
+    "normal": "Običajno",
+    "numberedList": "Oštevilčen seznam",
+    "openNewWindow": "Odpri v novem oknu",
+    "preview": "Predogled",
+    "quote": "Citat",
+    "redo": "Uveljavi znova",
+    "size": "Velikost",
+    "sizes": {
+      "large": "Velik",
+      "medium": "Srednji",
+      "small": "Majhen"
+    },
+    "standardLink": "Običajna povezava",
+    "startTyping": "Začnite tipkati...",
+    "startTypingHtml": "Začnite tipkati vsebino HTML...",
+    "strikethrough": "Prečrtano",
+    "subscript": "Podpisano",
+    "superscript": "Nadpisano",
+    "textColor": "Barva besedila",
+    "underline": "Podčrtano",
+    "undo": "Razveljavi",
+    "url": "URL",
+    "variant": "Različica",
+    "variants": {
+      "accent": "Poudarek",
+      "danger": "Nevarnost",
+      "dark": "Temno",
+      "darkAccent": "Temni poudarek",
+      "info": "Informacije",
+      "light": "Svetlo",
+      "lightAccent": "Svetli poudarek",
+      "primary": "Primarno",
+      "secondary": "Sekundarno",
+      "success": "Uspeh",
+      "transparentAccent": "Prosojni poudarek",
+      "transparentDark": "Prosojno temno",
+      "transparentDarkAccent": "Prosojni temni poudarek",
+      "transparentLight": "Prosojno svetlo",
+      "transparentLightAccent": "Prosojni svetli poudarek",
+      "warning": "Opozorilo"
+    },
+    "visualEditor": "Vizualni urejevalnik"
   },
   "iconPicker": {
     "iconsAvailable": "icons available",
@@ -275,19 +527,32 @@
     "search": "Search icons..."
   },
   "login": {
+    "accessChurch": "Vnesite svoj e-poštni naslov in geslo za dostop do svoje cerkve",
     "accountExists": "Že imate račun ChurchApps. Prijavite se z njim.",
+    "alreadyHaveAccount": "Že imate račun?",
+    "backToSignIn": "Nazaj na prijavo",
+    "churchLogo": "Logotip cerkve",
+    "churchNameLogo": "Logotip {}",
+    "codeSentTo": "6-mestno kodo smo poslali na {}.",
     "continueGoogle": "Continue with Google",
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
+    "createAccountIntro": "Ustvarite nov račun za dostop do svoje cerkve",
+    "createAccountTitle": "Ustvari račun",
+    "donate": "Doniraj",
     "email": "Email",
     "emailCode": "Pošlji mi kodo po e-pošti",
     "emailCodeInstructions": "Vnesite svoj e-poštni naslov in poslali vam bomo 6-mestno kodo za prijavo.",
     "emailCodeTitle": "Prijava s kodo",
+    "emailForCode": "Vnesite svoj e-poštni naslov, da prejmete potrditveno kodo",
     "enterCode": "Vnesite potrditveno kodo",
     "enterCodeInstructions": "Vnesite 6-mestno kodo, ki smo vam jo pravkar poslali po e-pošti.",
     "expiredLink": "Trenutna povezava je potekla.",
     "forgot": "Ste pozabili geslo",
     "goLogin": "Go to Login",
+    "invalidCode": "Neveljavna koda",
+    "linkExpired": "Vaša povezava je potekla",
+    "loggedOut": "Uspešno ste se odjavili.",
     "login": "Prijava",
     "mfaCode": "Koda",
     "mfaInstructions": "Vnesite 6-mestno kodo iz aplikacije za preverjanje pristnosti ali eno od rezervnih kod.",
@@ -297,18 +562,30 @@
     "noAccountFound": "Račun s tem e-poštnim naslovom ni bil najden. Registrirajte se za nadaljevanje.",
     "or": "or",
     "password": "Geslo",
+    "recordFound": "Vaš zapis smo našli v {}. Dokončajte registracijo, da povežete svoj račun.",
     "register": "Registracija",
     "registerThankYou": "Hvala, ker ste se registrirali! Prosim preverite e-pošto, da preverite svoj račun.",
+    "reportBug": "Prijavi napako",
     "requestLink": "Zahtevaj novo povezavo za ponastavitev",
     "resendCode": "Ponovno pošlji kodo",
+    "resendCodeFailed": "Kode ni bilo mogoče znova poslati",
+    "resendCodeIn": "Znova pošlji kodo čez {} s",
     "reset": "Ponastaviti",
+    "resetFailed": "Vašega gesla ni bilo mogoče ponastaviti. Preverite povezavo in poskusite znova.",
     "resetInstructions": "Vnesite svoj e-naslov, da zahtevate ponastavitev gesla.",
     "resetPassword": "Ponastaviti geslo",
     "resetSent": "Password reset email sent!",
     "sendCode": "Pošlji kodo",
+    "sending": "Pošiljanje...",
     "setPassword": "Nastavi geslo",
+    "setPasswordPrompt": "Nastavite svoje geslo.",
+    "setPasswordWelcome": "Dobrodošli nazaj, {}. Nastavite svoje geslo.",
     "signIn": "Prijava",
+    "signInLink": "Prijava",
     "signInTitle": "Prosim prijavite se",
+    "tagline": "Služba, ki jo podpiramo, ne prodajamo",
+    "togglePassword": "preklopi vidnost gesla",
+    "tooManyRequests": "Preveč zahtev",
     "usePassword": "Prijava z geslom",
     "validate": {
       "code": "Vnesite 6-mestno kodo.",
@@ -329,8 +606,21 @@
   },
   "markdownEditor": {
     "content": "Vsebina",
+    "enterText": "Vnesite besedilo...",
+    "formatBold": "Oblikuj krepko",
+    "formatCode": "Oblikuj kot kodo",
+    "formatItalics": "Oblikuj ležeče",
+    "formatUnderline": "Oblikuj podčrtano",
+    "formattingOptions": "Možnosti oblikovanja",
+    "fullScreen": "Celoten zaslon",
+    "insertImage": "Vstavi sliko",
+    "largeHeading": "Velik naslov",
     "markdownEditor": "Markdown Editor",
-    "markdownGuide": "Vodnik Markdown"
+    "markdownGuide": "Vodnik Markdown",
+    "openNewWindow": "- Odpri v novem oknu",
+    "smallHeading": "Majhen naslov",
+    "textFormat": "Oblika besedila",
+    "url": "URL"
   },
   "month": {
     "april": "April",
@@ -347,21 +637,36 @@
     "september": "September"
   },
   "notes": {
+    "addNote": "Dodaj opombo",
+    "cantEditOthers": "Sporočil, ki so jih poslali drugi, ne morete urejati.",
     "comment": "komentar",
     "comments": "komentarji",
     "confirmDelete": "Želite izbrisati to opombo? Tega ni mogoče razveljaviti.",
     "deletedNote": "Izbrisana opomba",
     "deletedNoteBy": "Opomba: {name}, {posted} · izbrisano {deleted}",
+    "editMessage": "Uredite svoje sporočilo...",
+    "editNote": "Uredi opombo",
+    "edited": "(urejeno)",
     "editedViewHistory": "(urejeno · prikaži zgodovino)",
+    "emoji": {
+      "gestures": "Kretnje",
+      "hearts": "Srčki in simboli",
+      "objects": "Predmeti",
+      "smileys": "Smeški"
+    },
+    "enableNotifications": "Omogoči obvestila",
     "formatBold": "Krepko",
     "formatBullets": "Seznam z oznakami",
     "formatItalic": "Ležeče",
     "formatNumbered": "Oštevilčen seznam",
+    "muteNotifications": "Utišaj obvestila",
     "notes": "Opombe",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
     "openFile": "Open file",
+    "saveFailed": "Sporočila ni bilo mogoče shraniti. Prosim poskusite znova.",
     "startConversation": "Start a conversation",
+    "typeMessage": "Vnesite sporočilo...",
     "validate": {
       "content": "Prosim vnesite opombo."
     },
@@ -369,6 +674,7 @@
     "viewHistory": "Prikaži zgodovino"
   },
   "person": {
+    "avatar": "Avatar uporabnika",
     "email": "Email",
     "firstName": "Ime",
     "lastName": "Priimek",
@@ -426,15 +732,23 @@
     "linkCopied": "Povezava kopirana",
     "playlists": "Seznami predvajanja",
     "share": "Deli",
+    "shareText": "Oglejte si to pridigo: \"{title}\" {url}",
     "unableToShare": "Deljenje ni mogoče"
   },
   "stockPhotos": {
     "photoBy": "Fotografija od:",
-    "providedBy": "Arhivne fotografije zagotavlja"
+    "providedBy": "Arhivne fotografije zagotavlja",
+    "searchTerm": "Iskalni izraz"
   },
   "support": {
     "discussions": "Forum za podporo",
-    "documentation": "Dokumentacija"
+    "documentation": "Dokumentacija",
+    "featuresTour": "Predstavitev funkcij",
+    "forum": "Forum",
+    "getSupport": "Poišči podporo",
+    "openHelp": "Odpri pomoč in podporo",
+    "reportIssue": "Prijavi težavo",
+    "viewDocumentation": "Prikaži dokumentacijo"
   },
   "validation": {
     "date": "Vnesite veljaven datum",
@@ -447,31 +761,169 @@
     "phone": "Vnesite veljavno telefonsko številko",
     "required": "To polje je obvezno"
   },
+  "websiteElement": {
+    "announcement": {
+      "dismiss": "Zapri obvestilo",
+      "label": "Obvestilo",
+      "learnMore": "Več o tem"
+    },
+    "box": {
+      "drop": "Spustite sem za dodajanje v polje",
+      "empty": "Polje: dodajte elemente"
+    },
+    "button": {
+      "label": "Povezava gumba"
+    },
+    "calendar": {
+      "notSelected": "Izbran ni noben koledar. Nastavite ta element.",
+      "unknownType": "Neznana vrsta koledarja: {}"
+    },
+    "campaign": {
+      "donation": "{} donacija",
+      "donations": "Donacije: {}",
+      "empty": "Napredek kampanje: izberite sklad in nastavite cilj",
+      "give": "Daruj",
+      "raised": "Zbrano {raised} od cilja {goal}"
+    },
+    "carousel": {
+      "drop": "Spustite sem za dodajanje diapozitiva"
+    },
+    "countdown": {
+      "days": "Dnevi",
+      "hours": "Ure",
+      "minutes": "Minute",
+      "seconds": "Sekunde",
+      "starting": "Začenjamo!"
+    },
+    "donateLink": {
+      "custom": "Doniraj poljuben znesek",
+      "donateAmount": "Doniraj ${}",
+      "donateNow": "DONIRAJ ZDAJ",
+      "options": "Možnosti donacije",
+      "other": "Drugo"
+    },
+    "donation": {
+      "form": "Obrazec za donacije",
+      "missingCaptchaKey": "Obrazca za donacije ni mogoče naložiti: manjka ključ spletnega mesta reCAPTCHA",
+      "previewNote": "Predogled je na voljo na objavljeni strani"
+    },
+    "dropHere": "Spustite sem za dodajanje",
+    "dropZone": "Območje za spuščanje: {}",
+    "form": {
+      "fillAgain": "Izpolni znova",
+      "submitted": "Vaš obrazec je bil uspešno oddan."
+    },
+    "gallery": {
+      "empty": "Galerija: za začetek dodajte fotografije",
+      "next": "Naslednji",
+      "previous": "Prejšnji"
+    },
+    "groups": {
+      "allCategories": "Vse kategorije",
+      "category": "Kategorija",
+      "noDescription": "Opis ni naveden.",
+      "noGroups": "Skupine niso najdene",
+      "noMatches": "Vašim filtrom ne ustreza nobena skupina.",
+      "search": "Iščite skupine po imenu ali opisu"
+    },
+    "image": {
+      "closeLightbox": "Zapri povečano sliko",
+      "lightbox": "Povečana slika"
+    },
+    "launcher": {
+      "close": "Zapri meni",
+      "open": "Odpri meni"
+    },
+    "podcast": {
+      "artwork": "Naslovnica podcasta",
+      "downloadEpisode": "Prenesi {}",
+      "durationHours": "{hours} h {minutes} min",
+      "empty": "Podcast: za prikaz epizod vnesite URL vira RSS podcasta",
+      "episode": "epizoda",
+      "episodeNumber": "Epizoda {}",
+      "loadError": "Vira podcasta ni mogoče naložiti",
+      "noEpisodes": "Epizod še ni.",
+      "shareEpisode": "Deli {}",
+      "shareText": "Prisluhnite tej epizodi: \"{title}\" {url}",
+      "unavailable": "Ta podcast trenutno ni na voljo."
+    },
+    "row": {
+      "drop": "Spustite sem za dodajanje v vrstico"
+    },
+    "serviceTimes": {
+      "empty": "Časi bogoslužij: ni najdenih objavljenih bogoslužij",
+      "title": "Časi bogoslužij"
+    },
+    "socialIcons": {
+      "empty": "Družbene ikone: dodajte vsaj en URL profila"
+    },
+    "staffGrid": {
+      "empty": "Mreža osebja: izberite skupino z javnim seznamom članov"
+    },
+    "stats": {
+      "empty": "Statistika: za začetek dodajte elemente"
+    },
+    "stream": {
+      "offline": "Ograda za nepovezan video"
+    },
+    "testimonial": {
+      "empty": "Pričevanja: za začetek dodajte citate"
+    },
+    "unknownType": "Neznana vrsta elementa: {}",
+    "video": {
+      "ended": "Trenutno bogoslužje se je končalo.",
+      "nextService": "Čas naslednjega bogoslužja",
+      "sermonVideo": "Video pridige"
+    }
+  },
   "wrapper": {
     "allCaughtUp": "Vse ste pregledali!",
+    "back": "Nazaj",
     "chatWith": "Chat with",
     "clearAll": "Počisti vse",
     "clearAllNotificationsConfirm": "Želite počistiti vsa obvestila?",
+    "confirmDeleteConversation": "Želite izbrisati ta pogovor?",
+    "conversationCount": "{} pogovor",
+    "conversationsCount": "Pogovori: {}",
+    "conversationsIntro": "Začnite smiselne pogovore s člani svoje skupnosti. Vaša sporočila bodo prikazana tukaj.",
     "currentChurch": "Trenutna cerkev",
     "deleteChurch": "Delete",
+    "deleteConversation": "Izbriši pogovor",
+    "deleteItem": "Izbriši element",
     "deleteNotification": "Izbriši obvestilo",
     "editAccount": "Uredi račun",
     "editChurchProfile": "Uredi cerkveni profil",
     "editProfile": "Uredi profil",
+    "invalidChurchData": "Napaka: neveljavna oblika podatkov o cerkvi",
+    "loadingChurches": "Nalaganje cerkva...",
     "logout": "Logout",
     "messages": "Messages",
     "newBadge": "Novo",
+    "newConversationHint": "Kliknite gumb + zgoraj, da začnete svoj prvi pogovor",
     "newPrivateMessage": "Novo zasebno sporočilo",
+    "noChurches": "Ni razpoložljivih cerkva",
+    "noConversations": "Ni pogovorov",
+    "noConversationsYet": "Pogovorov še ni",
+    "noMessagePreview": "Predogled sporočila ni na voljo",
     "noNotifications": "Ni obvestil",
+    "noPeopleFound": "Ni najdenih oseb",
     "notifications": "Notifications",
+    "peopleFound": "Najdene osebe: {}",
+    "personFound": "Najdena {} oseba",
+    "primaryMenu": "Glavni meni",
     "privateConversation": "Private Conversation",
     "privateMessage": "Zasebno sporočilo",
     "profile": "Profile",
+    "searchByName": "Iskanje po imenu...",
     "searchForPerson": "Iskanje osebe",
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
     "switchChurch": "Switch Church",
-    "viewDetails": "Prikaži podrobnosti"
+    "tryDifferentName": "Poskusite iskati z drugim imenom",
+    "unknown": "Neznano",
+    "unknownUser": "Neznan uporabnik",
+    "viewDetails": "Prikaži podrobnosti",
+    "you": "Vi:"
   }
 }

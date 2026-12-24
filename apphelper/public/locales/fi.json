@@ -20,6 +20,8 @@
     "delete": "Poista",
     "edit": "Edit",
     "error": "Error",
+    "loading": "Ladataan",
+    "no": "Ei",
     "optional": "Valinnainen",
     "pleaseWait": "Odota...",
     "remove": "Poista",
@@ -27,7 +29,8 @@
     "save": "Tallenna",
     "search": "Haku",
     "submit": "Submit",
-    "update": "Päivitä"
+    "update": "Päivitä",
+    "yes": "Kyllä"
   },
   "createPerson": {
     "addNewPerson": "Add a New Person",
@@ -38,28 +41,58 @@
   "donation": {
     "bankForm": {
       "accountNumber": "Tilinumero",
+      "addNew": "Lisää uusi pankkitili",
       "added": "Pankkitili lisätty. Vahvista pankkitilisi lahjoituksen tekemiseksi.",
+      "bothDepositsRequired": "Molempien talletusten summat vaaditaan.",
       "company": "Yritys",
+      "confirmFailed": "Pankkitilin vahvistaminen epäonnistui",
+      "connect": "Yhdistä pankkitili",
+      "connectError": "Virhe pankkitilin yhdistämisessä",
+      "connectSecurely": "Yhdistä pankkitilisi turvallisesti Stripe Financial Connections -palvelulla.",
+      "connectSecurelyNote": "Sinut ohjataan kirjautumaan pankkiisi ja hyväksymään yhteys. Pankkitunnuksiasi ei koskaan jaeta meille.",
+      "connecting": "Yhdistetään pankkiisi...",
       "firstDeposit": "Ensimmäinen talletuskerroin",
+      "guestConnectNote": "Kirjaudut pankkiisi hyväksyäksesi yhteyden. Tunnuksiasi ei koskaan jaeta.",
       "holderName": "Account holder name is required.",
       "individual": "Yksityishenkilö",
+      "microDeposits": "Pankkitili lisätty. Tarkista tiliotteeltasi mikrotalletukset vahvistusta varten.",
       "name": "Tilinomistajan nimi",
       "needVerified": "Pankkitilit on vahvistettava ennen lahjoitusten tekemistä. Tilillesi saapuu kaksi pientä talletusta noin 1–3 arkipäivän kuluessa. Sinun on syötettävä nämä talletussummat tilisi vahvistuksen suorittamiseksi valitsemalla vahvistuslinkin pankkitilisi vierestä maksutapakohdan alla.",
+      "notCompleted": "Pankkitilin yhdistämistä ei viety loppuun. Yritä uudelleen.",
+      "notVerifiedInstantly": "Tätä pankkitiliä ei voitu vahvistaa heti. Lahjoita kortilla tai kirjaudu sisään ja lisää pankkitili lahjoitusprofiiliisi.",
+      "padConnect": "Lisää kanadalainen pankkitilisi turvallisesti ennalta hyväksyttyä veloitusta varten.",
+      "padConnectNote": "Syötät laitos-, transit- ja tilinumerosi ja hyväksyt veloitusvaltuutuksen. Stripe käsittelee tietosi.",
       "routingNumber": "Reititysnumero",
       "secondDeposit": "Toinen talletuskerroin",
+      "tokenError": "Virhe pankkitunnisteen luomisessa",
+      "tokenFailed": "Tunnisteen luominen epäonnistui",
       "twoDeposits": "Kirjoita kaksi talletusta, jotka olet saanut tilillesi, pankkitilisi vahvistuksen suorittamiseksi.",
+      "unexpectedStatus": "Odottamaton tila: {}",
+      "updateError": "Virhe pankkitilin päivittämisessä",
       "updated": "Pankkitili päivitetty.",
       "validate": {
         "accountNumber": "Reititys- ja tilinumero ovat pakollisia.",
         "holderName": "Tilin omistajan nimi on pakollinen."
       },
-      "verified": "Pankkitili vahvistettu."
+      "verified": "Pankkitili vahvistettu.",
+      "verifyError": "Virhe pankkitilin vahvistamisessa"
+    },
+    "captcha": {
+      "error": "reCAPTCHA-vahvistusvirhe. Yritä uudelleen.",
+      "robot": "reCAPTCHA-vahvistus epäonnistui – tunnistettiin robotiksi. Yritä uudelleen.",
+      "unexpected": "Odottamaton vastaus reCAPTCHA-vahvistuksesta: {}"
     },
     "cardForm": {
       "addNew": "Lisää uusi kortti",
       "added": "Kortti lisätty onnistuneesti.",
+      "createError": "Virhe kortin luomisessa",
+      "createFailed": "Kortin luominen epäonnistui",
+      "elementNotFound": "Korttielementtiä ei löytynyt",
       "expirationMonth": "Voimassaolokausi kuukaudessa:",
+      "expirationRequired": "Vanhenemiskuukausi ja -vuosi eivät voi olla tyhjiä.",
       "expirationYear": "Voimassaolokausi vuodessa:",
+      "methodFailed": "Maksutavan luominen epäonnistui",
+      "updateError": "Virhe kortin päivittämisessä",
       "updated": "Kortti päivitetty onnistuneesti."
     },
     "common": {
@@ -80,11 +113,14 @@
       "frequency": "Tiheys",
       "fund": "Rahasto",
       "funds": "Rahastot",
+      "loadingSettings": "Ladataan lahjoitusasetuksia…",
       "loginToManage": "Kirjaudu sisään hallitaksesi olemassa olevia lahjoituksia",
       "make": "Tee lahjoitus",
       "makeRecurring": "Tee toistuva lahjoitus",
       "method": "Menetelmä",
       "monthly": "Kuukausittain",
+      "newCard": "Uusi kortti",
+      "noFunds": "Tälle kirkolle ei ole määritetty lahjoitusrahastoja. Ota yhteyttä ylläpitäjään.",
       "notes": "Notes",
       "orPayWith": "Or pay with",
       "preview": "Esikatsele lahjoitus",
@@ -95,6 +131,7 @@
       "thankYou": "Kiitos lahjoituksestasi!",
       "tooLow": "Lahjoituksen summan on oltava yli 0,50 dollaria",
       "total": "Lahjoituksen kokonaismäärä",
+      "useSaved": "Käytä sen sijaan tallennettua maksutapaa",
       "validate": {
         "amount": "Summa ei voi olla 0 dollaria.",
         "email": "Kirjoita sähköpostiosoitteesi.",
@@ -111,6 +148,16 @@
       "amount": "Summa",
       "fund": "Rahasto"
     },
+    "interval": {
+      "day": "{} päivä",
+      "days": "{} päivää",
+      "month": "{} kuukausi",
+      "months": "{} kuukautta",
+      "week": "{} viikko",
+      "weeks": "{} viikkoa",
+      "year": "{} vuosi",
+      "years": "{} vuotta"
+    },
     "kingdomFunding": {
       "enterBankDetails": "Enter your bank account details",
       "enterCardDetails": "Enter card details",
@@ -123,6 +170,7 @@
       "loadingPaymentForm": "Loading payment form...",
       "memo": "Memo (optional)",
       "missingTokenizationKey": "Missing tokenization key",
+      "nameOnAccount": "Tilin nimi",
       "payWithBank": "Bank (ACH)",
       "payWithCard": "Card",
       "paymentFormNotAvailable": "Payment form not available",
@@ -145,22 +193,74 @@
       "method": "Method",
       "willAppear": "Donations will appear once a donation has been entered."
     },
+    "payment": {
+      "authError": "Todennuksen aikana tapahtui virhe.",
+      "authFailed": "Todennus epäonnistui.",
+      "authFailedRetry": "Todennus epäonnistui. Yritä uudelleen.",
+      "authNotCompleted": "Maksun todennusta ei viety loppuun.",
+      "bankError": "Virhe pankkilahjoituksen käsittelyssä",
+      "cardSaveError": "Kortin tallentamisessa tapahtui virhe.",
+      "failed": "Maksu epäonnistui",
+      "gatewayUnsupported": "Stripe-maksujen käsittely ei ole käytettävissä tässä maksupalvelussa",
+      "loadingOptions": "Ladataan maksuvaihtoehtoja...",
+      "methodError": "Maksutapavirhe",
+      "methodProcessError": "Maksutapasi käsittelyssä tapahtui virhe.",
+      "noGateways": "Tälle kirkolle ei ole käytettävissä maksupalveluja.",
+      "notSuccessful": "Maksu ei onnistunut.",
+      "onlineUnavailable": "Verkkomaksu ei ole käytettävissä tälle kirkolle.",
+      "processError": "Maksusi käsittelyssä tapahtui virhe.",
+      "processingFailed": "Maksun käsittely epäonnistui",
+      "processorUnavailable": "Maksunkäsittelijä ei ole käytettävissä. Yritä uudelleen.",
+      "saveError": "Maksusi tallentamisessa tapahtui virhe.",
+      "stripeUnavailable": "Stripe ei ole käytettävissä",
+      "unavailable": "Maksujen käsittely ei ole käytettävissä",
+      "unexpectedErrorShort": "Tapahtui odottamaton virhe",
+      "unknownError": "Tuntematon virhe"
+    },
     "paymentMethods": {
       "addBank": "Lisää pankkitili",
       "addCard": "Lisää kortti",
+      "addMethod": "Lisää maksutapa",
+      "bank": "Pankki",
+      "bankAccount": "Pankkitili",
+      "bankAccountAch": "Pankkitili (ACH)",
+      "bankAccountPad": "Pankkitili (PAD)",
+      "card": "Kortti",
+      "cardSaved": "Kortti tallennettu.",
       "confirmDelete": "Haluatko varmasti poistaa tämän maksutavan?",
+      "creditDebitCard": "Luotto-/pankkikortti",
       "deleteFailed": "Maksutavan poistaminen epäonnistui. Yritä uudelleen.",
       "deleted": "Maksutapa poistettu.",
+      "formNotReady": "Korttilomake ei ole valmis.",
+      "formNotReadyRetry": "Korttilomake ei ole valmis. Odota ja yritä uudelleen.",
+      "gatewayNotConfigured": "Maksupalvelua ei ole määritetty maksutapojen lisäämistä varten.",
       "inUse": "Tätä maksutapaa käyttää toistuva lahjoitus. Siirrä lahjoitus toiselle maksutavalle ja poista sitten tämä.",
       "noSavedMethods": "Ei tallennettuja maksutapoja.",
+      "saveCard": "Tallenna kortti",
+      "saveFailed": "Maksutavan tallentaminen epäonnistui",
+      "title": "Maksutavat",
+      "type": "Tyyppi: {}",
       "verify": "Vahvista tili"
     },
     "paypal": {
       "approved": "PayPal payment approved. Choose Donate to finish your gift.",
-      "captchaRequired": "Please complete the reCAPTCHA verification"
+      "captchaRequired": "Please complete the reCAPTCHA verification",
+      "cardFieldsUnavailable": "PayPal-korttikentät eivät ole käytettävissä. Tämä edellyttää HTTPS-yhteyttä ja käyttöön otettua PayPal-kauppiastiliä.",
+      "cardFieldsUnavailableRetry": "PayPal-korttikentät eivät ole käytettävissä. Varmista, että HTTPS on käytössä ja että PayPal Hosted Fields on otettu käyttöön.",
+      "cardNumber": "Kortin numero",
+      "checkoutFailed": "PayPal-maksu epäonnistui",
+      "checkoutUnavailable": "PayPal-maksu ei ole käytettävissä",
+      "cvv": "CVV",
+      "donateWithPayPal": "Lahjoita PayPalilla",
+      "enterCard": "Jatka syöttämällä kortin kaikki tiedot.",
+      "expiry": "Voimassaolo",
+      "fieldsNotAvailable": "PayPal Hosted Fields ei ole käytettävissä",
+      "invalidCard": "Anna kelvolliset korttitiedot",
+      "loadingFields": "Ladataan PayPalin suojattuja korttikenttiä…"
     },
     "paystack": {
       "emailRequired": "An email address is required to pay with Paystack.",
+      "loadFailed": "Paystackin lataaminen epäonnistui",
       "paymentFailed": "Payment was not completed.",
       "popupHint": "You'll complete payment in a secure Paystack window. Card, mobile money and bank transfer are accepted.",
       "saveOnlyWithGift": "Payment methods are saved when you give — check \"Save this card\" while making a gift."
@@ -173,13 +273,21 @@
       "funds": "Rahastot",
       "method": "Lahjoitusmenetelmä",
       "notes": "Muistiinpanot",
+      "oneTimeDonation": "Kertalahjoitus",
+      "recurringCreated": "Toistuva lahjoitus luotu. Kiitos lahjoituksestasi.",
+      "recurringDonation": "Toistuva lahjoitus",
       "startingOn": "Alkaen",
+      "thankYou": "Kiitos lahjoituksestasi.",
+      "title": "Lahjoituksen esikatselu",
       "total": "Yhteensä",
       "type": "Lahjoitustyyppi",
       "weekly": "Weekly"
     },
     "recurring": {
       "amount": "Summa",
+      "cancelFailed": "Toistuvan lahjoituksen peruuttaminen epäonnistui. Yritä uudelleen.",
+      "cancelTooltip": "Peruuta toistuva lahjoitus",
+      "confirmCancel": "Haluatko varmasti peruuttaa tämän toistuvan lahjoituksen?",
       "confirmPause": "Haluatko varmasti keskeyttää tämän toistuvan lahjoituksen?",
       "every": "Joka",
       "interval": "Väli",
@@ -193,10 +301,37 @@
       "resumeFailed": "Toistuvan lahjoituksen jatkaminen epäonnistui. Yritä uudelleen.",
       "resumeTooltip": "Jatka toistuvaa lahjoitusta",
       "resumedMessage": "Toistuva lahjoitus jatkettu.",
-      "startDate": "Alkamispäivä"
+      "startDate": "Alkamispäivä",
+      "title": "Toistuvat lahjoitukset"
     }
   },
   "eventCalendar": {
+    "addAllGroupEvents": "Lisää kaikki ryhmän tapahtumat",
+    "addEvent": "Lisää tapahtuma",
+    "addGroup": "Lisää ryhmä",
+    "addSpecificEvents": "Lisää tietyt tapahtumat",
+    "allDates": "Kaikki päivät",
+    "allDay": "Koko päivän",
+    "allDayAria": "Merkitse tapahtuma koko päivän tapahtumaksi",
+    "cancelLower": "peruuta",
+    "clickEventToAdd": "*Lisää tapahtuma koottuun kalenteriin napsauttamalla sitä.*",
+    "confirmDelete": "Haluatko varmasti poistaa tämän tapahtuman?",
+    "copied": "Kopioitu leikepöydälle!",
+    "copyIcsLink": "Kopioi ICS-linkki",
+    "deleteEvent": "Poista tapahtuma",
+    "deleteRecurringEvent": "Poista toistuva tapahtuma",
+    "downloadIcsFile": "Lataa ICS-tiedosto",
+    "editEvent": "Muokkaa tapahtumaa",
+    "editRecurringEvent": "Muokkaa toistuvaa tapahtumaa",
+    "endDateAria": "Tapahtuman päättymispäivä",
+    "endDateTimeAria": "Tapahtuman päättymispäivä ja -aika",
+    "endTime": "Päättymisaika",
+    "followingDates": "Tämä ja kaikki seuraavat päivät",
+    "justThisDate": "Vain tämä päivä",
+    "noEventsToAdd": "*Tapahtumia ei löytynyt. Lisää tapahtumat ensin yksittäiseen ryhmään ennen niiden lisäämistä koottuun kalenteriin.*",
+    "noGroups": "Ryhmiä ei löytynyt.",
+    "private": "Yksityinen: ",
+    "privateAria": "Vaihda tapahtuman yksityisyyttä",
     "recurring": {
       "day": {
         "friday": "Perjantai",
@@ -235,7 +370,36 @@
         "third": "kolmas"
       },
       "toggleWeekday": "Vaihda {} viikoittaiseen toistumiseen"
-    }
+    },
+    "recurringAria": "Merkitse tapahtuma toistuvaksi",
+    "recurringLabel": "Toistuva",
+    "saveEvent": "Tallenna tapahtuma",
+    "selectGroup": "Valitse ryhmä",
+    "startDateAria": "Tapahtuman alkamispäivä",
+    "startDateTimeAria": "Tapahtuman alkamispäivä ja -aika",
+    "startTime": "Alkamisaika",
+    "subscribe": "Tilaa",
+    "subscribeTitle": "Tilaa kalenteri",
+    "subscribeTooltip": "Kopioi URL-osoite ja lisää se Google-kalenteriisi (tai muuhun kalenteriin)",
+    "title": "Otsikko",
+    "titleAria": "Tapahtuman otsikko",
+    "titleRequired": "Anna otsikko",
+    "toolbar": {
+      "agenda": "Agenda",
+      "allDay": "Koko päivä",
+      "back": "Takaisin",
+      "date": "Päivämäärä",
+      "day": "Päivä",
+      "event": "Tapahtuma",
+      "month": "Kuukausi",
+      "more": "+{} lisää",
+      "next": "Seuraava",
+      "noEvents": "Tällä aikavälillä ei ole tapahtumia.",
+      "time": "Aika",
+      "today": "Tänään",
+      "week": "Viikko"
+    },
+    "viewEvent": "Näytä tapahtuma"
   },
   "fileUpload": {
     "file": "File",
@@ -249,10 +413,12 @@
     "confirmDelete": "Haluatko varmasti poistaa nämä lomakkeen tiedot?",
     "continue": "Jatka",
     "editForm": "Muokkaa lomaketta",
+    "field": "Kenttä",
     "fileHelp": "PDF, JPG tai PNG, enintään 10 Mt.",
     "fileTooLarge": "Tiedoston koko saa olla enintään 10 Mt.",
     "fileTypeError": "Valitse PDF-, JPG- tai PNG-tiedosto.",
     "isRequired": "vaaditaan",
+    "paymentUnsupported": "Maksujen käsittely edellyttää maksupalveluntarjoajan integraatiota",
     "removeFile": "Poista",
     "stepProgress": "{current} / {total}",
     "submit": "Lähetä",
@@ -264,10 +430,96 @@
   "gallery": {
     "aspectRatio": "Kuvasuhde",
     "confirmDelete": "Haluatko varmasti poistaa tämän kuvan galleriasta?",
-    "freeForm": "Vapaa muoto"
+    "deleteImage": "Poista kuva",
+    "freeForm": "Vapaa muoto",
+    "gallery": "Galleria",
+    "selectImage": "Valitse kuva",
+    "selectPhoto": "Valitse valokuva",
+    "stockPhotos": "Kuvapankkikuvat",
+    "upload": "Lataa",
+    "uploadFailed": "Kuva käsiteltiin, mutta sen lähettäminen palvelimelle epäonnistui. API ei ehkä ole käytettävissä tässä ympäristössä."
   },
   "htmlEditor": {
-    "customHtml": "Tämä sähköposti käyttää mukautettua HTML:ää. Muokkaa sitä HTML Source -näkymässä."
+    "alignCenter": "Keskitä",
+    "alignLeft": "Tasaa vasemmalle",
+    "alignRight": "Tasaa oikealle",
+    "appearance": "Ulkoasu",
+    "backgroundColor": "Taustaväri",
+    "bold": "Lihavointi",
+    "bulletList": "Luettelomerkkilista",
+    "bulletedList": "Luettelomerkit",
+    "button": "Painike",
+    "clearFormatting": "Poista muotoilu",
+    "code": "Koodi",
+    "codeBlock": "Koodilohko",
+    "customHtml": "Tämä sähköposti käyttää mukautettua HTML:ää. Muokkaa sitä HTML Source -näkymässä.",
+    "customHtmlTitle": "Mukautettu HTML",
+    "editLink": "Muokkaa linkkiä",
+    "enterHtml": "Syötä HTML-koodi...",
+    "fontSize": "Fonttikoko",
+    "formatBold": "Lihavoi teksti",
+    "formatItalic": "Kursivoi teksti",
+    "formatStrikethrough": "Yliviivaa teksti",
+    "formatSubscript": "Muotoile teksti alaindeksiksi",
+    "formatSuperscript": "Muotoile teksti yläindeksiksi",
+    "formatUnderline": "Alleviivaa teksti",
+    "fullWidthButton": "Koko leveyden painike",
+    "heading": "Otsikko",
+    "heading1": "Otsikko 1",
+    "heading2": "Otsikko 2",
+    "heading3": "Otsikko 3",
+    "heading4": "Otsikko 4",
+    "heading5": "Otsikko 5",
+    "heading6": "Otsikko 6",
+    "horizontalRule": "Vaakaviiva",
+    "htmlEditor": "HTML-editori",
+    "htmlSource": "HTML-lähdekoodi",
+    "insertCodeBlock": "Lisää koodilohko",
+    "insertLink": "Lisää linkki",
+    "italic": "Kursiivi",
+    "justify": "Tasaa molemmat reunat",
+    "normal": "Normaali",
+    "numberedList": "Numeroitu luettelo",
+    "openNewWindow": "Avaa uudessa ikkunassa",
+    "preview": "Esikatselu",
+    "quote": "Lainaus",
+    "redo": "Tee uudelleen",
+    "size": "Koko",
+    "sizes": {
+      "large": "Suuri",
+      "medium": "Keskikokoinen",
+      "small": "Pieni"
+    },
+    "standardLink": "Tavallinen linkki",
+    "startTyping": "Aloita kirjoittaminen...",
+    "startTypingHtml": "Aloita HTML-sisällön kirjoittaminen...",
+    "strikethrough": "Yliviivaus",
+    "subscript": "Alaindeksi",
+    "superscript": "Yläindeksi",
+    "textColor": "Tekstin väri",
+    "underline": "Alleviivaus",
+    "undo": "Kumoa",
+    "url": "URL",
+    "variant": "Muunnelma",
+    "variants": {
+      "accent": "Korostus",
+      "danger": "Vaara",
+      "dark": "Tumma",
+      "darkAccent": "Tumma korostus",
+      "info": "Tiedot",
+      "light": "Vaalea",
+      "lightAccent": "Vaalea korostus",
+      "primary": "Ensisijainen",
+      "secondary": "Toissijainen",
+      "success": "Onnistuminen",
+      "transparentAccent": "Läpinäkyvä korostus",
+      "transparentDark": "Läpinäkyvä tumma",
+      "transparentDarkAccent": "Läpinäkyvä tumma korostus",
+      "transparentLight": "Läpinäkyvä vaalea",
+      "transparentLightAccent": "Läpinäkyvä vaalea korostus",
+      "warning": "Varoitus"
+    },
+    "visualEditor": "Visuaalinen editori"
   },
   "iconPicker": {
     "iconsAvailable": "icons available",
@@ -275,19 +527,32 @@
     "search": "Search icons..."
   },
   "login": {
+    "accessChurch": "Syötä sähköpostiosoitteesi ja salasanasi päästäksesi kirkkosi sivuille",
     "accountExists": "Sinulla on jo ChurchApps-tili. Kirjaudu sisään sillä.",
+    "alreadyHaveAccount": "Onko sinulla jo tili?",
+    "backToSignIn": "Takaisin kirjautumiseen",
+    "churchLogo": "Kirkon logo",
+    "churchNameLogo": "Logo: {}",
+    "codeSentTo": "Lähetimme 6-numeroisen koodin osoitteeseen {}.",
     "continueGoogle": "Continue with Google",
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
+    "createAccountIntro": "Luo uusi tili päästäksesi kirkkosi sivuille",
+    "createAccountTitle": "Luo tili",
+    "donate": "Lahjoita",
     "email": "Sähköposti",
     "emailCode": "Lähetä minulle koodi sähköpostiin",
     "emailCodeInstructions": "Anna sähköpostiosoitteesi, niin lähetämme sinulle 6-numeroisen kirjautumiskoodin.",
     "emailCodeTitle": "Kirjaudu koodilla",
+    "emailForCode": "Syötä sähköpostiosoitteesi saadaksesi vahvistuskoodin",
     "enterCode": "Syötä vahvistuskoodi",
     "enterCodeInstructions": "Syötä 6-numeroinen koodi, jonka lähetimme juuri sähköpostiisi.",
     "expiredLink": "Nykyinen linkki on vanhentunut.",
     "forgot": "Unohditko salasanan",
     "goLogin": "Go to Login",
+    "invalidCode": "Virheellinen koodi",
+    "linkExpired": "Linkkisi on vanhentunut",
+    "loggedOut": "Sinut on kirjattu ulos.",
     "login": "Kirjaudu sisään",
     "mfaCode": "Koodi",
     "mfaInstructions": "Syötä todennussovelluksesi 6-numeroinen koodi tai jokin varakoodeistasi.",
@@ -297,18 +562,30 @@
     "noAccountFound": "Tällä sähköpostilla ei löytynyt tiliä. Jatka rekisteröitymällä.",
     "or": "or",
     "password": "Salasana",
+    "recordFound": "Löysimme tietosi: {}. Viimeistele rekisteröityminen yhdistääksesi tilisi.",
     "register": "Rekisteröidy",
     "registerThankYou": "Kiitos rekisteröitymisestä! Tarkista sähköpostisi tilin vahvistamiseksi.",
+    "reportBug": "Ilmoita virheestä",
     "requestLink": "Pyydä uutta nollaukslinkkiä",
     "resendCode": "Lähetä koodi uudelleen",
+    "resendCodeFailed": "Koodin uudelleenlähetys epäonnistui",
+    "resendCodeIn": "Lähetä koodi uudelleen {} s kuluttua",
     "reset": "Nollaa",
+    "resetFailed": "Salasanaasi ei voitu nollata. Tarkista yhteytesi ja yritä uudelleen.",
     "resetInstructions": "Kirjoita sähköpostiosoitteesi pyytääksesi salasanan nollausta.",
     "resetPassword": "Nollaa salasana",
     "resetSent": "Password reset email sent!",
     "sendCode": "Lähetä koodi",
+    "sending": "Lähetetään...",
     "setPassword": "Aseta salasana",
+    "setPasswordPrompt": "Aseta salasanasi.",
+    "setPasswordWelcome": "Tervetuloa takaisin, {}. Aseta salasanasi.",
     "signIn": "Kirjaudu",
+    "signInLink": "Kirjaudu sisään",
     "signInTitle": "Kirjaudu sisään",
+    "tagline": "Palvelutyötä, jota tuetaan, ei myydä",
+    "togglePassword": "vaihda salasanan näkyvyys",
+    "tooManyRequests": "Liian monta pyyntöä",
     "usePassword": "Kirjaudu salasanalla",
     "validate": {
       "code": "Syötä 6-numeroinen koodi.",
@@ -329,8 +606,21 @@
   },
   "markdownEditor": {
     "content": "Sisältö",
+    "enterText": "Kirjoita tekstiä...",
+    "formatBold": "Lihavoi",
+    "formatCode": "Muotoile koodiksi",
+    "formatItalics": "Kursivoi",
+    "formatUnderline": "Alleviivaa",
+    "formattingOptions": "Muotoiluasetukset",
+    "fullScreen": "Koko näyttö",
+    "insertImage": "Lisää kuva",
+    "largeHeading": "Suuri otsikko",
     "markdownEditor": "Markdown Editor",
-    "markdownGuide": "Markdown-opas"
+    "markdownGuide": "Markdown-opas",
+    "openNewWindow": "- Avaa uudessa ikkunassa",
+    "smallHeading": "Pieni otsikko",
+    "textFormat": "Tekstin muoto",
+    "url": "URL"
   },
   "month": {
     "april": "April",
@@ -347,21 +637,36 @@
     "september": "September"
   },
   "notes": {
+    "addNote": "Lisää muistiinpano",
+    "cantEditOthers": "Et voi muokata muiden lähettämiä viestejä.",
     "comment": "kommentti",
     "comments": "kommentit",
     "confirmDelete": "Poistetaanko tämä muistiinpano? Toimintoa ei voi kumota.",
     "deletedNote": "Poistettu muistiinpano",
     "deletedNoteBy": "Muistiinpano: {name}, {posted} · poistettu {deleted}",
+    "editMessage": "Muokkaa viestiäsi...",
+    "editNote": "Muokkaa muistiinpanoa",
+    "edited": "(muokattu)",
     "editedViewHistory": "(muokattu · näytä historia)",
+    "emoji": {
+      "gestures": "Eleet",
+      "hearts": "Sydämet ja symbolit",
+      "objects": "Esineet",
+      "smileys": "Hymiöt"
+    },
+    "enableNotifications": "Ota ilmoitukset käyttöön",
     "formatBold": "Lihavointi",
     "formatBullets": "Luettelomerkit",
     "formatItalic": "Kursiivi",
     "formatNumbered": "Numeroitu luettelo",
+    "muteNotifications": "Mykistä ilmoitukset",
     "notes": "Muistiinpanot",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
     "openFile": "Open file",
+    "saveFailed": "Viestin tallentaminen epäonnistui. Yritä uudelleen.",
     "startConversation": "Start a conversation",
+    "typeMessage": "Kirjoita viesti...",
     "validate": {
       "content": "Kirjoita muistiinpano."
     },
@@ -369,6 +674,7 @@
     "viewHistory": "Näytä historia"
   },
   "person": {
+    "avatar": "Käyttäjän avatar",
     "email": "Sähköposti",
     "firstName": "Etunimi",
     "lastName": "Sukunimi",
@@ -426,15 +732,23 @@
     "linkCopied": "Linkki kopioitu",
     "playlists": "Soittolistat",
     "share": "Jaa",
+    "shareText": "Katso tämä saarna: \"{title}\" {url}",
     "unableToShare": "Jakaminen epäonnistui"
   },
   "stockPhotos": {
     "photoBy": "Kuva tekijältä:",
-    "providedBy": "Pörssikuvat toimittajalta"
+    "providedBy": "Pörssikuvat toimittajalta",
+    "searchTerm": "Hakusana"
   },
   "support": {
     "discussions": "Tukifoorumi",
-    "documentation": "Dokumentaatio"
+    "documentation": "Dokumentaatio",
+    "featuresTour": "Ominaisuuksien esittely",
+    "forum": "Foorumi",
+    "getSupport": "Hanki tukea",
+    "openHelp": "Avaa tuen ohjeet",
+    "reportIssue": "Ilmoita ongelmasta",
+    "viewDocumentation": "Näytä dokumentaatio"
   },
   "validation": {
     "date": "Anna kelvollinen päivämäärä",
@@ -447,31 +761,169 @@
     "phone": "Anna kelvollinen puhelinnumero",
     "required": "Tämä kenttä on pakollinen"
   },
+  "websiteElement": {
+    "announcement": {
+      "dismiss": "Sulje tiedote",
+      "label": "Tiedote",
+      "learnMore": "Lue lisää"
+    },
+    "box": {
+      "drop": "Pudota tähän lisätäksesi laatikkoon",
+      "empty": "Laatikko: Lisää elementtejä"
+    },
+    "button": {
+      "label": "Painikkeen linkki"
+    },
+    "calendar": {
+      "notSelected": "Kalenteria ei ole valittu. Määritä tämä elementti.",
+      "unknownType": "Tuntematon kalenterityyppi: {}"
+    },
+    "campaign": {
+      "donation": "{} lahjoitus",
+      "donations": "{} lahjoitusta",
+      "empty": "Kampanjan edistyminen: valitse rahasto ja aseta tavoite",
+      "give": "Lahjoita",
+      "raised": "Kerätty {raised}, tavoite {goal}"
+    },
+    "carousel": {
+      "drop": "Pudota tähän lisätäksesi dian"
+    },
+    "countdown": {
+      "days": "Päivät",
+      "hours": "Tunnit",
+      "minutes": "Minuutit",
+      "seconds": "Sekunnit",
+      "starting": "Alkaa nyt!"
+    },
+    "donateLink": {
+      "custom": "Lahjoita haluamasi summa",
+      "donateAmount": "Lahjoita ${}",
+      "donateNow": "LAHJOITA NYT",
+      "options": "Lahjoitusvaihtoehdot",
+      "other": "Muu"
+    },
+    "donation": {
+      "form": "Lahjoituslomake",
+      "missingCaptchaKey": "Lahjoituslomaketta ei voi ladata: reCAPTCHA-sivustoavain puuttuu",
+      "previewNote": "Esikatselu on saatavilla julkaistulla sivulla"
+    },
+    "dropHere": "Pudota tähän lisätäksesi",
+    "dropZone": "Pudotusalue: {}",
+    "form": {
+      "fillAgain": "Täytä uudelleen",
+      "submitted": "Lomakkeesi on lähetetty onnistuneesti."
+    },
+    "gallery": {
+      "empty": "Galleria: aloita lisäämällä valokuvia",
+      "next": "Seuraava",
+      "previous": "Edellinen"
+    },
+    "groups": {
+      "allCategories": "Kaikki kategoriat",
+      "category": "Luokka",
+      "noDescription": "Kuvausta ei ole annettu.",
+      "noGroups": "Ryhmiä ei löytynyt",
+      "noMatches": "Suodattimiasi vastaavia ryhmiä ei löytynyt.",
+      "search": "Hae ryhmiä nimen tai kuvauksen perusteella"
+    },
+    "image": {
+      "closeLightbox": "Sulje suurennettu kuva",
+      "lightbox": "Suurennettu kuva"
+    },
+    "launcher": {
+      "close": "Sulje valikko",
+      "open": "Avaa valikko"
+    },
+    "podcast": {
+      "artwork": "Podcastin kansikuva",
+      "downloadEpisode": "Lataa {}",
+      "durationHours": "{hours} t {minutes} min",
+      "empty": "Podcast: syötä podcastin RSS-syötteen URL-osoite, jotta jaksot näytetään",
+      "episode": "jakso",
+      "episodeNumber": "Jakso {}",
+      "loadError": "Podcast-syötettä ei voi ladata",
+      "noEpisodes": "Ei vielä jaksoja.",
+      "shareEpisode": "Jaa {}",
+      "shareText": "Kuuntele tämä jakso: \"{title}\" {url}",
+      "unavailable": "Tämä podcast ei ole juuri nyt saatavilla."
+    },
+    "row": {
+      "drop": "Pudota tähän lisätäksesi riviin"
+    },
+    "serviceTimes": {
+      "empty": "Jumalanpalvelusajat: julkaistuja jumalanpalveluksia ei löytynyt",
+      "title": "Jumalanpalvelusajat"
+    },
+    "socialIcons": {
+      "empty": "Some-kuvakkeet: lisää vähintään yksi profiilin URL-osoite"
+    },
+    "staffGrid": {
+      "empty": "Henkilöstöruudukko: valitse ryhmä, jolla on julkinen jäsenluettelo"
+    },
+    "stats": {
+      "empty": "Tilastot: aloita lisäämällä kohteita"
+    },
+    "stream": {
+      "offline": "Offline-videon paikkamerkki"
+    },
+    "testimonial": {
+      "empty": "Suosittelut: aloita lisäämällä lainauksia"
+    },
+    "unknownType": "Tuntematon elementtityyppi: {}",
+    "video": {
+      "ended": "Nykyinen jumalanpalvelus on päättynyt.",
+      "nextService": "Seuraavan jumalanpalveluksen aika",
+      "sermonVideo": "Saarnavideo"
+    }
+  },
   "wrapper": {
     "allCaughtUp": "Olet ajan tasalla!",
+    "back": "Takaisin",
     "chatWith": "Chat with",
     "clearAll": "Tyhjennä kaikki",
     "clearAllNotificationsConfirm": "Tyhjennetäänkö kaikki ilmoitukset?",
+    "confirmDeleteConversation": "Poistetaanko tämä keskustelu?",
+    "conversationCount": "{} keskustelu",
+    "conversationsCount": "{} keskustelua",
+    "conversationsIntro": "Aloita merkityksellisiä keskusteluja yhteisösi jäsenten kanssa. Viestisi näkyvät täällä.",
     "currentChurch": "Nykyinen seurakunta",
     "deleteChurch": "Delete",
+    "deleteConversation": "Poista keskustelu",
+    "deleteItem": "Poista kohde",
     "deleteNotification": "Poista ilmoitus",
     "editAccount": "Muokkaa tiliä",
     "editChurchProfile": "Muokkaa seurakuntaprofiilia",
     "editProfile": "Muokkaa profiilia",
+    "invalidChurchData": "Virhe: kirkon tietojen muoto on virheellinen",
+    "loadingChurches": "Ladataan kirkkoja...",
     "logout": "Logout",
     "messages": "Messages",
     "newBadge": "Uusi",
+    "newConversationHint": "Aloita ensimmäinen keskustelusi napsauttamalla yllä olevaa +-painiketta",
     "newPrivateMessage": "Uusi yksityinen viesti",
+    "noChurches": "Kirkkoja ei ole saatavilla",
+    "noConversations": "Ei keskusteluja",
+    "noConversationsYet": "Ei vielä keskusteluja",
+    "noMessagePreview": "Viestin esikatselu ei ole saatavilla",
     "noNotifications": "Ei ilmoituksia",
+    "noPeopleFound": "Henkilöitä ei löytynyt",
     "notifications": "Notifications",
+    "peopleFound": "{} henkilöä löytyi",
+    "personFound": "{} henkilö löytyi",
+    "primaryMenu": "Päävalikko",
     "privateConversation": "Private Conversation",
     "privateMessage": "Yksityinen viesti",
     "profile": "Profile",
+    "searchByName": "Hae nimellä...",
     "searchForPerson": "Etsi henkilöä",
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
     "switchChurch": "Switch Church",
-    "viewDetails": "Näytä tiedot"
+    "tryDifferentName": "Kokeile hakea toisella nimellä",
+    "unknown": "Tuntematon",
+    "unknownUser": "Tuntematon käyttäjä",
+    "viewDetails": "Näytä tiedot",
+    "you": "Sinä:"
   }
 }

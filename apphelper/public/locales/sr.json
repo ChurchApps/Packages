@@ -20,6 +20,8 @@
     "delete": "Избриши",
     "edit": "Edit",
     "error": "Error",
+    "loading": "Учитавање",
+    "no": "Не",
     "optional": "Opciono",
     "pleaseWait": "Молим сачекајте...",
     "remove": "Ukloni",
@@ -27,7 +29,8 @@
     "save": "Сачувај",
     "search": "Претрага",
     "submit": "Submit",
-    "update": "Ажурирај"
+    "update": "Ажурирај",
+    "yes": "Да"
   },
   "createPerson": {
     "addNewPerson": "Add a New Person",
@@ -38,28 +41,58 @@
   "donation": {
     "bankForm": {
       "accountNumber": "Број рачуна",
+      "addNew": "Додај нови банковни рачун",
       "added": "Банкарски рачун је додан. Потврдите свој банкарски рачун да бисте направили донацију.",
+      "bothDepositsRequired": "Оба износа уплата су обавезна.",
       "company": "Компанија",
+      "confirmFailed": "Потврда банковног рачуна није успела",
+      "connect": "Повежи банковни рачун",
+      "connectError": "Грешка при повезивању банковног рачуна",
+      "connectSecurely": "Безбедно повежите свој банковни рачун помоћу услуге Stripe Financial Connections.",
+      "connectSecurelyNote": "Бићете преусмерени да се пријавите у своју банку и одобрите повезивање. Ваши банковни подаци за пријаву се никада не деле са нама.",
+      "connecting": "Повезивање са вашом банком...",
       "firstDeposit": "Прва уплата",
+      "guestConnectNote": "Пријавићете се у своју банку да бисте одобрили повезивање. Ваши подаци за пријаву се никада не деле.",
       "holderName": "Account holder name is required.",
       "individual": "Физичко лице",
+      "microDeposits": "Банковни рачун је додат. Проверите извод из банке и пронађите микроуплате ради потврде.",
       "name": "Име власника рачуна",
       "needVerified": "Банкарски рачуни мораће бити потврђени пре него што направите донацију. Ваш рачун ће добити две мале уплате за приблизно 1-3 радна дана. Мораћете унети износе тих уплата да бисте довршили верификацију рачуна кликом на везу за верификацију рачуна поред вашег банкарског рачуна у одељку начин плаћања.",
+      "notCompleted": "Повезивање банковног рачуна није довршено. Молимо покушајте поново.",
+      "notVerifiedInstantly": "Овај банковни рачун није могао да се потврди одмах. Донирајте картицом или се пријавите и додајте банковни рачун у свој профил за донације.",
+      "padConnect": "Безбедно додајте свој канадски банковни рачун за унапред одобрено задужење.",
+      "padConnectNote": "Унећете број институције, транзитни број и број рачуна и прихватити овлашћење за задужење. Вашим подацима рукује Stripe.",
       "routingNumber": "Рутинг број",
       "secondDeposit": "Друга уплата",
+      "tokenError": "Грешка при креирању банковног токена",
+      "tokenFailed": "Креирање токена није успело",
       "twoDeposits": "Унесите две уплате које сте добили на свој рачун да бисте завршили верификацију банкарског рачуна.",
+      "unexpectedStatus": "Неочекиван статус: {}",
+      "updateError": "Грешка при ажурирању банковног рачуна",
       "updated": "Банкарски рачун је ажуриран.",
       "validate": {
         "accountNumber": "Рутинг број и број рачуна су обавезни.",
         "holderName": "Име власника рачуна је обавезно."
       },
-      "verified": "Банкарски рачун је потврђен."
+      "verified": "Банкарски рачун је потврђен.",
+      "verifyError": "Грешка при потврђивању банковног рачуна"
+    },
+    "captcha": {
+      "error": "Грешка reCAPTCHA провере. Молимо покушајте поново.",
+      "robot": "reCAPTCHA провера није успела – препознати сте као робот. Молимо покушајте поново.",
+      "unexpected": "Неочекиван одговор reCAPTCHA провере: {}"
     },
     "cardForm": {
       "addNew": "Додај нову картицу",
       "added": "Картица је успешно додана.",
+      "createError": "Грешка при креирању картице",
+      "createFailed": "Креирање картице није успело",
+      "elementNotFound": "Елемент картице није пронађен",
       "expirationMonth": "Месец истека:",
+      "expirationRequired": "Месец и година истека не могу бити празни.",
       "expirationYear": "Година истека:",
+      "methodFailed": "Креирање начина плаћања није успело",
+      "updateError": "Грешка при ажурирању картице",
       "updated": "Картица је успешно ажурирана."
     },
     "common": {
@@ -80,11 +113,14 @@
       "frequency": "Учесталост",
       "fund": "Фонд",
       "funds": "Фондови",
+      "loadingSettings": "Учитавање подешавања донација…",
       "loginToManage": "Пријавите се да бисте управљали постојећим донацијама",
       "make": "Направи донацију",
       "makeRecurring": "Направи периодичну донацију",
       "method": "Метод",
       "monthly": "Месечно",
+      "newCard": "Нова картица",
+      "noFunds": "За ову цркву није подешен ниједан фонд за донације. Обратите се администратору.",
       "notes": "Notes",
       "orPayWith": "Or pay with",
       "preview": "Преглед донације",
@@ -95,6 +131,7 @@
       "thankYou": "Хвала на вашој донацији!",
       "tooLow": "Износ донације мора бити већи од 0,50 USD",
       "total": "Укупан износ донације",
+      "useSaved": "Користи сачувани начин плаћања",
       "validate": {
         "amount": "Износ не може бити 0 USD.",
         "email": "Молим унесите своју имејл адресу.",
@@ -111,6 +148,16 @@
       "amount": "Износ",
       "fund": "Фонд"
     },
+    "interval": {
+      "day": "{} дан",
+      "days": "{} дана",
+      "month": "{} месец",
+      "months": "{} мес.",
+      "week": "{} недеља",
+      "weeks": "{} нед.",
+      "year": "{} година",
+      "years": "{} год."
+    },
     "kingdomFunding": {
       "enterBankDetails": "Enter your bank account details",
       "enterCardDetails": "Enter card details",
@@ -123,6 +170,7 @@
       "loadingPaymentForm": "Loading payment form...",
       "memo": "Memo (optional)",
       "missingTokenizationKey": "Missing tokenization key",
+      "nameOnAccount": "Име на рачуну",
       "payWithBank": "Bank (ACH)",
       "payWithCard": "Card",
       "paymentFormNotAvailable": "Payment form not available",
@@ -145,22 +193,74 @@
       "method": "Method",
       "willAppear": "Donations will appear once a donation has been entered."
     },
+    "payment": {
+      "authError": "Дошло је до грешке при аутентификацији.",
+      "authFailed": "Аутентификација није успела.",
+      "authFailedRetry": "Аутентификација није успела. Молимо покушајте поново.",
+      "authNotCompleted": "Аутентификација плаћања није довршена.",
+      "bankError": "Грешка при обради банковне донације",
+      "cardSaveError": "Дошло је до грешке при чувању картице.",
+      "failed": "Плаћање није успело",
+      "gatewayUnsupported": "Stripe обрада плаћања није доступна за овај платни пролаз",
+      "loadingOptions": "Учитавање опција плаћања...",
+      "methodError": "Грешка начина плаћања",
+      "methodProcessError": "Дошло је до грешке при обради вашег начина плаћања.",
+      "noGateways": "За ову цркву нема доступних платних пролаза.",
+      "notSuccessful": "Плаћање није било успешно.",
+      "onlineUnavailable": "Онлајн плаћање није доступно за ову цркву.",
+      "processError": "Дошло је до грешке при обради вашег плаћања.",
+      "processingFailed": "Обрада плаћања није успела",
+      "processorUnavailable": "Обрађивач плаћања није доступан. Молимо покушајте поново.",
+      "saveError": "Дошло је до грешке при чувању вашег плаћања.",
+      "stripeUnavailable": "Stripe није доступан",
+      "unavailable": "Обрада плаћања није доступна",
+      "unexpectedErrorShort": "Дошло је до неочекиване грешке",
+      "unknownError": "Непозната грешка"
+    },
     "paymentMethods": {
       "addBank": "Додај банкарски рачун",
       "addCard": "Додај картицу",
+      "addMethod": "Додај начин плаћања",
+      "bank": "Банка",
+      "bankAccount": "Банковни рачун",
+      "bankAccountAch": "Банковни рачун (ACH)",
+      "bankAccountPad": "Банковни рачун (PAD)",
+      "card": "Картица",
+      "cardSaved": "Картица је успешно сачувана.",
       "confirmDelete": "Да ли сте сигурни да желите избрисати овај начин плаћања?",
+      "creditDebitCard": "Кредитна/дебитна картица",
       "deleteFailed": "Брисање начина плаћања није успело. Покушајте поново.",
       "deleted": "Начин плаћања је избрисан.",
+      "formNotReady": "Образац за картицу није спреман.",
+      "formNotReadyRetry": "Образац за картицу није спреман. Сачекајте и покушајте поново.",
+      "gatewayNotConfigured": "Платни пролаз није подешен за додавање начина плаћања.",
       "inUse": "Овај начин плаћања користи понављајући прилог. Пребаците прилог на други начин плаћања, а затим обришите овај.",
       "noSavedMethods": "Нема сачуваних начина плаћања.",
+      "saveCard": "Сачувај картицу",
+      "saveFailed": "Чување начина плаћања није успело",
+      "title": "Начини плаћања",
+      "type": "Тип: {}",
       "verify": "Потврди рачун"
     },
     "paypal": {
       "approved": "PayPal payment approved. Choose Donate to finish your gift.",
-      "captchaRequired": "Please complete the reCAPTCHA verification"
+      "captchaRequired": "Please complete the reCAPTCHA verification",
+      "cardFieldsUnavailable": "PayPal поља за картицу нису доступна. Потребни су HTTPS и омогућен PayPal трговачки налог.",
+      "cardFieldsUnavailableRetry": "PayPal поља за картицу нису доступна. Проверите да ли се користи HTTPS и да ли су омогућена PayPal Hosted Fields поља.",
+      "cardNumber": "Број картице",
+      "checkoutFailed": "PayPal плаћање није успело",
+      "checkoutUnavailable": "PayPal плаћање није доступно",
+      "cvv": "CVV",
+      "donateWithPayPal": "Донирај преко PayPal-а",
+      "enterCard": "Унесите све податке о картици да бисте наставили.",
+      "expiry": "Датум истека",
+      "fieldsNotAvailable": "PayPal Hosted Fields нису доступна",
+      "invalidCard": "Унесите исправне податке о картици",
+      "loadingFields": "Учитавање безбедних PayPal поља за картицу…"
     },
     "paystack": {
       "emailRequired": "An email address is required to pay with Paystack.",
+      "loadFailed": "Учитавање Paystack-а није успело",
       "paymentFailed": "Payment was not completed.",
       "popupHint": "You'll complete payment in a secure Paystack window. Card, mobile money and bank transfer are accepted.",
       "saveOnlyWithGift": "Payment methods are saved when you give — check \"Save this card\" while making a gift."
@@ -173,13 +273,21 @@
       "funds": "Фондови",
       "method": "Метод донације",
       "notes": "Напомене",
+      "oneTimeDonation": "Једнократна донација",
+      "recurringCreated": "Периодична донација је креирана. Хвала вам на донацији.",
+      "recurringDonation": "Периодична донација",
       "startingOn": "Почињући од",
+      "thankYou": "Хвала вам на донацији.",
+      "title": "Преглед донације",
       "total": "Укупно",
       "type": "Врста донације",
       "weekly": "Weekly"
     },
     "recurring": {
       "amount": "Износ",
+      "cancelFailed": "Отказивање периодичне донације није успело. Молимо покушајте поново.",
+      "cancelTooltip": "Откажи периодичну донацију",
+      "confirmCancel": "Да ли сте сигурни да желите да откажете ову периодичну донацију?",
       "confirmPause": "Да ли сте сигурни да желите паузирати ову периодичну донацију?",
       "every": "Сваких",
       "interval": "Интервал",
@@ -193,10 +301,37 @@
       "resumeFailed": "Настављање периодичне донације није успело. Молимо покушајте поново.",
       "resumeTooltip": "Настави периодичну донацију",
       "resumedMessage": "Периодична донација настављена.",
-      "startDate": "Датум почетка"
+      "startDate": "Датум почетка",
+      "title": "Периодичне донације"
     }
   },
   "eventCalendar": {
+    "addAllGroupEvents": "Додај све догађаје групе",
+    "addEvent": "Додај догађај",
+    "addGroup": "Додај групу",
+    "addSpecificEvents": "Додај специфичне догађаје",
+    "allDates": "Сви датуми",
+    "allDay": "Цео дан",
+    "allDayAria": "Означи догађај као целодневни",
+    "cancelLower": "откажи",
+    "clickEventToAdd": "*Кликните на догађај да бисте га додали у одабрани календар.*",
+    "confirmDelete": "Да ли сте сигурни да желите да обришете овај догађај?",
+    "copied": "Копирано у оставу!",
+    "copyIcsLink": "Копирај ICS везу",
+    "deleteEvent": "Обриши догађај",
+    "deleteRecurringEvent": "Обриши догађај који се понавља",
+    "downloadIcsFile": "Преузми ICS датотеку",
+    "editEvent": "Уреди догађај",
+    "editRecurringEvent": "Уреди догађај који се понавља",
+    "endDateAria": "Датум завршетка догађаја",
+    "endDateTimeAria": "Датум и време завршетка догађаја",
+    "endTime": "Време завршетка",
+    "followingDates": "Овај и сви наредни датуми",
+    "justThisDate": "Само овај датум",
+    "noEventsToAdd": "*Нема пронађених догађаја. Додајте догађаје у појединачну групу пре додавања у одабрани календар.*",
+    "noGroups": "Нема пронађених група.",
+    "private": "Приватно: ",
+    "privateAria": "Промени приватност догађаја",
     "recurring": {
       "day": {
         "friday": "Петак",
@@ -235,7 +370,36 @@
         "third": "трећи"
       },
       "toggleWeekday": "Укључи/искључи {} за седмично понављање"
-    }
+    },
+    "recurringAria": "Означи догађај као понављајући",
+    "recurringLabel": "Понављајући",
+    "saveEvent": "Сачувај догађај",
+    "selectGroup": "Одабери групу",
+    "startDateAria": "Датум почетка догађаја",
+    "startDateTimeAria": "Датум и време почетка догађаја",
+    "startTime": "Време почетка",
+    "subscribe": "Претплати се",
+    "subscribeTitle": "Претплати се на календар",
+    "subscribeTooltip": "Копирајте URL и додајте га у свој Google календар (или други)",
+    "title": "Наслов",
+    "titleAria": "Наслов догађаја",
+    "titleRequired": "Унесите наслов",
+    "toolbar": {
+      "agenda": "Агенда",
+      "allDay": "Цео дан",
+      "back": "Назад",
+      "date": "Датум",
+      "day": "Дан",
+      "event": "Догађај",
+      "month": "Месец",
+      "more": "још {}",
+      "next": "Следеће",
+      "noEvents": "Нема догађаја у овом опсегу.",
+      "time": "Време",
+      "today": "Данас",
+      "week": "Седмица"
+    },
+    "viewEvent": "Прикажи догађај"
   },
   "fileUpload": {
     "file": "File",
@@ -249,10 +413,12 @@
     "confirmDelete": "Да ли сте сигурни да желите избрисати ове податке обрасца?",
     "continue": "Настави",
     "editForm": "Уреди образац",
+    "field": "Поље",
     "fileHelp": "PDF, JPG ili PNG, do 10 MB.",
     "fileTooLarge": "Datoteka mora imati najviše 10 MB.",
     "fileTypeError": "Izaberite PDF, JPG ili PNG datoteku.",
     "isRequired": "је обавезно",
+    "paymentUnsupported": "Обрада плаћања захтева интеграцију са пружаоцем услуга плаћања",
     "removeFile": "Ukloni",
     "stepProgress": "{current} од {total}",
     "submit": "Пошаљи",
@@ -264,10 +430,96 @@
   "gallery": {
     "aspectRatio": "Однос сторна",
     "confirmDelete": "Да ли сте сигурни да желите избрисати ову слику из галерије?",
-    "freeForm": "Слободна форма"
+    "deleteImage": "Обриши слику",
+    "freeForm": "Слободна форма",
+    "gallery": "Галерија",
+    "selectImage": "Изабери слику",
+    "selectPhoto": "Изабери фотографију",
+    "stockPhotos": "Фотографије из базе",
+    "upload": "Отпреми",
+    "uploadFailed": "Обрада слике је завршена, али отпремање није успело. API можда није доступан у овом окружењу."
   },
   "htmlEditor": {
-    "customHtml": "Овај имејл користи прилагођени HTML. За уређивање користите HTML Source."
+    "alignCenter": "Поравнај по средини",
+    "alignLeft": "Поравнај лево",
+    "alignRight": "Поравнај десно",
+    "appearance": "Изглед",
+    "backgroundColor": "Боја позадине",
+    "bold": "Подебљано",
+    "bulletList": "Листа са ознакама",
+    "bulletedList": "Листа са ознакама",
+    "button": "Дугме",
+    "clearFormatting": "Обриши форматирање",
+    "code": "Код",
+    "codeBlock": "Блок кода",
+    "customHtml": "Овај имејл користи прилагођени HTML. За уређивање користите HTML Source.",
+    "customHtmlTitle": "Прилагођени HTML",
+    "editLink": "Уреди везу",
+    "enterHtml": "Унесите HTML код...",
+    "fontSize": "Величина фонта",
+    "formatBold": "Форматирај текст као подебљан",
+    "formatItalic": "Форматирај текст као курзив",
+    "formatStrikethrough": "Форматирај текст као прецртан",
+    "formatSubscript": "Форматирај текст као индекс",
+    "formatSuperscript": "Форматирај текст као експонент",
+    "formatUnderline": "Форматирај текст као подвучен",
+    "fullWidthButton": "Дугме пуне ширине",
+    "heading": "Наслов",
+    "heading1": "Наслов 1",
+    "heading2": "Наслов 2",
+    "heading3": "Наслов 3",
+    "heading4": "Наслов 4",
+    "heading5": "Наслов 5",
+    "heading6": "Наслов 6",
+    "horizontalRule": "Хоризонтална линија",
+    "htmlEditor": "HTML уређивач",
+    "htmlSource": "HTML извор",
+    "insertCodeBlock": "Уметни блок кода",
+    "insertLink": "Уметни везу",
+    "italic": "Курзив",
+    "justify": "Обострано поравнај",
+    "normal": "Обичан текст",
+    "numberedList": "Нумерисана листа",
+    "openNewWindow": "Отвори у новом прозору",
+    "preview": "Преглед",
+    "quote": "Цитат",
+    "redo": "Понови",
+    "size": "Величина",
+    "sizes": {
+      "large": "Велики",
+      "medium": "Средњи",
+      "small": "Мали"
+    },
+    "standardLink": "Стандардна веза",
+    "startTyping": "Почните да куцате...",
+    "startTypingHtml": "Почните да куцате HTML садржај...",
+    "strikethrough": "Прецртано",
+    "subscript": "Индекс",
+    "superscript": "Експонент",
+    "textColor": "Боја текста",
+    "underline": "Подвучено",
+    "undo": "Опозови",
+    "url": "URL",
+    "variant": "Варијанта",
+    "variants": {
+      "accent": "Акцент",
+      "danger": "Опасност",
+      "dark": "Тамно",
+      "darkAccent": "Тамни акцент",
+      "info": "Информација",
+      "light": "Светло",
+      "lightAccent": "Светли акцент",
+      "primary": "Примарно",
+      "secondary": "Секундарно",
+      "success": "Успех",
+      "transparentAccent": "Провидни акцент",
+      "transparentDark": "Провидно тамно",
+      "transparentDarkAccent": "Провидни тамни акцент",
+      "transparentLight": "Провидно светло",
+      "transparentLightAccent": "Провидни светли акцент",
+      "warning": "Упозорење"
+    },
+    "visualEditor": "Визуелни уређивач"
   },
   "iconPicker": {
     "iconsAvailable": "icons available",
@@ -275,19 +527,32 @@
     "search": "Search icons..."
   },
   "login": {
+    "accessChurch": "Унесите имејл адресу и лозинку да бисте приступили својој цркви",
     "accountExists": "Već imate ChurchApps nalog. Prijavite se pomoću njega.",
+    "alreadyHaveAccount": "Већ имате налог?",
+    "backToSignIn": "Назад на пријаву",
+    "churchLogo": "Лого цркве",
+    "churchNameLogo": "{} лого",
+    "codeSentTo": "Послали смо шестоцифрени код на {}.",
     "continueGoogle": "Continue with Google",
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
+    "createAccountIntro": "Направите нови налог да бисте приступили својој цркви",
+    "createAccountTitle": "Направи налог",
+    "donate": "Донирај",
     "email": "Email",
     "emailCode": "Пошаљи ми код имејлом",
     "emailCodeInstructions": "Унесите своју имејл адресу и послаћемо вам шестоцифрени код за пријаву.",
     "emailCodeTitle": "Пријава помоћу кода",
+    "emailForCode": "Унесите своју имејл адресу да бисте добили верификациони код",
     "enterCode": "Унесите верификациони код",
     "enterCodeInstructions": "Унесите 6-цифрени код који смо вам управо послали е-поштом.",
     "expiredLink": "Тренутна веза је истекла.",
     "forgot": "Заборављена лозинка",
     "goLogin": "Go to Login",
+    "invalidCode": "Неважећи код",
+    "linkExpired": "Ваша веза је истекла",
+    "loggedOut": "Успешно сте се одјавили.",
     "login": "Пријава",
     "mfaCode": "Код",
     "mfaInstructions": "Унесите шестоцифрени код из апликације за аутентификацију или један од резервних кодова.",
@@ -297,18 +562,30 @@
     "noAccountFound": "Налог са том е-поштом није пронађен. Региструјте се за наставак.",
     "or": "or",
     "password": "Лозинка",
+    "recordFound": "Пронашли смо ваше податке у цркви {}. Довршите регистрацију да бисте повезали свој налог.",
     "register": "Регистрирај се",
     "registerThankYou": "Хвала што сте се регистровали! Молим проверите своју имејл поруку да верификујете свој налог.",
+    "reportBug": "Пријави грешку",
     "requestLink": "Захтева нову везу за ресетовање",
     "resendCode": "Поново пошаљи код",
+    "resendCodeFailed": "Поновно слање кода није успело",
+    "resendCodeIn": "Пошаљи код поново за {} с",
     "reset": "Ресетуј",
+    "resetFailed": "Нисмо успели да ресетујемо вашу лозинку. Проверите везу и покушајте поново.",
     "resetInstructions": "Унесите своју имејл адресу да бисте затражили ресетовање лозинке.",
     "resetPassword": "Ресетуј лозинку",
     "resetSent": "Password reset email sent!",
     "sendCode": "Пошаљи код",
+    "sending": "Слање...",
     "setPassword": "Постави лозинку",
+    "setPasswordPrompt": "Поставите своју лозинку.",
+    "setPasswordWelcome": "Добро дошли назад, {}. Поставите своју лозинку.",
     "signIn": "Пријава",
+    "signInLink": "Пријавите се",
     "signInTitle": "Молим пријавите се",
+    "tagline": "Служба која се подржава, а не продаје",
+    "togglePassword": "пребаци видљивост лозинке",
+    "tooManyRequests": "Превише захтева",
     "usePassword": "Пријава лозинком",
     "validate": {
       "code": "Унесите 6-цифрени код.",
@@ -329,8 +606,21 @@
   },
   "markdownEditor": {
     "content": "Садржај",
+    "enterText": "Унесите текст...",
+    "formatBold": "Форматирај подебљано",
+    "formatCode": "Форматирај као код",
+    "formatItalics": "Форматирај курзивом",
+    "formatUnderline": "Форматирај подвучено",
+    "formattingOptions": "Опције форматирања",
+    "fullScreen": "Цео екран",
+    "insertImage": "Уметни слику",
+    "largeHeading": "Велики наслов",
     "markdownEditor": "Markdown Editor",
-    "markdownGuide": "Markdown водич"
+    "markdownGuide": "Markdown водич",
+    "openNewWindow": "- Отвори у новом прозору",
+    "smallHeading": "Мали наслов",
+    "textFormat": "Формат текста",
+    "url": "URL"
   },
   "month": {
     "april": "April",
@@ -347,21 +637,36 @@
     "september": "September"
   },
   "notes": {
+    "addNote": "Додај белешку",
+    "cantEditOthers": "Не можете уређивати поруку коју су послали други.",
     "comment": "коментар",
     "comments": "коментари",
     "confirmDelete": "Обрисати ову напомену? Ова радња се не може опозвати.",
     "deletedNote": "Обрисана напомена",
     "deletedNoteBy": "Напомена: {name}, {posted} · обрисано {deleted}",
+    "editMessage": "Измените поруку...",
+    "editNote": "Уреди белешку",
+    "edited": "(измењено)",
     "editedViewHistory": "(измењено · прикажи историју)",
+    "emoji": {
+      "gestures": "Гестови",
+      "hearts": "Срца и симболи",
+      "objects": "Предмети",
+      "smileys": "Смајлији"
+    },
+    "enableNotifications": "Омогући обавештења",
     "formatBold": "Подебљано",
     "formatBullets": "Листа са ознакама",
     "formatItalic": "Курзив",
     "formatNumbered": "Нумерисана листа",
+    "muteNotifications": "Утишај обавештења",
     "notes": "Напомене",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
     "openFile": "Open file",
+    "saveFailed": "Чување поруке није успело. Молимо покушајте поново.",
     "startConversation": "Start a conversation",
+    "typeMessage": "Унесите поруку...",
     "validate": {
       "content": "Молим унесите напомену."
     },
@@ -369,6 +674,7 @@
     "viewHistory": "Прикажи историју"
   },
   "person": {
+    "avatar": "Аватар корисника",
     "email": "Email",
     "firstName": "Име",
     "lastName": "Презиме",
@@ -426,15 +732,23 @@
     "linkCopied": "Линк је копиран",
     "playlists": "Плејлисте",
     "share": "Подели",
+    "shareText": "Погледајте ову проповед: \"{title}\" {url}",
     "unableToShare": "Дељење није успело"
   },
   "stockPhotos": {
     "photoBy": "Фотографија од:",
-    "providedBy": "Слике фонда добијене од"
+    "providedBy": "Слике фонда добијене од",
+    "searchTerm": "Појам за претрагу"
   },
   "support": {
     "discussions": "Форум подршке",
-    "documentation": "Документација"
+    "documentation": "Документација",
+    "featuresTour": "Обилазак функција",
+    "forum": "Форум",
+    "getSupport": "Потражи подршку",
+    "openHelp": "Отвори помоћ и подршку",
+    "reportIssue": "Пријави проблем",
+    "viewDocumentation": "Погледај документацију"
   },
   "validation": {
     "date": "Unesite važeći datum",
@@ -447,31 +761,169 @@
     "phone": "Unesite važeći broj telefona",
     "required": "Ovo polje je obavezno"
   },
+  "websiteElement": {
+    "announcement": {
+      "dismiss": "Одбаци обавештење",
+      "label": "Обавештење",
+      "learnMore": "Сазнајте више"
+    },
+    "box": {
+      "drop": "Превуците овде да додате у оквир",
+      "empty": "Оквир: додајте елементе"
+    },
+    "button": {
+      "label": "Веза дугмета"
+    },
+    "calendar": {
+      "notSelected": "Није изабран календар. Подесите овај елемент.",
+      "unknownType": "Непознат тип календара: {}"
+    },
+    "campaign": {
+      "donation": "{} донација",
+      "donations": "Донација: {}",
+      "empty": "Напредак кампање: изаберите фонд и поставите циљ",
+      "give": "Донирај",
+      "raised": "Прикупљено {raised} од циља {goal}"
+    },
+    "carousel": {
+      "drop": "Превуците овде да додате слајд"
+    },
+    "countdown": {
+      "days": "Дана",
+      "hours": "Сати",
+      "minutes": "Минути",
+      "seconds": "Секунди",
+      "starting": "Почиње сада!"
+    },
+    "donateLink": {
+      "custom": "Донирај произвољан износ",
+      "donateAmount": "Донирај ${}",
+      "donateNow": "ДОНИРАЈ САДА",
+      "options": "Опције донирања",
+      "other": "Друго"
+    },
+    "donation": {
+      "form": "Образац за донацију",
+      "missingCaptchaKey": "Учитавање обрасца за донацију није успело: недостаје reCAPTCHA кључ сајта",
+      "previewNote": "Преглед је доступан на објављеној страници"
+    },
+    "dropHere": "Превуците овде да додате",
+    "dropZone": "Зона за превлачење: {}",
+    "form": {
+      "fillAgain": "Попуни поново",
+      "submitted": "Ваш формулар је успешно послат."
+    },
+    "gallery": {
+      "empty": "Галерија: додајте фотографије за почетак",
+      "next": "Следеће",
+      "previous": "Претходно"
+    },
+    "groups": {
+      "allCategories": "Све категорије",
+      "category": "Категорија",
+      "noDescription": "Опис није наведен.",
+      "noGroups": "Нема пронађених група",
+      "noMatches": "Ниједна група не одговара вашим филтерима.",
+      "search": "Претражите групе по називу или опису"
+    },
+    "image": {
+      "closeLightbox": "Затвори увећани приказ",
+      "lightbox": "Увећани приказ слике"
+    },
+    "launcher": {
+      "close": "Затвори мени",
+      "open": "Отвори мени"
+    },
+    "podcast": {
+      "artwork": "Омот подкаста",
+      "downloadEpisode": "Преузми {}",
+      "durationHours": "{hours} ч {minutes} мин",
+      "empty": "Подкаст: унесите URL RSS фида подкаста да би се приказале епизоде",
+      "episode": "епизода",
+      "episodeNumber": "Епизода {}",
+      "loadError": "Учитавање фида подкаста није успело",
+      "noEpisodes": "Још нема епизода.",
+      "shareEpisode": "Подели {}",
+      "shareText": "Погледајте ову епизоду: \"{title}\" {url}",
+      "unavailable": "Овај подкаст тренутно није доступан."
+    },
+    "row": {
+      "drop": "Превуците овде да додате у ред"
+    },
+    "serviceTimes": {
+      "empty": "Времена служби: нема објављених служби",
+      "title": "Времена служби"
+    },
+    "socialIcons": {
+      "empty": "Иконе друштвених мрежа: додајте бар један URL профила"
+    },
+    "staffGrid": {
+      "empty": "Приказ особља: изаберите групу са јавним списком чланова"
+    },
+    "stats": {
+      "empty": "Статистика: додајте ставке за почетак"
+    },
+    "stream": {
+      "offline": "Чувар места за офлајн видео"
+    },
+    "testimonial": {
+      "empty": "Сведочанства: додајте цитате за почетак"
+    },
+    "unknownType": "Непознат тип елемента: {}",
+    "video": {
+      "ended": "Тренутна служба је завршена.",
+      "nextService": "Време следеће службе",
+      "sermonVideo": "Видео проповеди"
+    }
+  },
   "wrapper": {
     "allCaughtUp": "Све сте прегледали!",
+    "back": "Назад",
     "chatWith": "Chat with",
     "clearAll": "Обриши све",
     "clearAllNotificationsConfirm": "Обрисати сва обавештења?",
+    "confirmDeleteConversation": "Обрисати овај разговор?",
+    "conversationCount": "{} разговор",
+    "conversationsCount": "Разговора: {}",
+    "conversationsIntro": "Започните смислене разговоре са члановима своје заједнице. Ваше поруке ће се појавити овде.",
     "currentChurch": "Тренутна црква",
     "deleteChurch": "Delete",
+    "deleteConversation": "Обриши разговор",
+    "deleteItem": "Обриши ставку",
     "deleteNotification": "Обриши обавештење",
     "editAccount": "Измени налог",
     "editChurchProfile": "Измени црквени профил",
     "editProfile": "Измени профил",
+    "invalidChurchData": "Грешка: неважећи формат података о цркви",
+    "loadingChurches": "Учитавање цркава...",
     "logout": "Logout",
     "messages": "Messages",
     "newBadge": "Ново",
+    "newConversationHint": "Кликните на дугме + изнад да започнете први разговор",
     "newPrivateMessage": "Нова приватна порука",
+    "noChurches": "Нема доступних цркава",
+    "noConversations": "Нема разговора",
+    "noConversationsYet": "Још нема разговора",
+    "noMessagePreview": "Преглед поруке није доступан",
     "noNotifications": "Нема обавештења",
+    "noPeopleFound": "Није пронађена ниједна особа",
     "notifications": "Notifications",
+    "peopleFound": "Пронађено особа: {}",
+    "personFound": "Пронађена {} особа",
+    "primaryMenu": "Главни мени",
     "privateConversation": "Private Conversation",
     "privateMessage": "Приватна порука",
     "profile": "Profile",
+    "searchByName": "Претражи по имену...",
     "searchForPerson": "Претрага особе",
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
     "switchChurch": "Switch Church",
-    "viewDetails": "Прикажи детаље"
+    "tryDifferentName": "Покушајте претрагу са другим именом",
+    "unknown": "Непознато",
+    "unknownUser": "Непознат корисник",
+    "viewDetails": "Прикажи детаље",
+    "you": "Ви:"
   }
 }

@@ -20,6 +20,8 @@
     "delete": "Slet",
     "edit": "Edit",
     "error": "Error",
+    "loading": "Indlæser",
+    "no": "Nej",
     "optional": "Valgfri",
     "pleaseWait": "Vent venligst...",
     "remove": "Fjern",
@@ -27,7 +29,8 @@
     "save": "Gem",
     "search": "Søg",
     "submit": "Submit",
-    "update": "Opdater"
+    "update": "Opdater",
+    "yes": "Ja"
   },
   "createPerson": {
     "addNewPerson": "Add a New Person",
@@ -38,28 +41,58 @@
   "donation": {
     "bankForm": {
       "accountNumber": "Kontonummer",
+      "addNew": "Tilføj ny bankkonto",
       "added": "Bankkonto tilføjet. Bekræft din bankkonto for at foretage en donation.",
+      "bothDepositsRequired": "Begge indbetalingsbeløb skal udfyldes.",
       "company": "Firma",
+      "confirmFailed": "Bankkontoen kunne ikke bekræftes",
+      "connect": "Tilknyt bankkonto",
+      "connectError": "Fejl ved tilknytning af bankkonto",
+      "connectSecurely": "Tilknyt din bankkonto sikkert med Stripe Financial Connections.",
+      "connectSecurelyNote": "Du bliver sendt videre for at logge ind i din bank og godkende forbindelsen. Dine bankoplysninger deles aldrig med os.",
+      "connecting": "Opretter forbindelse til din bank...",
       "firstDeposit": "Første indbetaling",
+      "guestConnectNote": "Du logger ind i din bank for at godkende forbindelsen. Dine loginoplysninger deles aldrig.",
       "holderName": "Account holder name is required.",
       "individual": "Privatperson",
+      "microDeposits": "Bankkonto tilføjet. Tjek dit kontoudtog for mikroindbetalinger for at bekræfte kontoen.",
       "name": "Kontoindehaverens navn",
       "needVerified": "Bankkonti skal verificeres, før der kan foretages donationer. Din konto vil modtage to små indbetalinger om cirka 1-3 arbejdsdage. Du skal indtaste disse indbetalingsbeløb for at fuldføre verificeringen af din konto ved at vælge linket til kontoverificering ved siden af din bankkonto under betalingsmetoder.",
+      "notCompleted": "Tilknytningen af bankkontoen blev ikke gennemført. Prøv igen.",
+      "notVerifiedInstantly": "Denne bankkonto kunne ikke bekræftes med det samme. Giv med kort, eller log ind og tilføj bankkontoen under din donationsprofil.",
+      "padConnect": "Tilføj sikkert din canadiske bankkonto til forhåndsgodkendt debitering.",
+      "padConnectNote": "Du skal indtaste institutions-, transit- og kontonummer og acceptere en debiteringsaftale. Dine oplysninger håndteres af Stripe.",
       "routingNumber": "Rutenummer",
       "secondDeposit": "Anden indbetaling",
+      "tokenError": "Fejl ved oprettelse af banktoken",
+      "tokenFailed": "Token kunne ikke oprettes",
       "twoDeposits": "Indtast de to indbetalinger, du modtog på din konto, for at fuldføre verificeringen af din bankkonto.",
+      "unexpectedStatus": "Uventet status: {}",
+      "updateError": "Fejl ved opdatering af bankkonto",
       "updated": "Bankkonto opdateret.",
       "validate": {
         "accountNumber": "Rutenummer og kontonummer er påkrævet.",
         "holderName": "Kontoindehaverens navn er påkrævet."
       },
-      "verified": "Bankkonto verificeret."
+      "verified": "Bankkonto verificeret.",
+      "verifyError": "Fejl ved bekræftelse af bankkonto"
+    },
+    "captcha": {
+      "error": "Fejl ved reCAPTCHA-bekræftelse. Prøv igen.",
+      "robot": "reCAPTCHA-bekræftelse mislykkedes – registreret som robot. Prøv igen.",
+      "unexpected": "Uventet svar fra reCAPTCHA-bekræftelse: {}"
     },
     "cardForm": {
       "addNew": "Tilføj nyt kort",
       "added": "Kort tilføjet.",
+      "createError": "Fejl ved oprettelse af kort",
+      "createFailed": "Kortet kunne ikke oprettes",
+      "elementNotFound": "Kortelementet blev ikke fundet",
       "expirationMonth": "Udløbsmåned:",
+      "expirationRequired": "Udløbsmåned og -år skal udfyldes.",
       "expirationYear": "Udløbsår:",
+      "methodFailed": "Betalingsmetoden kunne ikke oprettes",
+      "updateError": "Fejl ved opdatering af kort",
       "updated": "Kort opdateret."
     },
     "common": {
@@ -80,11 +113,14 @@
       "frequency": "Frekvens",
       "fund": "Fond",
       "funds": "Fonde",
+      "loadingSettings": "Indlæser donationsindstillinger…",
       "loginToManage": "Log ind for at administrere eksisterende donationer",
       "make": "Foretag en donation",
       "makeRecurring": "Foretag en tilbagevendende donation",
       "method": "Metode",
       "monthly": "Månedligt",
+      "newCard": "Nyt kort",
+      "noFunds": "Der er ikke oprettet nogen donationsfonde for denne kirke. Kontakt din administrator.",
       "notes": "Notes",
       "orPayWith": "Or pay with",
       "preview": "Forhåndsvisning af donation",
@@ -95,6 +131,7 @@
       "thankYou": "Tak for din donation!",
       "tooLow": "Donationsbeløb skal være større end $0,50",
       "total": "Samlet donationsbeløb",
+      "useSaved": "Brug en gemt betalingsmetode i stedet",
       "validate": {
         "amount": "Beløb kan ikke være $0.",
         "email": "Indtast venligst din e-mailadresse.",
@@ -111,6 +148,16 @@
       "amount": "Beløb",
       "fund": "Fond"
     },
+    "interval": {
+      "day": "{} dag",
+      "days": "{} dage",
+      "month": "{} måned",
+      "months": "{} måneder",
+      "week": "{} uge",
+      "weeks": "{} uger",
+      "year": "{} år",
+      "years": "{} år"
+    },
     "kingdomFunding": {
       "enterBankDetails": "Enter your bank account details",
       "enterCardDetails": "Enter card details",
@@ -123,6 +170,7 @@
       "loadingPaymentForm": "Loading payment form...",
       "memo": "Memo (optional)",
       "missingTokenizationKey": "Missing tokenization key",
+      "nameOnAccount": "Navn på konto",
       "payWithBank": "Bank (ACH)",
       "payWithCard": "Card",
       "paymentFormNotAvailable": "Payment form not available",
@@ -145,22 +193,74 @@
       "method": "Method",
       "willAppear": "Donations will appear once a donation has been entered."
     },
+    "payment": {
+      "authError": "Der opstod en fejl under godkendelsen.",
+      "authFailed": "Godkendelse mislykkedes.",
+      "authFailedRetry": "Godkendelse mislykkedes. Prøv igen.",
+      "authNotCompleted": "Betalingsgodkendelsen blev ikke gennemført.",
+      "bankError": "Fejl ved behandling af bankdonation",
+      "cardSaveError": "Der opstod en fejl, da kortet skulle gemmes.",
+      "failed": "Betaling mislykkedes",
+      "gatewayUnsupported": "Stripe-betaling er ikke tilgængelig for denne gateway",
+      "loadingOptions": "Indlæser betalingsmuligheder...",
+      "methodError": "Fejl i betalingsmetode",
+      "methodProcessError": "Der opstod en fejl under behandlingen af din betalingsmetode.",
+      "noGateways": "Ingen betalingsgateways er tilgængelige for denne kirke.",
+      "notSuccessful": "Betalingen blev ikke gennemført.",
+      "onlineUnavailable": "Onlinebetaling er ikke tilgængelig for denne kirke.",
+      "processError": "Der opstod en fejl under behandlingen af din betaling.",
+      "processingFailed": "Betalingsbehandling mislykkedes",
+      "processorUnavailable": "Betalingsudbyderen er ikke tilgængelig. Prøv igen.",
+      "saveError": "Der opstod en fejl, da din betaling skulle gemmes.",
+      "stripeUnavailable": "Stripe er ikke tilgængelig",
+      "unavailable": "Betalingsbehandling er ikke tilgængelig",
+      "unexpectedErrorShort": "Der opstod en uventet fejl",
+      "unknownError": "Ukendt fejl"
+    },
     "paymentMethods": {
       "addBank": "Tilføj bankkonto",
       "addCard": "Tilføj kort",
+      "addMethod": "Tilføj betalingsmetode",
+      "bank": "Bank",
+      "bankAccount": "Bankkonto",
+      "bankAccountAch": "Bankkonto (ACH)",
+      "bankAccountPad": "Bankkonto (PAD)",
+      "card": "Kort",
+      "cardSaved": "Kortet er gemt.",
       "confirmDelete": "Er du sikker på, at du vil slette denne betalingsmetode?",
+      "creditDebitCard": "Kredit-/debetkort",
       "deleteFailed": "Betalingsmetoden kunne ikke slettes. Prøv igen.",
       "deleted": "Betalingsmetode slettet.",
+      "formNotReady": "Kortformularen er ikke klar.",
+      "formNotReadyRetry": "Kortformularen er ikke klar. Vent, og prøv igen.",
+      "gatewayNotConfigured": "Gatewayen er ikke konfigureret til at tilføje betalingsmetoder.",
       "inUse": "Denne betalingsmetode bruges af en tilbagevendende gave. Flyt gaven til en anden betalingsmetode, og slet derefter denne.",
       "noSavedMethods": "Ingen gemte betalingsmetoder.",
+      "saveCard": "Gem kort",
+      "saveFailed": "Betalingsmetoden kunne ikke gemmes",
+      "title": "Betalingsmetoder",
+      "type": "Type: {}",
       "verify": "Verificer konto"
     },
     "paypal": {
       "approved": "PayPal payment approved. Choose Donate to finish your gift.",
-      "captchaRequired": "Please complete the reCAPTCHA verification"
+      "captchaRequired": "Please complete the reCAPTCHA verification",
+      "cardFieldsUnavailable": "PayPal-kortfelter er ikke tilgængelige. Det kræver HTTPS og en aktiveret PayPal-forhandlerkonto.",
+      "cardFieldsUnavailableRetry": "PayPal-kortfelter er ikke tilgængelige. Sørg for, at HTTPS bruges, og at PayPal Hosted Fields er aktiveret.",
+      "cardNumber": "Kortnummer",
+      "checkoutFailed": "PayPal-betaling mislykkedes",
+      "checkoutUnavailable": "PayPal-betaling er ikke tilgængelig",
+      "cvv": "CVV",
+      "donateWithPayPal": "Doner med PayPal",
+      "enterCard": "Indtast alle kortoplysninger for at fortsætte.",
+      "expiry": "Udløb",
+      "fieldsNotAvailable": "PayPal Hosted Fields er ikke tilgængelig",
+      "invalidCard": "Angiv gyldige kortoplysninger",
+      "loadingFields": "Indlæser PayPals sikre kortfelter…"
     },
     "paystack": {
       "emailRequired": "An email address is required to pay with Paystack.",
+      "loadFailed": "Paystack kunne ikke indlæses",
       "paymentFailed": "Payment was not completed.",
       "popupHint": "You'll complete payment in a secure Paystack window. Card, mobile money and bank transfer are accepted.",
       "saveOnlyWithGift": "Payment methods are saved when you give — check \"Save this card\" while making a gift."
@@ -173,13 +273,21 @@
       "funds": "Fonde",
       "method": "Donationsmetode",
       "notes": "Noter",
+      "oneTimeDonation": "Engangsdonation",
+      "recurringCreated": "Tilbagevendende donation oprettet. Tak for din donation.",
+      "recurringDonation": "Tilbagevendende donation",
       "startingOn": "Begyndende den",
+      "thankYou": "Tak for din donation.",
+      "title": "Forhåndsvisning af donation",
       "total": "I alt",
       "type": "Donationstype",
       "weekly": "Weekly"
     },
     "recurring": {
       "amount": "Beløb",
+      "cancelFailed": "Den tilbagevendende donation kunne ikke annulleres. Prøv igen.",
+      "cancelTooltip": "Annuller tilbagevendende donation",
+      "confirmCancel": "Er du sikker på, at du vil annullere denne tilbagevendende donation?",
       "confirmPause": "Er du sikker på, at du vil pausere denne tilbagevendende donation?",
       "every": "Hver",
       "interval": "Interval",
@@ -193,10 +301,37 @@
       "resumeFailed": "Kunne ikke genoptage tilbagevendende donation. Prøv igen.",
       "resumeTooltip": "Genoptag tilbagevendende donation",
       "resumedMessage": "Tilbagevendende donation genoptaget.",
-      "startDate": "Startdato"
+      "startDate": "Startdato",
+      "title": "Tilbagevendende donationer"
     }
   },
   "eventCalendar": {
+    "addAllGroupEvents": "Tilføj alle begivenheder for gruppen",
+    "addEvent": "Tilføj begivenhed",
+    "addGroup": "Tilføj en gruppe",
+    "addSpecificEvents": "Tilføj specifikke begivenheder",
+    "allDates": "Alle datoer",
+    "allDay": "Hele dagen",
+    "allDayAria": "Markér begivenheden som heldags",
+    "cancelLower": "annuller",
+    "clickEventToAdd": "*Klik på en begivenhed for at tilføje den til den udvalgte kalender.*",
+    "confirmDelete": "Er du sikker på, at du vil slette denne begivenhed?",
+    "copied": "Kopieret til udklipsholder!",
+    "copyIcsLink": "Kopier ICS-link",
+    "deleteEvent": "Slet begivenhed",
+    "deleteRecurringEvent": "Slet tilbagevendende begivenhed",
+    "downloadIcsFile": "Download ICS-fil",
+    "editEvent": "Rediger begivenhed",
+    "editRecurringEvent": "Rediger tilbagevendende begivenhed",
+    "endDateAria": "Begivenhedens slutdato",
+    "endDateTimeAria": "Begivenhedens slutdato og -tidspunkt",
+    "endTime": "Sluttidspunkt",
+    "followingDates": "Denne og alle følgende datoer",
+    "justThisDate": "Kun denne dato",
+    "noEventsToAdd": "*Ingen begivenheder fundet. Tilføj begivenheder til den enkelte gruppe, før du tilføjer dem til den udvalgte kalender.*",
+    "noGroups": "Ingen grupper fundet.",
+    "private": "Privat: ",
+    "privateAria": "Skift begivenhedens synlighed",
     "recurring": {
       "day": {
         "friday": "Fredag",
@@ -235,7 +370,36 @@
         "third": "tredje"
       },
       "toggleWeekday": "Skift {} for ugentlig gentagelse"
-    }
+    },
+    "recurringAria": "Markér begivenheden som tilbagevendende",
+    "recurringLabel": "Gentagende",
+    "saveEvent": "Gem begivenhed",
+    "selectGroup": "Vælg en gruppe",
+    "startDateAria": "Begivenhedens startdato",
+    "startDateTimeAria": "Begivenhedens startdato og -tidspunkt",
+    "startTime": "Starttidspunkt",
+    "subscribe": "Abonnér",
+    "subscribeTitle": "Abonner på kalender",
+    "subscribeTooltip": "Kopier URL'en, og føj den til din Google Kalender (eller en anden)",
+    "title": "Titel",
+    "titleAria": "Begivenhedstitel",
+    "titleRequired": "Indtast en titel",
+    "toolbar": {
+      "agenda": "Agenda",
+      "allDay": "Hele dagen",
+      "back": "Tilbage",
+      "date": "Dato",
+      "day": "Dag",
+      "event": "Begivenhed",
+      "month": "Måned",
+      "more": "+{} mere",
+      "next": "Næste",
+      "noEvents": "Der er ingen begivenheder i dette interval.",
+      "time": "Tidspunkt",
+      "today": "I dag",
+      "week": "Uge"
+    },
+    "viewEvent": "Vis begivenhed"
   },
   "fileUpload": {
     "file": "File",
@@ -249,10 +413,12 @@
     "confirmDelete": "Er du sikker på, at du vil slette disse formulardata?",
     "continue": "Fortsæt",
     "editForm": "Rediger formular",
+    "field": "Felt",
     "fileHelp": "PDF, JPG eller PNG, op til 10 MB.",
     "fileTooLarge": "Filen må højst være 10 MB.",
     "fileTypeError": "Vælg venligst en PDF-, JPG- eller PNG-fil.",
     "isRequired": "er påkrævet",
+    "paymentUnsupported": "Betalingsbehandling kræver integration med en betalingsudbyder",
     "removeFile": "Fjern",
     "stepProgress": "{current} af {total}",
     "submit": "Indsend",
@@ -264,10 +430,96 @@
   "gallery": {
     "aspectRatio": "Billedformat",
     "confirmDelete": "Er du sikker på, at du vil slette dette billede fra galleriet?",
-    "freeForm": "Fri form"
+    "deleteImage": "Slet billede",
+    "freeForm": "Fri form",
+    "gallery": "Galleri",
+    "selectImage": "Vælg billede",
+    "selectPhoto": "Vælg et foto",
+    "stockPhotos": "Stockfotos",
+    "upload": "Upload",
+    "uploadFailed": "Billedet blev behandlet, men upload mislykkedes. API'en er muligvis ikke tilgængelig i dette miljø."
   },
   "htmlEditor": {
-    "customHtml": "Denne e-mail bruger brugerdefineret HTML. Brug HTML Source til at redigere den."
+    "alignCenter": "Centrer",
+    "alignLeft": "Venstrejuster",
+    "alignRight": "Højrejuster",
+    "appearance": "Udseende",
+    "backgroundColor": "Baggrundsfarve",
+    "bold": "Fed",
+    "bulletList": "Punktliste",
+    "bulletedList": "Punktopstilling",
+    "button": "Knap",
+    "clearFormatting": "Ryd formatering",
+    "code": "Kode",
+    "codeBlock": "Kodeblok",
+    "customHtml": "Denne e-mail bruger brugerdefineret HTML. Brug HTML Source til at redigere den.",
+    "customHtmlTitle": "Tilpasset HTML",
+    "editLink": "Rediger link",
+    "enterHtml": "Indtast HTML-kode...",
+    "fontSize": "Skriftstørrelse",
+    "formatBold": "Formatér tekst med fed",
+    "formatItalic": "Formatér tekst med kursiv",
+    "formatStrikethrough": "Formatér tekst med gennemstregning",
+    "formatSubscript": "Formatér tekst som sænket skrift",
+    "formatSuperscript": "Formatér tekst som hævet skrift",
+    "formatUnderline": "Formatér tekst med understregning",
+    "fullWidthButton": "Knap i fuld bredde",
+    "heading": "Overskrift",
+    "heading1": "Overskrift 1",
+    "heading2": "Overskrift 2",
+    "heading3": "Overskrift 3",
+    "heading4": "Overskrift 4",
+    "heading5": "Overskrift 5",
+    "heading6": "Overskrift 6",
+    "horizontalRule": "Vandret linje",
+    "htmlEditor": "HTML-editor",
+    "htmlSource": "HTML-kilde",
+    "insertCodeBlock": "Indsæt kodeblok",
+    "insertLink": "Indsæt link",
+    "italic": "Kursiv",
+    "justify": "Lige margener",
+    "normal": "Normal",
+    "numberedList": "Nummereret liste",
+    "openNewWindow": "Åbn i nyt vindue",
+    "preview": "Forhåndsvisning",
+    "quote": "Citat",
+    "redo": "Gentag",
+    "size": "Størrelse",
+    "sizes": {
+      "large": "Stor",
+      "medium": "Mellem",
+      "small": "Lille"
+    },
+    "standardLink": "Standardlink",
+    "startTyping": "Begynd at skrive...",
+    "startTypingHtml": "Begynd at skrive dit HTML-indhold...",
+    "strikethrough": "Gennemstreget",
+    "subscript": "Sænket skrift",
+    "superscript": "Hævet skrift",
+    "textColor": "Tekstfarve",
+    "underline": "Understreget",
+    "undo": "Fortryd",
+    "url": "URL",
+    "variant": "Variant",
+    "variants": {
+      "accent": "Accent",
+      "danger": "Fare",
+      "dark": "Mørk",
+      "darkAccent": "Mørk accent",
+      "info": "Info",
+      "light": "Lys",
+      "lightAccent": "Lys accent",
+      "primary": "Primær",
+      "secondary": "Sekundær",
+      "success": "Succes",
+      "transparentAccent": "Gennemsigtig accent",
+      "transparentDark": "Gennemsigtig mørk",
+      "transparentDarkAccent": "Gennemsigtig mørk accent",
+      "transparentLight": "Gennemsigtig lys",
+      "transparentLightAccent": "Gennemsigtig lys accent",
+      "warning": "Advarsel"
+    },
+    "visualEditor": "Visuel editor"
   },
   "iconPicker": {
     "iconsAvailable": "icons available",
@@ -275,19 +527,32 @@
     "search": "Search icons..."
   },
   "login": {
+    "accessChurch": "Indtast din e-mail og adgangskode for at få adgang til din kirke",
     "accountExists": "Du har allerede en ChurchApps-konto. Log venligst ind med den i stedet.",
+    "alreadyHaveAccount": "Har du allerede en konto?",
+    "backToSignIn": "Tilbage til log ind",
+    "churchLogo": "Kirkens logo",
+    "churchNameLogo": "Logo for {}",
+    "codeSentTo": "Vi har sendt en 6-cifret kode til {}.",
     "continueGoogle": "Continue with Google",
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
+    "createAccountIntro": "Opret en ny konto for at få adgang til din kirke",
+    "createAccountTitle": "Opret konto",
+    "donate": "Doner",
     "email": "E-mail",
     "emailCode": "Send mig en kode på e-mail",
     "emailCodeInstructions": "Indtast din e-mail, så sender vi dig en 6-cifret kode til at logge ind.",
     "emailCodeTitle": "Log ind med en kode",
+    "emailForCode": "Indtast din e-mail for at modtage en bekræftelseskode",
     "enterCode": "Indtast bekræftelseskode",
     "enterCodeInstructions": "Indtast den 6-cifrede kode, vi lige har sendt dig på e-mail.",
     "expiredLink": "Det aktuelle link er udløbet.",
     "forgot": "Glemt adgangskode",
     "goLogin": "Go to Login",
+    "invalidCode": "Ugyldig kode",
+    "linkExpired": "Dit link er udløbet",
+    "loggedOut": "Du er blevet logget ud.",
     "login": "Log ind",
     "mfaCode": "Kode",
     "mfaInstructions": "Indtast den 6-cifrede kode fra din godkendelsesapp eller en af dine backupkoder.",
@@ -297,18 +562,30 @@
     "noAccountFound": "Ingen konto blev fundet med denne e-mail. Registrer dig for at fortsætte.",
     "or": "or",
     "password": "Adgangskode",
+    "recordFound": "Vi fandt dine oplysninger hos {}. Fuldfør registreringen for at tilknytte din konto.",
     "register": "Registrer",
     "registerThankYou": "Tak for din registrering! Tjek venligst din e-mail for at bekræfte din konto.",
+    "reportBug": "Rapportér fejl",
     "requestLink": "Anmod om et nyt nulstillingslink",
     "resendCode": "Send kode igen",
+    "resendCodeFailed": "Koden kunne ikke sendes igen",
+    "resendCodeIn": "Send kode igen om {} s",
     "reset": "Nulstil",
+    "resetFailed": "Vi kunne ikke nulstille din adgangskode. Tjek din forbindelse, og prøv igen.",
     "resetInstructions": "Indtast din e-mailadresse for at anmode om nulstilling af adgangskode.",
     "resetPassword": "Nulstil adgangskode",
     "resetSent": "Password reset email sent!",
     "sendCode": "Send kode",
+    "sending": "Sender...",
     "setPassword": "Indstil adgangskode",
+    "setPasswordPrompt": "Vælg din adgangskode.",
+    "setPasswordWelcome": "Velkommen tilbage, {}. Vælg din adgangskode.",
     "signIn": "Log ind",
+    "signInLink": "Log ind",
     "signInTitle": "Log venligst ind",
+    "tagline": "Tjeneste, der støttes og ikke sælges",
+    "togglePassword": "skift adgangskodesynlighed",
+    "tooManyRequests": "For mange anmodninger",
     "usePassword": "Log ind med adgangskode",
     "validate": {
       "code": "Indtast venligst den 6-cifrede kode.",
@@ -329,8 +606,21 @@
   },
   "markdownEditor": {
     "content": "Indhold",
+    "enterText": "Indtast tekst...",
+    "formatBold": "Formatér med fed",
+    "formatCode": "Formatér som kode",
+    "formatItalics": "Formatér med kursiv",
+    "formatUnderline": "Formatér med understregning",
+    "formattingOptions": "Formateringsmuligheder",
+    "fullScreen": "Fuld skærm",
+    "insertImage": "Indsæt billede",
+    "largeHeading": "Stor overskrift",
     "markdownEditor": "Markdown Editor",
-    "markdownGuide": "Markdown-guide"
+    "markdownGuide": "Markdown-guide",
+    "openNewWindow": "- Åbn i nyt vindue",
+    "smallHeading": "Lille overskrift",
+    "textFormat": "Tekstformat",
+    "url": "URL"
   },
   "month": {
     "april": "April",
@@ -347,21 +637,36 @@
     "september": "September"
   },
   "notes": {
+    "addNote": "Tilføj en note",
+    "cantEditOthers": "Du kan ikke redigere beskeder, som andre har sendt.",
     "comment": "kommentar",
     "comments": "kommentarer",
     "confirmDelete": "Slet denne note? Det kan ikke fortrydes.",
     "deletedNote": "Slettet note",
     "deletedNoteBy": "Note af {name}, {posted} · slettet {deleted}",
+    "editMessage": "Rediger din besked...",
+    "editNote": "Rediger note",
+    "edited": "(redigeret)",
     "editedViewHistory": "(redigeret · vis historik)",
+    "emoji": {
+      "gestures": "Gestus",
+      "hearts": "Hjerter og symboler",
+      "objects": "Objekter",
+      "smileys": "Smileys"
+    },
+    "enableNotifications": "Aktivér notifikationer",
     "formatBold": "Fed",
     "formatBullets": "Punktopstilling",
     "formatItalic": "Kursiv",
     "formatNumbered": "Nummereret liste",
+    "muteNotifications": "Slå notifikationer fra",
     "notes": "Noter",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
     "openFile": "Open file",
+    "saveFailed": "Beskeden kunne ikke gemmes. Prøv igen.",
     "startConversation": "Start a conversation",
+    "typeMessage": "Skriv en besked...",
     "validate": {
       "content": "Indtast venligst en note."
     },
@@ -369,6 +674,7 @@
     "viewHistory": "Vis historik"
   },
   "person": {
+    "avatar": "Brugerens avatar",
     "email": "E-mail",
     "firstName": "Fornavn",
     "lastName": "Efternavn",
@@ -426,15 +732,23 @@
     "linkCopied": "Link kopieret",
     "playlists": "Afspilningslister",
     "share": "Del",
+    "shareText": "Se denne prædiken: \"{title}\" {url}",
     "unableToShare": "Kunne ikke dele"
   },
   "stockPhotos": {
     "photoBy": "Foto af:",
-    "providedBy": "Stockfotos leveret af"
+    "providedBy": "Stockfotos leveret af",
+    "searchTerm": "Søgeord"
   },
   "support": {
     "discussions": "Supportforum",
-    "documentation": "Dokumentation"
+    "documentation": "Dokumentation",
+    "featuresTour": "Rundvisning i funktioner",
+    "forum": "Forum",
+    "getSupport": "Få support",
+    "openHelp": "Åbn supporthjælp",
+    "reportIssue": "Rapportér et problem",
+    "viewDocumentation": "Se dokumentation"
   },
   "validation": {
     "date": "Indtast en gyldig dato",
@@ -447,31 +761,169 @@
     "phone": "Indtast et gyldigt telefonnummer",
     "required": "Dette felt er påkrævet"
   },
+  "websiteElement": {
+    "announcement": {
+      "dismiss": "Luk meddelelse",
+      "label": "Meddelelse",
+      "learnMore": "Læs mere"
+    },
+    "box": {
+      "drop": "Slip her for at tilføje til boksen",
+      "empty": "Boks: Tilføj elementer"
+    },
+    "button": {
+      "label": "Knaplink"
+    },
+    "calendar": {
+      "notSelected": "Ingen kalender valgt. Konfigurer dette element.",
+      "unknownType": "Ukendt kalendertype: {}"
+    },
+    "campaign": {
+      "donation": "{} donation",
+      "donations": "{} donationer",
+      "empty": "Kampagnestatus: vælg en fond, og angiv et mål",
+      "give": "Giv",
+      "raised": "{raised} indsamlet af målet på {goal}"
+    },
+    "carousel": {
+      "drop": "Slip her for at tilføje slide"
+    },
+    "countdown": {
+      "days": "Dage",
+      "hours": "Timer",
+      "minutes": "Minutter",
+      "seconds": "Sekunder",
+      "starting": "Starter nu!"
+    },
+    "donateLink": {
+      "custom": "Doner et valgfrit beløb",
+      "donateAmount": "Doner ${}",
+      "donateNow": "DONER NU",
+      "options": "Donationsmuligheder",
+      "other": "Andet"
+    },
+    "donation": {
+      "form": "Donationsformular",
+      "missingCaptchaKey": "Donationsformularen kan ikke indlæses: reCAPTCHA-webstedsnøglen mangler",
+      "previewNote": "Forhåndsvisning er tilgængelig på den offentliggjorte side"
+    },
+    "dropHere": "Slip her for at tilføje",
+    "dropZone": "Slipzone: {}",
+    "form": {
+      "fillAgain": "Udfyld igen",
+      "submitted": "Din formular er blevet indsendt."
+    },
+    "gallery": {
+      "empty": "Galleri: tilføj fotos for at komme i gang",
+      "next": "Næste",
+      "previous": "Forrige"
+    },
+    "groups": {
+      "allCategories": "Alle kategorier",
+      "category": "Kategori",
+      "noDescription": "Ingen beskrivelse angivet.",
+      "noGroups": "Ingen grupper fundet",
+      "noMatches": "Ingen grupper matcher dine filtre.",
+      "search": "Søg i grupper efter navn eller beskrivelse"
+    },
+    "image": {
+      "closeLightbox": "Luk stor visning",
+      "lightbox": "Stor visning af billede"
+    },
+    "launcher": {
+      "close": "Luk menu",
+      "open": "Åbn menu"
+    },
+    "podcast": {
+      "artwork": "Podcastcover",
+      "downloadEpisode": "Download {}",
+      "durationHours": "{hours} t. {minutes} min.",
+      "empty": "Podcast: indtast URL'en til et podcast-RSS-feed for at vise afsnit",
+      "episode": "afsnit",
+      "episodeNumber": "Afsnit {}",
+      "loadError": "Podcastfeedet kunne ikke indlæses",
+      "noEpisodes": "Ingen afsnit endnu.",
+      "shareEpisode": "Del {}",
+      "shareText": "Hør dette afsnit: \"{title}\" {url}",
+      "unavailable": "Denne podcast er ikke tilgængelig lige nu."
+    },
+    "row": {
+      "drop": "Slip her for at tilføje til rækken"
+    },
+    "serviceTimes": {
+      "empty": "Gudstjenestetider: ingen offentliggjorte gudstjenester fundet",
+      "title": "Gudstjenestetider"
+    },
+    "socialIcons": {
+      "empty": "Sociale ikoner: tilføj mindst én profil-URL"
+    },
+    "staffGrid": {
+      "empty": "Medarbejderoversigt: vælg en gruppe med en offentlig medlemsliste"
+    },
+    "stats": {
+      "empty": "Statistik: tilføj elementer for at komme i gang"
+    },
+    "stream": {
+      "offline": "Offline video pladsholder"
+    },
+    "testimonial": {
+      "empty": "Udtalelser: tilføj citater for at komme i gang"
+    },
+    "unknownType": "Ukendt elementtype: {}",
+    "video": {
+      "ended": "Den nuværende gudstjeneste er afsluttet.",
+      "nextService": "Næste gudstjenestetid",
+      "sermonVideo": "Prædikenvideo"
+    }
+  },
   "wrapper": {
     "allCaughtUp": "Du er helt opdateret!",
+    "back": "Tilbage",
     "chatWith": "Chat with",
     "clearAll": "Ryd alle",
     "clearAllNotificationsConfirm": "Ryd alle notifikationer?",
+    "confirmDeleteConversation": "Slet denne samtale?",
+    "conversationCount": "{} samtale",
+    "conversationsCount": "{} samtaler",
+    "conversationsIntro": "Start meningsfulde samtaler med medlemmerne af dit fællesskab. Dine beskeder vises her.",
     "currentChurch": "Nuværende kirke",
     "deleteChurch": "Delete",
+    "deleteConversation": "Slet samtale",
+    "deleteItem": "Slet element",
     "deleteNotification": "Slet notifikation",
     "editAccount": "Rediger konto",
     "editChurchProfile": "Rediger kirkeprofil",
     "editProfile": "Rediger profil",
+    "invalidChurchData": "Fejl: Ugyldigt format for kirkedata",
+    "loadingChurches": "Indlæser kirker...",
     "logout": "Logout",
     "messages": "Messages",
     "newBadge": "Ny",
+    "newConversationHint": "Klik på +-knappen ovenfor for at starte din første samtale",
     "newPrivateMessage": "Ny privat besked",
+    "noChurches": "Ingen kirker tilgængelige",
+    "noConversations": "Ingen samtaler",
+    "noConversationsYet": "Ingen samtaler endnu",
+    "noMessagePreview": "Ingen forhåndsvisning af beskeden",
     "noNotifications": "Ingen notifikationer",
+    "noPeopleFound": "Ingen personer fundet",
     "notifications": "Notifications",
+    "peopleFound": "{} personer fundet",
+    "personFound": "{} person fundet",
+    "primaryMenu": "Hovedmenu",
     "privateConversation": "Private Conversation",
     "privateMessage": "Privat besked",
     "profile": "Profile",
+    "searchByName": "Søg efter navn...",
     "searchForPerson": "Søg efter en person",
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
     "switchChurch": "Switch Church",
-    "viewDetails": "Vis detaljer"
+    "tryDifferentName": "Prøv at søge med et andet navn",
+    "unknown": "Ukendt",
+    "unknownUser": "Ukendt bruger",
+    "viewDetails": "Vis detaljer",
+    "you": "Dig:"
   }
 }

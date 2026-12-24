@@ -20,6 +20,8 @@
     "delete": "删除",
     "edit": "Edit",
     "error": "Error",
+    "loading": "加载中",
+    "no": "否",
     "optional": "可选",
     "pleaseWait": "请稍等...",
     "remove": "移除",
@@ -27,7 +29,8 @@
     "save": "节省",
     "search": "搜索",
     "submit": "Submit",
-    "update": "更新"
+    "update": "更新",
+    "yes": "是"
   },
   "createPerson": {
     "addNewPerson": "Add a New Person",
@@ -38,28 +41,58 @@
   "donation": {
     "bankForm": {
       "accountNumber": "帐号",
+      "addNew": "添加新的银行账户",
       "added": "银行账户已添加。",
+      "bothDepositsRequired": "两笔存款金额均为必填项。",
       "company": "公司",
+      "confirmFailed": "确认银行账户失败",
+      "connect": "关联银行账户",
+      "connectError": "关联银行账户时出错",
+      "connectSecurely": "使用 Stripe Financial Connections 安全关联您的银行账户。",
+      "connectSecurelyNote": "您将被重定向以登录您的银行并授权关联。您的银行登录凭据绝不会与我们共享。",
+      "connecting": "正在连接您的银行...",
       "firstDeposit": "首次存款",
+      "guestConnectNote": "您将登录您的银行以授权关联。您的登录凭据绝不会被共享。",
       "holderName": "Account holder name is required.",
       "individual": "个人",
+      "microDeposits": "银行账户已添加。请查看您的银行对账单，找到小额存款以完成验证。",
       "name": "账户持有人姓名",
       "needVerified": "在进行任何捐赠之前，需要验证银行账户。",
+      "notCompleted": "银行账户关联未完成。请重试。",
+      "notVerifiedInstantly": "无法即时验证此银行账户。请使用银行卡奉献，或登录后在您的奉献资料中添加该银行账户。",
+      "padConnect": "安全添加您的加拿大银行账户以进行预授权扣款。",
+      "padConnectNote": "您需要输入机构号、分行号和帐号，并接受扣款授权。您的信息由 Stripe 处理。",
       "routingNumber": "路由号码",
       "secondDeposit": "第二次存款",
+      "tokenError": "创建银行令牌时出错",
+      "tokenFailed": "创建令牌失败",
       "twoDeposits": "输入您帐户中收到的两笔存款以完成验证您的银行帐户。",
+      "unexpectedStatus": "意外状态：{}",
+      "updateError": "更新银行账户时出错",
       "updated": "银行账户已更新。",
       "validate": {
         "accountNumber": "需要路由和帐号。",
         "holderName": "帐户持有人姓名为必填项。"
       },
-      "verified": "银行账户已验证。"
+      "verified": "银行账户已验证。",
+      "verifyError": "验证银行账户时出错"
+    },
+    "captcha": {
+      "error": "reCAPTCHA 验证出错。请重试。",
+      "robot": "reCAPTCHA 验证失败 - 被检测为机器人。请重试。",
+      "unexpected": "reCAPTCHA 验证返回意外响应：{}"
     },
     "cardForm": {
       "addNew": "添加新卡",
       "added": "卡添加成功。",
+      "createError": "创建卡时出错",
+      "createFailed": "创建卡失败",
+      "elementNotFound": "未找到卡元素",
       "expirationMonth": "到期月份：",
+      "expirationRequired": "到期月份和年份不能为空。",
       "expirationYear": "到期年份：",
+      "methodFailed": "创建支付方式失败",
+      "updateError": "更新卡时出错",
       "updated": "卡更新成功。"
     },
     "common": {
@@ -80,11 +113,14 @@
       "frequency": "频率",
       "fund": "基金",
       "funds": "资金",
+      "loadingSettings": "正在加载捐款设置…",
       "loginToManage": "登录以管理现有捐款",
       "make": "做捐献",
       "makeRecurring": "定期捐款",
       "method": "方法",
       "monthly": "每月",
+      "newCard": "新卡",
+      "noFunds": "该教会尚未设置任何捐款基金。请联系您的管理员。",
       "notes": "Notes",
       "orPayWith": "Or pay with",
       "preview": "预览捐赠",
@@ -95,6 +131,7 @@
       "thankYou": "感谢您的捐赠！",
       "tooLow": "捐款金额必须大于 0.50 美元",
       "total": "捐款总额",
+      "useSaved": "改用已保存的支付方式",
       "validate": {
         "amount": "金额不能为 0 美元。",
         "email": "请输入您的电子邮件地址。",
@@ -111,6 +148,16 @@
       "amount": "数量",
       "fund": "基金"
     },
+    "interval": {
+      "day": "{} 天",
+      "days": "{} 天",
+      "month": "{} 个月",
+      "months": "{} 个月",
+      "week": "{} 周",
+      "weeks": "{} 周",
+      "year": "{} 年",
+      "years": "{} 年"
+    },
     "kingdomFunding": {
       "enterBankDetails": "Enter your bank account details",
       "enterCardDetails": "Enter card details",
@@ -123,6 +170,7 @@
       "loadingPaymentForm": "Loading payment form...",
       "memo": "Memo (optional)",
       "missingTokenizationKey": "Missing tokenization key",
+      "nameOnAccount": "账户姓名",
       "payWithBank": "Bank (ACH)",
       "payWithCard": "Card",
       "paymentFormNotAvailable": "Payment form not available",
@@ -145,22 +193,74 @@
       "method": "Method",
       "willAppear": "Donations will appear once a donation has been entered."
     },
+    "payment": {
+      "authError": "身份验证时发生错误。",
+      "authFailed": "身份验证失败。",
+      "authFailedRetry": "身份验证失败。请重试。",
+      "authNotCompleted": "支付身份验证未完成。",
+      "bankError": "处理银行捐款时出错",
+      "cardSaveError": "保存卡时发生错误。",
+      "failed": "支付失败",
+      "gatewayUnsupported": "此支付网关不支持 Stripe 支付处理",
+      "loadingOptions": "正在加载支付选项...",
+      "methodError": "支付方式错误",
+      "methodProcessError": "处理您的支付方式时发生错误。",
+      "noGateways": "该教会没有可用的支付网关。",
+      "notSuccessful": "支付未成功。",
+      "onlineUnavailable": "该教会不支持在线支付。",
+      "processError": "处理您的付款时发生错误。",
+      "processingFailed": "支付处理失败",
+      "processorUnavailable": "支付处理程序不可用。请重试。",
+      "saveError": "保存您的付款时发生错误。",
+      "stripeUnavailable": "Stripe 不可用",
+      "unavailable": "支付处理不可用",
+      "unexpectedErrorShort": "发生意外错误",
+      "unknownError": "未知错误"
+    },
     "paymentMethods": {
       "addBank": "添加银行账户",
       "addCard": "添加卡",
+      "addMethod": "添加支付方式",
+      "bank": "银行",
+      "bankAccount": "银行账户",
+      "bankAccountAch": "银行账户 (ACH)",
+      "bankAccountPad": "银行账户 (PAD)",
+      "card": "卡",
+      "cardSaved": "卡已成功保存。",
       "confirmDelete": "您确定要删除此付款方式吗？",
+      "creditDebitCard": "信用卡/借记卡",
       "deleteFailed": "删除付款方式失败。请重试。",
       "deleted": "付款方式已删除。",
+      "formNotReady": "银行卡表单尚未就绪。",
+      "formNotReadyRetry": "银行卡表单尚未就绪。请稍候再试。",
+      "gatewayNotConfigured": "支付网关未配置为可添加支付方式。",
       "inUse": "此付款方式正被定期奉献使用。请将该奉献转移到其他付款方式，然后再删除此付款方式。",
       "noSavedMethods": "没有已保存的付款方式。",
+      "saveCard": "保存卡",
+      "saveFailed": "保存支付方式失败",
+      "title": "支付方式",
+      "type": "类型：{}",
       "verify": "验证账户"
     },
     "paypal": {
       "approved": "PayPal payment approved. Choose Donate to finish your gift.",
-      "captchaRequired": "Please complete the reCAPTCHA verification"
+      "captchaRequired": "Please complete the reCAPTCHA verification",
+      "cardFieldsUnavailable": "PayPal 银行卡字段不可用。需要 HTTPS 和已启用的 PayPal 商家账户。",
+      "cardFieldsUnavailableRetry": "PayPal 银行卡字段不可用。请确保使用 HTTPS 并已启用 PayPal Hosted Fields。",
+      "cardNumber": "卡号",
+      "checkoutFailed": "PayPal 结账失败",
+      "checkoutUnavailable": "PayPal 结账不可用",
+      "cvv": "CVV",
+      "donateWithPayPal": "使用 PayPal 捐款",
+      "enterCard": "请输入完整的银行卡信息以继续。",
+      "expiry": "有效期",
+      "fieldsNotAvailable": "PayPal Hosted Fields 不可用",
+      "invalidCard": "请提供有效的银行卡信息",
+      "loadingFields": "正在加载 PayPal 安全银行卡字段…"
     },
     "paystack": {
       "emailRequired": "An email address is required to pay with Paystack.",
+      "loadFailed": "加载 Paystack 失败",
       "paymentFailed": "Payment was not completed.",
       "popupHint": "You'll complete payment in a secure Paystack window. Card, mobile money and bank transfer are accepted.",
       "saveOnlyWithGift": "Payment methods are saved when you give — check \"Save this card\" while making a gift."
@@ -173,13 +273,21 @@
       "funds": "资金",
       "method": "捐赠方式",
       "notes": "笔记",
+      "oneTimeDonation": "一次性捐款",
+      "recurringCreated": "定期捐款已创建。感谢您的捐款。",
+      "recurringDonation": "定期捐款",
       "startingOn": "开始于",
+      "thankYou": "感谢您的捐款。",
+      "title": "捐款预览",
       "total": "全部的",
       "type": "捐赠类型",
       "weekly": "Weekly"
     },
     "recurring": {
       "amount": "数量",
+      "cancelFailed": "取消定期捐款失败。请重试。",
+      "cancelTooltip": "取消定期捐款",
+      "confirmCancel": "您确定要取消此定期捐款吗？",
       "confirmPause": "您确定要暂停此定期捐赠吗？",
       "every": "每一个",
       "interval": "间隔",
@@ -193,10 +301,37 @@
       "resumeFailed": "恢复定期捐赠失败。请重试。",
       "resumeTooltip": "恢复定期捐赠",
       "resumedMessage": "定期捐赠已恢复。",
-      "startDate": "开始日期"
+      "startDate": "开始日期",
+      "title": "定期捐款"
     }
   },
   "eventCalendar": {
+    "addAllGroupEvents": "添加小组的所有活动",
+    "addEvent": "添加活动",
+    "addGroup": "添加小组",
+    "addSpecificEvents": "添加特定活动",
+    "allDates": "所有日期",
+    "allDay": "全天",
+    "allDayAria": "将活动标记为全天",
+    "cancelLower": "取消",
+    "clickEventToAdd": "*点击活动即可将其添加到精选日历。*",
+    "confirmDelete": "您确定要删除此活动吗？",
+    "copied": "已复制到剪贴板！",
+    "copyIcsLink": "复制 ICS 链接",
+    "deleteEvent": "删除活动",
+    "deleteRecurringEvent": "删除重复活动",
+    "downloadIcsFile": "下载ICS文件",
+    "editEvent": "编辑活动",
+    "editRecurringEvent": "编辑重复活动",
+    "endDateAria": "活动结束日期",
+    "endDateTimeAria": "活动结束日期和时间",
+    "endTime": "结束时间",
+    "followingDates": "此日期及之后的所有日期",
+    "justThisDate": "仅此日期",
+    "noEventsToAdd": "*未找到活动。请先将活动添加到各个小组，然后再添加到精选日历。*",
+    "noGroups": "未找到小组。",
+    "private": "私密： ",
+    "privateAria": "切换活动私密状态",
     "recurring": {
       "day": {
         "friday": "周五",
@@ -235,7 +370,36 @@
         "third": "第三"
       },
       "toggleWeekday": "切换 {} 用于每周重复"
-    }
+    },
+    "recurringAria": "将活动标记为重复",
+    "recurringLabel": "重复",
+    "saveEvent": "保存活动",
+    "selectGroup": "选择一个小组",
+    "startDateAria": "活动开始日期",
+    "startDateTimeAria": "活动开始日期和时间",
+    "startTime": "开始时间",
+    "subscribe": "订阅",
+    "subscribeTitle": "订阅日历",
+    "subscribeTooltip": "复制网址并将其添加到您的 Google 日历（或其他日历）",
+    "title": "标题",
+    "titleAria": "活动标题",
+    "titleRequired": "请输入标题",
+    "toolbar": {
+      "agenda": "日程",
+      "allDay": "全天",
+      "back": "上一页",
+      "date": "日期",
+      "day": "日",
+      "event": "活动",
+      "month": "月",
+      "more": "还有 {} 个",
+      "next": "下一页",
+      "noEvents": "此时间范围内没有活动。",
+      "time": "时间",
+      "today": "今天",
+      "week": "周"
+    },
+    "viewEvent": "查看活动"
   },
   "fileUpload": {
     "file": "File",
@@ -249,10 +413,12 @@
     "confirmDelete": "您确定要删除此表单数据吗？",
     "continue": "继续",
     "editForm": "编辑表格",
+    "field": "字段",
     "fileHelp": "PDF、JPG 或 PNG，最大 10 MB。",
     "fileTooLarge": "文件大小不得超过 10 MB。",
     "fileTypeError": "请选择 PDF、JPG 或 PNG 文件。",
     "isRequired": "是必须的",
+    "paymentUnsupported": "处理支付需要集成支付服务商",
     "removeFile": "移除",
     "stepProgress": "{current} / {total}",
     "submit": "提交",
@@ -264,10 +430,96 @@
   "gallery": {
     "aspectRatio": "纵横比",
     "confirmDelete": "您确定要从图库中删除此图片吗？",
-    "freeForm": "自由形式"
+    "deleteImage": "删除图片",
+    "freeForm": "自由形式",
+    "gallery": "图库",
+    "selectImage": "选择图片",
+    "selectPhoto": "选择照片",
+    "stockPhotos": "图库素材照片",
+    "upload": "上传",
+    "uploadFailed": "图片处理已完成，但上传失败。API 在此环境中可能不可用。"
   },
   "htmlEditor": {
-    "customHtml": "此电子邮件使用自定义 HTML。请使用 HTML Source 进行编辑。"
+    "alignCenter": "居中对齐",
+    "alignLeft": "左对齐",
+    "alignRight": "右对齐",
+    "appearance": "外观",
+    "backgroundColor": "背景颜色",
+    "bold": "粗体",
+    "bulletList": "项目符号列表",
+    "bulletedList": "项目符号列表",
+    "button": "按钮",
+    "clearFormatting": "清除格式",
+    "code": "代码",
+    "codeBlock": "代码块",
+    "customHtml": "此电子邮件使用自定义 HTML。请使用 HTML Source 进行编辑。",
+    "customHtmlTitle": "自定义 HTML",
+    "editLink": "编辑链接",
+    "enterHtml": "输入 HTML 代码...",
+    "fontSize": "字体大小",
+    "formatBold": "将文本设为粗体",
+    "formatItalic": "将文本设为斜体",
+    "formatStrikethrough": "为文本添加删除线",
+    "formatSubscript": "将文本设为下标",
+    "formatSuperscript": "将文本设为上标",
+    "formatUnderline": "为文本添加下划线",
+    "fullWidthButton": "全宽按钮",
+    "heading": "标题",
+    "heading1": "标题 1",
+    "heading2": "标题 2",
+    "heading3": "标题 3",
+    "heading4": "标题 4",
+    "heading5": "标题 5",
+    "heading6": "标题 6",
+    "horizontalRule": "水平线",
+    "htmlEditor": "HTML 编辑器",
+    "htmlSource": "HTML 源代码",
+    "insertCodeBlock": "插入代码块",
+    "insertLink": "插入链接",
+    "italic": "斜体",
+    "justify": "两端对齐",
+    "normal": "正文",
+    "numberedList": "编号列表",
+    "openNewWindow": "在新窗口中打开",
+    "preview": "预览",
+    "quote": "引用",
+    "redo": "重做",
+    "size": "大小",
+    "sizes": {
+      "large": "大",
+      "medium": "中",
+      "small": "小"
+    },
+    "standardLink": "标准链接",
+    "startTyping": "开始输入...",
+    "startTypingHtml": "开始输入您的 HTML 内容...",
+    "strikethrough": "删除线",
+    "subscript": "下标",
+    "superscript": "上标",
+    "textColor": "文字颜色",
+    "underline": "下划线",
+    "undo": "撤销",
+    "url": "URL",
+    "variant": "变体",
+    "variants": {
+      "accent": "强调色",
+      "danger": "危险",
+      "dark": "深色",
+      "darkAccent": "深色强调",
+      "info": "信息",
+      "light": "浅色",
+      "lightAccent": "浅色强调",
+      "primary": "主要",
+      "secondary": "次要",
+      "success": "成功",
+      "transparentAccent": "透明强调色",
+      "transparentDark": "透明深色",
+      "transparentDarkAccent": "透明深色强调",
+      "transparentLight": "透明浅色",
+      "transparentLightAccent": "透明浅色强调",
+      "warning": "警告"
+    },
+    "visualEditor": "可视化编辑器"
   },
   "iconPicker": {
     "iconsAvailable": "icons available",
@@ -275,19 +527,32 @@
     "search": "Search icons..."
   },
   "login": {
+    "accessChurch": "输入您的电子邮件和密码以访问您的教会",
     "accountExists": "您已拥有 ChurchApps 账户。请改用该账户登录。",
+    "alreadyHaveAccount": "已有账户？",
+    "backToSignIn": "返回登录",
+    "churchLogo": "教会徽标",
+    "churchNameLogo": "{} 徽标",
+    "codeSentTo": "我们已将 6 位数验证码发送至 {}。",
     "continueGoogle": "Continue with Google",
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
+    "createAccountIntro": "创建新账户以访问您的教会",
+    "createAccountTitle": "创建账户",
+    "donate": "捐赠",
     "email": "电子邮件",
     "emailCode": "通过电子邮件向我发送验证码",
     "emailCodeInstructions": "输入您的电子邮件，我们将向您发送一个 6 位数验证码用于登录。",
     "emailCodeTitle": "使用验证码登录",
+    "emailForCode": "输入您的电子邮件以接收验证码",
     "enterCode": "输入验证码",
     "enterCodeInstructions": "输入我们刚刚通过电子邮件发送给您的6位数代码。",
     "expiredLink": "当前链接已过期。",
     "forgot": "忘记密码",
     "goLogin": "Go to Login",
+    "invalidCode": "验证码无效",
+    "linkExpired": "您的链接已过期",
+    "loggedOut": "您已成功退出登录。",
     "login": "登录",
     "mfaCode": "验证码",
     "mfaInstructions": "请输入身份验证器应用中的 6 位验证码，或您的一个备用码。",
@@ -297,18 +562,30 @@
     "noAccountFound": "未找到该电子邮件对应的账户。请注册以继续。",
     "or": "or",
     "password": "密码",
+    "recordFound": "我们在 {} 找到了您的记录。请完成注册以关联您的账户。",
     "register": "登记",
     "registerThankYou": "感谢您注册！",
+    "reportBug": "报告错误",
     "requestLink": "请求新的重置链接",
     "resendCode": "重新发送验证码",
+    "resendCodeFailed": "重新发送验证码失败",
+    "resendCodeIn": "{} 秒后可重新发送验证码",
     "reset": "重置",
+    "resetFailed": "我们无法重置您的密码。请检查您的网络连接，然后重试。",
     "resetInstructions": "输入您的电子邮件地址以请求重置密码。",
     "resetPassword": "重设密码",
     "resetSent": "Password reset email sent!",
     "sendCode": "发送验证码",
+    "sending": "正在发送...",
     "setPassword": "设置密码",
+    "setPasswordPrompt": "请设置您的密码。",
+    "setPasswordWelcome": "欢迎回来，{}。请设置您的密码。",
     "signIn": "登入",
+    "signInLink": "登录",
     "signInTitle": "请登录",
+    "tagline": "靠奉献支持、而非售卖的事工",
+    "togglePassword": "切换密码可见性",
+    "tooManyRequests": "请求过多",
     "usePassword": "使用密码登录",
     "validate": {
       "code": "请输入6位数代码。",
@@ -329,8 +606,21 @@
   },
   "markdownEditor": {
     "content": "内容",
+    "enterText": "输入文字...",
+    "formatBold": "设为粗体",
+    "formatCode": "设为代码",
+    "formatItalics": "设为斜体",
+    "formatUnderline": "添加下划线",
+    "formattingOptions": "格式选项",
+    "fullScreen": "全屏",
+    "insertImage": "插入图片",
+    "largeHeading": "大标题",
     "markdownEditor": "Markdown Editor",
-    "markdownGuide": "降价指南"
+    "markdownGuide": "降价指南",
+    "openNewWindow": "- 在新窗口中打开",
+    "smallHeading": "小标题",
+    "textFormat": "文本格式",
+    "url": "URL"
   },
   "month": {
     "april": "April",
@@ -347,21 +637,36 @@
     "september": "September"
   },
   "notes": {
+    "addNote": "添加备注",
+    "cantEditOthers": "您无法编辑他人发送的消息。",
     "comment": "评论",
     "comments": "评论",
     "confirmDelete": "删除此笔记？此操作无法撤销。",
     "deletedNote": "已删除的笔记",
     "deletedNoteBy": "{name} 的笔记，{posted} · 已于 {deleted} 删除",
+    "editMessage": "编辑您的消息...",
+    "editNote": "编辑备注",
+    "edited": "（已编辑）",
     "editedViewHistory": "（已编辑 · 查看历史记录）",
+    "emoji": {
+      "gestures": "手势",
+      "hearts": "爱心与符号",
+      "objects": "物品",
+      "smileys": "笑脸"
+    },
+    "enableNotifications": "启用通知",
     "formatBold": "粗体",
     "formatBullets": "项目符号列表",
     "formatItalic": "斜体",
     "formatNumbered": "编号列表",
+    "muteNotifications": "关闭通知",
     "notes": "笔记",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
     "openFile": "Open file",
+    "saveFailed": "保存消息失败。请重试。",
     "startConversation": "Start a conversation",
+    "typeMessage": "输入消息...",
     "validate": {
       "content": "请输入注释。"
     },
@@ -369,6 +674,7 @@
     "viewHistory": "查看历史记录"
   },
   "person": {
+    "avatar": "用户头像",
     "email": "电子邮件",
     "firstName": "名",
     "lastName": "姓",
@@ -426,15 +732,23 @@
     "linkCopied": "链接已复制",
     "playlists": "播放列表",
     "share": "分享",
+    "shareText": "来看看这篇讲道：“{title}” {url}",
     "unableToShare": "无法分享"
   },
   "stockPhotos": {
     "photoBy": "拍摄者：",
-    "providedBy": "库存照片由提供"
+    "providedBy": "库存照片由提供",
+    "searchTerm": "搜索词"
   },
   "support": {
     "discussions": "支持论坛",
-    "documentation": "文档"
+    "documentation": "文档",
+    "featuresTour": "功能导览",
+    "forum": "论坛",
+    "getSupport": "获取支持",
+    "openHelp": "打开支持帮助",
+    "reportIssue": "报告问题",
+    "viewDocumentation": "查看文档"
   },
   "validation": {
     "date": "请输入有效的日期",
@@ -447,31 +761,169 @@
     "phone": "请输入有效的电话号码",
     "required": "此字段为必填项"
   },
+  "websiteElement": {
+    "announcement": {
+      "dismiss": "关闭公告",
+      "label": "公告",
+      "learnMore": "了解更多"
+    },
+    "box": {
+      "drop": "拖放到此处以添加到框中",
+      "empty": "框：添加元素"
+    },
+    "button": {
+      "label": "按钮链接"
+    },
+    "calendar": {
+      "notSelected": "未选择日历。请配置此元素。",
+      "unknownType": "未知的日历类型：{}"
+    },
+    "campaign": {
+      "donation": "{} 笔捐款",
+      "donations": "{} 笔捐款",
+      "empty": "筹款进度：选择基金并设定目标",
+      "give": "奉献",
+      "raised": "已筹得 {raised}，目标 {goal}"
+    },
+    "carousel": {
+      "drop": "拖放到此处以添加幻灯片"
+    },
+    "countdown": {
+      "days": "天",
+      "hours": "小时",
+      "minutes": "分钟",
+      "seconds": "秒",
+      "starting": "现在开始！"
+    },
+    "donateLink": {
+      "custom": "捐自定义金额",
+      "donateAmount": "捐款 ${}",
+      "donateNow": "立即捐款",
+      "options": "捐款选项",
+      "other": "其他"
+    },
+    "donation": {
+      "form": "捐款表单",
+      "missingCaptchaKey": "无法加载捐款表单：缺少 reCAPTCHA 站点密钥",
+      "previewNote": "可在已发布的页面上预览"
+    },
+    "dropHere": "拖放到此处以添加",
+    "dropZone": "拖放区域：{}",
+    "form": {
+      "fillAgain": "再次填写",
+      "submitted": "您的表单已成功提交。"
+    },
+    "gallery": {
+      "empty": "图库：添加照片以开始使用",
+      "next": "下一张",
+      "previous": "上一张"
+    },
+    "groups": {
+      "allCategories": "所有分类",
+      "category": "类别",
+      "noDescription": "未提供描述。",
+      "noGroups": "未找到小组",
+      "noMatches": "没有符合筛选条件的小组。",
+      "search": "按名称或描述搜索小组"
+    },
+    "image": {
+      "closeLightbox": "关闭大图",
+      "lightbox": "图片大图查看"
+    },
+    "launcher": {
+      "close": "关闭菜单",
+      "open": "打开菜单"
+    },
+    "podcast": {
+      "artwork": "播客封面",
+      "downloadEpisode": "下载 {}",
+      "durationHours": "{hours} 小时 {minutes} 分钟",
+      "empty": "播客：输入播客 RSS 订阅源网址以显示节目",
+      "episode": "单集",
+      "episodeNumber": "第 {} 集",
+      "loadError": "无法加载播客订阅源",
+      "noEpisodes": "暂无节目。",
+      "shareEpisode": "分享 {}",
+      "shareText": "来听听这一集：“{title}” {url}",
+      "unavailable": "此播客目前不可用。"
+    },
+    "row": {
+      "drop": "拖放到此处以添加到行中"
+    },
+    "serviceTimes": {
+      "empty": "聚会时间：未找到已发布的聚会",
+      "title": "聚会时间"
+    },
+    "socialIcons": {
+      "empty": "社交图标：请至少添加一个个人主页网址"
+    },
+    "staffGrid": {
+      "empty": "同工展示：选择一个公开成员名单的小组"
+    },
+    "stats": {
+      "empty": "统计数据：添加项目以开始使用"
+    },
+    "stream": {
+      "offline": "离线视频占位符"
+    },
+    "testimonial": {
+      "empty": "见证：添加引言以开始使用"
+    },
+    "unknownType": "未知的元素类型：{}",
+    "video": {
+      "ended": "本次聚会已结束。",
+      "nextService": "下一次聚会时间",
+      "sermonVideo": "讲道视频"
+    }
+  },
   "wrapper": {
     "allCaughtUp": "您已全部查看！",
+    "back": "返回",
     "chatWith": "Chat with",
     "clearAll": "全部清除",
     "clearAllNotificationsConfirm": "清除所有通知？",
+    "confirmDeleteConversation": "删除此会话？",
+    "conversationCount": "{} 个会话",
+    "conversationsCount": "{} 个会话",
+    "conversationsIntro": "与您社区的成员展开有意义的交流。您的消息将显示在此处。",
     "currentChurch": "当前教会",
     "deleteChurch": "Delete",
+    "deleteConversation": "删除会话",
+    "deleteItem": "删除项目",
     "deleteNotification": "删除通知",
     "editAccount": "编辑账户",
     "editChurchProfile": "编辑教会资料",
     "editProfile": "编辑个人资料",
+    "invalidChurchData": "错误：教会数据格式无效",
+    "loadingChurches": "正在加载教会...",
     "logout": "Logout",
     "messages": "Messages",
     "newBadge": "新",
+    "newConversationHint": "点击上方的 + 按钮开始您的第一个会话",
     "newPrivateMessage": "新私信",
+    "noChurches": "没有可用的教会",
+    "noConversations": "没有会话",
+    "noConversationsYet": "暂无会话",
+    "noMessagePreview": "没有可用的消息预览",
     "noNotifications": "没有通知",
+    "noPeopleFound": "未找到任何人",
     "notifications": "Notifications",
+    "peopleFound": "找到 {} 人",
+    "personFound": "找到 {} 人",
+    "primaryMenu": "主菜单",
     "privateConversation": "Private Conversation",
     "privateMessage": "私人信息",
     "profile": "Profile",
+    "searchByName": "按姓名搜索...",
     "searchForPerson": "寻找一个人",
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
     "switchChurch": "Switch Church",
-    "viewDetails": "查看详情"
+    "tryDifferentName": "请尝试搜索其他姓名",
+    "unknown": "未知",
+    "unknownUser": "未知用户",
+    "viewDetails": "查看详情",
+    "you": "您："
   }
 }

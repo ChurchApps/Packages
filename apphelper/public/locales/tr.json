@@ -20,6 +20,8 @@
     "delete": "Sil",
     "edit": "Edit",
     "error": "Error",
+    "loading": "Yükleniyor",
+    "no": "Hayır",
     "optional": "İsteğe bağlı",
     "pleaseWait": "Lütfen bekleyin...",
     "remove": "Kaldır",
@@ -27,7 +29,8 @@
     "save": "Kaydet",
     "search": "Ara",
     "submit": "Submit",
-    "update": "Güncelle"
+    "update": "Güncelle",
+    "yes": "Evet"
   },
   "createPerson": {
     "addNewPerson": "Add a New Person",
@@ -38,28 +41,58 @@
   "donation": {
     "bankForm": {
       "accountNumber": "Hesap Numarası",
+      "addNew": "Yeni Banka Hesabı Ekle",
       "added": "Banka hesabı eklendi. Bağış yapmak için banka hesabınızı doğrulayın.",
+      "bothDepositsRequired": "Her iki depozito tutarı da gereklidir.",
       "company": "Şirket",
+      "confirmFailed": "Banka hesabı onaylanamadı",
+      "connect": "Banka Hesabını Bağla",
+      "connectError": "Banka hesabı bağlanırken hata oluştu",
+      "connectSecurely": "Banka hesabınızı Stripe Financial Connections ile güvenli bir şekilde bağlayın.",
+      "connectSecurelyNote": "Bankanıza giriş yapıp bağlantıyı yetkilendirmeniz için yönlendirileceksiniz. Banka giriş bilgileriniz bizimle asla paylaşılmaz.",
+      "connecting": "Bankanıza bağlanılıyor...",
       "firstDeposit": "İlk Depozito",
+      "guestConnectNote": "Bağlantıyı yetkilendirmek için bankanıza giriş yapacaksınız. Giriş bilgileriniz asla paylaşılmaz.",
       "holderName": "Account holder name is required.",
       "individual": "Bireysel",
+      "microDeposits": "Banka hesabı eklendi. Doğrulamak için lütfen hesap ekstrenizdeki mikro depozitoları kontrol edin.",
       "name": "Hesap Sahibinin Adı",
       "needVerified": "Banka hesaplarının bağış yapılmadan önce doğrulanması gerekecektir. Hesabınız yaklaşık 1-3 iş günü içinde iki küçük mevduat alacaktır. Ödeme yöntemleri bölümünün altında banka hesabınızın yanındaki hesap doğrulama bağlantısını seçerek hesap doğrulamanızı tamamlamak için bu mevduat tutarlarını girmeniz gerekecektir.",
+      "notCompleted": "Banka hesabı bağlantısı tamamlanmadı. Lütfen tekrar deneyin.",
+      "notVerifiedInstantly": "Bu banka hesabı anında doğrulanamadı. Lütfen kartla bağış yapın veya giriş yapıp banka hesabını bağış profilinize ekleyin.",
+      "padConnect": "Önceden yetkilendirilmiş ödeme için Kanada banka hesabınızı güvenli bir şekilde ekleyin.",
+      "padConnectNote": "Kurum, şube ve hesap numaralarınızı girip ödeme talimatını kabul edeceksiniz. Bilgileriniz Stripe tarafından işlenir.",
       "routingNumber": "Yönlendirme Numarası",
       "secondDeposit": "İkinci Depozito",
+      "tokenError": "Banka belirteci oluşturulurken hata oluştu",
+      "tokenFailed": "Belirteç oluşturulamadı",
       "twoDeposits": "Banka hesabı doğrulamanızı tamamlamak için hesabınıza aldığınız iki mevduatı girin.",
+      "unexpectedStatus": "Beklenmeyen durum: {}",
+      "updateError": "Banka hesabı güncellenirken hata oluştu",
       "updated": "Banka hesabı güncellendi.",
       "validate": {
         "accountNumber": "Yönlendirme numarası ve hesap numarası gereklidir.",
         "holderName": "Hesap sahibinin adı gereklidir."
       },
-      "verified": "Banka hesabı doğrulandı."
+      "verified": "Banka hesabı doğrulandı.",
+      "verifyError": "Banka hesabı doğrulanırken hata oluştu"
+    },
+    "captcha": {
+      "error": "reCAPTCHA doğrulama hatası. Lütfen tekrar deneyin.",
+      "robot": "reCAPTCHA doğrulaması başarısız oldu - robot olarak algılandı. Lütfen tekrar deneyin.",
+      "unexpected": "reCAPTCHA doğrulamasından beklenmeyen yanıt: {}"
     },
     "cardForm": {
       "addNew": "Yeni Kart Ekle",
       "added": "Kart başarıyla eklendi.",
+      "createError": "Kart oluşturulurken hata oluştu",
+      "createFailed": "Kart oluşturulamadı",
+      "elementNotFound": "Kart öğesi bulunamadı",
       "expirationMonth": "Son Kullanma Ayı:",
+      "expirationRequired": "Son kullanma ayı ve yılı boş bırakılamaz.",
       "expirationYear": "Son Kullanma Yılı:",
+      "methodFailed": "Ödeme yöntemi oluşturulamadı",
+      "updateError": "Kart güncellenirken hata oluştu",
       "updated": "Kart başarıyla güncellendi."
     },
     "common": {
@@ -80,11 +113,14 @@
       "frequency": "Frekans",
       "fund": "Fon",
       "funds": "Fonlar",
+      "loadingSettings": "Bağış ayarları yükleniyor…",
       "loginToManage": "Mevcut bağışları yönetmek için giriş yapın",
       "make": "Bağış Yap",
       "makeRecurring": "Tekrarlayan Bağış Yap",
       "method": "Yöntem",
       "monthly": "Aylık",
+      "newCard": "Yeni kart",
+      "noFunds": "Bu kilise için yapılandırılmış bağış fonu yok. Lütfen yöneticinizle iletişime geçin.",
       "notes": "Notes",
       "orPayWith": "Or pay with",
       "preview": "Bağış Önizlemesi",
@@ -95,6 +131,7 @@
       "thankYou": "Bağışınız için teşekkür ederiz!",
       "tooLow": "Bağış tutarı 0,50 USD'den fazla olmalıdır",
       "total": "Toplam Bağış Tutarı",
+      "useSaved": "Bunun yerine kayıtlı bir ödeme yöntemi kullan",
       "validate": {
         "amount": "Tutar 0 USD olamaz.",
         "email": "Lütfen e-posta adresinizi girin.",
@@ -111,6 +148,16 @@
       "amount": "Tutar",
       "fund": "Fon"
     },
+    "interval": {
+      "day": "{} gün",
+      "days": "{} gün",
+      "month": "{} ay",
+      "months": "{} ay",
+      "week": "{} hafta",
+      "weeks": "{} hafta",
+      "year": "{} yıl",
+      "years": "{} yıl"
+    },
     "kingdomFunding": {
       "enterBankDetails": "Enter your bank account details",
       "enterCardDetails": "Enter card details",
@@ -123,6 +170,7 @@
       "loadingPaymentForm": "Loading payment form...",
       "memo": "Memo (optional)",
       "missingTokenizationKey": "Missing tokenization key",
+      "nameOnAccount": "Hesaptaki Ad",
       "payWithBank": "Bank (ACH)",
       "payWithCard": "Card",
       "paymentFormNotAvailable": "Payment form not available",
@@ -145,22 +193,74 @@
       "method": "Method",
       "willAppear": "Donations will appear once a donation has been entered."
     },
+    "payment": {
+      "authError": "Kimlik doğrulama sırasında bir hata oluştu.",
+      "authFailed": "Kimlik doğrulama başarısız oldu.",
+      "authFailedRetry": "Kimlik doğrulama başarısız oldu. Lütfen tekrar deneyin.",
+      "authNotCompleted": "Ödeme kimlik doğrulaması tamamlanmadı.",
+      "bankError": "Banka bağışı işlenirken hata oluştu",
+      "cardSaveError": "Kart kaydedilirken bir hata oluştu.",
+      "failed": "Ödeme başarısız oldu",
+      "gatewayUnsupported": "Stripe ödeme işlemi bu ödeme ağ geçidi için kullanılamıyor",
+      "loadingOptions": "Ödeme seçenekleri yükleniyor...",
+      "methodError": "Ödeme yöntemi hatası",
+      "methodProcessError": "Ödeme yönteminiz işlenirken bir hata oluştu.",
+      "noGateways": "Bu kilise için kullanılabilir ödeme ağ geçidi yok.",
+      "notSuccessful": "Ödeme başarılı olmadı.",
+      "onlineUnavailable": "Bu kilise için çevrimiçi ödeme kullanılamıyor.",
+      "processError": "Ödemeniz işlenirken bir hata oluştu.",
+      "processingFailed": "Ödeme işlenemedi",
+      "processorUnavailable": "Ödeme işlemcisi kullanılamıyor. Lütfen tekrar deneyin.",
+      "saveError": "Ödemeniz kaydedilirken bir hata oluştu.",
+      "stripeUnavailable": "Stripe kullanılamıyor",
+      "unavailable": "Ödeme işlemi kullanılamıyor",
+      "unexpectedErrorShort": "Beklenmeyen bir hata oluştu",
+      "unknownError": "Bilinmeyen hata"
+    },
     "paymentMethods": {
       "addBank": "Banka Hesabı Ekle",
       "addCard": "Kart Ekle",
+      "addMethod": "Ödeme Yöntemi Ekle",
+      "bank": "Banka",
+      "bankAccount": "Banka Hesabı",
+      "bankAccountAch": "Banka Hesabı (ACH)",
+      "bankAccountPad": "Banka Hesabı (PAD)",
+      "card": "Kart",
+      "cardSaved": "Kart başarıyla kaydedildi.",
       "confirmDelete": "Bu ödeme yöntemini silmek istediğinizden emin misiniz?",
+      "creditDebitCard": "Kredi/Banka Kartı",
       "deleteFailed": "Ödeme yöntemi silinemedi. Lütfen tekrar deneyin.",
       "deleted": "Ödeme yöntemi silindi.",
+      "formNotReady": "Kart formu hazır değil.",
+      "formNotReadyRetry": "Kart formu hazır değil. Lütfen bekleyip tekrar deneyin.",
+      "gatewayNotConfigured": "Ağ geçidi, ödeme yöntemi eklemek için yapılandırılmamış.",
       "inUse": "Bu ödeme yöntemi düzenli bir bağış tarafından kullanılıyor. Bağışı başka bir ödeme yöntemine taşıyın, ardından bunu silin.",
       "noSavedMethods": "Kayıtlı ödeme yöntemi yok.",
+      "saveCard": "Kartı Kaydet",
+      "saveFailed": "Ödeme yöntemi kaydedilemedi",
+      "title": "Ödeme yöntemleri",
+      "type": "Tür: {}",
       "verify": "Hesabı Doğrula"
     },
     "paypal": {
       "approved": "PayPal payment approved. Choose Donate to finish your gift.",
-      "captchaRequired": "Please complete the reCAPTCHA verification"
+      "captchaRequired": "Please complete the reCAPTCHA verification",
+      "cardFieldsUnavailable": "PayPal kart alanları kullanılamıyor. Bunun için HTTPS ve etkin bir PayPal satıcı hesabı gerekir.",
+      "cardFieldsUnavailableRetry": "PayPal kart alanları kullanılamıyor. HTTPS kullanıldığından ve PayPal Hosted Fields özelliğinin etkin olduğundan emin olun.",
+      "cardNumber": "Kart Numarası",
+      "checkoutFailed": "PayPal ödemesi başarısız oldu",
+      "checkoutUnavailable": "PayPal ödemesi kullanılamıyor",
+      "cvv": "CVV",
+      "donateWithPayPal": "PayPal ile Bağış Yap",
+      "enterCard": "Devam etmek için kart bilgilerinin tamamını girin.",
+      "expiry": "Son Kullanma Tarihi",
+      "fieldsNotAvailable": "PayPal Hosted Fields kullanılamıyor",
+      "invalidCard": "Lütfen geçerli kart bilgileri girin",
+      "loadingFields": "PayPal güvenli kart alanları yükleniyor…"
     },
     "paystack": {
       "emailRequired": "An email address is required to pay with Paystack.",
+      "loadFailed": "Paystack yüklenemedi",
       "paymentFailed": "Payment was not completed.",
       "popupHint": "You'll complete payment in a secure Paystack window. Card, mobile money and bank transfer are accepted.",
       "saveOnlyWithGift": "Payment methods are saved when you give — check \"Save this card\" while making a gift."
@@ -173,13 +273,21 @@
       "funds": "Fonlar",
       "method": "Bağış Yöntemi",
       "notes": "Notlar",
+      "oneTimeDonation": "Tek Seferlik Bağış",
+      "recurringCreated": "Tekrarlayan bağış oluşturuldu. Bağışınız için teşekkür ederiz.",
+      "recurringDonation": "Tekrarlayan Bağış",
       "startingOn": "Başlangıç",
+      "thankYou": "Bağışınız için teşekkür ederiz.",
+      "title": "Bağış Önizlemesi",
       "total": "Toplam",
       "type": "Bağış Türü",
       "weekly": "Weekly"
     },
     "recurring": {
       "amount": "Tutar",
+      "cancelFailed": "Tekrarlayan bağış iptal edilemedi. Lütfen tekrar deneyin.",
+      "cancelTooltip": "Tekrarlayan bağışı iptal et",
+      "confirmCancel": "Bu tekrarlayan bağışı iptal etmek istediğinizden emin misiniz?",
       "confirmPause": "Bu tekrarlayan bağışı duraklatmak istediğinizden emin misiniz?",
       "every": "Her",
       "interval": "Aralık",
@@ -193,10 +301,37 @@
       "resumeFailed": "Tekrarlayan bağış devam ettirilemedi. Lütfen tekrar deneyin.",
       "resumeTooltip": "Tekrarlayan bağışı devam ettir",
       "resumedMessage": "Tekrarlayan bağış devam ettirildi.",
-      "startDate": "Başlangıç Tarihi"
+      "startDate": "Başlangıç Tarihi",
+      "title": "Tekrarlayan Bağışlar"
     }
   },
   "eventCalendar": {
+    "addAllGroupEvents": "Grubun tüm etkinliklerini ekle",
+    "addEvent": "Etkinlik Ekle",
+    "addGroup": "Grup Ekle",
+    "addSpecificEvents": "Belirli etkinlikleri ekle",
+    "allDates": "Tüm tarihler",
+    "allDay": "Tüm gün",
+    "allDayAria": "Etkinliği tüm gün olarak işaretle",
+    "cancelLower": "iptal",
+    "clickEventToAdd": "*Seçilmiş Takvime eklemek için bir etkinliğe tıklayın.*",
+    "confirmDelete": "Bu etkinliği silmek istediğinizden emin misiniz?",
+    "copied": "Panoya kopyalandı!",
+    "copyIcsLink": "ICS Bağlantısını Kopyala",
+    "deleteEvent": "Etkinliği sil",
+    "deleteRecurringEvent": "Tekrarlanan Etkinliği Sil",
+    "downloadIcsFile": "ICS Dosyasını İndir",
+    "editEvent": "Etkinliği Düzenle",
+    "editRecurringEvent": "Tekrarlanan Etkinliği Düzenle",
+    "endDateAria": "Etkinlik bitiş tarihi",
+    "endDateTimeAria": "Etkinlik bitiş tarihi ve saati",
+    "endTime": "Bitiş Saati",
+    "followingDates": "Bu ve sonraki tüm tarihler",
+    "justThisDate": "Yalnızca bu tarih",
+    "noEventsToAdd": "*Etkinlik bulunamadı. Seçilmiş Takvime eklemeden önce lütfen ilgili gruba etkinlik ekleyin.*",
+    "noGroups": "Grup bulunamadı.",
+    "private": "Özel: ",
+    "privateAria": "Etkinlik gizliliğini değiştir",
     "recurring": {
       "day": {
         "friday": "Cuma",
@@ -235,7 +370,36 @@
         "third": "üçüncü"
       },
       "toggleWeekday": "Haftalık tekrarlama için {} gününü değiştir"
-    }
+    },
+    "recurringAria": "Etkinliği tekrarlayan olarak işaretle",
+    "recurringLabel": "Tekrarlayan",
+    "saveEvent": "Etkinliği kaydet",
+    "selectGroup": "Bir Grup Seçin",
+    "startDateAria": "Etkinlik başlangıç tarihi",
+    "startDateTimeAria": "Etkinlik başlangıç tarihi ve saati",
+    "startTime": "Başlangıç Saati",
+    "subscribe": "Abone Ol",
+    "subscribeTitle": "Takvime abone ol",
+    "subscribeTooltip": "URL'yi kopyalayıp Google Takviminize (veya başka bir takvime) ekleyin",
+    "title": "Başlık",
+    "titleAria": "Etkinlik Başlığı",
+    "titleRequired": "Lütfen bir başlık girin",
+    "toolbar": {
+      "agenda": "Ajanda",
+      "allDay": "Tüm Gün",
+      "back": "Geri",
+      "date": "Tarih",
+      "day": "Gün",
+      "event": "Etkinlik",
+      "month": "Ay",
+      "more": "+{} daha",
+      "next": "İleri",
+      "noEvents": "Bu aralıkta etkinlik yok.",
+      "time": "Saat",
+      "today": "Bugün",
+      "week": "Hafta"
+    },
+    "viewEvent": "Etkinliği Görüntüle"
   },
   "fileUpload": {
     "file": "File",
@@ -249,10 +413,12 @@
     "confirmDelete": "Bu form verilerini silmek istediğinizden emin misiniz?",
     "continue": "Devam",
     "editForm": "Formu Düzenle",
+    "field": "Alan",
     "fileHelp": "PDF, JPG veya PNG, en fazla 10 MB.",
     "fileTooLarge": "Dosya en fazla 10 MB olmalıdır.",
     "fileTypeError": "Lütfen bir PDF, JPG veya PNG dosyası seçin.",
     "isRequired": "gereklidir",
+    "paymentUnsupported": "Ödeme işlemi için ödeme sağlayıcısı entegrasyonu gerekir",
     "removeFile": "Kaldır",
     "stepProgress": "{current} / {total}",
     "submit": "Gönder",
@@ -264,10 +430,96 @@
   "gallery": {
     "aspectRatio": "En Boy Oranı",
     "confirmDelete": "Bu resmi galeriden silmek istediğinizden emin misiniz?",
-    "freeForm": "Serbest Form"
+    "deleteImage": "Görseli sil",
+    "freeForm": "Serbest Form",
+    "gallery": "Galeri",
+    "selectImage": "Görsel Seç",
+    "selectPhoto": "Fotoğraf Seç",
+    "stockPhotos": "Stok Fotoğraflar",
+    "upload": "Yükle",
+    "uploadFailed": "Görsel işlendi ancak yükleme başarısız oldu. API bu ortamda kullanılamıyor olabilir."
   },
   "htmlEditor": {
-    "customHtml": "Bu e-posta özel HTML kullanıyor. Düzenlemek için HTML Source'u kullanın."
+    "alignCenter": "Ortala",
+    "alignLeft": "Sola Hizala",
+    "alignRight": "Sağa Hizala",
+    "appearance": "Görünüm",
+    "backgroundColor": "Arka Plan Rengi",
+    "bold": "Kalın",
+    "bulletList": "Madde İşaretli Liste",
+    "bulletedList": "Madde işaretli liste",
+    "button": "Düğme",
+    "clearFormatting": "Biçimlendirmeyi Temizle",
+    "code": "Kod",
+    "codeBlock": "Kod Bloğu",
+    "customHtml": "Bu e-posta özel HTML kullanıyor. Düzenlemek için HTML Source'u kullanın.",
+    "customHtmlTitle": "Özel HTML",
+    "editLink": "Bağlantıyı Düzenle",
+    "enterHtml": "HTML kodu girin...",
+    "fontSize": "Yazı Tipi Boyutu",
+    "formatBold": "Metni kalın yap",
+    "formatItalic": "Metni italik yap",
+    "formatStrikethrough": "Metnin üstünü çiz",
+    "formatSubscript": "Metni alt simge yap",
+    "formatSuperscript": "Metni üst simge yap",
+    "formatUnderline": "Metnin altını çiz",
+    "fullWidthButton": "Tam Genişlikte Düğme",
+    "heading": "Başlık",
+    "heading1": "Başlık 1",
+    "heading2": "Başlık 2",
+    "heading3": "Başlık 3",
+    "heading4": "Başlık 4",
+    "heading5": "Başlık 5",
+    "heading6": "Başlık 6",
+    "horizontalRule": "Yatay Çizgi",
+    "htmlEditor": "HTML Düzenleyici",
+    "htmlSource": "HTML Kaynağı",
+    "insertCodeBlock": "Kod bloğu ekle",
+    "insertLink": "Bağlantı Ekle",
+    "italic": "İtalik",
+    "justify": "İki Yana Yasla",
+    "normal": "Normal",
+    "numberedList": "Numaralı liste",
+    "openNewWindow": "Yeni pencerede aç",
+    "preview": "Önizleme",
+    "quote": "Alıntı",
+    "redo": "Yinele",
+    "size": "Boyut",
+    "sizes": {
+      "large": "Büyük",
+      "medium": "Orta",
+      "small": "Küçük"
+    },
+    "standardLink": "Standart Bağlantı",
+    "startTyping": "Yazmaya başlayın...",
+    "startTypingHtml": "HTML içeriğinizi yazmaya başlayın...",
+    "strikethrough": "Üstü Çizili",
+    "subscript": "Alt Simge",
+    "superscript": "Üst Simge",
+    "textColor": "Metin Rengi",
+    "underline": "Altı Çizili",
+    "undo": "Geri al",
+    "url": "URL",
+    "variant": "Varyant",
+    "variants": {
+      "accent": "Vurgu",
+      "danger": "Tehlike",
+      "dark": "Koyu",
+      "darkAccent": "Koyu Vurgu",
+      "info": "Bilgi",
+      "light": "Açık",
+      "lightAccent": "Açık Vurgu",
+      "primary": "Birincil",
+      "secondary": "İkincil",
+      "success": "Başarılı",
+      "transparentAccent": "Saydam Vurgu",
+      "transparentDark": "Saydam Koyu",
+      "transparentDarkAccent": "Saydam Koyu Vurgu",
+      "transparentLight": "Saydam Açık",
+      "transparentLightAccent": "Saydam Açık Vurgu",
+      "warning": "Uyarı"
+    },
+    "visualEditor": "Görsel Düzenleyici"
   },
   "iconPicker": {
     "iconsAvailable": "icons available",
@@ -275,19 +527,32 @@
     "search": "Search icons..."
   },
   "login": {
+    "accessChurch": "Kilisenize erişmek için e-postanızı ve şifrenizi girin",
     "accountExists": "Zaten bir ChurchApps hesabınız var. Lütfen bunun yerine onunla giriş yapın.",
+    "alreadyHaveAccount": "Zaten bir hesabınız var mı?",
+    "backToSignIn": "Girişe dön",
+    "churchLogo": "Kilise Logosu",
+    "churchNameLogo": "{} logosu",
+    "codeSentTo": "{} adresine 6 haneli bir kod gönderdik.",
     "continueGoogle": "Continue with Google",
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
+    "createAccountIntro": "Kilisenize erişmek için yeni bir hesap oluşturun",
+    "createAccountTitle": "Hesap oluştur",
+    "donate": "Bağış Yap",
     "email": "Email",
     "emailCode": "Bana e-postayla kod gönder",
     "emailCodeInstructions": "E-posta adresinizi girin, giriş yapmanız için size 6 haneli bir kod gönderelim.",
     "emailCodeTitle": "Kodla Giriş Yap",
+    "emailForCode": "Doğrulama kodu almak için e-postanızı girin",
     "enterCode": "Doğrulama Kodunu Girin",
     "enterCodeInstructions": "Size az önce e-postayla gönderdiğimiz 6 haneli kodu girin.",
     "expiredLink": "Mevcut bağlantı süresi dolmuş.",
     "forgot": "Şifremi Unuttum",
     "goLogin": "Go to Login",
+    "invalidCode": "Geçersiz kod",
+    "linkExpired": "Bağlantınızın süresi doldu",
+    "loggedOut": "Başarıyla çıkış yaptınız.",
     "login": "Giriş Yap",
     "mfaCode": "Kod",
     "mfaInstructions": "Kimlik doğrulama uygulamanızdaki 6 haneli kodu veya yedek kodlarınızdan birini girin.",
@@ -297,18 +562,30 @@
     "noAccountFound": "Bu e-posta ile hesap bulunamadı. Devam etmek için lütfen kayıt olun.",
     "or": "or",
     "password": "Şifre",
+    "recordFound": "{} kilisesinde kaydınızı bulduk. Hesabınızı bağlamak için kaydı tamamlayın.",
     "register": "Kaydol",
     "registerThankYou": "Kaydolduğunuz için teşekkür ederiz! Hesabınızı doğrulamak için lütfen e-postanızı kontrol edin.",
+    "reportBug": "Hata Bildir",
     "requestLink": "Yeni bir sıfırlama bağlantısı iste",
     "resendCode": "Kodu yeniden gönder",
+    "resendCodeFailed": "Kod yeniden gönderilemedi",
+    "resendCodeIn": "Kodu {} sn içinde yeniden gönder",
     "reset": "Sıfırla",
+    "resetFailed": "Şifrenizi sıfırlayamadık. Lütfen bağlantınızı kontrol edip tekrar deneyin.",
     "resetInstructions": "Şifre sıfırlaması istemek için e-posta adresinizi girin.",
     "resetPassword": "Şifreyi Sıfırla",
     "resetSent": "Password reset email sent!",
     "sendCode": "Kod Gönder",
+    "sending": "Gönderiliyor...",
     "setPassword": "Şifre Belirle",
+    "setPasswordPrompt": "Lütfen şifrenizi belirleyin.",
+    "setPasswordWelcome": "Tekrar hoş geldiniz {}. Lütfen şifrenizi belirleyin.",
     "signIn": "Giriş Yap",
+    "signInLink": "Giriş yap",
     "signInTitle": "Lütfen Giriş Yapın",
+    "tagline": "Satılan değil, desteklenen bir hizmet",
+    "togglePassword": "parola görünürlüğünü değiştir",
+    "tooManyRequests": "Çok fazla istek",
     "usePassword": "Şifreyle giriş yap",
     "validate": {
       "code": "6 haneli kodu girin.",
@@ -329,8 +606,21 @@
   },
   "markdownEditor": {
     "content": "İçerik",
+    "enterText": "Metin girin...",
+    "formatBold": "Kalın Yap",
+    "formatCode": "Kod Olarak Biçimlendir",
+    "formatItalics": "İtalik Yap",
+    "formatUnderline": "Altını Çiz",
+    "formattingOptions": "Biçimlendirme Seçenekleri",
+    "fullScreen": "Tam Ekran",
+    "insertImage": "Görsel Ekle",
+    "largeHeading": "Büyük Başlık",
     "markdownEditor": "Markdown Editor",
-    "markdownGuide": "Markdown Kılavuzu"
+    "markdownGuide": "Markdown Kılavuzu",
+    "openNewWindow": "- Yeni pencerede aç",
+    "smallHeading": "Küçük Başlık",
+    "textFormat": "Metin biçimi",
+    "url": "URL"
   },
   "month": {
     "april": "April",
@@ -347,21 +637,36 @@
     "september": "September"
   },
   "notes": {
+    "addNote": "Not ekle",
+    "cantEditOthers": "Başkalarının gönderdiği mesajı düzenleyemezsiniz.",
     "comment": "yorum",
     "comments": "yorumlar",
     "confirmDelete": "Bu not silinsin mi? Bu işlem geri alınamaz.",
     "deletedNote": "Silinmiş not",
     "deletedNoteBy": "{name} notu, {posted} · silindi {deleted}",
+    "editMessage": "Mesajınızı düzenleyin...",
+    "editNote": "Notu düzenle",
+    "edited": "(düzenlendi)",
     "editedViewHistory": "(düzenlendi · geçmişi görüntüle)",
+    "emoji": {
+      "gestures": "El Hareketleri",
+      "hearts": "Kalpler ve Semboller",
+      "objects": "Nesneler",
+      "smileys": "Gülen Yüzler"
+    },
+    "enableNotifications": "Bildirimleri Etkinleştir",
     "formatBold": "Kalın",
     "formatBullets": "Madde işaretli liste",
     "formatItalic": "İtalik",
     "formatNumbered": "Numaralı liste",
+    "muteNotifications": "Bildirimleri sessize al",
     "notes": "Notlar",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
     "openFile": "Open file",
+    "saveFailed": "Mesaj kaydedilemedi. Lütfen tekrar deneyin.",
     "startConversation": "Start a conversation",
+    "typeMessage": "Bir mesaj yazın...",
     "validate": {
       "content": "Lütfen bir not girin."
     },
@@ -369,6 +674,7 @@
     "viewHistory": "Geçmişi görüntüle"
   },
   "person": {
+    "avatar": "Kullanıcı avatarı",
     "email": "Email",
     "firstName": "Ad",
     "lastName": "Soyadı",
@@ -426,15 +732,23 @@
     "linkCopied": "Bağlantı kopyalandı",
     "playlists": "Çalma listeleri",
     "share": "Paylaş",
+    "shareText": "Bu vaaza göz atın: \"{title}\" {url}",
     "unableToShare": "Paylaşılamadı"
   },
   "stockPhotos": {
     "photoBy": "Fotoğraf:",
-    "providedBy": "Stok fotoğraflar tarafından sağlanmıştır"
+    "providedBy": "Stok fotoğraflar tarafından sağlanmıştır",
+    "searchTerm": "Arama Terimi"
   },
   "support": {
     "discussions": "Destek Forumu",
-    "documentation": "Dokümantasyon"
+    "documentation": "Dokümantasyon",
+    "featuresTour": "Özellik Turu",
+    "forum": "Forum",
+    "getSupport": "Destek Al",
+    "openHelp": "Destek yardımını aç",
+    "reportIssue": "Sorun Bildir",
+    "viewDocumentation": "Belgeleri Görüntüle"
   },
   "validation": {
     "date": "Lütfen geçerli bir tarih girin",
@@ -447,31 +761,169 @@
     "phone": "Lütfen geçerli bir telefon numarası girin",
     "required": "Bu alan zorunludur"
   },
+  "websiteElement": {
+    "announcement": {
+      "dismiss": "Duyuruyu kapat",
+      "label": "Duyuru",
+      "learnMore": "Daha fazla bilgi"
+    },
+    "box": {
+      "drop": "Kutuya eklemek için buraya bırakın",
+      "empty": "Kutu: Öğe ekleyin"
+    },
+    "button": {
+      "label": "Düğme bağlantısı"
+    },
+    "calendar": {
+      "notSelected": "Takvim seçilmedi. Lütfen bu öğeyi yapılandırın.",
+      "unknownType": "Bilinmeyen takvim türü: {}"
+    },
+    "campaign": {
+      "donation": "{} bağış",
+      "donations": "{} bağış",
+      "empty": "Kampanya İlerlemesi: bir fon seçin ve hedef belirleyin",
+      "give": "Bağış Yap",
+      "raised": "{goal} hedefinin {raised} kadarı toplandı"
+    },
+    "carousel": {
+      "drop": "Slayt eklemek için buraya bırakın"
+    },
+    "countdown": {
+      "days": "Gün",
+      "hours": "Saat",
+      "minutes": "Dakika",
+      "seconds": "Saniye",
+      "starting": "Şimdi başlıyor!"
+    },
+    "donateLink": {
+      "custom": "Özel tutarda bağış yap",
+      "donateAmount": "${} bağışla",
+      "donateNow": "ŞİMDİ BAĞIŞ YAP",
+      "options": "Bağış seçenekleri",
+      "other": "Diğer"
+    },
+    "donation": {
+      "form": "Bağış formu",
+      "missingCaptchaKey": "Bağış formu yüklenemiyor: reCAPTCHA site anahtarı eksik",
+      "previewNote": "Önizleme yayınlanan sayfada görülebilir"
+    },
+    "dropHere": "Eklemek için buraya bırakın",
+    "dropZone": "Bırakma alanı: {}",
+    "form": {
+      "fillAgain": "Tekrar Doldur",
+      "submitted": "Formunuz başarıyla gönderildi."
+    },
+    "gallery": {
+      "empty": "Galeri: başlamak için fotoğraf ekleyin",
+      "next": "İleri",
+      "previous": "Önceki"
+    },
+    "groups": {
+      "allCategories": "Tüm kategoriler",
+      "category": "Kategori",
+      "noDescription": "Açıklama Sağlanmadı.",
+      "noGroups": "Grup bulunamadı",
+      "noMatches": "Filtrelerinizle eşleşen grup yok.",
+      "search": "Grupları ada veya açıklamaya göre arayın"
+    },
+    "image": {
+      "closeLightbox": "Büyütülmüş görünümü kapat",
+      "lightbox": "Büyütülmüş görsel"
+    },
+    "launcher": {
+      "close": "Menüyü kapat",
+      "open": "Menüyü aç"
+    },
+    "podcast": {
+      "artwork": "Podcast kapak görseli",
+      "downloadEpisode": "İndir: {}",
+      "durationHours": "{hours} sa {minutes} dk",
+      "empty": "Podcast: bölümleri göstermek için bir podcast RSS akışı URL'si girin",
+      "episode": "bölüm",
+      "episodeNumber": "Bölüm {}",
+      "loadError": "Podcast akışı yüklenemiyor",
+      "noEpisodes": "Henüz bölüm yok.",
+      "shareEpisode": "Paylaş: {}",
+      "shareText": "Bu bölüme göz atın: \"{title}\" {url}",
+      "unavailable": "Bu podcast şu anda kullanılamıyor."
+    },
+    "row": {
+      "drop": "Satıra eklemek için buraya bırakın"
+    },
+    "serviceTimes": {
+      "empty": "İbadet Saatleri: yayınlanmış ibadet bulunamadı",
+      "title": "İbadet Saatleri"
+    },
+    "socialIcons": {
+      "empty": "Sosyal Simgeler: en az bir profil URL'si ekleyin"
+    },
+    "staffGrid": {
+      "empty": "Ekip Tablosu: herkese açık üye listesi olan bir grup seçin"
+    },
+    "stats": {
+      "empty": "İstatistikler: başlamak için öğe ekleyin"
+    },
+    "stream": {
+      "offline": "Çevrimdışı Video Yer Tutucusu"
+    },
+    "testimonial": {
+      "empty": "Tanıklıklar: başlamak için alıntı ekleyin"
+    },
+    "unknownType": "Bilinmeyen öğe türü: {}",
+    "video": {
+      "ended": "Mevcut ibadet sona erdi.",
+      "nextService": "Sonraki İbadet Saati",
+      "sermonVideo": "Vaaz Videosu"
+    }
+  },
   "wrapper": {
     "allCaughtUp": "Hepsini gördünüz!",
+    "back": "Geri",
     "chatWith": "Chat with",
     "clearAll": "Tümünü Temizle",
     "clearAllNotificationsConfirm": "Tüm bildirimler temizlensin mi?",
+    "confirmDeleteConversation": "Bu sohbet silinsin mi?",
+    "conversationCount": "{} sohbet",
+    "conversationsCount": "{} sohbet",
+    "conversationsIntro": "Topluluğunuzun üyeleriyle anlamlı sohbetler başlatın. Mesajlarınız burada görünecek.",
     "currentChurch": "Mevcut kilise",
     "deleteChurch": "Delete",
+    "deleteConversation": "Sohbeti sil",
+    "deleteItem": "Öğeyi Sil",
     "deleteNotification": "Bildirimi sil",
     "editAccount": "Hesabı Düzenle",
     "editChurchProfile": "Kilise Profilini Düzenle",
     "editProfile": "Profili Düzenle",
+    "invalidChurchData": "Hata: Geçersiz kilise veri biçimi",
+    "loadingChurches": "Kiliseler yükleniyor...",
     "logout": "Logout",
     "messages": "Messages",
     "newBadge": "Yeni",
+    "newConversationHint": "İlk sohbetinizi başlatmak için yukarıdaki + düğmesine tıklayın",
     "newPrivateMessage": "Yeni Özel Mesaj",
+    "noChurches": "Kullanılabilir kilise yok",
+    "noConversations": "Sohbet yok",
+    "noConversationsYet": "Henüz sohbet yok",
+    "noMessagePreview": "Mesaj önizlemesi yok",
     "noNotifications": "Bildirim yok",
+    "noPeopleFound": "Kişi bulunamadı",
     "notifications": "Notifications",
+    "peopleFound": "{} kişi bulundu",
+    "personFound": "{} kişi bulundu",
+    "primaryMenu": "Ana Menü",
     "privateConversation": "Private Conversation",
     "privateMessage": "Özel Mesaj",
     "profile": "Profile",
+    "searchByName": "Ada göre ara...",
     "searchForPerson": "Kişi Ara",
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
     "switchChurch": "Switch Church",
-    "viewDetails": "Ayrıntıları Görüntüle"
+    "tryDifferentName": "Farklı bir adla aramayı deneyin",
+    "unknown": "Bilinmiyor",
+    "unknownUser": "Bilinmeyen Kullanıcı",
+    "viewDetails": "Ayrıntıları Görüntüle",
+    "you": "Siz:"
   }
 }

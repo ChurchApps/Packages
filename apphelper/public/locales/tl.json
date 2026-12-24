@@ -20,6 +20,8 @@
     "delete": "Tanggalin",
     "edit": "Edit",
     "error": "Error",
+    "loading": "Naglo-load",
+    "no": "Hindi",
     "optional": "Opsyonal",
     "pleaseWait": "Mangyaring maghintay...",
     "remove": "Alisin",
@@ -27,7 +29,8 @@
     "save": "I-save",
     "search": "Maghanap",
     "submit": "Submit",
-    "update": "Update"
+    "update": "Update",
+    "yes": "Oo"
   },
   "createPerson": {
     "addNewPerson": "Add a New Person",
@@ -38,28 +41,58 @@
   "donation": {
     "bankForm": {
       "accountNumber": "Account Number",
+      "addNew": "Magdagdag ng Bagong Bank Account",
       "added": "Idinagdag ang bank account. ",
+      "bothDepositsRequired": "Kinakailangan ang parehong halaga ng deposito.",
       "company": "kumpanya",
+      "confirmFailed": "Nabigong kumpirmahin ang bank account",
+      "connect": "Ikonekta ang Bank Account",
+      "connectError": "Error sa pagkonekta ng bank account",
+      "connectSecurely": "Ligtas na ikonekta ang iyong bank account gamit ang Stripe Financial Connections.",
+      "connectSecurelyNote": "Ire-redirect ka para mag-log in sa iyong bangko at pahintulutan ang koneksyon. Hindi kailanman ibinabahagi sa amin ang iyong mga kredensyal sa bangko.",
+      "connecting": "Kumokonekta sa iyong bangko...",
       "firstDeposit": "Unang Deposito",
+      "guestConnectNote": "Magla-log in ka sa iyong bangko para pahintulutan ang koneksyon. Hindi kailanman ibinabahagi ang iyong mga kredensyal.",
       "holderName": "Account holder name is required.",
       "individual": "Indibidwal",
+      "microDeposits": "Naidagdag ang bank account. Pakitingnan ang iyong bank statement para sa maliliit na deposito upang ma-verify ito.",
       "name": "Pangalan ng May-ari ng Account",
       "needVerified": "Ang mga bank account ay kailangang ma-verify bago gumawa ng anumang mga donasyon. ",
+      "notCompleted": "Hindi nakumpleto ang pagkonekta ng bank account. Pakisubukang muli.",
+      "notVerifiedInstantly": "Hindi ma-verify agad ang bank account na ito. Magbigay gamit ang card, o mag-sign in at idagdag ang bank account sa iyong profile sa pagbibigay.",
+      "padConnect": "Ligtas na idagdag ang iyong Canadian bank account para sa paunang awtorisadong debit.",
+      "padConnectNote": "Ilalagay mo ang iyong institution, transit, at account number at tatanggapin ang pahintulot sa debit. Ang Stripe ang humahawak ng iyong mga detalye.",
       "routingNumber": "Numero ng Pagruruta",
       "secondDeposit": "Pangalawang Deposito",
+      "tokenError": "Error sa paggawa ng bank token",
+      "tokenFailed": "Nabigong gumawa ng token",
       "twoDeposits": "Ilagay ang dalawang deposito na natanggap mo sa iyong account para tapusin ang pag-verify sa iyong bank account.",
+      "unexpectedStatus": "Hindi inaasahang status: {}",
+      "updateError": "Error sa pag-update ng bank account",
       "updated": "Na-update ang bank account.",
       "validate": {
         "accountNumber": "Kinakailangan ang pagruruta at numero ng account.",
         "holderName": "Kinakailangan ang pangalan ng may-ari ng account."
       },
-      "verified": "Na-verify ang bank account."
+      "verified": "Na-verify ang bank account.",
+      "verifyError": "Error sa pag-verify ng bank account"
+    },
+    "captcha": {
+      "error": "Error sa pag-verify ng reCAPTCHA. Pakisubukang muli.",
+      "robot": "Nabigo ang pag-verify ng reCAPTCHA - natukoy bilang robot. Pakisubukang muli.",
+      "unexpected": "Hindi inaasahang tugon sa pag-verify ng reCAPTCHA: {}"
     },
     "cardForm": {
       "addNew": "Magdagdag ng Bagong Card",
       "added": "Matagumpay na naidagdag ang card.",
+      "createError": "Error sa paggawa ng card",
+      "createFailed": "Nabigo ang paggawa ng card",
+      "elementNotFound": "Hindi nahanap ang elemento ng card",
       "expirationMonth": "Buwan ng Pag-expire:",
+      "expirationRequired": "Hindi maaaring blangko ang buwan at taon ng pag-expire.",
       "expirationYear": "Taon ng Pag-expire:",
+      "methodFailed": "Nabigong gumawa ng paraan ng pagbabayad",
+      "updateError": "Error sa pag-update ng card",
       "updated": "Matagumpay na na-update ang card."
     },
     "common": {
@@ -80,11 +113,14 @@
       "frequency": "Dalas",
       "fund": "Pondo",
       "funds": "Mga pondo",
+      "loadingSettings": "Nilo-load ang mga setting ng donasyon…",
       "loginToManage": "Mag-log in para pamahalaan ang mga kasalukuyang donasyon",
       "make": "Magbigay ng Donasyon",
       "makeRecurring": "Gumawa ng Paulit-ulit na Donasyon",
       "method": "Pamamaraan",
       "monthly": "Buwan-buwan",
+      "newCard": "Bagong card",
+      "noFunds": "Walang naka-configure na pondo para sa donasyon ang simbahang ito. Makipag-ugnayan sa iyong administrator.",
       "notes": "Notes",
       "orPayWith": "Or pay with",
       "preview": "Silipin ang Donasyon",
@@ -95,6 +131,7 @@
       "thankYou": "Salamat sa iyong donasyon!",
       "tooLow": "Ang halaga ng donasyon ay dapat na higit sa $0.50",
       "total": "Kabuuang Halaga ng Donasyon",
+      "useSaved": "Gumamit na lang ng naka-save na paraan ng pagbabayad",
       "validate": {
         "amount": "Ang halaga ay hindi maaaring $0.",
         "email": "Pakilagay ang iyong email address.",
@@ -111,6 +148,16 @@
       "amount": "Halaga",
       "fund": "Pondo"
     },
+    "interval": {
+      "day": "{} araw",
+      "days": "{} araw",
+      "month": "{} buwan",
+      "months": "{} buwan",
+      "week": "{} linggo",
+      "weeks": "{} linggo",
+      "year": "{} taon",
+      "years": "{} taon"
+    },
     "kingdomFunding": {
       "enterBankDetails": "Enter your bank account details",
       "enterCardDetails": "Enter card details",
@@ -123,6 +170,7 @@
       "loadingPaymentForm": "Loading payment form...",
       "memo": "Memo (optional)",
       "missingTokenizationKey": "Missing tokenization key",
+      "nameOnAccount": "Pangalan sa Account",
       "payWithBank": "Bank (ACH)",
       "payWithCard": "Card",
       "paymentFormNotAvailable": "Payment form not available",
@@ -145,22 +193,74 @@
       "method": "Method",
       "willAppear": "Donations will appear once a donation has been entered."
     },
+    "payment": {
+      "authError": "Nagkaroon ng error habang nag-a-authenticate.",
+      "authFailed": "Nabigo ang authentication.",
+      "authFailedRetry": "Nabigo ang authentication. Pakisubukang muli.",
+      "authNotCompleted": "Hindi nakumpleto ang authentication ng pagbabayad.",
+      "bankError": "Error sa pagproseso ng donasyon mula sa bangko",
+      "cardSaveError": "Nagkaroon ng error habang sine-save ang card.",
+      "failed": "Nabigo ang pagbabayad",
+      "gatewayUnsupported": "Hindi available ang pagproseso ng bayad ng Stripe para sa gateway na ito",
+      "loadingOptions": "Nilo-load ang mga opsyon sa pagbabayad...",
+      "methodError": "Error sa paraan ng pagbabayad",
+      "methodProcessError": "Nagkaroon ng error habang pinoproseso ang iyong paraan ng pagbabayad.",
+      "noGateways": "Walang available na payment gateway para sa simbahang ito.",
+      "notSuccessful": "Hindi nagtagumpay ang pagbabayad.",
+      "onlineUnavailable": "Hindi available ang online na pagbabayad para sa simbahang ito.",
+      "processError": "Nagkaroon ng error habang pinoproseso ang iyong bayad.",
+      "processingFailed": "Nabigo ang pagproseso ng bayad",
+      "processorUnavailable": "Hindi available ang tagaproseso ng bayad. Pakisubukang muli.",
+      "saveError": "Nagkaroon ng error habang sine-save ang iyong bayad.",
+      "stripeUnavailable": "Hindi available ang Stripe",
+      "unavailable": "Hindi available ang pagproseso ng bayad",
+      "unexpectedErrorShort": "Nagkaroon ng hindi inaasahang error",
+      "unknownError": "Hindi kilalang error"
+    },
     "paymentMethods": {
       "addBank": "Magdagdag ng Bank Account",
       "addCard": "Magdagdag ng Card",
+      "addMethod": "Magdagdag ng Paraan ng Pagbabayad",
+      "bank": "Bangko",
+      "bankAccount": "Bank Account",
+      "bankAccountAch": "Bank Account (ACH)",
+      "bankAccountPad": "Bank Account (PAD)",
+      "card": "Kard",
+      "cardSaved": "Matagumpay na na-save ang card.",
       "confirmDelete": "Sigurado ka bang gusto mong tanggalin ang paraan ng pagbabayad na ito?",
+      "creditDebitCard": "Credit/Debit Card",
       "deleteFailed": "Hindi natanggal ang paraan ng pagbabayad. Pakisubukang muli.",
       "deleted": "Ang paraan ng pagbabayad ay tinanggal.",
+      "formNotReady": "Hindi pa handa ang form ng card.",
+      "formNotReadyRetry": "Hindi pa handa ang form ng card. Maghintay at subukang muli.",
+      "gatewayNotConfigured": "Hindi naka-configure ang gateway para sa pagdaragdag ng mga paraan ng pagbabayad.",
       "inUse": "Ginagamit ang paraan ng pagbabayad na ito ng isang paulit-ulit na kaloob. Ilipat ang kaloob sa ibang paraan ng pagbabayad, pagkatapos ay tanggalin ito.",
       "noSavedMethods": "Walang naka-save na paraan ng pagbabayad.",
+      "saveCard": "I-save ang Card",
+      "saveFailed": "Nabigong i-save ang paraan ng pagbabayad",
+      "title": "Mga paraan ng pagbabayad",
+      "type": "Uri: {}",
       "verify": "I-verify ang Account"
     },
     "paypal": {
       "approved": "PayPal payment approved. Choose Donate to finish your gift.",
-      "captchaRequired": "Please complete the reCAPTCHA verification"
+      "captchaRequired": "Please complete the reCAPTCHA verification",
+      "cardFieldsUnavailable": "Hindi available ang mga field ng card ng PayPal. Kailangan nito ng HTTPS at naka-enable na PayPal merchant.",
+      "cardFieldsUnavailableRetry": "Hindi available ang mga field ng card ng PayPal. Tiyaking gumagamit ng HTTPS at naka-enable ang PayPal Hosted Fields.",
+      "cardNumber": "Numero ng Card",
+      "checkoutFailed": "Nabigo ang pag-checkout sa PayPal",
+      "checkoutUnavailable": "Hindi available ang PayPal checkout",
+      "cvv": "CVV",
+      "donateWithPayPal": "Mag-donate gamit ang PayPal",
+      "enterCard": "Ilagay ang kumpletong detalye ng card para magpatuloy.",
+      "expiry": "Petsa ng Pag-expire",
+      "fieldsNotAvailable": "Hindi available ang PayPal Hosted Fields",
+      "invalidCard": "Magbigay ng wastong impormasyon ng card",
+      "loadingFields": "Nilo-load ang mga secure na field ng card ng PayPal…"
     },
     "paystack": {
       "emailRequired": "An email address is required to pay with Paystack.",
+      "loadFailed": "Nabigong i-load ang Paystack",
       "paymentFailed": "Payment was not completed.",
       "popupHint": "You'll complete payment in a secure Paystack window. Card, mobile money and bank transfer are accepted.",
       "saveOnlyWithGift": "Payment methods are saved when you give — check \"Save this card\" while making a gift."
@@ -173,13 +273,21 @@
       "funds": "Mga pondo",
       "method": "Paraan ng Donasyon",
       "notes": "Mga Tala",
+      "oneTimeDonation": "Isang Beses na Donasyon",
+      "recurringCreated": "Nagawa ang umuulit na donasyon. Salamat sa iyong donasyon.",
+      "recurringDonation": "Umuulit na Donasyon",
       "startingOn": "Simula Sa",
+      "thankYou": "Salamat sa iyong donasyon.",
+      "title": "Preview ng Donasyon",
       "total": "Kabuuan",
       "type": "Uri ng Donasyon",
       "weekly": "Weekly"
     },
     "recurring": {
       "amount": "Halaga",
+      "cancelFailed": "Nabigong kanselahin ang umuulit na donasyon. Pakisubukang muli.",
+      "cancelTooltip": "Kanselahin ang umuulit na donasyon",
+      "confirmCancel": "Sigurado ka bang gusto mong kanselahin ang umuulit na donasyong ito?",
       "confirmPause": "Sigurado ka bang gusto mong i-pause itong umuulit na donasyon?",
       "every": "Bawat",
       "interval": "Pagitan",
@@ -193,10 +301,37 @@
       "resumeFailed": "Nabigo ang pagpapatuloy ng umuulit na donasyon. Subukan muli.",
       "resumeTooltip": "Ipagpatuloy ang umuulit na donasyon",
       "resumedMessage": "Naipagpatuloy ang umuulit na donasyon.",
-      "startDate": "Petsa ng Pagsisimula"
+      "startDate": "Petsa ng Pagsisimula",
+      "title": "Mga Umuulit na Donasyon"
     }
   },
   "eventCalendar": {
+    "addAllGroupEvents": "Idagdag ang lahat ng kaganapan ng grupo",
+    "addEvent": "Magdagdag ng Event",
+    "addGroup": "Magdagdag ng Grupo",
+    "addSpecificEvents": "Idagdag ang mga partikular na kaganapan",
+    "allDates": "Lahat ng petsa",
+    "allDay": "Buong araw",
+    "allDayAria": "Markahan ang kaganapan bilang buong araw",
+    "cancelLower": "kanselahin",
+    "clickEventToAdd": "*Mag-click sa isang kaganapan para idagdag ito sa Piniling Kalendaryo.*",
+    "confirmDelete": "Sigurado ka bang nais mong tanggalin ang kaganapang ito?",
+    "copied": "Nakopya sa clipboard!",
+    "copyIcsLink": "Kopyahin ang link ng ICS",
+    "deleteEvent": "Burahin ang event",
+    "deleteRecurringEvent": "Tanggalin ang Umuulit na Kaganapan",
+    "downloadIcsFile": "I-download ang ICS file",
+    "editEvent": "I-edit ang Kaganapan",
+    "editRecurringEvent": "I-edit ang Umuulit na Kaganapan",
+    "endDateAria": "Petsa ng pagtatapos ng kaganapan",
+    "endDateTimeAria": "Petsa at oras ng pagtatapos ng kaganapan",
+    "endTime": "Oras ng Pagtatapos",
+    "followingDates": "Ito at ang lahat ng susunod na petsa",
+    "justThisDate": "Ang petsang ito lang",
+    "noEventsToAdd": "*Walang nahanap na kaganapan. Magdagdag muna ng mga kaganapan sa indibidwal na grupo bago magdagdag sa Piniling Kalendaryo.*",
+    "noGroups": "Walang natagpuang grupo.",
+    "private": "Pribado: ",
+    "privateAria": "I-toggle ang privacy ng kaganapan",
     "recurring": {
       "day": {
         "friday": "Biyernes",
@@ -235,7 +370,36 @@
         "third": "ikatlo"
       },
       "toggleWeekday": "I-toggle ang {} para sa lingguhang recurrence"
-    }
+    },
+    "recurringAria": "Markahan ang kaganapan bilang umuulit",
+    "recurringLabel": "Paulit-ulit",
+    "saveEvent": "I-save ang kaganapan",
+    "selectGroup": "Pumili ng Grupo",
+    "startDateAria": "Petsa ng pagsisimula ng kaganapan",
+    "startDateTimeAria": "Petsa at oras ng pagsisimula ng kaganapan",
+    "startTime": "Oras ng Pagsisimula",
+    "subscribe": "Mag-subscribe",
+    "subscribeTitle": "Mag-subscribe sa kalendaryo",
+    "subscribeTooltip": "Kopyahin ang URL at idagdag ito sa iyong Google Calendar (o iba pa)",
+    "title": "Pamagat",
+    "titleAria": "Pamagat ng Kaganapan",
+    "titleRequired": "Maglagay ng pamagat",
+    "toolbar": {
+      "agenda": "Agenda",
+      "allDay": "Buong Araw",
+      "back": "Bumalik",
+      "date": "Petsa",
+      "day": "Araw",
+      "event": "Kaganapan",
+      "month": "Buwan",
+      "more": "+{} pa",
+      "next": "Susunod",
+      "noEvents": "Walang kaganapan sa saklaw na ito.",
+      "time": "Oras",
+      "today": "Ngayon",
+      "week": "Linggo"
+    },
+    "viewEvent": "Tingnan ang Kaganapan"
   },
   "fileUpload": {
     "file": "File",
@@ -249,10 +413,12 @@
     "confirmDelete": "Sigurado ka bang gusto mong tanggalin ang data ng form na ito?",
     "continue": "Magpatuloy",
     "editForm": "I-edit ang Form",
+    "field": "Larangan",
     "fileHelp": "PDF, JPG o PNG, hanggang 10 MB.",
     "fileTooLarge": "Ang file ay dapat 10 MB o mas maliit.",
     "fileTypeError": "Pumili ng PDF, JPG o PNG na file.",
     "isRequired": "ay kinakailangan",
+    "paymentUnsupported": "Nangangailangan ang pagproseso ng bayad ng integrasyon sa payment provider",
     "removeFile": "Alisin",
     "stepProgress": "{current} ng {total}",
     "submit": "Ipasa",
@@ -264,10 +430,96 @@
   "gallery": {
     "aspectRatio": "Aspect Ratio",
     "confirmDelete": "Sigurado ka bang gusto mong tanggalin ang larawang ito mula sa gallery?",
-    "freeForm": "Libreng Form"
+    "deleteImage": "Tanggalin ang larawan",
+    "freeForm": "Libreng Form",
+    "gallery": "Gallery",
+    "selectImage": "Pumili ng Larawan",
+    "selectPhoto": "Pumili ng Larawan",
+    "stockPhotos": "Mga Stock Photo",
+    "upload": "Mag-upload",
+    "uploadFailed": "Natapos ang pagproseso ng larawan, ngunit nabigo ang pag-upload. Maaaring hindi available ang API sa environment na ito."
   },
   "htmlEditor": {
-    "customHtml": "Gumagamit ang email na ito ng custom na HTML. Gamitin ang HTML Source para i-edit ito."
+    "alignCenter": "I-align sa Gitna",
+    "alignLeft": "I-align sa Kaliwa",
+    "alignRight": "I-align sa Kanan",
+    "appearance": "Hitsura",
+    "backgroundColor": "Kulay ng Background",
+    "bold": "Bold",
+    "bulletList": "Listahang may bullet",
+    "bulletedList": "Listahang may bullet",
+    "button": "Button",
+    "clearFormatting": "Alisin ang Formatting",
+    "code": "Code",
+    "codeBlock": "Bloke ng Code",
+    "customHtml": "Gumagamit ang email na ito ng custom na HTML. Gamitin ang HTML Source para i-edit ito.",
+    "customHtmlTitle": "Custom na HTML",
+    "editLink": "I-edit ang Link",
+    "enterHtml": "Maglagay ng HTML code...",
+    "fontSize": "Laki ng Font",
+    "formatBold": "Gawing bold ang teksto",
+    "formatItalic": "Gawing italic ang teksto",
+    "formatStrikethrough": "Lagyan ng strikethrough ang teksto",
+    "formatSubscript": "Gawing subscript ang teksto",
+    "formatSuperscript": "Gawing superscript ang teksto",
+    "formatUnderline": "Salungguhitan ang teksto",
+    "fullWidthButton": "Button na Buong Lapad",
+    "heading": "Heading",
+    "heading1": "Heading 1",
+    "heading2": "Heading 2",
+    "heading3": "Heading 3",
+    "heading4": "Heading 4",
+    "heading5": "Heading 5",
+    "heading6": "Heading 6",
+    "horizontalRule": "Pahalang na Linya",
+    "htmlEditor": "HTML Editor",
+    "htmlSource": "HTML Source",
+    "insertCodeBlock": "Maglagay ng bloke ng code",
+    "insertLink": "Maglagay ng Link",
+    "italic": "Italic",
+    "justify": "I-justify",
+    "normal": "Normal",
+    "numberedList": "Listahang may numero",
+    "openNewWindow": "Buksan sa bagong window",
+    "preview": "Preview",
+    "quote": "Sipi",
+    "redo": "Gawing Muli",
+    "size": "Sukat",
+    "sizes": {
+      "large": "Malaki",
+      "medium": "Katamtaman",
+      "small": "Maliit"
+    },
+    "standardLink": "Karaniwang Link",
+    "startTyping": "Magsimulang mag-type...",
+    "startTypingHtml": "Simulang i-type ang iyong HTML content...",
+    "strikethrough": "Strikethrough",
+    "subscript": "Subscript",
+    "superscript": "Superscript",
+    "textColor": "Kulay ng Teksto",
+    "underline": "Salungguhit",
+    "undo": "I-undo",
+    "url": "URL",
+    "variant": "Variant",
+    "variants": {
+      "accent": "Accent",
+      "danger": "Panganib",
+      "dark": "Madilim",
+      "darkAccent": "Madilim na Accent",
+      "info": "Impormasyon",
+      "light": "Maliwanag",
+      "lightAccent": "Maliwanag na Accent",
+      "primary": "Pangunahin",
+      "secondary": "Pangalawa",
+      "success": "Tagumpay",
+      "transparentAccent": "Transparent na Accent",
+      "transparentDark": "Transparent na Madilim",
+      "transparentDarkAccent": "Transparent na Madilim na Accent",
+      "transparentLight": "Transparent na Maliwanag",
+      "transparentLightAccent": "Transparent na Maliwanag na Accent",
+      "warning": "Babala"
+    },
+    "visualEditor": "Visual Editor"
   },
   "iconPicker": {
     "iconsAvailable": "icons available",
@@ -275,19 +527,32 @@
     "search": "Search icons..."
   },
   "login": {
+    "accessChurch": "Ilagay ang iyong email at password para ma-access ang iyong simbahan",
     "accountExists": "Mayroon ka nang ChurchApps account. Mangyaring mag-sign in gamit iyon.",
+    "alreadyHaveAccount": "May account ka na?",
+    "backToSignIn": "Bumalik sa pag-sign in",
+    "churchLogo": "Logo ng Simbahan",
+    "churchNameLogo": "Logo ng {}",
+    "codeSentTo": "Nagpadala kami ng 6-digit na code sa {}.",
     "continueGoogle": "Continue with Google",
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
+    "createAccountIntro": "Gumawa ng bagong account para ma-access ang iyong simbahan",
+    "createAccountTitle": "Gumawa ng account",
+    "donate": "Mag-donate",
     "email": "Email",
     "emailCode": "I-email sa akin ang code",
     "emailCodeInstructions": "Ilagay ang iyong email at padadalhan ka namin ng 6-digit na code para mag-sign in.",
     "emailCodeTitle": "Mag-sign In gamit ang Code",
+    "emailForCode": "Ilagay ang iyong email para makatanggap ng verification code",
     "enterCode": "Ipasok ang Verification Code",
     "enterCodeInstructions": "Ipasok ang 6-digit na code na kaka-email lang namin sa iyo.",
     "expiredLink": "Ang kasalukuyang link ay nag-expire na.",
     "forgot": "Nakalimutan ang password",
     "goLogin": "Go to Login",
+    "invalidCode": "Di-wastong code",
+    "linkExpired": "Nag-expire na ang iyong link",
+    "loggedOut": "Matagumpay kang na-log out.",
     "login": "Mag log in",
     "mfaCode": "Code",
     "mfaInstructions": "Ilagay ang 6-digit na code mula sa iyong authenticator app, o isa sa iyong mga backup code.",
@@ -297,18 +562,30 @@
     "noAccountFound": "Walang account na natagpuan sa email na iyon. Mangyaring magparehistro upang magpatuloy.",
     "or": "or",
     "password": "Password",
+    "recordFound": "Nahanap namin ang iyong rekord sa {}. Kumpletuhin ang pagpaparehistro para i-link ang iyong account.",
     "register": "Magrehistro",
     "registerThankYou": "Salamat sa pagpaparehistro! ",
+    "reportBug": "Mag-ulat ng Bug",
     "requestLink": "Humiling ng bagong reset link",
     "resendCode": "Ipadala muli ang code",
+    "resendCodeFailed": "Nabigong ipadala muli ang code",
+    "resendCodeIn": "Ipadala muli ang code sa loob ng {}s",
     "reset": "I-reset",
+    "resetFailed": "Hindi namin ma-reset ang iyong password. Pakitingnan ang iyong koneksyon at subukang muli.",
     "resetInstructions": "Ilagay ang iyong email address upang humiling ng pag-reset ng password.",
     "resetPassword": "I-reset ang Password",
     "resetSent": "Password reset email sent!",
     "sendCode": "Ipadala ang Code",
+    "sending": "Nagpapadala...",
     "setPassword": "Itakda ang Password",
+    "setPasswordPrompt": "Itakda ang iyong password.",
+    "setPasswordWelcome": "Maligayang pagbabalik, {}. Itakda ang iyong password.",
     "signIn": "Mag-sign In",
+    "signInLink": "Mag-sign in",
     "signInTitle": "Mangyaring Mag-sign In",
+    "tagline": "Ministeryong sinusuportahan, hindi ibinebenta",
+    "togglePassword": "i-toggle ang visibility ng password",
+    "tooManyRequests": "Napakaraming kahilingan",
     "usePassword": "Mag-sign in gamit ang password",
     "validate": {
       "code": "Mangyaring ipasok ang 6-digit na code.",
@@ -329,8 +606,21 @@
   },
   "markdownEditor": {
     "content": "Nilalaman",
+    "enterText": "Maglagay ng teksto...",
+    "formatBold": "Gawing Bold",
+    "formatCode": "Gawing Code",
+    "formatItalics": "Gawing Italic",
+    "formatUnderline": "Salungguhitan",
+    "formattingOptions": "Mga Opsyon sa Pag-format",
+    "fullScreen": "Buong Screen",
+    "insertImage": "Maglagay ng Larawan",
+    "largeHeading": "Malaking Heading",
     "markdownEditor": "Markdown Editor",
-    "markdownGuide": "Gabay sa Markdown"
+    "markdownGuide": "Gabay sa Markdown",
+    "openNewWindow": "- Buksan sa bagong window",
+    "smallHeading": "Maliit na Heading",
+    "textFormat": "Format ng teksto",
+    "url": "URL"
   },
   "month": {
     "april": "April",
@@ -347,21 +637,36 @@
     "september": "September"
   },
   "notes": {
+    "addNote": "Magdagdag ng tala",
+    "cantEditOthers": "Hindi mo maaaring i-edit ang mensaheng ipinadala ng iba.",
     "comment": "komento",
     "comments": "mga komento",
     "confirmDelete": "Burahin ang talang ito? Hindi na ito maibabalik.",
     "deletedNote": "Binurang tala",
     "deletedNoteBy": "Tala ni {name}, {posted} · binura {deleted}",
+    "editMessage": "I-edit ang iyong mensahe...",
+    "editNote": "I-edit ang tala",
+    "edited": "(na-edit)",
     "editedViewHistory": "(na-edit · tingnan ang kasaysayan)",
+    "emoji": {
+      "gestures": "Mga Kumpas",
+      "hearts": "Mga Puso at Simbolo",
+      "objects": "Mga Bagay",
+      "smileys": "Mga Smiley"
+    },
+    "enableNotifications": "I-enable ang mga Notification",
     "formatBold": "Bold",
     "formatBullets": "Listahang may bullet",
     "formatItalic": "Italic",
     "formatNumbered": "Listahang may numero",
+    "muteNotifications": "I-mute ang mga notification",
     "notes": "Mga Tala",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
     "openFile": "Open file",
+    "saveFailed": "Nabigong i-save ang mensahe. Pakisubukang muli.",
     "startConversation": "Start a conversation",
+    "typeMessage": "Mag-type ng mensahe...",
     "validate": {
       "content": "Mangyaring maglagay ng tala."
     },
@@ -369,6 +674,7 @@
     "viewHistory": "Tingnan ang kasaysayan"
   },
   "person": {
+    "avatar": "Avatar ng user",
     "email": "Email",
     "firstName": "Pangalan",
     "lastName": "Huling pangalan",
@@ -426,15 +732,23 @@
     "linkCopied": "Nakopya ang link",
     "playlists": "Mga Playlist",
     "share": "Ibahagi",
+    "shareText": "Tingnan ang sermong ito: \"{title}\" {url}",
     "unableToShare": "Hindi maibahagi"
   },
   "stockPhotos": {
     "photoBy": "Larawan ni:",
-    "providedBy": "Mga stock na larawan na ibinigay ni"
+    "providedBy": "Mga stock na larawan na ibinigay ni",
+    "searchTerm": "Salitang Hahanapin"
   },
   "support": {
     "discussions": "Forum ng Suporta",
-    "documentation": "Dokumentasyon"
+    "documentation": "Dokumentasyon",
+    "featuresTour": "Paglilibot sa mga Feature",
+    "forum": "Forum",
+    "getSupport": "Humingi ng Suporta",
+    "openHelp": "Buksan ang tulong at suporta",
+    "reportIssue": "Mag-ulat ng Problema",
+    "viewDocumentation": "Tingnan ang Dokumentasyon"
   },
   "validation": {
     "date": "Mangyaring maglagay ng wastong petsa",
@@ -447,31 +761,169 @@
     "phone": "Mangyaring maglagay ng wastong numero ng telepono",
     "required": "Kinakailangan ang field na ito"
   },
+  "websiteElement": {
+    "announcement": {
+      "dismiss": "Isara ang anunsyo",
+      "label": "Anunsyo",
+      "learnMore": "Matuto pa"
+    },
+    "box": {
+      "drop": "I-drop dito para idagdag sa kahon",
+      "empty": "Kahon: Magdagdag ng mga elemento"
+    },
+    "button": {
+      "label": "Link ng button"
+    },
+    "calendar": {
+      "notSelected": "Walang napiling kalendaryo. Paki-configure ang elementong ito.",
+      "unknownType": "Hindi kilalang uri ng kalendaryo: {}"
+    },
+    "campaign": {
+      "donation": "{} donasyon",
+      "donations": "{} donasyon",
+      "empty": "Progreso ng Kampanya: pumili ng pondo at magtakda ng layunin",
+      "give": "Magbigay",
+      "raised": "{raised} ang nalikom mula sa layuning {goal}"
+    },
+    "carousel": {
+      "drop": "I-drop dito para magdagdag ng slide"
+    },
+    "countdown": {
+      "days": "Mga Araw",
+      "hours": "Mga Oras",
+      "minutes": "Minuto",
+      "seconds": "Mga Segundo",
+      "starting": "Magsisimula na!"
+    },
+    "donateLink": {
+      "custom": "Mag-donate ng ibang halaga",
+      "donateAmount": "Mag-donate ng ${}",
+      "donateNow": "MAG-DONATE NGAYON",
+      "options": "Mga opsyon sa donasyon",
+      "other": "Iba pa"
+    },
+    "donation": {
+      "form": "Form ng donasyon",
+      "missingCaptchaKey": "Hindi ma-load ang form ng donasyon: nawawala ang reCAPTCHA site key",
+      "previewNote": "Available ang preview sa na-publish na page"
+    },
+    "dropHere": "I-drop dito para idagdag",
+    "dropZone": "Drop zone: {}",
+    "form": {
+      "fillAgain": "Punan Muli",
+      "submitted": "Matagumpay na naisumite ang iyong form."
+    },
+    "gallery": {
+      "empty": "Gallery: magdagdag ng mga larawan para makapagsimula",
+      "next": "Susunod",
+      "previous": "Nakaraan"
+    },
+    "groups": {
+      "allCategories": "Lahat ng kategorya",
+      "category": "Kategorya",
+      "noDescription": "Walang Ibinigay na Paglalarawan.",
+      "noGroups": "Walang nakitang grupo",
+      "noMatches": "Walang grupong tumutugma sa iyong mga filter.",
+      "search": "Maghanap ng grupo ayon sa pangalan o paglalarawan"
+    },
+    "image": {
+      "closeLightbox": "Isara ang lightbox",
+      "lightbox": "Lightbox ng larawan"
+    },
+    "launcher": {
+      "close": "Isara ang menu",
+      "open": "Buksan ang menu"
+    },
+    "podcast": {
+      "artwork": "Artwork ng podcast",
+      "downloadEpisode": "I-download ang {}",
+      "durationHours": "{hours} oras {minutes} min",
+      "empty": "Podcast: maglagay ng URL ng RSS feed ng podcast para ipakita ang mga episode",
+      "episode": "episode",
+      "episodeNumber": "Episode {}",
+      "loadError": "Hindi ma-load ang podcast feed",
+      "noEpisodes": "Wala pang mga episode.",
+      "shareEpisode": "Ibahagi ang {}",
+      "shareText": "Tingnan ang episode na ito: \"{title}\" {url}",
+      "unavailable": "Hindi available ang podcast na ito sa ngayon."
+    },
+    "row": {
+      "drop": "I-drop dito para idagdag sa row"
+    },
+    "serviceTimes": {
+      "empty": "Mga Oras ng Serbisyo: walang nahanap na na-publish na serbisyo",
+      "title": "Mga Oras ng Serbisyo"
+    },
+    "socialIcons": {
+      "empty": "Mga Social Icon: magdagdag ng kahit isang URL ng profile"
+    },
+    "staffGrid": {
+      "empty": "Grid ng Staff: pumili ng grupong may pampublikong listahan ng miyembro"
+    },
+    "stats": {
+      "empty": "Mga Istatistika: magdagdag ng mga item para makapagsimula"
+    },
+    "stream": {
+      "offline": "Placeholder ng Offline na Video"
+    },
+    "testimonial": {
+      "empty": "Patotoo: magdagdag ng mga sipi para makapagsimula"
+    },
+    "unknownType": "Hindi kilalang uri ng elemento: {}",
+    "video": {
+      "ended": "Natapos na ang kasalukuyang serbisyo.",
+      "nextService": "Susunod na Oras ng Serbisyo",
+      "sermonVideo": "Video ng Sermon"
+    }
+  },
   "wrapper": {
     "allCaughtUp": "Nakita mo na ang lahat!",
+    "back": "Bumalik",
     "chatWith": "Chat with",
     "clearAll": "I-clear Lahat",
     "clearAllNotificationsConfirm": "I-clear ang lahat ng notification?",
+    "confirmDeleteConversation": "Burahin ang usapang ito?",
+    "conversationCount": "{} usapan",
+    "conversationsCount": "{} usapan",
+    "conversationsIntro": "Magsimula ng makabuluhang usapan sa mga miyembro ng iyong komunidad. Lalabas dito ang iyong mga mensahe.",
     "currentChurch": "Kasalukuyang simbahan",
     "deleteChurch": "Delete",
+    "deleteConversation": "Burahin ang usapan",
+    "deleteItem": "Tanggalin ang Item",
     "deleteNotification": "Burahin ang notification",
     "editAccount": "I-edit ang Account",
     "editChurchProfile": "I-edit ang Profile sa Simbahan",
     "editProfile": "I-edit ang Profile",
+    "invalidChurchData": "Error: Di-wastong format ng data ng simbahan",
+    "loadingChurches": "Nilo-load ang mga simbahan...",
     "logout": "Logout",
     "messages": "Messages",
     "newBadge": "Bago",
+    "newConversationHint": "I-click ang + button sa itaas para simulan ang iyong unang usapan",
     "newPrivateMessage": "Bagong Pribadong Mensahe",
+    "noChurches": "Walang available na simbahan",
+    "noConversations": "Walang usapan",
+    "noConversationsYet": "Wala pang usapan",
+    "noMessagePreview": "Walang available na preview ng mensahe",
     "noNotifications": "Walang notification",
+    "noPeopleFound": "Walang nahanap na tao",
     "notifications": "Notifications",
+    "peopleFound": "{} tao ang nahanap",
+    "personFound": "{} tao ang nahanap",
+    "primaryMenu": "Pangunahing Menu",
     "privateConversation": "Private Conversation",
     "privateMessage": "Pribadong Mensahe",
     "profile": "Profile",
+    "searchByName": "Maghanap ayon sa pangalan...",
     "searchForPerson": "Maghanap ng isang tao",
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
     "switchChurch": "Switch Church",
-    "viewDetails": "Tingnan ang Detalye"
+    "tryDifferentName": "Subukang maghanap gamit ang ibang pangalan",
+    "unknown": "Hindi Alam",
+    "unknownUser": "Hindi Kilalang User",
+    "viewDetails": "Tingnan ang Detalye",
+    "you": "Ikaw:"
   }
 }

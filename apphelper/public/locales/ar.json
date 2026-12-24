@@ -20,6 +20,8 @@
     "delete": "حذف",
     "edit": "Edit",
     "error": "Error",
+    "loading": "جارٍ التحميل",
+    "no": "لا",
     "optional": "اختياري",
     "pleaseWait": "يرجى الانتظار...",
     "remove": "إزالة",
@@ -27,7 +29,8 @@
     "save": "حفظ",
     "search": "بحث",
     "submit": "Submit",
-    "update": "تحديث"
+    "update": "تحديث",
+    "yes": "نعم"
   },
   "createPerson": {
     "addNewPerson": "Add a New Person",
@@ -38,28 +41,58 @@
   "donation": {
     "bankForm": {
       "accountNumber": "رقم الحساب",
+      "addNew": "إضافة حساب بنكي جديد",
       "added": "تمت إضافة حساب بنكي. تحقق من حسابك البنكي لإجراء تبرع.",
+      "bothDepositsRequired": "مبلغا الإيداعين مطلوبان.",
       "company": "شركة",
+      "confirmFailed": "تعذر تأكيد الحساب البنكي",
+      "connect": "ربط حساب بنكي",
+      "connectError": "حدث خطأ أثناء ربط الحساب البنكي",
+      "connectSecurely": "اربط حسابك البنكي بأمان باستخدام Stripe Financial Connections.",
+      "connectSecurelyNote": "ستتم إعادة توجيهك لتسجيل الدخول إلى البنك والموافقة على الربط. لا تتم مشاركة بيانات اعتمادك البنكية معنا أبدًا.",
+      "connecting": "جارٍ الاتصال بالبنك الذي تتعامل معه...",
       "firstDeposit": "الإيداع الأول",
+      "guestConnectNote": "ستسجل الدخول إلى البنك للموافقة على الربط. لا تتم مشاركة بيانات اعتمادك أبدًا.",
       "holderName": "Account holder name is required.",
       "individual": "فرد",
+      "microDeposits": "تمت إضافة الحساب البنكي. يرجى مراجعة كشف حسابك البنكي بحثًا عن الإيداعات الصغيرة لإتمام التحقق.",
       "name": "اسم صاحب الحساب",
       "needVerified": "سيتعين التحقق من الحسابات البنكية قبل إجراء أي تبرعات. سيتلقى حسابك إيداعين صغيرين في غضون 1-3 أيام عمل تقريباً. ستحتاج إلى إدخال مبالغ الإيداع تلك لإكمال التحقق من حسابك بتحديد رابط التحقق بجانب حسابك البنكي تحت قسم طرق الدفع.",
+      "notCompleted": "لم يكتمل ربط الحساب البنكي. يرجى المحاولة مرة أخرى.",
+      "notVerifiedInstantly": "تعذر التحقق من هذا الحساب البنكي فورًا. يرجى التبرع بالبطاقة، أو تسجيل الدخول وإضافة الحساب البنكي ضمن ملف التبرعات الخاص بك.",
+      "padConnect": "أضف حسابك البنكي الكندي بأمان للخصم المصرح به مسبقًا.",
+      "padConnectNote": "ستُدخل رقم المؤسسة ورقم الفرع ورقم الحساب وتوافق على تفويض بالخصم. تتولى Stripe معالجة بياناتك.",
       "routingNumber": "رقم التوجيه",
       "secondDeposit": "الإيداع الثاني",
+      "tokenError": "حدث خطأ أثناء إنشاء الرمز المميز للبنك",
+      "tokenFailed": "تعذر إنشاء الرمز المميز",
       "twoDeposits": "أدخل الإيداعين اللذين تلقيتهما في حسابك لإكمال التحقق من حسابك البنكي.",
+      "unexpectedStatus": "حالة غير متوقعة: {}",
+      "updateError": "حدث خطأ أثناء تحديث الحساب البنكي",
       "updated": "تم تحديث الحساب البنكي.",
       "validate": {
         "accountNumber": "رقم التوجيه ورقم الحساب مطلوبان.",
         "holderName": "اسم صاحب الحساب مطلوب."
       },
-      "verified": "تم التحقق من الحساب البنكي."
+      "verified": "تم التحقق من الحساب البنكي.",
+      "verifyError": "حدث خطأ أثناء التحقق من الحساب البنكي"
+    },
+    "captcha": {
+      "error": "حدث خطأ في التحقق من reCAPTCHA. يرجى المحاولة مرة أخرى.",
+      "robot": "فشل التحقق من reCAPTCHA - تم اكتشاف روبوت. يرجى المحاولة مرة أخرى.",
+      "unexpected": "استجابة غير متوقعة من التحقق من reCAPTCHA: {}"
     },
     "cardForm": {
       "addNew": "إضافة بطاقة جديدة",
       "added": "تمت إضافة البطاقة بنجاح.",
+      "createError": "حدث خطأ أثناء إنشاء البطاقة",
+      "createFailed": "فشل إنشاء البطاقة",
+      "elementNotFound": "لم يتم العثور على عنصر البطاقة",
       "expirationMonth": "شهر الانتهاء:",
+      "expirationRequired": "لا يمكن ترك شهر وسنة انتهاء الصلاحية فارغين.",
       "expirationYear": "سنة الانتهاء:",
+      "methodFailed": "تعذر إنشاء طريقة الدفع",
+      "updateError": "حدث خطأ أثناء تحديث البطاقة",
       "updated": "تم تحديث البطاقة بنجاح."
     },
     "common": {
@@ -80,11 +113,14 @@
       "frequency": "التكرار",
       "fund": "صندوق",
       "funds": "الأموال",
+      "loadingSettings": "جارٍ تحميل إعدادات التبرع…",
       "loginToManage": "سجّل الدخول لإدارة التبرعات الحالية",
       "make": "تقديم تبرع",
       "makeRecurring": "تقديم تبرع متكرر",
       "method": "الطريقة",
       "monthly": "شهري",
+      "newCard": "بطاقة جديدة",
+      "noFunds": "لم يتم إعداد أي صناديق تبرعات لهذه الكنيسة. يرجى التواصل مع المسؤول.",
       "notes": "Notes",
       "orPayWith": "Or pay with",
       "preview": "معاينة التبرع",
@@ -95,6 +131,7 @@
       "thankYou": "شكراً لتبرعك!",
       "tooLow": "يجب أن يكون مبلغ التبرع أكثر من 0.50 دولار",
       "total": "إجمالي مبلغ التبرع",
+      "useSaved": "استخدام طريقة دفع محفوظة بدلاً من ذلك",
       "validate": {
         "amount": "لا يمكن أن يكون المبلغ 0 دولار.",
         "email": "يرجى إدخال عنوان بريدك الإلكتروني.",
@@ -111,6 +148,16 @@
       "amount": "المبلغ",
       "fund": "صندوق"
     },
+    "interval": {
+      "day": "{} يوم",
+      "days": "{} أيام",
+      "month": "{} شهر",
+      "months": "{} أشهر",
+      "week": "{} أسبوع",
+      "weeks": "{} أسابيع",
+      "year": "{} سنة",
+      "years": "{} سنوات"
+    },
     "kingdomFunding": {
       "enterBankDetails": "Enter your bank account details",
       "enterCardDetails": "Enter card details",
@@ -123,6 +170,7 @@
       "loadingPaymentForm": "Loading payment form...",
       "memo": "Memo (optional)",
       "missingTokenizationKey": "Missing tokenization key",
+      "nameOnAccount": "الاسم على الحساب",
       "payWithBank": "Bank (ACH)",
       "payWithCard": "Card",
       "paymentFormNotAvailable": "Payment form not available",
@@ -145,22 +193,74 @@
       "method": "Method",
       "willAppear": "Donations will appear once a donation has been entered."
     },
+    "payment": {
+      "authError": "حدث خطأ أثناء المصادقة.",
+      "authFailed": "فشلت المصادقة.",
+      "authFailedRetry": "فشلت المصادقة. يرجى المحاولة مرة أخرى.",
+      "authNotCompleted": "لم تكتمل مصادقة الدفع.",
+      "bankError": "حدث خطأ أثناء معالجة التبرع البنكي",
+      "cardSaveError": "حدث خطأ أثناء حفظ البطاقة.",
+      "failed": "فشل الدفع",
+      "gatewayUnsupported": "معالجة الدفع عبر Stripe غير متاحة لبوابة الدفع هذه",
+      "loadingOptions": "جارٍ تحميل خيارات الدفع...",
+      "methodError": "خطأ في طريقة الدفع",
+      "methodProcessError": "حدث خطأ أثناء معالجة طريقة الدفع الخاصة بك.",
+      "noGateways": "لا توجد بوابات دفع متاحة لهذه الكنيسة.",
+      "notSuccessful": "لم تنجح عملية الدفع.",
+      "onlineUnavailable": "الدفع عبر الإنترنت غير متاح لهذه الكنيسة.",
+      "processError": "حدث خطأ أثناء معالجة دفعتك.",
+      "processingFailed": "فشلت معالجة الدفع",
+      "processorUnavailable": "معالج الدفع غير متاح. يرجى المحاولة مرة أخرى.",
+      "saveError": "حدث خطأ أثناء حفظ دفعتك.",
+      "stripeUnavailable": "Stripe غير متاح",
+      "unavailable": "معالجة الدفع غير متاحة",
+      "unexpectedErrorShort": "حدث خطأ غير متوقع",
+      "unknownError": "خطأ غير معروف"
+    },
     "paymentMethods": {
       "addBank": "إضافة حساب بنكي",
       "addCard": "إضافة بطاقة",
+      "addMethod": "إضافة طريقة دفع",
+      "bank": "البنك",
+      "bankAccount": "حساب بنكي",
+      "bankAccountAch": "حساب بنكي (ACH)",
+      "bankAccountPad": "حساب بنكي (PAD)",
+      "card": "بطاقة",
+      "cardSaved": "تم حفظ البطاقة بنجاح.",
       "confirmDelete": "هل أنت متأكد من رغبتك في حذف طريقة الدفع هذه؟",
+      "creditDebitCard": "بطاقة ائتمان/خصم",
       "deleteFailed": "فشل حذف طريقة الدفع. يرجى المحاولة مرة أخرى.",
       "deleted": "تم حذف طريقة الدفع.",
+      "formNotReady": "نموذج البطاقة غير جاهز.",
+      "formNotReadyRetry": "نموذج البطاقة غير جاهز. يرجى الانتظار ثم المحاولة مرة أخرى.",
+      "gatewayNotConfigured": "بوابة الدفع غير مهيأة لإضافة طرق الدفع.",
       "inUse": "طريقة الدفع هذه مستخدمة في تبرع متكرر. انقل التبرع إلى طريقة دفع أخرى، ثم احذف هذه الطريقة.",
       "noSavedMethods": "لا توجد طرق دفع محفوظة.",
+      "saveCard": "حفظ البطاقة",
+      "saveFailed": "تعذر حفظ طريقة الدفع",
+      "title": "طرق الدفع",
+      "type": "النوع: {}",
       "verify": "التحقق من الحساب"
     },
     "paypal": {
       "approved": "PayPal payment approved. Choose Donate to finish your gift.",
-      "captchaRequired": "Please complete the reCAPTCHA verification"
+      "captchaRequired": "Please complete the reCAPTCHA verification",
+      "cardFieldsUnavailable": "حقول بطاقة PayPal غير متاحة. يتطلب ذلك HTTPS وحساب تاجر مفعّلًا على PayPal.",
+      "cardFieldsUnavailableRetry": "حقول بطاقة PayPal غير متاحة. تأكد من استخدام HTTPS ومن تفعيل PayPal Hosted Fields.",
+      "cardNumber": "رقم البطاقة",
+      "checkoutFailed": "فشل الدفع عبر PayPal",
+      "checkoutUnavailable": "الدفع عبر PayPal غير متاح",
+      "cvv": "CVV",
+      "donateWithPayPal": "تبرع عبر PayPal",
+      "enterCard": "أدخل بيانات البطاقة كاملة للمتابعة.",
+      "expiry": "تاريخ الانتهاء",
+      "fieldsNotAvailable": "PayPal Hosted Fields غير متاح",
+      "invalidCard": "يرجى إدخال بيانات بطاقة صالحة",
+      "loadingFields": "جارٍ تحميل حقول بطاقة PayPal الآمنة…"
     },
     "paystack": {
       "emailRequired": "An email address is required to pay with Paystack.",
+      "loadFailed": "تعذر تحميل Paystack",
       "paymentFailed": "Payment was not completed.",
       "popupHint": "You'll complete payment in a secure Paystack window. Card, mobile money and bank transfer are accepted.",
       "saveOnlyWithGift": "Payment methods are saved when you give — check \"Save this card\" while making a gift."
@@ -173,13 +273,21 @@
       "funds": "الأموال",
       "method": "طريقة التبرع",
       "notes": "ملاحظات",
+      "oneTimeDonation": "تبرع لمرة واحدة",
+      "recurringCreated": "تم إنشاء التبرع المتكرر. شكرًا لتبرعك.",
+      "recurringDonation": "تبرع متكرر",
       "startingOn": "ابتداءً من",
+      "thankYou": "شكرًا لتبرعك.",
+      "title": "معاينة التبرع",
       "total": "الإجمالي",
       "type": "نوع التبرع",
       "weekly": "Weekly"
     },
     "recurring": {
       "amount": "المبلغ",
+      "cancelFailed": "تعذر إلغاء التبرع المتكرر. يرجى المحاولة مرة أخرى.",
+      "cancelTooltip": "إلغاء التبرع المتكرر",
+      "confirmCancel": "هل أنت متأكد من رغبتك في إلغاء هذا التبرع المتكرر؟",
       "confirmPause": "هل أنت متأكد من رغبتك في إيقاف هذا التبرع المتكرر مؤقتًا؟",
       "every": "كل",
       "interval": "الفترة الزمنية",
@@ -193,10 +301,37 @@
       "resumeFailed": "فشل استئناف التبرع المتكرر. يرجى المحاولة مرة أخرى.",
       "resumeTooltip": "استئناف التبرع المتكرر",
       "resumedMessage": "تم استئناف التبرع المتكرر.",
-      "startDate": "تاريخ البداية"
+      "startDate": "تاريخ البداية",
+      "title": "التبرعات المتكررة"
     }
   },
   "eventCalendar": {
+    "addAllGroupEvents": "إضافة جميع أحداث المجموعة",
+    "addEvent": "إضافة حدث",
+    "addGroup": "إضافة مجموعة",
+    "addSpecificEvents": "إضافة أحداث محددة",
+    "allDates": "كل التواريخ",
+    "allDay": "طوال اليوم",
+    "allDayAria": "تحديد الحدث كحدث يستمر طوال اليوم",
+    "cancelLower": "إلغاء",
+    "clickEventToAdd": "*انقر على حدث لإضافته إلى التقويم المنسق.*",
+    "confirmDelete": "هل أنت متأكد من رغبتك في حذف هذا الحدث؟",
+    "copied": "تم النسخ إلى الحافظة!",
+    "copyIcsLink": "نسخ رابط ICS",
+    "deleteEvent": "حذف الحدث",
+    "deleteRecurringEvent": "حذف حدث متكرر",
+    "downloadIcsFile": "تنزيل ملف ICS",
+    "editEvent": "تحرير الحدث",
+    "editRecurringEvent": "تحرير حدث متكرر",
+    "endDateAria": "تاريخ انتهاء الحدث",
+    "endDateTimeAria": "تاريخ ووقت انتهاء الحدث",
+    "endTime": "وقت الانتهاء",
+    "followingDates": "هذا التاريخ وجميع التواريخ التالية",
+    "justThisDate": "هذا التاريخ فقط",
+    "noEventsToAdd": "*لم يتم العثور على أحداث. يرجى إضافة الأحداث إلى المجموعة المعنية قبل إضافتها إلى التقويم المنسق.*",
+    "noGroups": "لم يتم العثور على مجموعات.",
+    "private": "خاص: ",
+    "privateAria": "تبديل خصوصية الحدث",
     "recurring": {
       "day": {
         "friday": "الجمعة",
@@ -235,7 +370,36 @@
         "third": "الثالث"
       },
       "toggleWeekday": "تبديل {} للتكرار الأسبوعي"
-    }
+    },
+    "recurringAria": "تحديد الحدث كحدث متكرر",
+    "recurringLabel": "متكرر",
+    "saveEvent": "حفظ الحدث",
+    "selectGroup": "اختر مجموعة",
+    "startDateAria": "تاريخ بدء الحدث",
+    "startDateTimeAria": "تاريخ ووقت بدء الحدث",
+    "startTime": "وقت البدء",
+    "subscribe": "اشتراك",
+    "subscribeTitle": "الاشتراك في التقويم",
+    "subscribeTooltip": "انسخ عنوان URL وأضفه إلى تقويم Google (أو غيره)",
+    "title": "العنوان",
+    "titleAria": "عنوان الحدث",
+    "titleRequired": "يرجى إدخال عنوان",
+    "toolbar": {
+      "agenda": "جدول المواعيد",
+      "allDay": "طوال اليوم",
+      "back": "رجوع",
+      "date": "التاريخ",
+      "day": "يوم",
+      "event": "حدث",
+      "month": "شهر",
+      "more": "+{} أخرى",
+      "next": "التالي",
+      "noEvents": "لا توجد أحداث في هذا النطاق.",
+      "time": "الوقت",
+      "today": "اليوم",
+      "week": "أسبوع"
+    },
+    "viewEvent": "عرض الحدث"
   },
   "fileUpload": {
     "file": "File",
@@ -249,10 +413,12 @@
     "confirmDelete": "هل أنت متأكد من رغبتك في حذف بيانات النموذج هذه؟",
     "continue": "متابعة",
     "editForm": "تعديل النموذج",
+    "field": "حقل",
     "fileHelp": "PDF أو JPG أو PNG، بحد أقصى 10 ميغابايت.",
     "fileTooLarge": "يجب أن يكون حجم الملف 10 ميغابايت أو أقل.",
     "fileTypeError": "يرجى اختيار ملف PDF أو JPG أو PNG.",
     "isRequired": "مطلوب",
+    "paymentUnsupported": "تتطلب معالجة الدفع التكامل مع مزود دفع",
     "removeFile": "إزالة",
     "stepProgress": "{current} من {total}",
     "submit": "إرسال",
@@ -264,10 +430,96 @@
   "gallery": {
     "aspectRatio": "نسبة العرض إلى الارتفاع",
     "confirmDelete": "هل أنت متأكد من رغبتك في حذف هذه الصورة من المعرض؟",
-    "freeForm": "نموذج حر"
+    "deleteImage": "حذف الصورة",
+    "freeForm": "نموذج حر",
+    "gallery": "معرض الصور",
+    "selectImage": "اختر صورة",
+    "selectPhoto": "اختر صورة",
+    "stockPhotos": "صور جاهزة",
+    "upload": "رفع",
+    "uploadFailed": "اكتملت معالجة الصورة، لكن فشل رفعها. قد لا تكون واجهة API متاحة في هذه البيئة."
   },
   "htmlEditor": {
-    "customHtml": "يستخدم هذا البريد الإلكتروني HTML مخصصًا. استخدم HTML Source لتعديله."
+    "alignCenter": "توسيط",
+    "alignLeft": "محاذاة إلى اليسار",
+    "alignRight": "محاذاة إلى اليمين",
+    "appearance": "المظهر",
+    "backgroundColor": "لون الخلفية",
+    "bold": "غامق",
+    "bulletList": "قائمة نقطية",
+    "bulletedList": "قائمة نقطية",
+    "button": "زر",
+    "clearFormatting": "مسح التنسيق",
+    "code": "رمز برمجي",
+    "codeBlock": "كتلة برمجية",
+    "customHtml": "يستخدم هذا البريد الإلكتروني HTML مخصصًا. استخدم HTML Source لتعديله.",
+    "customHtmlTitle": "HTML مخصص",
+    "editLink": "تحرير الرابط",
+    "enterHtml": "أدخل رمز HTML...",
+    "fontSize": "حجم الخط",
+    "formatBold": "تنسيق النص بخط غامق",
+    "formatItalic": "تنسيق النص بخط مائل",
+    "formatStrikethrough": "تنسيق النص بخط يتوسطه",
+    "formatSubscript": "تنسيق النص كنص منخفض",
+    "formatSuperscript": "تنسيق النص كنص مرتفع",
+    "formatUnderline": "تنسيق النص بخط تحته",
+    "fullWidthButton": "زر بالعرض الكامل",
+    "heading": "عنوان",
+    "heading1": "عنوان 1",
+    "heading2": "عنوان 2",
+    "heading3": "عنوان 3",
+    "heading4": "عنوان 4",
+    "heading5": "عنوان 5",
+    "heading6": "عنوان 6",
+    "horizontalRule": "خط أفقي",
+    "htmlEditor": "محرر HTML",
+    "htmlSource": "مصدر HTML",
+    "insertCodeBlock": "إدراج كتلة برمجية",
+    "insertLink": "إدراج رابط",
+    "italic": "مائل",
+    "justify": "ضبط",
+    "normal": "عادي",
+    "numberedList": "قائمة مرقمة",
+    "openNewWindow": "فتح في نافذة جديدة",
+    "preview": "معاينة",
+    "quote": "اقتباس",
+    "redo": "إعادة",
+    "size": "الحجم",
+    "sizes": {
+      "large": "كبير",
+      "medium": "متوسط",
+      "small": "صغير"
+    },
+    "standardLink": "رابط عادي",
+    "startTyping": "ابدأ الكتابة...",
+    "startTypingHtml": "ابدأ كتابة محتوى HTML...",
+    "strikethrough": "يتوسطه خط",
+    "subscript": "نص منخفض",
+    "superscript": "نص مرتفع",
+    "textColor": "لون النص",
+    "underline": "تحته خط",
+    "undo": "تراجع",
+    "url": "عنوان URL",
+    "variant": "النمط",
+    "variants": {
+      "accent": "تمييز",
+      "danger": "خطر",
+      "dark": "داكن",
+      "darkAccent": "تمييز داكن",
+      "info": "معلومات",
+      "light": "فاتح",
+      "lightAccent": "تمييز فاتح",
+      "primary": "أساسي",
+      "secondary": "ثانوي",
+      "success": "نجاح",
+      "transparentAccent": "تمييز شفاف",
+      "transparentDark": "داكن شفاف",
+      "transparentDarkAccent": "تمييز داكن شفاف",
+      "transparentLight": "فاتح شفاف",
+      "transparentLightAccent": "تمييز فاتح شفاف",
+      "warning": "تحذير"
+    },
+    "visualEditor": "المحرر المرئي"
   },
   "iconPicker": {
     "iconsAvailable": "icons available",
@@ -275,19 +527,32 @@
     "search": "Search icons..."
   },
   "login": {
+    "accessChurch": "أدخل بريدك الإلكتروني وكلمة المرور للوصول إلى كنيستك",
     "accountExists": "لديك بالفعل حساب ChurchApps. يرجى تسجيل الدخول به بدلاً من ذلك.",
+    "alreadyHaveAccount": "هل لديك حساب بالفعل؟",
+    "backToSignIn": "العودة إلى تسجيل الدخول",
+    "churchLogo": "شعار الكنيسة",
+    "churchNameLogo": "شعار {}",
+    "codeSentTo": "أرسلنا رمزاً مكوّناً من 6 أرقام إلى {}.",
     "continueGoogle": "Continue with Google",
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
+    "createAccountIntro": "أنشئ حسابًا جديدًا للوصول إلى كنيستك",
+    "createAccountTitle": "إنشاء حساب",
+    "donate": "تبرع",
     "email": "البريد الإلكتروني",
     "emailCode": "أرسل لي رمزًا عبر البريد الإلكتروني",
     "emailCodeInstructions": "أدخل بريدك الإلكتروني وسنرسل لك رمزًا مكونًا من 6 أرقام لتسجيل الدخول.",
     "emailCodeTitle": "تسجيل الدخول باستخدام رمز",
+    "emailForCode": "أدخل بريدك الإلكتروني لتلقي رمز التحقق",
     "enterCode": "أدخل رمز التحقق",
     "enterCodeInstructions": "أدخل الرمز المكون من 6 أرقام الذي أرسلناه إليك للتو عبر البريد الإلكتروني.",
     "expiredLink": "الرابط الحالي منتهي الصلاحية.",
     "forgot": "هل نسيت كلمة المرور",
     "goLogin": "Go to Login",
+    "invalidCode": "رمز غير صالح",
+    "linkExpired": "انتهت صلاحية الرابط الخاص بك",
+    "loggedOut": "تم تسجيل خروجك بنجاح.",
     "login": "تسجيل الدخول",
     "mfaCode": "الرمز",
     "mfaInstructions": "أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة، أو أحد رموزك الاحتياطية.",
@@ -297,18 +562,30 @@
     "noAccountFound": "لم يتم العثور على حساب بهذا البريد الإلكتروني. يرجى التسجيل للمتابعة.",
     "or": "or",
     "password": "كلمة المرور",
+    "recordFound": "وجدنا سجلك في {}. أكمل التسجيل لربط حسابك.",
     "register": "تسجيل",
     "registerThankYou": "شكراً لك على التسجيل! يرجى التحقق من بريدك الإلكتروني للتحقق من حسابك.",
+    "reportBug": "الإبلاغ عن خطأ",
     "requestLink": "طلب رابط إعادة تعيين جديد",
     "resendCode": "إعادة إرسال الرمز",
+    "resendCodeFailed": "تعذرت إعادة إرسال الرمز",
+    "resendCodeIn": "إعادة إرسال الرمز خلال {} ث",
     "reset": "إعادة تعيين",
+    "resetFailed": "تعذرت إعادة تعيين كلمة المرور. يرجى التحقق من اتصالك والمحاولة مرة أخرى.",
     "resetInstructions": "أدخل عنوان بريدك الإلكتروني لطلب إعادة تعيين كلمة المرور.",
     "resetPassword": "إعادة تعيين كلمة المرور",
     "resetSent": "Password reset email sent!",
     "sendCode": "إرسال الرمز",
+    "sending": "جارٍ الإرسال...",
     "setPassword": "تعيين كلمة المرور",
+    "setPasswordPrompt": "يرجى تعيين كلمة المرور.",
+    "setPasswordWelcome": "مرحبًا بعودتك {}. يرجى تعيين كلمة المرور.",
     "signIn": "تسجيل الدخول",
+    "signInLink": "تسجيل الدخول",
     "signInTitle": "يرجى تسجيل الدخول",
+    "tagline": "خدمة تُدعَم ولا تُباع",
+    "togglePassword": "تبديل رؤية كلمة المرور",
+    "tooManyRequests": "طلبات كثيرة جداً",
     "usePassword": "تسجيل الدخول بكلمة المرور",
     "validate": {
       "code": "يرجى إدخال الرمز المكون من 6 أرقام.",
@@ -329,8 +606,21 @@
   },
   "markdownEditor": {
     "content": "المحتوى",
+    "enterText": "أدخل نصًا...",
+    "formatBold": "تنسيق غامق",
+    "formatCode": "تنسيق كرمز برمجي",
+    "formatItalics": "تنسيق مائل",
+    "formatUnderline": "تنسيق تحته خط",
+    "formattingOptions": "خيارات التنسيق",
+    "fullScreen": "ملء الشاشة",
+    "insertImage": "إدراج صورة",
+    "largeHeading": "عنوان كبير",
     "markdownEditor": "Markdown Editor",
-    "markdownGuide": "دليل Markdown"
+    "markdownGuide": "دليل Markdown",
+    "openNewWindow": "- فتح في نافذة جديدة",
+    "smallHeading": "عنوان صغير",
+    "textFormat": "تنسيق النص",
+    "url": "عنوان URL"
   },
   "month": {
     "april": "April",
@@ -347,21 +637,36 @@
     "september": "September"
   },
   "notes": {
+    "addNote": "إضافة ملاحظة",
+    "cantEditOthers": "لا يمكنك تعديل الرسائل التي أرسلها الآخرون.",
     "comment": "تعليق",
     "comments": "تعليقات",
     "confirmDelete": "هل تريد حذف هذه الملاحظة؟ لا يمكن التراجع عن ذلك.",
     "deletedNote": "ملاحظة محذوفة",
     "deletedNoteBy": "ملاحظة من {name}، {posted} · حُذفت {deleted}",
+    "editMessage": "عدّل رسالتك...",
+    "editNote": "تعديل الملاحظة",
+    "edited": "(معدّلة)",
     "editedViewHistory": "(معدّلة · عرض السجل)",
+    "emoji": {
+      "gestures": "إيماءات",
+      "hearts": "قلوب ورموز",
+      "objects": "أشياء",
+      "smileys": "وجوه تعبيرية"
+    },
+    "enableNotifications": "تفعيل الإشعارات",
     "formatBold": "غامق",
     "formatBullets": "قائمة نقطية",
     "formatItalic": "مائل",
     "formatNumbered": "قائمة مرقمة",
+    "muteNotifications": "كتم الإشعارات",
     "notes": "ملاحظات",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
     "openFile": "Open file",
+    "saveFailed": "تعذر حفظ الرسالة. يرجى المحاولة مرة أخرى.",
     "startConversation": "Start a conversation",
+    "typeMessage": "اكتب رسالة...",
     "validate": {
       "content": "يرجى إدخال ملاحظة."
     },
@@ -369,6 +674,7 @@
     "viewHistory": "عرض السجل"
   },
   "person": {
+    "avatar": "الصورة الرمزية للمستخدم",
     "email": "البريد الإلكتروني",
     "firstName": "الاسم الأول",
     "lastName": "الاسم الأخير",
@@ -426,15 +732,23 @@
     "linkCopied": "تم نسخ الرابط",
     "playlists": "قوائم التشغيل",
     "share": "مشاركة",
+    "shareText": "شاهد هذه العظة: \"{title}\" {url}",
     "unableToShare": "تعذرت المشاركة"
   },
   "stockPhotos": {
     "photoBy": "الصورة بواسطة:",
-    "providedBy": "صور المخزون المقدمة من قبل"
+    "providedBy": "صور المخزون المقدمة من قبل",
+    "searchTerm": "مصطلح البحث"
   },
   "support": {
     "discussions": "منتدى الدعم",
-    "documentation": "التوثيق"
+    "documentation": "التوثيق",
+    "featuresTour": "جولة في الميزات",
+    "forum": "المنتدى",
+    "getSupport": "الحصول على الدعم",
+    "openHelp": "فتح مساعدة الدعم",
+    "reportIssue": "الإبلاغ عن مشكلة",
+    "viewDocumentation": "عرض الوثائق"
   },
   "validation": {
     "date": "يرجى إدخال تاريخ صالح",
@@ -447,31 +761,169 @@
     "phone": "يرجى إدخال رقم هاتف صالح",
     "required": "هذا الحقل مطلوب"
   },
+  "websiteElement": {
+    "announcement": {
+      "dismiss": "إغلاق الإعلان",
+      "label": "إعلان",
+      "learnMore": "معرفة المزيد"
+    },
+    "box": {
+      "drop": "أفلت هنا للإضافة إلى الصندوق",
+      "empty": "صندوق: أضف عناصر"
+    },
+    "button": {
+      "label": "رابط الزر"
+    },
+    "calendar": {
+      "notSelected": "لم يتم تحديد تقويم. يُرجى إعداد هذا العنصر.",
+      "unknownType": "نوع تقويم غير معروف: {}"
+    },
+    "campaign": {
+      "donation": "{} تبرع",
+      "donations": "عدد التبرعات: {}",
+      "empty": "تقدم الحملة: اختر صندوق تبرعات وحدد هدفًا",
+      "give": "تبرع",
+      "raised": "تم جمع {raised} من هدف قدره {goal}"
+    },
+    "carousel": {
+      "drop": "أفلت هنا لإضافة شريحة"
+    },
+    "countdown": {
+      "days": "أيام",
+      "hours": "ساعات",
+      "minutes": "دقائق",
+      "seconds": "ثوانٍ",
+      "starting": "يبدأ الآن!"
+    },
+    "donateLink": {
+      "custom": "تبرع بمبلغ مخصص",
+      "donateAmount": "تبرع بمبلغ ${}",
+      "donateNow": "تبرع الآن",
+      "options": "خيارات التبرع",
+      "other": "أخرى"
+    },
+    "donation": {
+      "form": "نموذج التبرع",
+      "missingCaptchaKey": "تعذر تحميل نموذج التبرع: مفتاح موقع reCAPTCHA مفقود",
+      "previewNote": "المعاينة متاحة في الصفحة المنشورة"
+    },
+    "dropHere": "أفلت هنا للإضافة",
+    "dropZone": "منطقة الإفلات: {}",
+    "form": {
+      "fillAgain": "املأ مرة أخرى",
+      "submitted": "تم إرسال نموذجك بنجاح."
+    },
+    "gallery": {
+      "empty": "معرض الصور: أضف صورًا للبدء",
+      "next": "التالي",
+      "previous": "السابق"
+    },
+    "groups": {
+      "allCategories": "كل الفئات",
+      "category": "الفئة",
+      "noDescription": "لم يتم تقديم وصف.",
+      "noGroups": "لم يتم العثور على مجموعات",
+      "noMatches": "لا توجد مجموعات تطابق عوامل التصفية.",
+      "search": "ابحث عن المجموعات بالاسم أو الوصف"
+    },
+    "image": {
+      "closeLightbox": "إغلاق العرض المكبّر",
+      "lightbox": "عرض مكبّر للصورة"
+    },
+    "launcher": {
+      "close": "إغلاق القائمة",
+      "open": "فتح القائمة"
+    },
+    "podcast": {
+      "artwork": "صورة غلاف البودكاست",
+      "downloadEpisode": "تنزيل {}",
+      "durationHours": "{hours} س {minutes} د",
+      "empty": "البودكاست: أدخل عنوان URL لموجز RSS الخاص بالبودكاست لعرض الحلقات",
+      "episode": "حلقة",
+      "episodeNumber": "الحلقة {}",
+      "loadError": "تعذر تحميل موجز البودكاست",
+      "noEpisodes": "لا توجد حلقات بعد.",
+      "shareEpisode": "مشاركة {}",
+      "shareText": "استمع إلى هذه الحلقة: \"{title}\" {url}",
+      "unavailable": "هذا البودكاست غير متاح حاليًا."
+    },
+    "row": {
+      "drop": "أفلت هنا للإضافة إلى الصف"
+    },
+    "serviceTimes": {
+      "empty": "أوقات الخدمة: لم يتم العثور على خدمات منشورة",
+      "title": "أوقات الخدمة"
+    },
+    "socialIcons": {
+      "empty": "أيقونات التواصل الاجتماعي: أضف عنوان URL لملف شخصي واحد على الأقل"
+    },
+    "staffGrid": {
+      "empty": "شبكة فريق العمل: اختر مجموعة لها قائمة أعضاء عامة"
+    },
+    "stats": {
+      "empty": "الإحصائيات: أضف عناصر للبدء"
+    },
+    "stream": {
+      "offline": "عنصر نائب لفيديو غير متصل"
+    },
+    "testimonial": {
+      "empty": "الشهادات: أضف اقتباسات للبدء"
+    },
+    "unknownType": "نوع عنصر غير معروف: {}",
+    "video": {
+      "ended": "انتهت الخدمة الحالية.",
+      "nextService": "وقت الخدمة التالية",
+      "sermonVideo": "فيديو العظة"
+    }
+  },
   "wrapper": {
     "allCaughtUp": "لقد اطلعت على كل شيء!",
+    "back": "رجوع",
     "chatWith": "Chat with",
     "clearAll": "مسح الكل",
     "clearAllNotificationsConfirm": "هل تريد مسح جميع الإشعارات؟",
+    "confirmDeleteConversation": "هل تريد حذف هذه المحادثة؟",
+    "conversationCount": "{} محادثة",
+    "conversationsCount": "عدد المحادثات: {}",
+    "conversationsIntro": "ابدأ محادثات هادفة مع أعضاء مجتمعك. ستظهر رسائلك هنا.",
     "currentChurch": "الكنيسة الحالية",
     "deleteChurch": "Delete",
+    "deleteConversation": "حذف المحادثة",
+    "deleteItem": "حذف العنصر",
     "deleteNotification": "حذف الإشعار",
     "editAccount": "تعديل الحساب",
     "editChurchProfile": "تعديل ملف الكنيسة الشخصي",
     "editProfile": "تعديل الملف الشخصي",
+    "invalidChurchData": "خطأ: تنسيق بيانات الكنيسة غير صالح",
+    "loadingChurches": "جارٍ تحميل الكنائس...",
     "logout": "Logout",
     "messages": "Messages",
     "newBadge": "جديد",
+    "newConversationHint": "انقر على الزر + أعلاه لبدء محادثتك الأولى",
     "newPrivateMessage": "رسالة خاصة جديدة",
+    "noChurches": "لا توجد كنائس متاحة",
+    "noConversations": "لا توجد محادثات",
+    "noConversationsYet": "لا توجد محادثات بعد",
+    "noMessagePreview": "لا تتوفر معاينة للرسالة",
     "noNotifications": "لا توجد إشعارات",
+    "noPeopleFound": "لم يتم العثور على أشخاص",
     "notifications": "Notifications",
+    "peopleFound": "عدد الأشخاص الذين تم العثور عليهم: {}",
+    "personFound": "تم العثور على {} شخص",
+    "primaryMenu": "القائمة الرئيسية",
     "privateConversation": "Private Conversation",
     "privateMessage": "رسالة خاصة",
     "profile": "Profile",
+    "searchByName": "البحث بالاسم...",
     "searchForPerson": "البحث عن شخص",
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
     "switchChurch": "Switch Church",
-    "viewDetails": "عرض التفاصيل"
+    "tryDifferentName": "جرّب البحث باسم مختلف",
+    "unknown": "غير معروف",
+    "unknownUser": "مستخدم غير معروف",
+    "viewDetails": "عرض التفاصيل",
+    "you": "أنت:"
   }
 }

@@ -20,6 +20,8 @@
     "delete": "Odstrániť",
     "edit": "Edit",
     "error": "Error",
+    "loading": "Načítava sa",
+    "no": "Nie",
     "optional": "Voliteľné",
     "pleaseWait": "Prosím čakajte...",
     "remove": "Odstrániť",
@@ -27,7 +29,8 @@
     "save": "Uložiť",
     "search": "Hľadať",
     "submit": "Submit",
-    "update": "Aktualizovať"
+    "update": "Aktualizovať",
+    "yes": "Áno"
   },
   "createPerson": {
     "addNewPerson": "Add a New Person",
@@ -38,28 +41,58 @@
   "donation": {
     "bankForm": {
       "accountNumber": "Číslo účtu",
+      "addNew": "Pridať nový bankový účet",
       "added": "Bankový účet pridaný. Overte si bankový účet, aby ste mohli darovať.",
+      "bothDepositsRequired": "Obe sumy vkladov sú povinné.",
       "company": "Spoločnosť",
+      "confirmFailed": "Nepodarilo sa potvrdiť bankový účet",
+      "connect": "Pripojiť bankový účet",
+      "connectError": "Chyba pri pripájaní bankového účtu",
+      "connectSecurely": "Bezpečne pripojte svoj bankový účet cez Stripe Financial Connections.",
+      "connectSecurelyNote": "Budete presmerovaní na prihlásenie do svojej banky a autorizáciu pripojenia. Vaše bankové prihlasovacie údaje s nami nikdy nie sú zdieľané.",
+      "connecting": "Pripája sa k vašej banke...",
       "firstDeposit": "Prvý vklad",
+      "guestConnectNote": "Prihlásite sa do svojej banky a autorizujete pripojenie. Vaše prihlasovacie údaje nikdy nie sú zdieľané.",
       "holderName": "Account holder name is required.",
       "individual": "Jednotlivec",
+      "microDeposits": "Bankový účet pridaný. Na overenie si skontrolujte malé vklady na výpise z účtu.",
       "name": "Meno majiteľa účtu",
       "needVerified": "Bankové účty budú musieť byť overené predtým, ako budete môcť darovať. Váš účet dostane dva malé vklady približne 1-3 pracovné dni. Budete musieť zadať sumy týchto vkladov, aby ste dokončili overenie vášho účtu výberom odkazu na overenie účtu vedľa vášho bankového účtu v časti spôsob platby.",
+      "notCompleted": "Pripojenie bankového účtu nebolo dokončené. Skúste to znova.",
+      "notVerifiedInstantly": "Tento bankový účet sa nepodarilo okamžite overiť. Darujte kartou alebo sa prihláste a pridajte bankový účet vo svojom profile darcu.",
+      "padConnect": "Bezpečne pridajte svoj kanadský bankový účet na vopred autorizované inkaso.",
+      "padConnectNote": "Zadáte číslo inštitúcie, tranzitné číslo a číslo účtu a prijmete mandát na inkaso. Vaše údaje spracúva Stripe.",
       "routingNumber": "Trasovací kód",
       "secondDeposit": "Druhý vklad",
+      "tokenError": "Chyba pri vytváraní bankového tokenu",
+      "tokenFailed": "Nepodarilo sa vytvoriť token",
       "twoDeposits": "Zadajte dva vklady, ktoré ste dostali na svoj účet, aby ste dokončili overenie bankového účtu.",
+      "unexpectedStatus": "Neočakávaný stav: {}",
+      "updateError": "Chyba pri aktualizácii bankového účtu",
       "updated": "Bankový účet aktualizovaný.",
       "validate": {
         "accountNumber": "Trasovací kód a číslo účtu sú povinné.",
         "holderName": "Je povinné meno majiteľa účtu."
       },
-      "verified": "Bankový účet overený."
+      "verified": "Bankový účet overený.",
+      "verifyError": "Chyba pri overovaní bankového účtu"
+    },
+    "captcha": {
+      "error": "Chyba overenia reCAPTCHA. Skúste to znova.",
+      "robot": "Overenie reCAPTCHA zlyhalo – bol zistený robot. Skúste to znova.",
+      "unexpected": "Neočakávaná odpoveď overenia reCAPTCHA: {}"
     },
     "cardForm": {
       "addNew": "Pridať novú kartu",
       "added": "Karta úspešne pridaná.",
+      "createError": "Chyba pri vytváraní karty",
+      "createFailed": "Vytvorenie karty zlyhalo",
+      "elementNotFound": "Prvok karty sa nenašiel",
       "expirationMonth": "Mesiac expirácie:",
+      "expirationRequired": "Mesiac a rok platnosti nemôžu byť prázdne.",
       "expirationYear": "Rok expirácie:",
+      "methodFailed": "Nepodarilo sa vytvoriť platobnú metódu",
+      "updateError": "Chyba pri aktualizácii karty",
       "updated": "Karta úspešne aktualizovaná."
     },
     "common": {
@@ -80,11 +113,14 @@
       "frequency": "Frekvencia",
       "fund": "Fond",
       "funds": "Fondy",
+      "loadingSettings": "Načítavajú sa nastavenia darovania…",
       "loginToManage": "Prihláste sa na správu existujúcich darov",
       "make": "Darovať",
       "makeRecurring": "Urobiť pravideľnú donáciu",
       "method": "Metóda",
       "monthly": "Mesačne",
+      "newCard": "Nová karta",
+      "noFunds": "Pre túto cirkev neboli nastavené žiadne fondy na dary. Kontaktujte svojho správcu.",
       "notes": "Notes",
       "orPayWith": "Or pay with",
       "preview": "Náhľad donácie",
@@ -95,6 +131,7 @@
       "thankYou": "Ďakujeme za vašu donáciu!",
       "tooLow": "Suma donácie musí byť väčšia ako 0,50 USD",
       "total": "Celková suma donácie",
+      "useSaved": "Použiť radšej uloženú platobnú metódu",
       "validate": {
         "amount": "Suma nemôže byť 0 USD.",
         "email": "Prosím zadajte svoju e-mailovú adresu.",
@@ -111,6 +148,16 @@
       "amount": "Suma",
       "fund": "Fond"
     },
+    "interval": {
+      "day": "{} deň",
+      "days": "{} dní",
+      "month": "{} mesiac",
+      "months": "{} mes.",
+      "week": "{} týždeň",
+      "weeks": "{} týž.",
+      "year": "{} rok",
+      "years": "{} roky"
+    },
     "kingdomFunding": {
       "enterBankDetails": "Enter your bank account details",
       "enterCardDetails": "Enter card details",
@@ -123,6 +170,7 @@
       "loadingPaymentForm": "Loading payment form...",
       "memo": "Memo (optional)",
       "missingTokenizationKey": "Missing tokenization key",
+      "nameOnAccount": "Meno majiteľa účtu",
       "payWithBank": "Bank (ACH)",
       "payWithCard": "Card",
       "paymentFormNotAvailable": "Payment form not available",
@@ -145,22 +193,74 @@
       "method": "Method",
       "willAppear": "Donations will appear once a donation has been entered."
     },
+    "payment": {
+      "authError": "Počas overovania totožnosti sa vyskytla chyba.",
+      "authFailed": "Overenie totožnosti zlyhalo.",
+      "authFailedRetry": "Overenie totožnosti zlyhalo. Skúste to znova.",
+      "authNotCompleted": "Overenie platby nebolo dokončené.",
+      "bankError": "Chyba pri spracovaní bankového daru",
+      "cardSaveError": "Pri ukladaní karty sa vyskytla chyba.",
+      "failed": "Platba zlyhala",
+      "gatewayUnsupported": "Spracovanie platieb cez Stripe nie je pre túto platobnú bránu dostupné",
+      "loadingOptions": "Načítavajú sa možnosti platby...",
+      "methodError": "Chyba platobnej metódy",
+      "methodProcessError": "Pri spracovaní vašej platobnej metódy sa vyskytla chyba.",
+      "noGateways": "Pre túto cirkev nie sú dostupné žiadne platobné brány.",
+      "notSuccessful": "Platba nebola úspešná.",
+      "onlineUnavailable": "Online platba nie je pre túto cirkev dostupná.",
+      "processError": "Pri spracovaní vašej platby sa vyskytla chyba.",
+      "processingFailed": "Spracovanie platby zlyhalo",
+      "processorUnavailable": "Spracovateľ platieb nie je dostupný. Skúste to znova.",
+      "saveError": "Pri ukladaní vašej platby sa vyskytla chyba.",
+      "stripeUnavailable": "Stripe nie je dostupný",
+      "unavailable": "Spracovanie platieb nie je dostupné",
+      "unexpectedErrorShort": "Vyskytla sa neočakávaná chyba",
+      "unknownError": "Neznáma chyba"
+    },
     "paymentMethods": {
       "addBank": "Pridať bankový účet",
       "addCard": "Pridať kartu",
+      "addMethod": "Pridať platobnú metódu",
+      "bank": "Banka",
+      "bankAccount": "Bankový účet",
+      "bankAccountAch": "Bankový účet (ACH)",
+      "bankAccountPad": "Bankový účet (PAD)",
+      "card": "Karta",
+      "cardSaved": "Karta úspešne uložená.",
       "confirmDelete": "Ste si istí, že chcete odstrániť túto spôsob platby?",
+      "creditDebitCard": "Kreditná/debetná karta",
       "deleteFailed": "Platobnú metódu sa nepodarilo odstrániť. Skúste to znova.",
       "deleted": "Spôsob platby odstránený.",
+      "formNotReady": "Formulár karty nie je pripravený.",
+      "formNotReadyRetry": "Formulár karty nie je pripravený. Počkajte a skúste to znova.",
+      "gatewayNotConfigured": "Platobná brána nie je nastavená na pridávanie platobných metód.",
       "inUse": "Táto platobná metóda sa používa pri opakovanom dare. Presuňte dar na inú platobnú metódu a potom túto odstráňte.",
       "noSavedMethods": "Žiadne uložené platobné metódy.",
+      "saveCard": "Uložiť kartu",
+      "saveFailed": "Nepodarilo sa uložiť platobnú metódu",
+      "title": "Platobné metódy",
+      "type": "Typ: {}",
       "verify": "Overiť účet"
     },
     "paypal": {
       "approved": "PayPal payment approved. Choose Donate to finish your gift.",
-      "captchaRequired": "Please complete the reCAPTCHA verification"
+      "captchaRequired": "Please complete the reCAPTCHA verification",
+      "cardFieldsUnavailable": "Polia karty PayPal nie sú dostupné. Vyžaduje sa HTTPS a aktivovaný účet obchodníka PayPal.",
+      "cardFieldsUnavailableRetry": "Polia karty PayPal nie sú dostupné. Uistite sa, že sa používa HTTPS a že sú povolené PayPal Hosted Fields.",
+      "cardNumber": "Číslo karty",
+      "checkoutFailed": "Platba cez PayPal zlyhala",
+      "checkoutUnavailable": "Platba cez PayPal nie je dostupná",
+      "cvv": "CVV",
+      "donateWithPayPal": "Darovať cez PayPal",
+      "enterCard": "Ak chcete pokračovať, zadajte úplné údaje karty.",
+      "expiry": "Platnosť do",
+      "fieldsNotAvailable": "PayPal Hosted Fields nie sú dostupné",
+      "invalidCard": "Zadajte platné údaje karty",
+      "loadingFields": "Načítavajú sa zabezpečené polia karty PayPal…"
     },
     "paystack": {
       "emailRequired": "An email address is required to pay with Paystack.",
+      "loadFailed": "Nepodarilo sa načítať Paystack",
       "paymentFailed": "Payment was not completed.",
       "popupHint": "You'll complete payment in a secure Paystack window. Card, mobile money and bank transfer are accepted.",
       "saveOnlyWithGift": "Payment methods are saved when you give — check \"Save this card\" while making a gift."
@@ -173,13 +273,21 @@
       "funds": "Fondy",
       "method": "Spôsob donácie",
       "notes": "Poznámky",
+      "oneTimeDonation": "Jednorazový dar",
+      "recurringCreated": "Pravidelný dar bol vytvorený. Ďakujeme za váš dar.",
+      "recurringDonation": "Pravidelný dar",
       "startingOn": "Začína dňa",
+      "thankYou": "Ďakujeme za váš dar.",
+      "title": "Náhľad daru",
       "total": "Celkom",
       "type": "Typ donácie",
       "weekly": "Weekly"
     },
     "recurring": {
       "amount": "Suma",
+      "cancelFailed": "Nepodarilo sa zrušiť pravidelný dar. Skúste to znova.",
+      "cancelTooltip": "Zrušiť pravidelný dar",
+      "confirmCancel": "Ste si istí, že chcete zrušiť tento pravidelný dar?",
       "confirmPause": "Ste si istí, že chcete pozastaviť túto pravidelnú donáciu?",
       "every": "Každých",
       "interval": "Interval",
@@ -193,10 +301,37 @@
       "resumeFailed": "Nepodarilo sa obnoviť pravidelnú donáciu. Skúste to znova.",
       "resumeTooltip": "Obnoviť pravidelnú donáciu",
       "resumedMessage": "Pravidelná donácia obnovená.",
-      "startDate": "Dátum začatia"
+      "startDate": "Dátum začatia",
+      "title": "Pravidelné dary"
     }
   },
   "eventCalendar": {
+    "addAllGroupEvents": "Pridať všetky udalosti skupiny",
+    "addEvent": "Pridať udalosť",
+    "addGroup": "Pridať skupinu",
+    "addSpecificEvents": "Pridať konkrétne udalosti",
+    "allDates": "Všetky termíny",
+    "allDay": "Celý deň",
+    "allDayAria": "Označiť udalosť ako celodennú",
+    "cancelLower": "zrušiť",
+    "clickEventToAdd": "*Kliknutím na udalosť ju pridáte do vybraného kalendára.*",
+    "confirmDelete": "Ste si istí, že chcete odstrániť túto udalosť?",
+    "copied": "Skopírované do schránky!",
+    "copyIcsLink": "Kopírovať odkaz ICS",
+    "deleteEvent": "Odstrániť udalosť",
+    "deleteRecurringEvent": "Odstrániť opakujúcu sa udalosť",
+    "downloadIcsFile": "Stiahnuť súbor ICS",
+    "editEvent": "Upraviť udalosť",
+    "editRecurringEvent": "Upraviť opakujúcu sa udalosť",
+    "endDateAria": "Dátum konca udalosti",
+    "endDateTimeAria": "Dátum a čas konca udalosti",
+    "endTime": "Čas konca",
+    "followingDates": "Tento a všetky nasledujúce termíny",
+    "justThisDate": "Iba tento termín",
+    "noEventsToAdd": "*Nenašli sa žiadne udalosti. Pred pridaním do vybraného kalendára pridajte udalosti do jednotlivej skupiny.*",
+    "noGroups": "Nenašli sa žiadne skupiny.",
+    "private": "Súkromné: ",
+    "privateAria": "Prepnúť súkromie udalosti",
     "recurring": {
       "day": {
         "friday": "Piatok",
@@ -235,7 +370,36 @@
         "third": "tretí"
       },
       "toggleWeekday": "Prepnúť {} pre týždenné opakovanie"
-    }
+    },
+    "recurringAria": "Označiť udalosť ako opakujúcu sa",
+    "recurringLabel": "Opakujúca sa",
+    "saveEvent": "Uložiť udalosť",
+    "selectGroup": "Vyberte skupinu",
+    "startDateAria": "Dátum začiatku udalosti",
+    "startDateTimeAria": "Dátum a čas začiatku udalosti",
+    "startTime": "Čas začiatku",
+    "subscribe": "Odoberať",
+    "subscribeTitle": "Odoberať kalendár",
+    "subscribeTooltip": "Skopírujte URL a pridajte ju do Kalendára Google (alebo iného)",
+    "title": "Názov",
+    "titleAria": "Názov udalosti",
+    "titleRequired": "Zadajte názov",
+    "toolbar": {
+      "agenda": "Agenda",
+      "allDay": "Celý deň",
+      "back": "Späť",
+      "date": "Dátum",
+      "day": "Deň",
+      "event": "Udalosť",
+      "month": "Mesiac",
+      "more": "+{} ďalších",
+      "next": "Ďalej",
+      "noEvents": "V tomto období nie sú žiadne udalosti.",
+      "time": "Čas",
+      "today": "Dnes",
+      "week": "Týždeň"
+    },
+    "viewEvent": "Zobraziť udalosť"
   },
   "fileUpload": {
     "file": "File",
@@ -249,10 +413,12 @@
     "confirmDelete": "Ste si istí, že chcete odstrániť tieto údaje formulára?",
     "continue": "Pokračovať",
     "editForm": "Upraviť formulár",
+    "field": "Pole",
     "fileHelp": "PDF, JPG alebo PNG, max. 10 MB.",
     "fileTooLarge": "Súbor môže mať najviac 10 MB.",
     "fileTypeError": "Vyberte súbor PDF, JPG alebo PNG.",
     "isRequired": "je povinný",
+    "paymentUnsupported": "Spracovanie platieb vyžaduje integráciu s poskytovateľom platieb",
     "removeFile": "Odstrániť",
     "stepProgress": "{current} z {total}",
     "submit": "Odoslať",
@@ -264,10 +430,96 @@
   "gallery": {
     "aspectRatio": "Pomer strán",
     "confirmDelete": "Ste si istí, že chcete odstrániť tento obrázok z galérie?",
-    "freeForm": "Voľná forma"
+    "deleteImage": "Odstrániť obrázok",
+    "freeForm": "Voľná forma",
+    "gallery": "Galéria",
+    "selectImage": "Vybrať obrázok",
+    "selectPhoto": "Vyberte fotku",
+    "stockPhotos": "Fotky z fotobanky",
+    "upload": "Nahrať",
+    "uploadFailed": "Spracovanie obrázka je dokončené, ale nahrávanie zlyhalo. API nemusí byť v tomto prostredí dostupné."
   },
   "htmlEditor": {
-    "customHtml": "Tento e-mail používa vlastný HTML. Na jeho úpravu použite HTML Source."
+    "alignCenter": "Zarovnať na stred",
+    "alignLeft": "Zarovnať vľavo",
+    "alignRight": "Zarovnať vpravo",
+    "appearance": "Vzhľad",
+    "backgroundColor": "Farba pozadia",
+    "bold": "Tučné",
+    "bulletList": "Zoznam s odrážkami",
+    "bulletedList": "Zoznam s odrážkami",
+    "button": "Tlačidlo",
+    "clearFormatting": "Vymazať formátovanie",
+    "code": "Kód",
+    "codeBlock": "Blok kódu",
+    "customHtml": "Tento e-mail používa vlastný HTML. Na jeho úpravu použite HTML Source.",
+    "customHtmlTitle": "Vlastné HTML",
+    "editLink": "Upraviť odkaz",
+    "enterHtml": "Zadajte HTML kód...",
+    "fontSize": "Veľkosť písma",
+    "formatBold": "Formátovať text ako tučný",
+    "formatItalic": "Formátovať text ako kurzívu",
+    "formatStrikethrough": "Formátovať text ako prečiarknutý",
+    "formatSubscript": "Formátovať text ako dolný index",
+    "formatSuperscript": "Formátovať text ako horný index",
+    "formatUnderline": "Formátovať text ako podčiarknutý",
+    "fullWidthButton": "Tlačidlo na celú šírku",
+    "heading": "Nadpis",
+    "heading1": "Nadpis 1",
+    "heading2": "Nadpis 2",
+    "heading3": "Nadpis 3",
+    "heading4": "Nadpis 4",
+    "heading5": "Nadpis 5",
+    "heading6": "Nadpis 6",
+    "horizontalRule": "Vodorovná čiara",
+    "htmlEditor": "HTML editor",
+    "htmlSource": "Zdrojový kód HTML",
+    "insertCodeBlock": "Vložiť blok kódu",
+    "insertLink": "Vložiť odkaz",
+    "italic": "Kurzíva",
+    "justify": "Zarovnať do bloku",
+    "normal": "Normálne",
+    "numberedList": "Číslovaný zoznam",
+    "openNewWindow": "Otvoriť v novom okne",
+    "preview": "Náhľad",
+    "quote": "Citát",
+    "redo": "Znova",
+    "size": "Veľkosť",
+    "sizes": {
+      "large": "Veľké",
+      "medium": "Stredné",
+      "small": "Malé"
+    },
+    "standardLink": "Štandardný odkaz",
+    "startTyping": "Začnite písať...",
+    "startTypingHtml": "Začnite písať svoj HTML obsah...",
+    "strikethrough": "Prečiarknuté",
+    "subscript": "Dolný index",
+    "superscript": "Horný index",
+    "textColor": "Farba textu",
+    "underline": "Podčiarknuté",
+    "undo": "Vrátiť späť",
+    "url": "URL",
+    "variant": "Variant",
+    "variants": {
+      "accent": "Akcent",
+      "danger": "Nebezpečenstvo",
+      "dark": "Tmavá",
+      "darkAccent": "Tmavý akcent",
+      "info": "Informácia",
+      "light": "Svetlá",
+      "lightAccent": "Svetlý akcent",
+      "primary": "Primárna",
+      "secondary": "Sekundárna",
+      "success": "Úspech",
+      "transparentAccent": "Priehľadný akcent",
+      "transparentDark": "Priehľadná tmavá",
+      "transparentDarkAccent": "Priehľadný tmavý akcent",
+      "transparentLight": "Priehľadná svetlá",
+      "transparentLightAccent": "Priehľadný svetlý akcent",
+      "warning": "Upozornenie"
+    },
+    "visualEditor": "Vizuálny editor"
   },
   "iconPicker": {
     "iconsAvailable": "icons available",
@@ -275,19 +527,32 @@
     "search": "Search icons..."
   },
   "login": {
+    "accessChurch": "Zadajte svoj e-mail a heslo pre prístup k svojej cirkvi",
     "accountExists": "Už máte účet ChurchApps. Prihláste sa pomocou neho.",
+    "alreadyHaveAccount": "Už máte účet?",
+    "backToSignIn": "Späť na prihlásenie",
+    "churchLogo": "Logo cirkvi",
+    "churchNameLogo": "Logo {}",
+    "codeSentTo": "Na adresu {} sme poslali 6-miestny kód.",
     "continueGoogle": "Continue with Google",
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
+    "createAccountIntro": "Vytvorte si nový účet pre prístup k svojej cirkvi",
+    "createAccountTitle": "Vytvoriť účet",
+    "donate": "Darovať",
     "email": "Email",
     "emailCode": "Poslať kód e-mailom",
     "emailCodeInstructions": "Zadajte svoj e-mail a pošleme vám 6-miestny kód na prihlásenie.",
     "emailCodeTitle": "Prihlásenie pomocou kódu",
+    "emailForCode": "Zadajte svoj e-mail a pošleme vám overovací kód",
     "enterCode": "Zadajte overovací kód",
     "enterCodeInstructions": "Zadajte 6-miestny kód, ktorý sme vám práve poslali e-mailom.",
     "expiredLink": "Aktuálny odkaz vypršal.",
     "forgot": "Zabudli ste heslo",
     "goLogin": "Go to Login",
+    "invalidCode": "Neplatný kód",
+    "linkExpired": "Platnosť vášho odkazu vypršala",
+    "loggedOut": "Boli ste úspešne odhlásení.",
     "login": "Prihlásiť sa",
     "mfaCode": "Kód",
     "mfaInstructions": "Zadajte 6-miestny kód z overovacej aplikácie alebo jeden zo svojich záložných kódov.",
@@ -297,18 +562,30 @@
     "noAccountFound": "Pre tento e-mail sa nenašiel žiadny účet. Pokračujte registráciou.",
     "or": "or",
     "password": "Heslo",
+    "recordFound": "Našli sme váš záznam v {}. Dokončite registráciu a prepojte svoj účet.",
     "register": "Registrovať sa",
     "registerThankYou": "Ďakujeme za registráciu! Skontrolujte si prosím e-mail a overte si svoj účet.",
+    "reportBug": "Nahlásiť chybu",
     "requestLink": "Požiadať o nový odkaz na resetovanie",
     "resendCode": "Odoslať kód znova",
+    "resendCodeFailed": "Nepodarilo sa znova odoslať kód",
+    "resendCodeIn": "Znova odoslať kód o {} s",
     "reset": "Resetovať",
+    "resetFailed": "Vaše heslo sa nepodarilo obnoviť. Skontrolujte pripojenie a skúste to znova.",
     "resetInstructions": "Zadajte svoju e-mailovú adresu a požiadajte o resetovanie hesla.",
     "resetPassword": "Resetovať heslo",
     "resetSent": "Password reset email sent!",
     "sendCode": "Odoslať kód",
+    "sending": "Odosiela sa...",
     "setPassword": "Nastaviť heslo",
+    "setPasswordPrompt": "Nastavte si heslo.",
+    "setPasswordWelcome": "Vitajte späť, {}. Nastavte si heslo.",
     "signIn": "Prihlásiť sa",
+    "signInLink": "Prihlásiť sa",
     "signInTitle": "Prosím prihláste sa",
+    "tagline": "Služba, ktorá sa podporuje, nie predáva",
+    "togglePassword": "prepnúť viditeľnosť hesla",
+    "tooManyRequests": "Príliš veľa požiadaviek",
     "usePassword": "Prihlásiť sa heslom",
     "validate": {
       "code": "Zadajte 6-miestny kód.",
@@ -329,8 +606,21 @@
   },
   "markdownEditor": {
     "content": "Obsah",
+    "enterText": "Zadajte text...",
+    "formatBold": "Formátovať tučne",
+    "formatCode": "Formátovať ako kód",
+    "formatItalics": "Formátovať kurzívou",
+    "formatUnderline": "Formátovať podčiarknutím",
+    "formattingOptions": "Možnosti formátovania",
+    "fullScreen": "Celá obrazovka",
+    "insertImage": "Vložiť obrázok",
+    "largeHeading": "Veľký nadpis",
     "markdownEditor": "Markdown Editor",
-    "markdownGuide": "Sprievodca Markdown"
+    "markdownGuide": "Sprievodca Markdown",
+    "openNewWindow": "- Otvoriť v novom okne",
+    "smallHeading": "Malý nadpis",
+    "textFormat": "Formát textu",
+    "url": "URL"
   },
   "month": {
     "april": "April",
@@ -347,21 +637,36 @@
     "september": "September"
   },
   "notes": {
+    "addNote": "Pridať poznámku",
+    "cantEditOthers": "Nemôžete upraviť správy odoslané inými.",
     "comment": "komentár",
     "comments": "komentáre",
     "confirmDelete": "Odstrániť túto poznámku? Túto akciu nemožno vrátiť späť.",
     "deletedNote": "Odstránená poznámka",
     "deletedNoteBy": "Poznámka od {name}, {posted} · odstránená {deleted}",
+    "editMessage": "Upravte svoju správu...",
+    "editNote": "Upraviť poznámku",
+    "edited": "(upravené)",
     "editedViewHistory": "(upravené · zobraziť históriu)",
+    "emoji": {
+      "gestures": "Gestá",
+      "hearts": "Srdcia a symboly",
+      "objects": "Predmety",
+      "smileys": "Smajlíky"
+    },
+    "enableNotifications": "Povoliť notifikácie",
     "formatBold": "Tučné",
     "formatBullets": "Zoznam s odrážkami",
     "formatItalic": "Kurzíva",
     "formatNumbered": "Číslovaný zoznam",
+    "muteNotifications": "Stlmiť notifikácie",
     "notes": "Poznámky",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
     "openFile": "Open file",
+    "saveFailed": "Nepodarilo sa uložiť správu. Skúste to znova.",
     "startConversation": "Start a conversation",
+    "typeMessage": "Napíšte správu...",
     "validate": {
       "content": "Prosím zadajte poznámku."
     },
@@ -369,6 +674,7 @@
     "viewHistory": "Zobraziť históriu"
   },
   "person": {
+    "avatar": "Profilový obrázok používateľa",
     "email": "Email",
     "firstName": "Krstné meno",
     "lastName": "Priezvisko",
@@ -426,15 +732,23 @@
     "linkCopied": "Odkaz skopírovaný",
     "playlists": "Zoznamy skladieb",
     "share": "Zdieľať",
+    "shareText": "Pozrite si túto kázeň: \"{title}\" {url}",
     "unableToShare": "Zdieľanie zlyhalo"
   },
   "stockPhotos": {
     "photoBy": "Fotografia od:",
-    "providedBy": "Archívne fotografie poskytuje"
+    "providedBy": "Archívne fotografie poskytuje",
+    "searchTerm": "Hľadaný výraz"
   },
   "support": {
     "discussions": "Fórum podpory",
-    "documentation": "Dokumentácia"
+    "documentation": "Dokumentácia",
+    "featuresTour": "Prehliadka funkcií",
+    "forum": "Fórum",
+    "getSupport": "Získať podporu",
+    "openHelp": "Otvoriť pomoc podpory",
+    "reportIssue": "Nahlásiť problém",
+    "viewDocumentation": "Zobraziť dokumentáciu"
   },
   "validation": {
     "date": "Zadajte platný dátum",
@@ -447,31 +761,169 @@
     "phone": "Zadajte platné telefónne číslo",
     "required": "Toto pole je povinné"
   },
+  "websiteElement": {
+    "announcement": {
+      "dismiss": "Zavrieť oznámenie",
+      "label": "Oznámenie",
+      "learnMore": "Zistiť viac"
+    },
+    "box": {
+      "drop": "Presuňte sem a pridajte do poľa",
+      "empty": "Pole: pridajte prvky"
+    },
+    "button": {
+      "label": "Odkaz tlačidla"
+    },
+    "calendar": {
+      "notSelected": "Nie je vybraný žiadny kalendár. Nastavte prosím tento prvok.",
+      "unknownType": "Neznámy typ kalendára: {}"
+    },
+    "campaign": {
+      "donation": "{} dar",
+      "donations": "Počet darov: {}",
+      "empty": "Priebeh kampane: vyberte fond a nastavte cieľ",
+      "give": "Darovať",
+      "raised": "Vyzbierané {raised} z cieľa {goal}"
+    },
+    "carousel": {
+      "drop": "Presuňte sem a pridajte snímku"
+    },
+    "countdown": {
+      "days": "Dni",
+      "hours": "Hodiny",
+      "minutes": "Minúty",
+      "seconds": "Sekundy",
+      "starting": "Začíname!"
+    },
+    "donateLink": {
+      "custom": "Darovať vlastnú sumu",
+      "donateAmount": "Darovať ${}",
+      "donateNow": "DAROVAŤ TERAZ",
+      "options": "Možnosti darovania",
+      "other": "Iné"
+    },
+    "donation": {
+      "form": "Formulár na darovanie",
+      "missingCaptchaKey": "Formulár na darovanie sa nedá načítať: chýba kľúč stránky reCAPTCHA",
+      "previewNote": "Náhľad je dostupný na publikovanej stránke"
+    },
+    "dropHere": "Presuňte sem a pridajte",
+    "dropZone": "Oblasť na presunutie: {}",
+    "form": {
+      "fillAgain": "Vyplniť znova",
+      "submitted": "Váš formulár bol úspešne odoslaný."
+    },
+    "gallery": {
+      "empty": "Galéria: začnite pridaním fotiek",
+      "next": "Ďalej",
+      "previous": "Predchádzajúce"
+    },
+    "groups": {
+      "allCategories": "Všetky kategórie",
+      "category": "Kategória",
+      "noDescription": "Nebol poskytnutý žiadny popis.",
+      "noGroups": "Nenašli sa žiadne skupiny",
+      "noMatches": "Vašim filtrom nezodpovedajú žiadne skupiny.",
+      "search": "Hľadať skupiny podľa názvu alebo popisu"
+    },
+    "image": {
+      "closeLightbox": "Zavrieť zväčšený obrázok",
+      "lightbox": "Zväčšený obrázok"
+    },
+    "launcher": {
+      "close": "Zavrieť ponuku",
+      "open": "Otvoriť ponuku"
+    },
+    "podcast": {
+      "artwork": "Obal podcastu",
+      "downloadEpisode": "Stiahnuť {}",
+      "durationHours": "{hours} h {minutes} min",
+      "empty": "Podcast: zadajte URL RSS kanála podcastu na zobrazenie epizód",
+      "episode": "epizóda",
+      "episodeNumber": "Epizóda {}",
+      "loadError": "Kanál podcastu sa nedá načítať",
+      "noEpisodes": "Zatiaľ žiadne epizódy.",
+      "shareEpisode": "Zdieľať {}",
+      "shareText": "Vypočujte si túto epizódu: \"{title}\" {url}",
+      "unavailable": "Tento podcast momentálne nie je dostupný."
+    },
+    "row": {
+      "drop": "Presuňte sem a pridajte do riadka"
+    },
+    "serviceTimes": {
+      "empty": "Časy bohoslužieb: nenašli sa žiadne publikované bohoslužby",
+      "title": "Časy bohoslužieb"
+    },
+    "socialIcons": {
+      "empty": "Ikony sociálnych sietí: pridajte aspoň jednu URL profilu"
+    },
+    "staffGrid": {
+      "empty": "Mriežka tímu: vyberte skupinu s verejným zoznamom členov"
+    },
+    "stats": {
+      "empty": "Štatistiky: začnite pridaním položiek"
+    },
+    "stream": {
+      "offline": "Zástupný symbol pre offline video"
+    },
+    "testimonial": {
+      "empty": "Svedectvá: začnite pridaním citátov"
+    },
+    "unknownType": "Neznámy typ prvku: {}",
+    "video": {
+      "ended": "Aktuálna bohoslužba sa skončila.",
+      "nextService": "Čas najbližšej bohoslužby",
+      "sermonVideo": "Video kázne"
+    }
+  },
   "wrapper": {
     "allCaughtUp": "Všetko máte prečítané!",
+    "back": "Späť",
     "chatWith": "Chat with",
     "clearAll": "Vymazať všetko",
     "clearAllNotificationsConfirm": "Vymazať všetky upozornenia?",
+    "confirmDeleteConversation": "Odstrániť túto konverzáciu?",
+    "conversationCount": "{} konverzácia",
+    "conversationsCount": "Konverzácie: {}",
+    "conversationsIntro": "Začnite zmysluplné konverzácie s členmi svojho spoločenstva. Vaše správy sa zobrazia tu.",
     "currentChurch": "Aktuálny zbor",
     "deleteChurch": "Delete",
+    "deleteConversation": "Odstrániť konverzáciu",
+    "deleteItem": "Vymazať položku",
     "deleteNotification": "Odstrániť upozornenie",
     "editAccount": "Upraviť účet",
     "editChurchProfile": "Upraviť profil v zbore",
     "editProfile": "Upraviť profil",
+    "invalidChurchData": "Chyba: neplatný formát údajov cirkvi",
+    "loadingChurches": "Načítavajú sa cirkvi...",
     "logout": "Logout",
     "messages": "Messages",
     "newBadge": "Nové",
+    "newConversationHint": "Kliknite na tlačidlo + vyššie a začnite svoju prvú konverzáciu",
     "newPrivateMessage": "Nová súkromná správa",
+    "noChurches": "Nie sú dostupné žiadne cirkvi",
+    "noConversations": "Žiadne konverzácie",
+    "noConversationsYet": "Zatiaľ žiadne konverzácie",
+    "noMessagePreview": "Náhľad správy nie je dostupný",
     "noNotifications": "Žiadne upozornenia",
+    "noPeopleFound": "Nenašli sa žiadni ľudia",
     "notifications": "Notifications",
+    "peopleFound": "Počet nájdených ľudí: {}",
+    "personFound": "Nájdená {} osoba",
+    "primaryMenu": "Hlavná ponuka",
     "privateConversation": "Private Conversation",
     "privateMessage": "Súkromná správa",
     "profile": "Profile",
+    "searchByName": "Hľadať podľa mena...",
     "searchForPerson": "Hľadať osobu",
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
     "switchChurch": "Switch Church",
-    "viewDetails": "Zobraziť podrobnosti"
+    "tryDifferentName": "Skúste hľadať iné meno",
+    "unknown": "Neznáme",
+    "unknownUser": "Neznámy používateľ",
+    "viewDetails": "Zobraziť podrobnosti",
+    "you": "Vy:"
   }
 }

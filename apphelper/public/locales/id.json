@@ -20,6 +20,8 @@
     "delete": "Hapus",
     "edit": "Edit",
     "error": "Error",
+    "loading": "Memuat",
+    "no": "Tidak",
     "optional": "Opsional",
     "pleaseWait": "Silakan tunggu...",
     "remove": "Hapus",
@@ -27,7 +29,8 @@
     "save": "Simpan",
     "search": "Cari",
     "submit": "Submit",
-    "update": "Perbarui"
+    "update": "Perbarui",
+    "yes": "Ya"
   },
   "createPerson": {
     "addNewPerson": "Add a New Person",
@@ -38,28 +41,58 @@
   "donation": {
     "bankForm": {
       "accountNumber": "Nomor Rekening",
+      "addNew": "Tambah Rekening Bank Baru",
       "added": "Rekening bank ditambahkan. Verifikasi rekening bank Anda untuk melakukan donasi.",
+      "bothDepositsRequired": "Kedua jumlah setoran wajib diisi.",
       "company": "Perusahaan",
+      "confirmFailed": "Gagal mengonfirmasi rekening bank",
+      "connect": "Hubungkan Rekening Bank",
+      "connectError": "Kesalahan saat menghubungkan rekening bank",
+      "connectSecurely": "Hubungkan rekening bank Anda dengan aman menggunakan Stripe Financial Connections.",
+      "connectSecurelyNote": "Anda akan dialihkan untuk masuk ke bank Anda dan mengizinkan koneksi. Kredensial bank Anda tidak pernah dibagikan kepada kami.",
+      "connecting": "Menghubungkan ke bank Anda...",
       "firstDeposit": "Setoran Pertama",
+      "guestConnectNote": "Anda akan masuk ke bank Anda untuk mengizinkan koneksi. Kredensial Anda tidak pernah dibagikan.",
       "holderName": "Account holder name is required.",
       "individual": "Individu",
+      "microDeposits": "Rekening bank ditambahkan. Silakan periksa laporan rekening Anda untuk setoran mikro guna verifikasi.",
       "name": "Nama Pemegang Rekening",
       "needVerified": "Rekening bank perlu diverifikasi sebelum melakukan donasi apa pun. Akun Anda akan menerima dua setoran kecil dalam waktu sekitar 1-3 hari kerja. Anda perlu memasukkan jumlah setoran tersebut untuk menyelesaikan verifikasi akun Anda dengan memilih tautan verifikasi akun di sebelah rekening bank Anda di bagian metode pembayaran.",
+      "notCompleted": "Koneksi rekening bank belum selesai. Silakan coba lagi.",
+      "notVerifiedInstantly": "Rekening bank ini tidak dapat diverifikasi secara instan. Silakan berdonasi dengan kartu, atau masuk dan tambahkan rekening bank di profil donasi Anda.",
+      "padConnect": "Tambahkan rekening bank Kanada Anda dengan aman untuk debit praotorisasi.",
+      "padConnectNote": "Anda akan memasukkan nomor institusi, transit, dan rekening serta menyetujui mandat debit. Data Anda ditangani oleh Stripe.",
       "routingNumber": "Nomor Perutean",
       "secondDeposit": "Setoran Kedua",
+      "tokenError": "Kesalahan saat membuat token bank",
+      "tokenFailed": "Gagal membuat token",
       "twoDeposits": "Masukkan dua setoran yang Anda terima di akun Anda untuk menyelesaikan verifikasi rekening bank Anda.",
+      "unexpectedStatus": "Status tak terduga: {}",
+      "updateError": "Kesalahan saat memperbarui rekening bank",
       "updated": "Rekening bank diperbarui.",
       "validate": {
         "accountNumber": "Nomor perutean dan nomor rekening diperlukan.",
         "holderName": "Nama pemegang rekening diperlukan."
       },
-      "verified": "Rekening bank diverifikasi."
+      "verified": "Rekening bank diverifikasi.",
+      "verifyError": "Kesalahan saat memverifikasi rekening bank"
+    },
+    "captcha": {
+      "error": "Kesalahan verifikasi reCAPTCHA. Silakan coba lagi.",
+      "robot": "Verifikasi reCAPTCHA gagal - terdeteksi sebagai robot. Silakan coba lagi.",
+      "unexpected": "Respons verifikasi reCAPTCHA tak terduga: {}"
     },
     "cardForm": {
       "addNew": "Tambah Kartu Baru",
       "added": "Kartu berhasil ditambahkan.",
+      "createError": "Kesalahan saat membuat kartu",
+      "createFailed": "Pembuatan kartu gagal",
+      "elementNotFound": "Elemen kartu tidak ditemukan",
       "expirationMonth": "Bulan Kadaluarsa:",
+      "expirationRequired": "Bulan dan tahun kedaluwarsa tidak boleh kosong.",
       "expirationYear": "Tahun Kadaluarsa:",
+      "methodFailed": "Gagal membuat metode pembayaran",
+      "updateError": "Kesalahan saat memperbarui kartu",
       "updated": "Kartu berhasil diperbarui."
     },
     "common": {
@@ -80,11 +113,14 @@
       "frequency": "Frekuensi",
       "fund": "Dana",
       "funds": "Dana",
+      "loadingSettings": "Memuat pengaturan donasi…",
       "loginToManage": "Masuk untuk mengelola donasi yang ada",
       "make": "Buat Donasi",
       "makeRecurring": "Buat Donasi Berulang",
       "method": "Metode",
       "monthly": "Bulanan",
+      "newCard": "Kartu baru",
+      "noFunds": "Belum ada dana donasi yang dikonfigurasi untuk gereja ini. Silakan hubungi administrator Anda.",
       "notes": "Notes",
       "orPayWith": "Or pay with",
       "preview": "Pratinjau Donasi",
@@ -95,6 +131,7 @@
       "thankYou": "Terima kasih atas donasi Anda!",
       "tooLow": "Jumlah donasi harus lebih besar dari $0,50",
       "total": "Jumlah Donasi Total",
+      "useSaved": "Gunakan metode pembayaran tersimpan",
       "validate": {
         "amount": "Jumlah tidak boleh $0.",
         "email": "Silakan masukkan alamat email Anda.",
@@ -111,6 +148,16 @@
       "amount": "Jumlah",
       "fund": "Dana"
     },
+    "interval": {
+      "day": "{} hari",
+      "days": "{} hari",
+      "month": "{} bulan",
+      "months": "{} bulan",
+      "week": "{} minggu",
+      "weeks": "{} minggu",
+      "year": "{} tahun",
+      "years": "{} tahun"
+    },
     "kingdomFunding": {
       "enterBankDetails": "Enter your bank account details",
       "enterCardDetails": "Enter card details",
@@ -123,6 +170,7 @@
       "loadingPaymentForm": "Loading payment form...",
       "memo": "Memo (optional)",
       "missingTokenizationKey": "Missing tokenization key",
+      "nameOnAccount": "Nama pada Rekening",
       "payWithBank": "Bank (ACH)",
       "payWithCard": "Card",
       "paymentFormNotAvailable": "Payment form not available",
@@ -145,22 +193,74 @@
       "method": "Method",
       "willAppear": "Donations will appear once a donation has been entered."
     },
+    "payment": {
+      "authError": "Terjadi kesalahan saat autentikasi.",
+      "authFailed": "Autentikasi gagal.",
+      "authFailedRetry": "Autentikasi gagal. Silakan coba lagi.",
+      "authNotCompleted": "Autentikasi pembayaran belum selesai.",
+      "bankError": "Kesalahan saat memproses donasi bank",
+      "cardSaveError": "Terjadi kesalahan saat menyimpan kartu.",
+      "failed": "Pembayaran gagal",
+      "gatewayUnsupported": "Pemrosesan pembayaran Stripe tidak tersedia untuk gateway ini",
+      "loadingOptions": "Memuat opsi pembayaran...",
+      "methodError": "Kesalahan metode pembayaran",
+      "methodProcessError": "Terjadi kesalahan saat memproses metode pembayaran Anda.",
+      "noGateways": "Tidak ada gateway pembayaran yang tersedia untuk gereja ini.",
+      "notSuccessful": "Pembayaran tidak berhasil.",
+      "onlineUnavailable": "Pembayaran online tidak tersedia untuk gereja ini.",
+      "processError": "Terjadi kesalahan saat memproses pembayaran Anda.",
+      "processingFailed": "Pemrosesan pembayaran gagal",
+      "processorUnavailable": "Pemroses pembayaran tidak tersedia. Silakan coba lagi.",
+      "saveError": "Terjadi kesalahan saat menyimpan pembayaran Anda.",
+      "stripeUnavailable": "Stripe tidak tersedia",
+      "unavailable": "Pemrosesan pembayaran tidak tersedia",
+      "unexpectedErrorShort": "Terjadi kesalahan tak terduga",
+      "unknownError": "Kesalahan tidak diketahui"
+    },
     "paymentMethods": {
       "addBank": "Tambah Rekening Bank",
       "addCard": "Tambah Kartu",
+      "addMethod": "Tambah Metode Pembayaran",
+      "bank": "Bank",
+      "bankAccount": "Rekening Bank",
+      "bankAccountAch": "Rekening Bank (ACH)",
+      "bankAccountPad": "Rekening Bank (PAD)",
+      "card": "Kartu",
+      "cardSaved": "Kartu berhasil disimpan.",
       "confirmDelete": "Apakah Anda yakin ingin menghapus metode pembayaran ini?",
+      "creditDebitCard": "Kartu Kredit/Debit",
       "deleteFailed": "Gagal menghapus metode pembayaran. Silakan coba lagi.",
       "deleted": "Metode pembayaran dihapus.",
+      "formNotReady": "Formulir kartu belum siap.",
+      "formNotReadyRetry": "Formulir kartu belum siap. Harap tunggu dan coba lagi.",
+      "gatewayNotConfigured": "Gateway belum dikonfigurasi untuk menambahkan metode pembayaran.",
       "inUse": "Metode pembayaran ini digunakan oleh donasi berulang. Pindahkan donasi ke metode pembayaran lain, lalu hapus metode ini.",
       "noSavedMethods": "Tidak ada metode pembayaran tersimpan.",
+      "saveCard": "Simpan Kartu",
+      "saveFailed": "Gagal menyimpan metode pembayaran",
+      "title": "Metode pembayaran",
+      "type": "Jenis: {}",
       "verify": "Verifikasi Akun"
     },
     "paypal": {
       "approved": "PayPal payment approved. Choose Donate to finish your gift.",
-      "captchaRequired": "Please complete the reCAPTCHA verification"
+      "captchaRequired": "Please complete the reCAPTCHA verification",
+      "cardFieldsUnavailable": "Kolom kartu PayPal tidak tersedia. Ini memerlukan HTTPS dan merchant PayPal yang aktif.",
+      "cardFieldsUnavailableRetry": "Kolom kartu PayPal tidak tersedia. Pastikan HTTPS dan PayPal Hosted Fields diaktifkan.",
+      "cardNumber": "Nomor Kartu",
+      "checkoutFailed": "Checkout PayPal gagal",
+      "checkoutUnavailable": "Checkout PayPal tidak tersedia",
+      "cvv": "CVV",
+      "donateWithPayPal": "Donasi dengan PayPal",
+      "enterCard": "Masukkan detail kartu lengkap untuk melanjutkan.",
+      "expiry": "Kedaluwarsa",
+      "fieldsNotAvailable": "PayPal Hosted Fields tidak tersedia",
+      "invalidCard": "Harap berikan informasi kartu yang valid",
+      "loadingFields": "Memuat kolom kartu aman PayPal…"
     },
     "paystack": {
       "emailRequired": "An email address is required to pay with Paystack.",
+      "loadFailed": "Gagal memuat Paystack",
       "paymentFailed": "Payment was not completed.",
       "popupHint": "You'll complete payment in a secure Paystack window. Card, mobile money and bank transfer are accepted.",
       "saveOnlyWithGift": "Payment methods are saved when you give — check \"Save this card\" while making a gift."
@@ -173,13 +273,21 @@
       "funds": "Dana",
       "method": "Metode Donasi",
       "notes": "Catatan",
+      "oneTimeDonation": "Donasi Satu Kali",
+      "recurringCreated": "Donasi berulang dibuat. Terima kasih atas donasi Anda.",
+      "recurringDonation": "Donasi Berulang",
       "startingOn": "Dimulai Pada",
+      "thankYou": "Terima kasih atas donasi Anda.",
+      "title": "Pratinjau Donasi",
       "total": "Total",
       "type": "Jenis Donasi",
       "weekly": "Weekly"
     },
     "recurring": {
       "amount": "Jumlah",
+      "cancelFailed": "Gagal membatalkan donasi berulang. Silakan coba lagi.",
+      "cancelTooltip": "Batalkan donasi berulang",
+      "confirmCancel": "Apakah Anda yakin ingin membatalkan donasi berulang ini?",
       "confirmPause": "Apakah Anda yakin ingin menjeda donasi berulang ini?",
       "every": "Setiap",
       "interval": "Interval",
@@ -193,10 +301,37 @@
       "resumeFailed": "Gagal melanjutkan donasi berulang. Silakan coba lagi.",
       "resumeTooltip": "Lanjutkan donasi berulang",
       "resumedMessage": "Donasi berulang dilanjutkan.",
-      "startDate": "Tanggal Mulai"
+      "startDate": "Tanggal Mulai",
+      "title": "Donasi Berulang"
     }
   },
   "eventCalendar": {
+    "addAllGroupEvents": "Tambahkan semua acara grup",
+    "addEvent": "Tambah Acara",
+    "addGroup": "Tambah Grup",
+    "addSpecificEvents": "Tambahkan acara tertentu",
+    "allDates": "Semua tanggal",
+    "allDay": "Sepanjang hari",
+    "allDayAria": "Tandai acara sebagai sepanjang hari",
+    "cancelLower": "batal",
+    "clickEventToAdd": "*Klik acara untuk menambahkannya ke Kalender Terkurasi.*",
+    "confirmDelete": "Apakah Anda yakin ingin menghapus acara ini?",
+    "copied": "Disalin ke papan klip!",
+    "copyIcsLink": "Salin Tautan ICS",
+    "deleteEvent": "Hapus acara",
+    "deleteRecurringEvent": "Hapus Acara Berulang",
+    "downloadIcsFile": "Unduh File ICS",
+    "editEvent": "Edit Acara",
+    "editRecurringEvent": "Edit Acara Berulang",
+    "endDateAria": "Tanggal selesai acara",
+    "endDateTimeAria": "Tanggal dan waktu selesai acara",
+    "endTime": "Waktu Selesai",
+    "followingDates": "Tanggal ini dan semua tanggal berikutnya",
+    "justThisDate": "Hanya tanggal ini",
+    "noEventsToAdd": "*Tidak ada acara yang ditemukan. Harap tambahkan acara ke masing-masing grup sebelum menambahkannya ke Kalender Terkurasi.*",
+    "noGroups": "Tidak ada grup yang ditemukan.",
+    "private": "Privat: ",
+    "privateAria": "Alihkan privasi acara",
     "recurring": {
       "day": {
         "friday": "Jumat",
@@ -235,7 +370,36 @@
         "third": "ketiga"
       },
       "toggleWeekday": "Aktifkan {} untuk pengulangan mingguan"
-    }
+    },
+    "recurringAria": "Tandai acara sebagai berulang",
+    "recurringLabel": "Berulang",
+    "saveEvent": "Simpan acara",
+    "selectGroup": "Pilih Grup",
+    "startDateAria": "Tanggal mulai acara",
+    "startDateTimeAria": "Tanggal dan waktu mulai acara",
+    "startTime": "Waktu Mulai",
+    "subscribe": "Berlangganan",
+    "subscribeTitle": "Berlangganan Kalender",
+    "subscribeTooltip": "Salin URL dan tambahkan ke Google Calendar Anda (atau lainnya)",
+    "title": "Judul",
+    "titleAria": "Judul Acara",
+    "titleRequired": "Harap masukkan judul",
+    "toolbar": {
+      "agenda": "Agenda",
+      "allDay": "Sepanjang Hari",
+      "back": "Kembali",
+      "date": "Tanggal",
+      "day": "Hari",
+      "event": "Acara",
+      "month": "Bulan",
+      "more": "+{} lagi",
+      "next": "Berikutnya",
+      "noEvents": "Tidak ada acara dalam rentang ini.",
+      "time": "Waktu",
+      "today": "Hari ini",
+      "week": "Minggu"
+    },
+    "viewEvent": "Lihat Acara"
   },
   "fileUpload": {
     "file": "File",
@@ -249,10 +413,12 @@
     "confirmDelete": "Apakah Anda yakin ingin menghapus data formulir ini?",
     "continue": "Lanjutkan",
     "editForm": "Edit Formulir",
+    "field": "Bidang",
     "fileHelp": "PDF, JPG, atau PNG, hingga 10 MB.",
     "fileTooLarge": "Ukuran file harus 10 MB atau lebih kecil.",
     "fileTypeError": "Silakan pilih file PDF, JPG, atau PNG.",
     "isRequired": "diperlukan",
+    "paymentUnsupported": "Pemrosesan pembayaran memerlukan integrasi penyedia pembayaran",
     "removeFile": "Hapus",
     "stepProgress": "{current} dari {total}",
     "submit": "Kirim",
@@ -264,10 +430,96 @@
   "gallery": {
     "aspectRatio": "Rasio Aspek",
     "confirmDelete": "Apakah Anda yakin ingin menghapus gambar ini dari galeri?",
-    "freeForm": "Bentuk Bebas"
+    "deleteImage": "Hapus gambar",
+    "freeForm": "Bentuk Bebas",
+    "gallery": "Galeri",
+    "selectImage": "Pilih Gambar",
+    "selectPhoto": "Pilih Foto",
+    "stockPhotos": "Foto Stok",
+    "upload": "Unggah",
+    "uploadFailed": "Pemrosesan gambar selesai, tetapi unggahan gagal. API mungkin tidak tersedia di lingkungan ini."
   },
   "htmlEditor": {
-    "customHtml": "Email ini menggunakan HTML kustom. Gunakan HTML Source untuk mengeditnya."
+    "alignCenter": "Rata Tengah",
+    "alignLeft": "Rata Kiri",
+    "alignRight": "Rata Kanan",
+    "appearance": "Tampilan",
+    "backgroundColor": "Warna Latar Belakang",
+    "bold": "Tebal",
+    "bulletList": "Daftar Berpoin",
+    "bulletedList": "Daftar berpoin",
+    "button": "Tombol",
+    "clearFormatting": "Hapus Pemformatan",
+    "code": "Kode",
+    "codeBlock": "Blok Kode",
+    "customHtml": "Email ini menggunakan HTML kustom. Gunakan HTML Source untuk mengeditnya.",
+    "customHtmlTitle": "HTML Kustom",
+    "editLink": "Edit Tautan",
+    "enterHtml": "Masukkan kode HTML...",
+    "fontSize": "Ukuran Font",
+    "formatBold": "Format teks sebagai tebal",
+    "formatItalic": "Format teks sebagai miring",
+    "formatStrikethrough": "Format teks dengan coretan",
+    "formatSubscript": "Format teks sebagai subskrip",
+    "formatSuperscript": "Format teks sebagai superskrip",
+    "formatUnderline": "Format teks sebagai garis bawah",
+    "fullWidthButton": "Tombol Lebar Penuh",
+    "heading": "Judul",
+    "heading1": "Judul 1",
+    "heading2": "Judul 2",
+    "heading3": "Judul 3",
+    "heading4": "Judul 4",
+    "heading5": "Judul 5",
+    "heading6": "Judul 6",
+    "horizontalRule": "Garis Horizontal",
+    "htmlEditor": "Editor HTML",
+    "htmlSource": "Sumber HTML",
+    "insertCodeBlock": "Sisipkan blok kode",
+    "insertLink": "Sisipkan Tautan",
+    "italic": "Miring",
+    "justify": "Rata Kiri-Kanan",
+    "normal": "Normal",
+    "numberedList": "Daftar bernomor",
+    "openNewWindow": "Buka di jendela baru",
+    "preview": "Pratinjau",
+    "quote": "Kutipan",
+    "redo": "Ulangi",
+    "size": "Ukuran",
+    "sizes": {
+      "large": "Besar",
+      "medium": "Sedang",
+      "small": "Kecil"
+    },
+    "standardLink": "Tautan Standar",
+    "startTyping": "Mulai mengetik...",
+    "startTypingHtml": "Mulai ketik konten HTML Anda...",
+    "strikethrough": "Coret",
+    "subscript": "Subskrip",
+    "superscript": "Superskrip",
+    "textColor": "Warna Teks",
+    "underline": "Garis Bawah",
+    "undo": "Urungkan",
+    "url": "URL",
+    "variant": "Varian",
+    "variants": {
+      "accent": "Aksen",
+      "danger": "Bahaya",
+      "dark": "Gelap",
+      "darkAccent": "Aksen Gelap",
+      "info": "Info",
+      "light": "Terang",
+      "lightAccent": "Aksen Terang",
+      "primary": "Primer",
+      "secondary": "Sekunder",
+      "success": "Berhasil",
+      "transparentAccent": "Aksen Transparan",
+      "transparentDark": "Gelap Transparan",
+      "transparentDarkAccent": "Aksen Gelap Transparan",
+      "transparentLight": "Terang Transparan",
+      "transparentLightAccent": "Aksen Terang Transparan",
+      "warning": "Peringatan"
+    },
+    "visualEditor": "Editor Visual"
   },
   "iconPicker": {
     "iconsAvailable": "icons available",
@@ -275,19 +527,32 @@
     "search": "Search icons..."
   },
   "login": {
+    "accessChurch": "Masukkan email dan kata sandi Anda untuk mengakses gereja Anda",
     "accountExists": "Anda sudah memiliki akun ChurchApps. Silakan masuk menggunakan akun tersebut.",
+    "alreadyHaveAccount": "Sudah punya akun?",
+    "backToSignIn": "Kembali ke halaman masuk",
+    "churchLogo": "Logo Gereja",
+    "churchNameLogo": "Logo {}",
+    "codeSentTo": "Kami telah mengirimkan kode 6 digit ke {}.",
     "continueGoogle": "Continue with Google",
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
+    "createAccountIntro": "Buat akun baru untuk mengakses gereja Anda",
+    "createAccountTitle": "Buat akun",
+    "donate": "Donasi",
     "email": "Email",
     "emailCode": "Kirimkan kode lewat email",
     "emailCodeInstructions": "Masukkan email Anda dan kami akan mengirimkan kode 6 digit untuk masuk.",
     "emailCodeTitle": "Masuk dengan Kode",
+    "emailForCode": "Masukkan email Anda untuk menerima kode verifikasi",
     "enterCode": "Masukkan Kode Verifikasi",
     "enterCodeInstructions": "Masukkan kode 6 digit yang baru saja kami kirim melalui email.",
     "expiredLink": "Tautan saat ini telah kadaluarsa.",
     "forgot": "Lupa Kata Sandi",
     "goLogin": "Go to Login",
+    "invalidCode": "Kode tidak valid",
+    "linkExpired": "Tautan Anda telah kedaluwarsa",
+    "loggedOut": "Anda telah berhasil keluar.",
     "login": "Masuk",
     "mfaCode": "Kode",
     "mfaInstructions": "Masukkan kode 6 digit dari aplikasi autentikator Anda, atau salah satu kode cadangan Anda.",
@@ -297,18 +562,30 @@
     "noAccountFound": "Tidak ada akun yang ditemukan dengan email tersebut. Silakan daftar untuk melanjutkan.",
     "or": "or",
     "password": "Kata Sandi",
+    "recordFound": "Kami menemukan data Anda di {}. Selesaikan pendaftaran untuk menautkan akun Anda.",
     "register": "Daftar",
     "registerThankYou": "Terima kasih telah mendaftar! Silakan periksa email Anda untuk memverifikasi akun Anda.",
+    "reportBug": "Laporkan Bug",
     "requestLink": "Minta tautan pengaturan ulang baru",
     "resendCode": "Kirim ulang kode",
+    "resendCodeFailed": "Gagal mengirim ulang kode",
+    "resendCodeIn": "Kirim ulang kode dalam {} dtk",
     "reset": "Atur Ulang",
+    "resetFailed": "Kami tidak dapat mengatur ulang kata sandi Anda. Periksa koneksi Anda dan coba lagi.",
     "resetInstructions": "Masukkan alamat email Anda untuk meminta pengaturan ulang kata sandi.",
     "resetPassword": "Atur Ulang Kata Sandi",
     "resetSent": "Password reset email sent!",
     "sendCode": "Kirim Kode",
+    "sending": "Mengirim...",
     "setPassword": "Tetapkan Kata Sandi",
+    "setPasswordPrompt": "Silakan atur kata sandi Anda.",
+    "setPasswordWelcome": "Selamat datang kembali {}. Silakan atur kata sandi Anda.",
     "signIn": "Masuk",
+    "signInLink": "Masuk",
     "signInTitle": "Silakan Masuk",
+    "tagline": "Pelayanan yang didukung, bukan dijual",
+    "togglePassword": "alihkan visibilitas kata sandi",
+    "tooManyRequests": "Terlalu banyak permintaan",
     "usePassword": "Masuk dengan kata sandi",
     "validate": {
       "code": "Masukkan kode 6 digit.",
@@ -329,8 +606,21 @@
   },
   "markdownEditor": {
     "content": "Konten",
+    "enterText": "Masukkan teks...",
+    "formatBold": "Format Tebal",
+    "formatCode": "Format Kode",
+    "formatItalics": "Format Miring",
+    "formatUnderline": "Format Garis Bawah",
+    "formattingOptions": "Opsi Pemformatan",
+    "fullScreen": "Layar Penuh",
+    "insertImage": "Sisipkan Gambar",
+    "largeHeading": "Judul Besar",
     "markdownEditor": "Markdown Editor",
-    "markdownGuide": "Panduan Markdown"
+    "markdownGuide": "Panduan Markdown",
+    "openNewWindow": "- Buka di jendela baru",
+    "smallHeading": "Judul Kecil",
+    "textFormat": "Format teks",
+    "url": "URL"
   },
   "month": {
     "april": "April",
@@ -347,21 +637,36 @@
     "september": "September"
   },
   "notes": {
+    "addNote": "Tambah catatan",
+    "cantEditOthers": "Anda tidak dapat mengedit pesan yang dikirim orang lain.",
     "comment": "komentar",
     "comments": "komentar",
     "confirmDelete": "Hapus catatan ini? Tindakan ini tidak dapat dibatalkan.",
     "deletedNote": "Catatan dihapus",
     "deletedNoteBy": "Catatan oleh {name}, {posted} · dihapus {deleted}",
+    "editMessage": "Edit pesan Anda...",
+    "editNote": "Edit catatan",
+    "edited": "(diedit)",
     "editedViewHistory": "(diedit · lihat riwayat)",
+    "emoji": {
+      "gestures": "Gestur",
+      "hearts": "Hati & Simbol",
+      "objects": "Objek",
+      "smileys": "Smiley"
+    },
+    "enableNotifications": "Aktifkan Notifikasi",
     "formatBold": "Tebal",
     "formatBullets": "Daftar berpoin",
     "formatItalic": "Miring",
     "formatNumbered": "Daftar bernomor",
+    "muteNotifications": "Bisukan notifikasi",
     "notes": "Catatan",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
     "openFile": "Open file",
+    "saveFailed": "Gagal menyimpan pesan. Silakan coba lagi.",
     "startConversation": "Start a conversation",
+    "typeMessage": "Ketik pesan...",
     "validate": {
       "content": "Silakan masukkan catatan."
     },
@@ -369,6 +674,7 @@
     "viewHistory": "Lihat riwayat"
   },
   "person": {
+    "avatar": "Avatar pengguna",
     "email": "Email",
     "firstName": "Nama Depan",
     "lastName": "Nama Belakang",
@@ -426,15 +732,23 @@
     "linkCopied": "Tautan disalin",
     "playlists": "Daftar putar",
     "share": "Bagikan",
+    "shareText": "Simak khotbah ini: \"{title}\" {url}",
     "unableToShare": "Tidak dapat membagikan"
   },
   "stockPhotos": {
     "photoBy": "Foto oleh:",
-    "providedBy": "Foto stok disediakan oleh"
+    "providedBy": "Foto stok disediakan oleh",
+    "searchTerm": "Kata Pencarian"
   },
   "support": {
     "discussions": "Forum Dukungan",
-    "documentation": "Dokumentasi"
+    "documentation": "Dokumentasi",
+    "featuresTour": "Tur Fitur",
+    "forum": "Forum",
+    "getSupport": "Dapatkan Dukungan",
+    "openHelp": "Buka bantuan dukungan",
+    "reportIssue": "Laporkan Masalah",
+    "viewDocumentation": "Lihat Dokumentasi"
   },
   "validation": {
     "date": "Masukkan tanggal yang valid",
@@ -447,31 +761,169 @@
     "phone": "Masukkan nomor telepon yang valid",
     "required": "Kolom ini wajib diisi"
   },
+  "websiteElement": {
+    "announcement": {
+      "dismiss": "Tutup pengumuman",
+      "label": "Pengumuman",
+      "learnMore": "Pelajari lebih lanjut"
+    },
+    "box": {
+      "drop": "Letakkan di sini untuk menambahkan ke kotak",
+      "empty": "Kotak: Tambahkan elemen"
+    },
+    "button": {
+      "label": "Tautan tombol"
+    },
+    "calendar": {
+      "notSelected": "Tidak ada kalender yang dipilih. Silakan konfigurasikan elemen ini.",
+      "unknownType": "Jenis kalender tidak dikenal: {}"
+    },
+    "campaign": {
+      "donation": "{} donasi",
+      "donations": "{} donasi",
+      "empty": "Kemajuan Kampanye: pilih dana dan tetapkan target",
+      "give": "Donasi",
+      "raised": "{raised} terkumpul dari target {goal}"
+    },
+    "carousel": {
+      "drop": "Letakkan di sini untuk menambahkan slide"
+    },
+    "countdown": {
+      "days": "Hari",
+      "hours": "Jam",
+      "minutes": "Menit",
+      "seconds": "Detik",
+      "starting": "Dimulai sekarang!"
+    },
+    "donateLink": {
+      "custom": "Donasikan jumlah lain",
+      "donateAmount": "Donasi ${}",
+      "donateNow": "DONASI SEKARANG",
+      "options": "Opsi donasi",
+      "other": "Lainnya"
+    },
+    "donation": {
+      "form": "Formulir donasi",
+      "missingCaptchaKey": "Tidak dapat memuat formulir donasi: kunci situs reCAPTCHA tidak ada",
+      "previewNote": "Pratinjau tersedia di halaman yang diterbitkan"
+    },
+    "dropHere": "Letakkan di sini untuk menambahkan",
+    "dropZone": "Area peletakan: {}",
+    "form": {
+      "fillAgain": "Isi Lagi",
+      "submitted": "Formulir Anda telah berhasil dikirim."
+    },
+    "gallery": {
+      "empty": "Galeri: tambahkan foto untuk memulai",
+      "next": "Berikutnya",
+      "previous": "Sebelumnya"
+    },
+    "groups": {
+      "allCategories": "Semua kategori",
+      "category": "Kategori",
+      "noDescription": "Tidak Ada Deskripsi.",
+      "noGroups": "Tidak ada grup ditemukan",
+      "noMatches": "Tidak ada grup yang sesuai dengan filter Anda.",
+      "search": "Cari grup berdasarkan nama atau deskripsi"
+    },
+    "image": {
+      "closeLightbox": "Tutup lightbox",
+      "lightbox": "Lightbox gambar"
+    },
+    "launcher": {
+      "close": "Tutup menu",
+      "open": "Buka menu"
+    },
+    "podcast": {
+      "artwork": "Gambar sampul podcast",
+      "downloadEpisode": "Unduh {}",
+      "durationHours": "{hours} jam {minutes} mnt",
+      "empty": "Podcast: masukkan URL feed RSS podcast untuk menampilkan episode",
+      "episode": "episode",
+      "episodeNumber": "Episode {}",
+      "loadError": "Tidak dapat memuat feed podcast",
+      "noEpisodes": "Belum ada episode.",
+      "shareEpisode": "Bagikan {}",
+      "shareText": "Simak episode ini: \"{title}\" {url}",
+      "unavailable": "Podcast ini sedang tidak tersedia."
+    },
+    "row": {
+      "drop": "Letakkan di sini untuk menambahkan ke baris"
+    },
+    "serviceTimes": {
+      "empty": "Waktu Ibadah: tidak ada ibadah yang diterbitkan",
+      "title": "Waktu Ibadah"
+    },
+    "socialIcons": {
+      "empty": "Ikon Sosial: tambahkan setidaknya satu URL profil"
+    },
+    "staffGrid": {
+      "empty": "Kisi Staf: pilih grup dengan daftar anggota publik"
+    },
+    "stats": {
+      "empty": "Statistik: tambahkan item untuk memulai"
+    },
+    "stream": {
+      "offline": "Placeholder Video Offline"
+    },
+    "testimonial": {
+      "empty": "Testimoni: tambahkan kutipan untuk memulai"
+    },
+    "unknownType": "Jenis elemen tidak dikenal: {}",
+    "video": {
+      "ended": "Ibadah saat ini telah selesai.",
+      "nextService": "Waktu Ibadah Berikutnya",
+      "sermonVideo": "Video Khotbah"
+    }
+  },
   "wrapper": {
     "allCaughtUp": "Semua sudah Anda lihat!",
+    "back": "Kembali",
     "chatWith": "Chat with",
     "clearAll": "Hapus Semua",
     "clearAllNotificationsConfirm": "Hapus semua notifikasi?",
+    "confirmDeleteConversation": "Hapus percakapan ini?",
+    "conversationCount": "{} percakapan",
+    "conversationsCount": "{} percakapan",
+    "conversationsIntro": "Mulailah percakapan yang bermakna dengan anggota komunitas Anda. Pesan Anda akan muncul di sini.",
     "currentChurch": "Gereja saat ini",
     "deleteChurch": "Delete",
+    "deleteConversation": "Hapus percakapan",
+    "deleteItem": "Hapus Item",
     "deleteNotification": "Hapus notifikasi",
     "editAccount": "Edit Akun",
     "editChurchProfile": "Edit Profil Gereja",
     "editProfile": "Edit Profil",
+    "invalidChurchData": "Kesalahan: Format data gereja tidak valid",
+    "loadingChurches": "Memuat gereja...",
     "logout": "Logout",
     "messages": "Messages",
     "newBadge": "Baru",
+    "newConversationHint": "Klik tombol + di atas untuk memulai percakapan pertama Anda",
     "newPrivateMessage": "Pesan Pribadi Baru",
+    "noChurches": "Tidak ada gereja yang tersedia",
+    "noConversations": "Tidak ada percakapan",
+    "noConversationsYet": "Belum ada percakapan",
+    "noMessagePreview": "Pratinjau pesan tidak tersedia",
     "noNotifications": "Tidak ada notifikasi",
+    "noPeopleFound": "Tidak ada orang yang ditemukan",
     "notifications": "Notifications",
+    "peopleFound": "{} orang ditemukan",
+    "personFound": "{} orang ditemukan",
+    "primaryMenu": "Menu Utama",
     "privateConversation": "Private Conversation",
     "privateMessage": "Pesan Pribadi",
     "profile": "Profile",
+    "searchByName": "Cari berdasarkan nama...",
     "searchForPerson": "Cari orang",
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
     "switchChurch": "Switch Church",
-    "viewDetails": "Lihat Detail"
+    "tryDifferentName": "Coba cari dengan nama lain",
+    "unknown": "Tidak Diketahui",
+    "unknownUser": "Pengguna Tidak Dikenal",
+    "viewDetails": "Lihat Detail",
+    "you": "Anda:"
   }
 }

@@ -20,6 +20,8 @@
     "delete": "Radera",
     "edit": "Edit",
     "error": "Error",
+    "loading": "Laddar",
+    "no": "Nej",
     "optional": "Valfritt",
     "pleaseWait": "Vänligen vänta...",
     "remove": "Ta bort",
@@ -27,7 +29,8 @@
     "save": "Spara",
     "search": "Sök",
     "submit": "Submit",
-    "update": "Uppdatera"
+    "update": "Uppdatera",
+    "yes": "Ja"
   },
   "createPerson": {
     "addNewPerson": "Add a New Person",
@@ -38,28 +41,58 @@
   "donation": {
     "bankForm": {
       "accountNumber": "Kontonummer",
+      "addNew": "Lägg till nytt bankkonto",
       "added": "Bankkonto tillagt. Verifiera ditt bankkonto för att göra en donation.",
+      "bothDepositsRequired": "Båda insättningsbeloppen krävs.",
       "company": "Företag",
+      "confirmFailed": "Det gick inte att bekräfta bankkontot",
+      "connect": "Anslut bankkonto",
+      "connectError": "Fel vid anslutning av bankkonto",
+      "connectSecurely": "Anslut ditt bankkonto säkert med Stripe Financial Connections.",
+      "connectSecurelyNote": "Du skickas vidare för att logga in på din bank och godkänna anslutningen. Dina bankuppgifter delas aldrig med oss.",
+      "connecting": "Ansluter till din bank...",
       "firstDeposit": "Första insättningen",
+      "guestConnectNote": "Du loggar in på din bank för att godkänna anslutningen. Dina inloggningsuppgifter delas aldrig.",
       "holderName": "Account holder name is required.",
       "individual": "Privatperson",
+      "microDeposits": "Bankkontot har lagts till. Kontrollera ditt kontoutdrag efter mikroinsättningar för att verifiera.",
       "name": "Kontoinnehavarens namn",
       "needVerified": "Bankkonton måste verifieras innan donationer kan göras. Ditt konto kommer att ta emot två små insättningar inom cirka 1–3 arbetsdagar. Du behöver ange dessa insättningsbelopp för att slutföra verifieringen av ditt konto genom att välja länken för kontoverifiering bredvid ditt bankkonto under avsnittet betalningsmetoder.",
+      "notCompleted": "Anslutningen av bankkontot slutfördes inte. Försök igen.",
+      "notVerifiedInstantly": "Det här bankkontot kunde inte verifieras direkt. Ge med kort, eller logga in och lägg till bankkontot i din givarprofil.",
+      "padConnect": "Lägg säkert till ditt kanadensiska bankkonto för förhandsgodkänd debitering.",
+      "padConnectNote": "Du anger institutionsnummer, transitnummer och kontonummer och godkänner ett debiteringsmedgivande. Dina uppgifter hanteras av Stripe.",
       "routingNumber": "Clearingnummer",
       "secondDeposit": "Andra insättningen",
+      "tokenError": "Fel när banktoken skulle skapas",
+      "tokenFailed": "Det gick inte att skapa token",
       "twoDeposits": "Ange de två insättningarna du mottagit på ditt konto för att slutföra verifieringen av ditt bankkonto.",
+      "unexpectedStatus": "Oväntad status: {}",
+      "updateError": "Fel vid uppdatering av bankkonto",
       "updated": "Bankkonto uppdaterat.",
       "validate": {
         "accountNumber": "Clearing- och kontonummer krävs.",
         "holderName": "Kontoinnehavarens namn krävs."
       },
-      "verified": "Bankkonto verifierat."
+      "verified": "Bankkonto verifierat.",
+      "verifyError": "Fel vid verifiering av bankkonto"
+    },
+    "captcha": {
+      "error": "Fel vid reCAPTCHA-verifiering. Försök igen.",
+      "robot": "reCAPTCHA-verifieringen misslyckades – identifierad som robot. Försök igen.",
+      "unexpected": "Oväntat svar från reCAPTCHA-verifieringen: {}"
     },
     "cardForm": {
       "addNew": "Lägg till nytt kort",
       "added": "Kort tillagt.",
+      "createError": "Fel när kortet skulle skapas",
+      "createFailed": "Det gick inte att skapa kortet",
+      "elementNotFound": "Kortelementet hittades inte",
       "expirationMonth": "Utgångsmånad:",
+      "expirationRequired": "Utgångsmånad och utgångsår får inte vara tomma.",
       "expirationYear": "Utgångsår:",
+      "methodFailed": "Det gick inte att skapa betalningsmetoden",
+      "updateError": "Fel vid uppdatering av kort",
       "updated": "Kort uppdaterat."
     },
     "common": {
@@ -80,11 +113,14 @@
       "frequency": "Frekvens",
       "fund": "Fond",
       "funds": "Fonder",
+      "loadingSettings": "Laddar donationsinställningar…",
       "loginToManage": "Logga in för att hantera befintliga gåvor",
       "make": "Gör en donation",
       "makeRecurring": "Gör en återkommande donation",
       "method": "Metod",
       "monthly": "Månadsvis",
+      "newCard": "Nytt kort",
+      "noFunds": "Inga donationsfonder har konfigurerats för den här kyrkan. Kontakta din administratör.",
       "notes": "Notes",
       "orPayWith": "Or pay with",
       "preview": "Förhandsgranska donation",
@@ -95,6 +131,7 @@
       "thankYou": "Tack för din donation!",
       "tooLow": "Donationsbeloppet måste vara större än $0,50",
       "total": "Totalt donationsbelopp",
+      "useSaved": "Använd en sparad betalningsmetod i stället",
       "validate": {
         "amount": "Beloppet kan inte vara $0.",
         "email": "Vänligen ange din e-postadress.",
@@ -111,6 +148,16 @@
       "amount": "Belopp",
       "fund": "Fond"
     },
+    "interval": {
+      "day": "{} dag",
+      "days": "{} dagar",
+      "month": "{} månad",
+      "months": "{} månader",
+      "week": "{} vecka",
+      "weeks": "{} veckor",
+      "year": "{} år",
+      "years": "{} år"
+    },
     "kingdomFunding": {
       "enterBankDetails": "Enter your bank account details",
       "enterCardDetails": "Enter card details",
@@ -123,6 +170,7 @@
       "loadingPaymentForm": "Loading payment form...",
       "memo": "Memo (optional)",
       "missingTokenizationKey": "Missing tokenization key",
+      "nameOnAccount": "Namn på kontot",
       "payWithBank": "Bank (ACH)",
       "payWithCard": "Card",
       "paymentFormNotAvailable": "Payment form not available",
@@ -145,22 +193,74 @@
       "method": "Method",
       "willAppear": "Donations will appear once a donation has been entered."
     },
+    "payment": {
+      "authError": "Ett fel uppstod under autentiseringen.",
+      "authFailed": "Autentiseringen misslyckades.",
+      "authFailedRetry": "Autentiseringen misslyckades. Försök igen.",
+      "authNotCompleted": "Betalningsautentiseringen slutfördes inte.",
+      "bankError": "Fel vid behandling av bankdonation",
+      "cardSaveError": "Ett fel uppstod när kortet skulle sparas.",
+      "failed": "Betalningen misslyckades",
+      "gatewayUnsupported": "Stripe-betalningar är inte tillgängliga för den här betalningsleverantören",
+      "loadingOptions": "Laddar betalningsalternativ...",
+      "methodError": "Fel på betalningsmetoden",
+      "methodProcessError": "Ett fel uppstod när din betalningsmetod behandlades.",
+      "noGateways": "Inga betalningsleverantörer är tillgängliga för den här kyrkan.",
+      "notSuccessful": "Betalningen lyckades inte.",
+      "onlineUnavailable": "Onlinebetalning är inte tillgänglig för den här kyrkan.",
+      "processError": "Ett fel uppstod när din betalning behandlades.",
+      "processingFailed": "Betalningen kunde inte behandlas",
+      "processorUnavailable": "Betaltjänsten är inte tillgänglig. Försök igen.",
+      "saveError": "Ett fel uppstod när din betalning skulle sparas.",
+      "stripeUnavailable": "Stripe är inte tillgängligt",
+      "unavailable": "Betalningsbehandling är inte tillgänglig",
+      "unexpectedErrorShort": "Ett oväntat fel uppstod",
+      "unknownError": "Okänt fel"
+    },
     "paymentMethods": {
       "addBank": "Lägg till bankkonto",
       "addCard": "Lägg till kort",
+      "addMethod": "Lägg till betalningsmetod",
+      "bank": "Bank",
+      "bankAccount": "Bankkonto",
+      "bankAccountAch": "Bankkonto (ACH)",
+      "bankAccountPad": "Bankkonto (PAD)",
+      "card": "Kort",
+      "cardSaved": "Kortet har sparats.",
       "confirmDelete": "Är du säker på att du vill radera denna betalningsmetod?",
+      "creditDebitCard": "Kredit-/bankkort",
       "deleteFailed": "Det gick inte att ta bort betalningsmetoden. Försök igen.",
       "deleted": "Betalningsmetod raderad.",
+      "formNotReady": "Kortformuläret är inte klart.",
+      "formNotReadyRetry": "Kortformuläret är inte klart. Vänta och försök igen.",
+      "gatewayNotConfigured": "Betalningsleverantören är inte konfigurerad för att lägga till betalningsmetoder.",
       "inUse": "Den här betalningsmetoden används av en återkommande gåva. Flytta gåvan till en annan betalningsmetod och ta sedan bort den här.",
       "noSavedMethods": "Inga sparade betalningsmetoder.",
+      "saveCard": "Spara kort",
+      "saveFailed": "Det gick inte att spara betalningsmetoden",
+      "title": "Betalningsmetoder",
+      "type": "Typ: {}",
       "verify": "Verifiera konto"
     },
     "paypal": {
       "approved": "PayPal payment approved. Choose Donate to finish your gift.",
-      "captchaRequired": "Please complete the reCAPTCHA verification"
+      "captchaRequired": "Please complete the reCAPTCHA verification",
+      "cardFieldsUnavailable": "PayPals kortfält är inte tillgängliga. Detta kräver HTTPS och ett aktiverat PayPal-handlarkonto.",
+      "cardFieldsUnavailableRetry": "PayPals kortfält är inte tillgängliga. Kontrollera att HTTPS används och att PayPal Hosted Fields är aktiverat.",
+      "cardNumber": "Kortnummer",
+      "checkoutFailed": "PayPal-betalningen misslyckades",
+      "checkoutUnavailable": "PayPal-betalning är inte tillgänglig",
+      "cvv": "CVV",
+      "donateWithPayPal": "Donera med PayPal",
+      "enterCard": "Ange fullständiga kortuppgifter för att fortsätta.",
+      "expiry": "Utgångsdatum",
+      "fieldsNotAvailable": "PayPal Hosted Fields är inte tillgängligt",
+      "invalidCard": "Ange giltiga kortuppgifter",
+      "loadingFields": "Laddar PayPals säkra kortfält…"
     },
     "paystack": {
       "emailRequired": "An email address is required to pay with Paystack.",
+      "loadFailed": "Det gick inte att ladda Paystack",
       "paymentFailed": "Payment was not completed.",
       "popupHint": "You'll complete payment in a secure Paystack window. Card, mobile money and bank transfer are accepted.",
       "saveOnlyWithGift": "Payment methods are saved when you give — check \"Save this card\" while making a gift."
@@ -173,13 +273,21 @@
       "funds": "Fonder",
       "method": "Donationsmetod",
       "notes": "Anteckningar",
+      "oneTimeDonation": "Engångsdonation",
+      "recurringCreated": "Återkommande donation har skapats. Tack för din donation.",
+      "recurringDonation": "Återkommande donation",
       "startingOn": "Börjar den",
+      "thankYou": "Tack för din donation.",
+      "title": "Förhandsgranskning av donation",
       "total": "Totalt",
       "type": "Donationstyp",
       "weekly": "Weekly"
     },
     "recurring": {
       "amount": "Belopp",
+      "cancelFailed": "Det gick inte att avsluta den återkommande donationen. Försök igen.",
+      "cancelTooltip": "Avsluta återkommande donation",
+      "confirmCancel": "Är du säker på att du vill avsluta den här återkommande donationen?",
       "confirmPause": "Är du säker på att du vill pausa denna återkommande donation?",
       "every": "Varje",
       "interval": "Intervall",
@@ -193,10 +301,37 @@
       "resumeFailed": "Det gick inte att återuppta den återkommande donationen. Försök igen.",
       "resumeTooltip": "Återuppta återkommande donation",
       "resumedMessage": "Återkommande donation återupptagen.",
-      "startDate": "Startdatum"
+      "startDate": "Startdatum",
+      "title": "Återkommande donationer"
     }
   },
   "eventCalendar": {
+    "addAllGroupEvents": "Lägg till alla evenemang i gruppen",
+    "addEvent": "Lägg till evenemang",
+    "addGroup": "Lägg till en grupp",
+    "addSpecificEvents": "Lägg till specifika evenemang",
+    "allDates": "Alla datum",
+    "allDay": "Heldag",
+    "allDayAria": "Markera evenemanget som heldag",
+    "cancelLower": "avbryt",
+    "clickEventToAdd": "*Klicka på ett evenemang för att lägga till det i den utvalda kalendern.*",
+    "confirmDelete": "Är du säker på att du vill ta bort det här evenemanget?",
+    "copied": "Kopierat till urklipp!",
+    "copyIcsLink": "Kopiera ICS-länk",
+    "deleteEvent": "Ta bort evenemang",
+    "deleteRecurringEvent": "Ta bort återkommande evenemang",
+    "downloadIcsFile": "Ladda ner ICS-fil",
+    "editEvent": "Redigera evenemang",
+    "editRecurringEvent": "Redigera återkommande evenemang",
+    "endDateAria": "Evenemangets slutdatum",
+    "endDateTimeAria": "Evenemangets slutdatum och sluttid",
+    "endTime": "Sluttid",
+    "followingDates": "Detta och alla följande datum",
+    "justThisDate": "Bara detta datum",
+    "noEventsToAdd": "*Inga evenemang hittades. Lägg till evenemang i den enskilda gruppen innan du lägger till dem i den utvalda kalendern.*",
+    "noGroups": "Inga grupper hittades.",
+    "private": "Privat: ",
+    "privateAria": "Växla evenemangets synlighet",
     "recurring": {
       "day": {
         "friday": "Fredag",
@@ -235,7 +370,36 @@
         "third": "tredje"
       },
       "toggleWeekday": "Växla {} för veckovis återkommande"
-    }
+    },
+    "recurringAria": "Markera evenemanget som återkommande",
+    "recurringLabel": "Återkommande",
+    "saveEvent": "Spara evenemang",
+    "selectGroup": "Välj en grupp",
+    "startDateAria": "Evenemangets startdatum",
+    "startDateTimeAria": "Evenemangets startdatum och starttid",
+    "startTime": "Starttid",
+    "subscribe": "Prenumerera",
+    "subscribeTitle": "Prenumerera på kalender",
+    "subscribeTooltip": "Kopiera URL:en och lägg till den i din Google Kalender (eller annan kalender)",
+    "title": "Titel",
+    "titleAria": "Evenemangets titel",
+    "titleRequired": "Ange en titel",
+    "toolbar": {
+      "agenda": "Agenda",
+      "allDay": "Hela dagen",
+      "back": "Tillbaka",
+      "date": "Datum",
+      "day": "Dag",
+      "event": "Evenemang",
+      "month": "Månad",
+      "more": "+{} till",
+      "next": "Nästa",
+      "noEvents": "Det finns inga evenemang i det här intervallet.",
+      "time": "Tid",
+      "today": "I dag",
+      "week": "Vecka"
+    },
+    "viewEvent": "Visa evenemang"
   },
   "fileUpload": {
     "file": "File",
@@ -249,10 +413,12 @@
     "confirmDelete": "Är du säker på att du vill radera dessa formulärdata?",
     "continue": "Fortsätt",
     "editForm": "Redigera formulär",
+    "field": "Fält",
     "fileHelp": "PDF, JPG eller PNG, upp till 10 MB.",
     "fileTooLarge": "Filen får vara högst 10 MB.",
     "fileTypeError": "Välj en PDF-, JPG- eller PNG-fil.",
     "isRequired": "är obligatoriskt",
+    "paymentUnsupported": "Betalningsbehandling kräver integration med en betalningsleverantör",
     "removeFile": "Ta bort",
     "stepProgress": "{current} av {total}",
     "submit": "Skicka",
@@ -264,10 +430,96 @@
   "gallery": {
     "aspectRatio": "Bildförhållande",
     "confirmDelete": "Är du säker på att du vill radera denna bild från galleriet?",
-    "freeForm": "Fritt format"
+    "deleteImage": "Ta bort bild",
+    "freeForm": "Fritt format",
+    "gallery": "Galleri",
+    "selectImage": "Välj bild",
+    "selectPhoto": "Välj ett foto",
+    "stockPhotos": "Arkivbilder",
+    "upload": "Ladda upp",
+    "uploadFailed": "Bilden bearbetades, men uppladdningen misslyckades. API:et kanske inte är tillgängligt i den här miljön."
   },
   "htmlEditor": {
-    "customHtml": "Det här e-postmeddelandet använder anpassad HTML. Använd HTML Source för att redigera det."
+    "alignCenter": "Centrera",
+    "alignLeft": "Vänsterjustera",
+    "alignRight": "Högerjustera",
+    "appearance": "Utseende",
+    "backgroundColor": "Bakgrundsfärg",
+    "bold": "Fet",
+    "bulletList": "Punktlista",
+    "bulletedList": "Punktlista",
+    "button": "Knapp",
+    "clearFormatting": "Rensa formatering",
+    "code": "Kod",
+    "codeBlock": "Kodblock",
+    "customHtml": "Det här e-postmeddelandet använder anpassad HTML. Använd HTML Source för att redigera det.",
+    "customHtmlTitle": "Anpassad HTML",
+    "editLink": "Redigera länk",
+    "enterHtml": "Ange HTML-kod...",
+    "fontSize": "Teckenstorlek",
+    "formatBold": "Formatera text som fet",
+    "formatItalic": "Formatera text som kursiv",
+    "formatStrikethrough": "Formatera text som genomstruken",
+    "formatSubscript": "Formatera text som nedsänkt",
+    "formatSuperscript": "Formatera text som upphöjd",
+    "formatUnderline": "Formatera text som understruken",
+    "fullWidthButton": "Knapp i full bredd",
+    "heading": "Rubrik",
+    "heading1": "Rubrik 1",
+    "heading2": "Rubrik 2",
+    "heading3": "Rubrik 3",
+    "heading4": "Rubrik 4",
+    "heading5": "Rubrik 5",
+    "heading6": "Rubrik 6",
+    "horizontalRule": "Vågrät linje",
+    "htmlEditor": "HTML-redigerare",
+    "htmlSource": "HTML-källa",
+    "insertCodeBlock": "Infoga kodblock",
+    "insertLink": "Infoga länk",
+    "italic": "Kursiv",
+    "justify": "Marginaljustera",
+    "normal": "Normal",
+    "numberedList": "Numrerad lista",
+    "openNewWindow": "Öppna i nytt fönster",
+    "preview": "Förhandsgranska",
+    "quote": "Citat",
+    "redo": "Gör om",
+    "size": "Storlek",
+    "sizes": {
+      "large": "Stort",
+      "medium": "Medel",
+      "small": "Litet"
+    },
+    "standardLink": "Standardlänk",
+    "startTyping": "Börja skriva...",
+    "startTypingHtml": "Börja skriva ditt HTML-innehåll...",
+    "strikethrough": "Genomstruken",
+    "subscript": "Nedsänkt",
+    "superscript": "Upphöjd",
+    "textColor": "Textfärg",
+    "underline": "Understruken",
+    "undo": "Ångra",
+    "url": "URL",
+    "variant": "Variant",
+    "variants": {
+      "accent": "Accent",
+      "danger": "Fara",
+      "dark": "Mörk",
+      "darkAccent": "Mörk accent",
+      "info": "Info",
+      "light": "Ljus",
+      "lightAccent": "Ljus accent",
+      "primary": "Primär",
+      "secondary": "Sekundär",
+      "success": "Lyckades",
+      "transparentAccent": "Transparent accent",
+      "transparentDark": "Transparent mörk",
+      "transparentDarkAccent": "Transparent mörk accent",
+      "transparentLight": "Transparent ljus",
+      "transparentLightAccent": "Transparent ljus accent",
+      "warning": "Varning"
+    },
+    "visualEditor": "Visuell redigerare"
   },
   "iconPicker": {
     "iconsAvailable": "icons available",
@@ -275,19 +527,32 @@
     "search": "Search icons..."
   },
   "login": {
+    "accessChurch": "Ange din e-postadress och ditt lösenord för att komma åt din kyrka",
     "accountExists": "Du har redan ett ChurchApps-konto. Logga in med det i stället.",
+    "alreadyHaveAccount": "Har du redan ett konto?",
+    "backToSignIn": "Tillbaka till inloggning",
+    "churchLogo": "Kyrkans logotyp",
+    "churchNameLogo": "{} logotyp",
+    "codeSentTo": "Vi har skickat en 6-siffrig kod till {}.",
     "continueGoogle": "Continue with Google",
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
+    "createAccountIntro": "Skapa ett nytt konto för att komma åt din kyrka",
+    "createAccountTitle": "Skapa konto",
+    "donate": "Donera",
     "email": "E-post",
     "emailCode": "Skicka en kod till min e-post",
     "emailCodeInstructions": "Ange din e-postadress så skickar vi en 6-siffrig kod för att logga in.",
     "emailCodeTitle": "Logga in med en kod",
+    "emailForCode": "Ange din e-postadress för att få en verifieringskod",
     "enterCode": "Ange verifieringskod",
     "enterCodeInstructions": "Ange den 6-siffriga koden vi precis skickade till dig via e-post.",
     "expiredLink": "Den aktuella länken har utgått.",
     "forgot": "Glömt lösenord",
     "goLogin": "Go to Login",
+    "invalidCode": "Ogiltig kod",
+    "linkExpired": "Din länk har gått ut",
+    "loggedOut": "Du har loggats ut.",
     "login": "Logga in",
     "mfaCode": "Kod",
     "mfaInstructions": "Ange den 6-siffriga koden från din autentiseringsapp eller en av dina reservkoder.",
@@ -297,18 +562,30 @@
     "noAccountFound": "Inget konto hittades med den e-postadressen. Registrera dig för att fortsätta.",
     "or": "or",
     "password": "Lösenord",
+    "recordFound": "Vi hittade dina uppgifter hos {}. Slutför registreringen för att länka ditt konto.",
     "register": "Registrera",
     "registerThankYou": "Tack för din registrering! Vänligen kontrollera din e-post för att verifiera ditt konto.",
+    "reportBug": "Rapportera fel",
     "requestLink": "Begär en ny återställningslänk",
     "resendCode": "Skicka koden igen",
+    "resendCodeFailed": "Det gick inte att skicka koden igen",
+    "resendCodeIn": "Skicka koden igen om {} s",
     "reset": "Återställ",
+    "resetFailed": "Vi kunde inte återställa ditt lösenord. Kontrollera din anslutning och försök igen.",
     "resetInstructions": "Ange din e-postadress för att begära en lösenordsåterställning.",
     "resetPassword": "Återställ lösenord",
     "resetSent": "Password reset email sent!",
     "sendCode": "Skicka kod",
+    "sending": "Skickar...",
     "setPassword": "Ange lösenord",
+    "setPasswordPrompt": "Ange ditt lösenord.",
+    "setPasswordWelcome": "Välkommen tillbaka {}. Ange ditt lösenord.",
     "signIn": "Logga in",
+    "signInLink": "Logga in",
     "signInTitle": "Vänligen logga in",
+    "tagline": "En tjänst som stöds, inte säljs",
+    "togglePassword": "växla lösenordssynlighet",
+    "tooManyRequests": "För många förfrågningar",
     "usePassword": "Logga in med lösenord",
     "validate": {
       "code": "Ange den 6-siffriga koden.",
@@ -329,8 +606,21 @@
   },
   "markdownEditor": {
     "content": "Innehåll",
+    "enterText": "Skriv in text...",
+    "formatBold": "Formatera som fet",
+    "formatCode": "Formatera som kod",
+    "formatItalics": "Formatera som kursiv",
+    "formatUnderline": "Formatera som understruken",
+    "formattingOptions": "Formateringsalternativ",
+    "fullScreen": "Helskärm",
+    "insertImage": "Infoga bild",
+    "largeHeading": "Stor rubrik",
     "markdownEditor": "Markdown Editor",
-    "markdownGuide": "Markdown-guide"
+    "markdownGuide": "Markdown-guide",
+    "openNewWindow": "- Öppna i nytt fönster",
+    "smallHeading": "Liten rubrik",
+    "textFormat": "Textformat",
+    "url": "URL"
   },
   "month": {
     "april": "April",
@@ -347,21 +637,36 @@
     "september": "September"
   },
   "notes": {
+    "addNote": "Lägg till en anteckning",
+    "cantEditOthers": "Du kan inte redigera meddelanden som andra har skickat.",
     "comment": "kommentar",
     "comments": "kommentarer",
     "confirmDelete": "Ta bort den här anteckningen? Det går inte att ångra.",
     "deletedNote": "Borttagen anteckning",
     "deletedNoteBy": "Anteckning av {name}, {posted} · borttagen {deleted}",
+    "editMessage": "Redigera ditt meddelande...",
+    "editNote": "Redigera anteckning",
+    "edited": "(redigerat)",
     "editedViewHistory": "(redigerad · visa historik)",
+    "emoji": {
+      "gestures": "Gester",
+      "hearts": "Hjärtan och symboler",
+      "objects": "Föremål",
+      "smileys": "Smileyer"
+    },
+    "enableNotifications": "Aktivera aviseringar",
     "formatBold": "Fet",
     "formatBullets": "Punktlista",
     "formatItalic": "Kursiv",
     "formatNumbered": "Numrerad lista",
+    "muteNotifications": "Stäng av aviseringar",
     "notes": "Anteckningar",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
     "openFile": "Open file",
+    "saveFailed": "Det gick inte att spara meddelandet. Försök igen.",
     "startConversation": "Start a conversation",
+    "typeMessage": "Skriv ett meddelande...",
     "validate": {
       "content": "Vänligen ange en anteckning."
     },
@@ -369,6 +674,7 @@
     "viewHistory": "Visa historik"
   },
   "person": {
+    "avatar": "Användarens profilbild",
     "email": "E-post",
     "firstName": "Förnamn",
     "lastName": "Efternamn",
@@ -426,15 +732,23 @@
     "linkCopied": "Länk kopierad",
     "playlists": "Spellistor",
     "share": "Dela",
+    "shareText": "Kolla in den här predikan: \"{title}\" {url}",
     "unableToShare": "Det gick inte att dela"
   },
   "stockPhotos": {
     "photoBy": "Foto av:",
-    "providedBy": "Stockfoton tillhandahålls av"
+    "providedBy": "Stockfoton tillhandahålls av",
+    "searchTerm": "Sökord"
   },
   "support": {
     "discussions": "Supportforum",
-    "documentation": "Dokumentation"
+    "documentation": "Dokumentation",
+    "featuresTour": "Funktionsrundtur",
+    "forum": "Forum",
+    "getSupport": "Få support",
+    "openHelp": "Öppna supporthjälp",
+    "reportIssue": "Rapportera ett problem",
+    "viewDocumentation": "Visa dokumentation"
   },
   "validation": {
     "date": "Ange ett giltigt datum",
@@ -447,31 +761,169 @@
     "phone": "Ange ett giltigt telefonnummer",
     "required": "Detta fält är obligatoriskt"
   },
+  "websiteElement": {
+    "announcement": {
+      "dismiss": "Stäng tillkännagivande",
+      "label": "Tillkännagivande",
+      "learnMore": "Läs mer"
+    },
+    "box": {
+      "drop": "Släpp här för att lägga till i rutan",
+      "empty": "Ruta: Lägg till element"
+    },
+    "button": {
+      "label": "Knapplänk"
+    },
+    "calendar": {
+      "notSelected": "Ingen kalender vald. Konfigurera det här elementet.",
+      "unknownType": "Okänd kalendertyp: {}"
+    },
+    "campaign": {
+      "donation": "{} donation",
+      "donations": "{} donationer",
+      "empty": "Kampanjförlopp: välj en fond och ange ett mål",
+      "give": "Ge",
+      "raised": "{raised} insamlat av målet {goal}"
+    },
+    "carousel": {
+      "drop": "Släpp här för att lägga till en bild"
+    },
+    "countdown": {
+      "days": "Dagar",
+      "hours": "Timmar",
+      "minutes": "Minuter",
+      "seconds": "Sekunder",
+      "starting": "Börjar nu!"
+    },
+    "donateLink": {
+      "custom": "Donera valfritt belopp",
+      "donateAmount": "Donera ${}",
+      "donateNow": "DONERA NU",
+      "options": "Donationsalternativ",
+      "other": "Annat"
+    },
+    "donation": {
+      "form": "Donationsformulär",
+      "missingCaptchaKey": "Det gick inte att ladda donationsformuläret: reCAPTCHA-webbplatsnyckeln saknas",
+      "previewNote": "Förhandsgranskning finns på den publicerade sidan"
+    },
+    "dropHere": "Släpp här för att lägga till",
+    "dropZone": "Släppzon: {}",
+    "form": {
+      "fillAgain": "Fyll i igen",
+      "submitted": "Ditt formulär har skickats in."
+    },
+    "gallery": {
+      "empty": "Galleri: lägg till foton för att komma igång",
+      "next": "Nästa",
+      "previous": "Föregående"
+    },
+    "groups": {
+      "allCategories": "Alla kategorier",
+      "category": "Kategori",
+      "noDescription": "Ingen beskrivning angiven.",
+      "noGroups": "Inga grupper hittades",
+      "noMatches": "Inga grupper matchar dina filter.",
+      "search": "Sök grupper efter namn eller beskrivning"
+    },
+    "image": {
+      "closeLightbox": "Stäng bildvisning",
+      "lightbox": "Bildvisning"
+    },
+    "launcher": {
+      "close": "Stäng meny",
+      "open": "Öppna meny"
+    },
+    "podcast": {
+      "artwork": "Poddens omslagsbild",
+      "downloadEpisode": "Ladda ner {}",
+      "durationHours": "{hours} tim {minutes} min",
+      "empty": "Podd: ange en URL till poddens RSS-flöde för att visa avsnitt",
+      "episode": "avsnitt",
+      "episodeNumber": "Avsnitt {}",
+      "loadError": "Det gick inte att ladda poddflödet",
+      "noEpisodes": "Inga avsnitt ännu.",
+      "shareEpisode": "Dela {}",
+      "shareText": "Kolla in det här avsnittet: \"{title}\" {url}",
+      "unavailable": "Den här podden är inte tillgänglig just nu."
+    },
+    "row": {
+      "drop": "Släpp här för att lägga till i raden"
+    },
+    "serviceTimes": {
+      "empty": "Gudstjänsttider: inga publicerade gudstjänster hittades",
+      "title": "Gudstjänsttider"
+    },
+    "socialIcons": {
+      "empty": "Sociala ikoner: lägg till minst en profil-URL"
+    },
+    "staffGrid": {
+      "empty": "Personalöversikt: välj en grupp med offentlig medlemslista"
+    },
+    "stats": {
+      "empty": "Statistik: lägg till objekt för att komma igång"
+    },
+    "stream": {
+      "offline": "Platshållare för offlinevideo"
+    },
+    "testimonial": {
+      "empty": "Vittnesbörd: lägg till citat för att komma igång"
+    },
+    "unknownType": "Okänd elementtyp: {}",
+    "video": {
+      "ended": "Den nuvarande gudstjänsten har avslutats.",
+      "nextService": "Nästa gudstjänsttid",
+      "sermonVideo": "Predikovideo"
+    }
+  },
   "wrapper": {
     "allCaughtUp": "Du är helt ikapp!",
+    "back": "Tillbaka",
     "chatWith": "Chat with",
     "clearAll": "Rensa alla",
     "clearAllNotificationsConfirm": "Rensa alla aviseringar?",
+    "confirmDeleteConversation": "Ta bort den här konversationen?",
+    "conversationCount": "{} konversation",
+    "conversationsCount": "{} konversationer",
+    "conversationsIntro": "Starta meningsfulla samtal med medlemmar i din gemenskap. Dina meddelanden visas här.",
     "currentChurch": "Nuvarande kyrka",
     "deleteChurch": "Delete",
+    "deleteConversation": "Ta bort konversation",
+    "deleteItem": "Ta bort punkt",
     "deleteNotification": "Ta bort avisering",
     "editAccount": "Redigera konto",
     "editChurchProfile": "Redigera kyrkprofil",
     "editProfile": "Redigera profil",
+    "invalidChurchData": "Fel: Ogiltigt format på kyrkans data",
+    "loadingChurches": "Laddar kyrkor...",
     "logout": "Logout",
     "messages": "Messages",
     "newBadge": "Ny",
+    "newConversationHint": "Klicka på +-knappen ovan för att starta din första konversation",
     "newPrivateMessage": "Nytt privat meddelande",
+    "noChurches": "Inga kyrkor tillgängliga",
+    "noConversations": "Inga konversationer",
+    "noConversationsYet": "Inga konversationer ännu",
+    "noMessagePreview": "Ingen förhandsvisning av meddelandet tillgänglig",
     "noNotifications": "Inga aviseringar",
+    "noPeopleFound": "Inga personer hittades",
     "notifications": "Notifications",
+    "peopleFound": "{} personer hittades",
+    "personFound": "{} person hittades",
+    "primaryMenu": "Huvudmeny",
     "privateConversation": "Private Conversation",
     "privateMessage": "Privat meddelande",
     "profile": "Profile",
+    "searchByName": "Sök efter namn...",
     "searchForPerson": "Sök efter en person",
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
     "switchChurch": "Switch Church",
-    "viewDetails": "Visa detaljer"
+    "tryDifferentName": "Prova att söka på ett annat namn",
+    "unknown": "Okänd",
+    "unknownUser": "Okänd användare",
+    "viewDetails": "Visa detaljer",
+    "you": "Du:"
   }
 }

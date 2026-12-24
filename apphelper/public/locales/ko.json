@@ -20,6 +20,8 @@
     "delete": "삭제",
     "edit": "Edit",
     "error": "Error",
+    "loading": "로딩 중",
+    "no": "아니요",
     "optional": "선택 사항",
     "pleaseWait": "기다리세요...",
     "remove": "제거",
@@ -27,7 +29,8 @@
     "save": "구하다",
     "search": "찾다",
     "submit": "Submit",
-    "update": "업데이트"
+    "update": "업데이트",
+    "yes": "예"
   },
   "createPerson": {
     "addNewPerson": "Add a New Person",
@@ -38,28 +41,58 @@
   "donation": {
     "bankForm": {
       "accountNumber": "계좌 번호",
+      "addNew": "새 은행 계좌 추가",
       "added": "은행 계좌가 추가되었습니다. ",
+      "bothDepositsRequired": "두 입금액을 모두 입력해야 합니다.",
       "company": "회사",
+      "confirmFailed": "은행 계좌를 확인하지 못했습니다",
+      "connect": "은행 계좌 연결",
+      "connectError": "은행 계좌 연결 중 오류가 발생했습니다",
+      "connectSecurely": "Stripe Financial Connections를 사용하여 은행 계좌를 안전하게 연결하세요.",
+      "connectSecurelyNote": "은행에 로그인하고 연결을 승인하는 페이지로 이동합니다. 은행 로그인 정보는 저희와 절대 공유되지 않습니다.",
+      "connecting": "은행에 연결하는 중...",
       "firstDeposit": "첫 입금",
+      "guestConnectNote": "은행에 로그인하여 연결을 승인합니다. 로그인 정보는 절대 공유되지 않습니다.",
       "holderName": "Account holder name is required.",
       "individual": "개인",
+      "microDeposits": "은행 계좌가 추가되었습니다. 확인을 위해 은행 거래 내역에서 소액 입금을 확인하세요.",
       "name": "계좌 소유자 이름",
       "needVerified": "기부하기 전에 은행 계좌를 확인해야 합니다. ",
+      "notCompleted": "은행 계좌 연결이 완료되지 않았습니다. 다시 시도하세요.",
+      "notVerifiedInstantly": "이 은행 계좌를 즉시 확인할 수 없습니다. 카드로 기부하거나, 로그인하여 기부 프로필에 은행 계좌를 추가하세요.",
+      "padConnect": "사전 승인 출금을 위해 캐나다 은행 계좌를 안전하게 추가하세요.",
+      "padConnectNote": "금융기관 번호, 지점 번호, 계좌 번호를 입력하고 출금 위임에 동의합니다. 입력한 정보는 Stripe에서 처리합니다.",
       "routingNumber": "라우팅 번호",
       "secondDeposit": "두 번째 입금",
+      "tokenError": "은행 토큰 생성 중 오류가 발생했습니다",
+      "tokenFailed": "토큰을 생성하지 못했습니다",
       "twoDeposits": "계좌에 입금된 2건의 입금액을 입력하여 은행계좌 확인을 완료하세요.",
+      "unexpectedStatus": "예기치 않은 상태: {}",
+      "updateError": "은행 계좌 업데이트 중 오류가 발생했습니다",
       "updated": "은행 계좌가 업데이트되었습니다.",
       "validate": {
         "accountNumber": "라우팅 번호와 계좌 번호가 필요합니다.",
         "holderName": "계좌 소유자 이름이 필요합니다."
       },
-      "verified": "은행 계좌가 확인되었습니다."
+      "verified": "은행 계좌가 확인되었습니다.",
+      "verifyError": "은행 계좌 확인 중 오류가 발생했습니다"
+    },
+    "captcha": {
+      "error": "reCAPTCHA 확인 오류입니다. 다시 시도하세요.",
+      "robot": "reCAPTCHA 확인 실패 - 로봇으로 감지되었습니다. 다시 시도하세요.",
+      "unexpected": "reCAPTCHA 확인의 예기치 않은 응답: {}"
     },
     "cardForm": {
       "addNew": "새 카드 추가",
       "added": "카드가 성공적으로 추가되었습니다.",
+      "createError": "카드 생성 중 오류가 발생했습니다",
+      "createFailed": "카드를 생성하지 못했습니다",
+      "elementNotFound": "카드 요소를 찾을 수 없습니다",
       "expirationMonth": "만기 월:",
+      "expirationRequired": "만료 월과 연도는 비워 둘 수 없습니다.",
       "expirationYear": "만료 연도:",
+      "methodFailed": "결제 수단을 생성하지 못했습니다",
+      "updateError": "카드 업데이트 중 오류가 발생했습니다",
       "updated": "카드가 성공적으로 업데이트되었습니다."
     },
     "common": {
@@ -80,11 +113,14 @@
       "frequency": "빈도",
       "fund": "축적",
       "funds": "자금",
+      "loadingSettings": "기부 설정을 불러오는 중…",
       "loginToManage": "기존 헌금을 관리하려면 로그인하세요",
       "make": "기부 해주세요",
       "makeRecurring": "정기 기부하기",
       "method": "방법",
       "monthly": "월간 간행물",
+      "newCard": "새 카드",
+      "noFunds": "이 교회에 설정된 기부 기금이 없습니다. 관리자에게 문의하세요.",
       "notes": "Notes",
       "orPayWith": "Or pay with",
       "preview": "미리보기 기부",
@@ -95,6 +131,7 @@
       "thankYou": "기부해 주셔서 감사합니다!",
       "tooLow": "기부 금액은 $0.50보다 커야 합니다.",
       "total": "총 기부 금액",
+      "useSaved": "저장된 결제 수단 사용",
       "validate": {
         "amount": "금액은 $0일 수 없습니다.",
         "email": "당신의 이메일 주소를 입력하십시오.",
@@ -111,6 +148,16 @@
       "amount": "양",
       "fund": "축적"
     },
+    "interval": {
+      "day": "{}일",
+      "days": "{}일",
+      "month": "{}개월",
+      "months": "{}개월",
+      "week": "{}주",
+      "weeks": "{}주",
+      "year": "{}년",
+      "years": "{}년"
+    },
     "kingdomFunding": {
       "enterBankDetails": "Enter your bank account details",
       "enterCardDetails": "Enter card details",
@@ -123,6 +170,7 @@
       "loadingPaymentForm": "Loading payment form...",
       "memo": "Memo (optional)",
       "missingTokenizationKey": "Missing tokenization key",
+      "nameOnAccount": "예금주 이름",
       "payWithBank": "Bank (ACH)",
       "payWithCard": "Card",
       "paymentFormNotAvailable": "Payment form not available",
@@ -145,22 +193,74 @@
       "method": "Method",
       "willAppear": "Donations will appear once a donation has been entered."
     },
+    "payment": {
+      "authError": "인증 중 오류가 발생했습니다.",
+      "authFailed": "인증에 실패했습니다.",
+      "authFailedRetry": "인증에 실패했습니다. 다시 시도하세요.",
+      "authNotCompleted": "결제 인증이 완료되지 않았습니다.",
+      "bankError": "은행 기부 처리 중 오류가 발생했습니다",
+      "cardSaveError": "카드를 저장하는 중 오류가 발생했습니다.",
+      "failed": "결제 실패",
+      "gatewayUnsupported": "이 게이트웨이에서는 Stripe 결제 처리를 사용할 수 없습니다",
+      "loadingOptions": "결제 옵션을 불러오는 중...",
+      "methodError": "결제 수단 오류",
+      "methodProcessError": "결제 수단을 처리하는 중 오류가 발생했습니다.",
+      "noGateways": "이 교회에서 사용할 수 있는 결제 게이트웨이가 없습니다.",
+      "notSuccessful": "결제가 완료되지 않았습니다.",
+      "onlineUnavailable": "이 교회에서는 온라인 결제를 사용할 수 없습니다.",
+      "processError": "결제를 처리하는 중 오류가 발생했습니다.",
+      "processingFailed": "결제 처리에 실패했습니다",
+      "processorUnavailable": "결제 처리 서비스를 사용할 수 없습니다. 다시 시도하세요.",
+      "saveError": "결제를 저장하는 중 오류가 발생했습니다.",
+      "stripeUnavailable": "Stripe를 사용할 수 없습니다",
+      "unavailable": "결제 처리를 사용할 수 없습니다",
+      "unexpectedErrorShort": "예기치 않은 오류가 발생했습니다",
+      "unknownError": "알 수 없는 오류"
+    },
     "paymentMethods": {
       "addBank": "은행 계좌 추가",
       "addCard": "카드 추가",
+      "addMethod": "결제 수단 추가",
+      "bank": "은행",
+      "bankAccount": "은행 계좌",
+      "bankAccountAch": "은행 계좌 (ACH)",
+      "bankAccountPad": "은행 계좌 (PAD)",
+      "card": "카드",
+      "cardSaved": "카드가 성공적으로 저장되었습니다.",
       "confirmDelete": "이 결제 수단을 삭제하시겠습니까?",
+      "creditDebitCard": "신용/체크카드",
       "deleteFailed": "결제 수단을 삭제하지 못했습니다. 다시 시도해 주세요.",
       "deleted": "결제 수단이 삭제되었습니다.",
+      "formNotReady": "카드 양식이 준비되지 않았습니다.",
+      "formNotReadyRetry": "카드 양식이 준비되지 않았습니다. 잠시 기다린 후 다시 시도하세요.",
+      "gatewayNotConfigured": "결제 수단을 추가할 수 있도록 게이트웨이가 설정되지 않았습니다.",
       "inUse": "이 결제 수단은 정기 헌금에 사용 중입니다. 헌금을 다른 결제 수단으로 옮긴 후 이 결제 수단을 삭제하세요.",
       "noSavedMethods": "저장된 결제 수단이 없습니다.",
+      "saveCard": "카드 저장",
+      "saveFailed": "결제 수단을 저장하지 못했습니다",
+      "title": "결제 수단",
+      "type": "유형: {}",
       "verify": "계정 확인"
     },
     "paypal": {
       "approved": "PayPal payment approved. Choose Donate to finish your gift.",
-      "captchaRequired": "Please complete the reCAPTCHA verification"
+      "captchaRequired": "Please complete the reCAPTCHA verification",
+      "cardFieldsUnavailable": "PayPal 카드 입력란을 사용할 수 없습니다. HTTPS와 활성화된 PayPal 판매자 계정이 필요합니다.",
+      "cardFieldsUnavailableRetry": "PayPal 카드 입력란을 사용할 수 없습니다. HTTPS와 PayPal Hosted Fields가 활성화되어 있는지 확인하세요.",
+      "cardNumber": "카드 번호",
+      "checkoutFailed": "PayPal 결제에 실패했습니다",
+      "checkoutUnavailable": "PayPal 결제를 사용할 수 없습니다",
+      "cvv": "CVV",
+      "donateWithPayPal": "PayPal로 기부",
+      "enterCard": "계속하려면 카드 정보를 모두 입력하세요.",
+      "expiry": "만료일",
+      "fieldsNotAvailable": "PayPal Hosted Fields를 사용할 수 없습니다",
+      "invalidCard": "유효한 카드 정보를 입력하세요",
+      "loadingFields": "PayPal 보안 카드 입력란을 불러오는 중…"
     },
     "paystack": {
       "emailRequired": "An email address is required to pay with Paystack.",
+      "loadFailed": "Paystack을 불러오지 못했습니다",
       "paymentFailed": "Payment was not completed.",
       "popupHint": "You'll complete payment in a secure Paystack window. Card, mobile money and bank transfer are accepted.",
       "saveOnlyWithGift": "Payment methods are saved when you give — check \"Save this card\" while making a gift."
@@ -173,13 +273,21 @@
       "funds": "자금",
       "method": "기부방법",
       "notes": "노트",
+      "oneTimeDonation": "일회성 기부",
+      "recurringCreated": "정기 기부가 생성되었습니다. 기부해 주셔서 감사합니다.",
+      "recurringDonation": "정기 기부",
       "startingOn": "시작일",
+      "thankYou": "기부해 주셔서 감사합니다.",
+      "title": "기부 미리보기",
       "total": "총",
       "type": "기부 유형",
       "weekly": "Weekly"
     },
     "recurring": {
       "amount": "양",
+      "cancelFailed": "정기 기부를 취소하지 못했습니다. 다시 시도하세요.",
+      "cancelTooltip": "정기 기부 취소",
+      "confirmCancel": "이 정기 기부를 취소하시겠습니까?",
       "confirmPause": "이 정기 기부를 일시정지하시겠습니까?",
       "every": "모든",
       "interval": "간격",
@@ -193,10 +301,37 @@
       "resumeFailed": "정기 기부 재개에 실패했습니다. 다시 시도해 주세요.",
       "resumeTooltip": "정기 기부 재개",
       "resumedMessage": "정기 기부가 재개되었습니다.",
-      "startDate": "시작일"
+      "startDate": "시작일",
+      "title": "정기 기부"
     }
   },
   "eventCalendar": {
+    "addAllGroupEvents": "그룹의 모든 이벤트 추가",
+    "addEvent": "이벤트 추가",
+    "addGroup": "그룹 추가",
+    "addSpecificEvents": "특정 이벤트 추가",
+    "allDates": "모든 날짜",
+    "allDay": "종일",
+    "allDayAria": "이벤트를 종일로 표시",
+    "cancelLower": "취소",
+    "clickEventToAdd": "*이벤트를 클릭하면 큐레이션 캘린더에 추가됩니다.*",
+    "confirmDelete": "이 이벤트를 삭제하시겠습니까?",
+    "copied": "클립보드에 복사되었습니다!",
+    "copyIcsLink": "ICS 링크 복사",
+    "deleteEvent": "이벤트 삭제",
+    "deleteRecurringEvent": "반복 이벤트 삭제",
+    "downloadIcsFile": "ICS 파일 다운로드",
+    "editEvent": "이벤트 편집",
+    "editRecurringEvent": "반복 이벤트 편집",
+    "endDateAria": "이벤트 종료 날짜",
+    "endDateTimeAria": "이벤트 종료 날짜 및 시간",
+    "endTime": "종료 시간",
+    "followingDates": "이 날짜 및 이후 모든 날짜",
+    "justThisDate": "이 날짜만",
+    "noEventsToAdd": "*이벤트를 찾을 수 없습니다. 큐레이션 캘린더에 추가하기 전에 해당 그룹에 이벤트를 추가하세요.*",
+    "noGroups": "그룹을 찾을 수 없습니다.",
+    "private": "비공개: ",
+    "privateAria": "이벤트 공개 여부 전환",
     "recurring": {
       "day": {
         "friday": "금요일",
@@ -235,7 +370,36 @@
         "third": "세 번째"
       },
       "toggleWeekday": "주간 반복을 위한 {} 토글"
-    }
+    },
+    "recurringAria": "이벤트를 반복으로 표시",
+    "recurringLabel": "반복",
+    "saveEvent": "이벤트 저장",
+    "selectGroup": "그룹 선택",
+    "startDateAria": "이벤트 시작 날짜",
+    "startDateTimeAria": "이벤트 시작 날짜 및 시간",
+    "startTime": "시작 시간",
+    "subscribe": "구독",
+    "subscribeTitle": "캘린더 구독",
+    "subscribeTooltip": "URL을 복사하여 Google 캘린더(또는 다른 캘린더)에 추가하세요",
+    "title": "제목",
+    "titleAria": "이벤트 제목",
+    "titleRequired": "제목을 입력하세요",
+    "toolbar": {
+      "agenda": "일정 목록",
+      "allDay": "종일",
+      "back": "뒤로",
+      "date": "날짜",
+      "day": "일",
+      "event": "이벤트",
+      "month": "월",
+      "more": "+{}개 더",
+      "next": "다음",
+      "noEvents": "이 기간에는 이벤트가 없습니다.",
+      "time": "시간",
+      "today": "오늘",
+      "week": "주"
+    },
+    "viewEvent": "이벤트 보기"
   },
   "fileUpload": {
     "file": "File",
@@ -249,10 +413,12 @@
     "confirmDelete": "이 양식 데이터를 삭제하시겠습니까?",
     "continue": "계속",
     "editForm": "양식 편집",
+    "field": "필드",
     "fileHelp": "PDF, JPG 또는 PNG, 최대 10MB.",
     "fileTooLarge": "파일은 10MB 이하여야 합니다.",
     "fileTypeError": "PDF, JPG 또는 PNG 파일을 선택해 주세요.",
     "isRequired": "필수",
+    "paymentUnsupported": "결제를 처리하려면 결제 제공업체 연동이 필요합니다",
     "removeFile": "제거",
     "stepProgress": "{total} 중 {current}",
     "submit": "제출하다",
@@ -264,10 +430,96 @@
   "gallery": {
     "aspectRatio": "종횡비",
     "confirmDelete": "갤러리에서 이 이미지를 삭제하시겠습니까?",
-    "freeForm": "자유 형식"
+    "deleteImage": "이미지 삭제",
+    "freeForm": "자유 형식",
+    "gallery": "갤러리",
+    "selectImage": "이미지 선택",
+    "selectPhoto": "사진 선택",
+    "stockPhotos": "스톡 사진",
+    "upload": "업로드",
+    "uploadFailed": "이미지 처리는 완료되었지만 업로드에 실패했습니다. 이 환경에서는 API를 사용할 수 없을 수 있습니다."
   },
   "htmlEditor": {
-    "customHtml": "이 이메일은 사용자 지정 HTML을 사용합니다. 편집하려면 HTML Source를 사용하세요."
+    "alignCenter": "가운데 정렬",
+    "alignLeft": "왼쪽 정렬",
+    "alignRight": "오른쪽 정렬",
+    "appearance": "모양",
+    "backgroundColor": "배경색",
+    "bold": "굵게",
+    "bulletList": "글머리 기호 목록",
+    "bulletedList": "글머리 기호 목록",
+    "button": "버튼",
+    "clearFormatting": "서식 지우기",
+    "code": "코드",
+    "codeBlock": "코드 블록",
+    "customHtml": "이 이메일은 사용자 지정 HTML을 사용합니다. 편집하려면 HTML Source를 사용하세요.",
+    "customHtmlTitle": "사용자 정의 HTML",
+    "editLink": "링크 편집",
+    "enterHtml": "HTML 코드 입력...",
+    "fontSize": "글꼴 크기",
+    "formatBold": "텍스트를 굵게 표시",
+    "formatItalic": "텍스트를 기울임꼴로 표시",
+    "formatStrikethrough": "텍스트에 취소선 표시",
+    "formatSubscript": "텍스트를 아래 첨자로 표시",
+    "formatSuperscript": "텍스트를 위 첨자로 표시",
+    "formatUnderline": "텍스트에 밑줄 표시",
+    "fullWidthButton": "전체 너비 버튼",
+    "heading": "제목",
+    "heading1": "제목 1",
+    "heading2": "제목 2",
+    "heading3": "제목 3",
+    "heading4": "제목 4",
+    "heading5": "제목 5",
+    "heading6": "제목 6",
+    "horizontalRule": "가로줄",
+    "htmlEditor": "HTML 편집기",
+    "htmlSource": "HTML 소스",
+    "insertCodeBlock": "코드 블록 삽입",
+    "insertLink": "링크 삽입",
+    "italic": "기울임꼴",
+    "justify": "양쪽 맞춤",
+    "normal": "일반",
+    "numberedList": "번호 매기기 목록",
+    "openNewWindow": "새 창에서 열기",
+    "preview": "미리보기",
+    "quote": "인용",
+    "redo": "다시 실행",
+    "size": "크기",
+    "sizes": {
+      "large": "크게",
+      "medium": "보통",
+      "small": "작게"
+    },
+    "standardLink": "표준 링크",
+    "startTyping": "입력을 시작하세요...",
+    "startTypingHtml": "HTML 콘텐츠를 입력하세요...",
+    "strikethrough": "취소선",
+    "subscript": "아래 첨자",
+    "superscript": "위 첨자",
+    "textColor": "텍스트 색상",
+    "underline": "밑줄",
+    "undo": "실행 취소",
+    "url": "URL",
+    "variant": "변형",
+    "variants": {
+      "accent": "강조",
+      "danger": "위험",
+      "dark": "어두움",
+      "darkAccent": "어두운 강조",
+      "info": "정보",
+      "light": "밝음",
+      "lightAccent": "밝은 강조",
+      "primary": "기본",
+      "secondary": "보조",
+      "success": "성공",
+      "transparentAccent": "투명 강조",
+      "transparentDark": "투명 어두움",
+      "transparentDarkAccent": "투명 어두운 강조",
+      "transparentLight": "투명 밝음",
+      "transparentLightAccent": "투명 밝은 강조",
+      "warning": "경고"
+    },
+    "visualEditor": "비주얼 편집기"
   },
   "iconPicker": {
     "iconsAvailable": "icons available",
@@ -275,19 +527,32 @@
     "search": "Search icons..."
   },
   "login": {
+    "accessChurch": "교회에 접속하려면 이메일과 비밀번호를 입력하세요",
     "accountExists": "이미 ChurchApps 계정이 있습니다. 해당 계정으로 로그인하세요.",
+    "alreadyHaveAccount": "이미 계정이 있으신가요?",
+    "backToSignIn": "로그인으로 돌아가기",
+    "churchLogo": "교회 로고",
+    "churchNameLogo": "{} 로고",
+    "codeSentTo": "{}(으)로 6자리 코드를 보냈습니다.",
     "continueGoogle": "Continue with Google",
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
+    "createAccountIntro": "교회에 접속하려면 새 계정을 만드세요",
+    "createAccountTitle": "계정 만들기",
+    "donate": "기부",
     "email": "이메일",
     "emailCode": "이메일로 코드 받기",
     "emailCodeInstructions": "이메일을 입력하시면 로그인용 6자리 코드를 보내드립니다.",
     "emailCodeTitle": "코드로 로그인",
+    "emailForCode": "인증 코드를 받을 이메일을 입력하세요",
     "enterCode": "인증 코드 입력",
     "enterCodeInstructions": "방금 이메일로 보낸 6자리 코드를 입력하세요.",
     "expiredLink": "현재 링크가 만료되었습니다.",
     "forgot": "비밀번호를 잊으 셨나요",
     "goLogin": "Go to Login",
+    "invalidCode": "잘못된 코드",
+    "linkExpired": "링크가 만료되었습니다",
+    "loggedOut": "성공적으로 로그아웃되었습니다.",
     "login": "로그인",
     "mfaCode": "코드",
     "mfaInstructions": "인증 앱의 6자리 코드 또는 백업 코드 중 하나를 입력하세요.",
@@ -297,18 +562,30 @@
     "noAccountFound": "해당 이메일로 등록된 계정이 없습니다. 계속하려면 등록해 주세요.",
     "or": "or",
     "password": "비밀번호",
+    "recordFound": "{}에서 회원님의 기록을 찾았습니다. 등록을 완료하여 계정을 연결하세요.",
     "register": "등록하다",
     "registerThankYou": "등록해주셔서 감사합니다! ",
+    "reportBug": "버그 신고",
     "requestLink": "새 재설정 링크 요청",
     "resendCode": "코드 다시 보내기",
+    "resendCodeFailed": "코드를 다시 보내지 못했습니다",
+    "resendCodeIn": "{}초 후 코드 재전송",
     "reset": "초기화",
+    "resetFailed": "비밀번호를 재설정하지 못했습니다. 연결을 확인하고 다시 시도하세요.",
     "resetInstructions": "비밀번호 재설정을 요청하려면 이메일 주소를 입력하세요.",
     "resetPassword": "암호를 재설정",
     "resetSent": "Password reset email sent!",
     "sendCode": "코드 보내기",
+    "sending": "전송 중...",
     "setPassword": "암호를 설정하세요",
+    "setPasswordPrompt": "비밀번호를 설정하세요.",
+    "setPasswordWelcome": "{}님, 다시 오신 것을 환영합니다. 비밀번호를 설정하세요.",
     "signIn": "로그인",
+    "signInLink": "로그인",
     "signInTitle": "로그인 해주세요",
+    "tagline": "판매가 아닌 후원으로 운영되는 사역",
+    "togglePassword": "비밀번호 표시 전환",
+    "tooManyRequests": "요청이 너무 많습니다",
     "usePassword": "비밀번호로 로그인",
     "validate": {
       "code": "6자리 코드를 입력해 주세요.",
@@ -329,8 +606,21 @@
   },
   "markdownEditor": {
     "content": "콘텐츠",
+    "enterText": "텍스트를 입력하세요...",
+    "formatBold": "굵게 서식",
+    "formatCode": "코드 서식",
+    "formatItalics": "기울임꼴 서식",
+    "formatUnderline": "밑줄 서식",
+    "formattingOptions": "서식 옵션",
+    "fullScreen": "전체 화면",
+    "insertImage": "이미지 삽입",
+    "largeHeading": "큰 제목",
     "markdownEditor": "Markdown Editor",
-    "markdownGuide": "마크다운 가이드"
+    "markdownGuide": "마크다운 가이드",
+    "openNewWindow": "- 새 창에서 열기",
+    "smallHeading": "작은 제목",
+    "textFormat": "텍스트 서식",
+    "url": "URL"
   },
   "month": {
     "april": "April",
@@ -347,21 +637,36 @@
     "september": "September"
   },
   "notes": {
+    "addNote": "메모 추가",
+    "cantEditOthers": "다른 사람이 보낸 메시지는 편집할 수 없습니다.",
     "comment": "논평",
     "comments": "코멘트",
     "confirmDelete": "이 메모를 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
     "deletedNote": "삭제된 메모",
     "deletedNoteBy": "{name}의 메모, {posted} · {deleted} 삭제됨",
+    "editMessage": "메시지 편집...",
+    "editNote": "메모 편집",
+    "edited": "(편집됨)",
     "editedViewHistory": "(수정됨 · 기록 보기)",
+    "emoji": {
+      "gestures": "제스처",
+      "hearts": "하트 및 기호",
+      "objects": "사물",
+      "smileys": "스마일리"
+    },
+    "enableNotifications": "알림 사용",
     "formatBold": "굵게",
     "formatBullets": "글머리 기호 목록",
     "formatItalic": "기울임꼴",
     "formatNumbered": "번호 매기기 목록",
+    "muteNotifications": "알림 끄기",
     "notes": "노트",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
     "openFile": "Open file",
+    "saveFailed": "메시지를 저장하지 못했습니다. 다시 시도하세요.",
     "startConversation": "Start a conversation",
+    "typeMessage": "메시지를 입력하세요...",
     "validate": {
       "content": "메모를 입력하세요."
     },
@@ -369,6 +674,7 @@
     "viewHistory": "기록 보기"
   },
   "person": {
+    "avatar": "사용자 아바타",
     "email": "이메일",
     "firstName": "이름",
     "lastName": "성",
@@ -426,15 +732,23 @@
     "linkCopied": "링크가 복사되었습니다",
     "playlists": "재생 목록",
     "share": "공유",
+    "shareText": "이 설교를 확인해 보세요: \"{title}\" {url}",
     "unableToShare": "공유할 수 없습니다"
   },
   "stockPhotos": {
     "photoBy": "의 사진:",
-    "providedBy": "스톡 사진 제공:"
+    "providedBy": "스톡 사진 제공:",
+    "searchTerm": "검색어"
   },
   "support": {
     "discussions": "지원 포럼",
-    "documentation": "문서"
+    "documentation": "문서",
+    "featuresTour": "기능 둘러보기",
+    "forum": "포럼",
+    "getSupport": "지원 받기",
+    "openHelp": "지원 도움말 열기",
+    "reportIssue": "문제 신고",
+    "viewDocumentation": "문서 보기"
   },
   "validation": {
     "date": "유효한 날짜를 입력하세요",
@@ -447,31 +761,169 @@
     "phone": "유효한 전화번호를 입력하세요",
     "required": "이 필드는 필수입니다"
   },
+  "websiteElement": {
+    "announcement": {
+      "dismiss": "공지 닫기",
+      "label": "공지",
+      "learnMore": "자세히 알아보기"
+    },
+    "box": {
+      "drop": "여기에 놓아 상자에 추가",
+      "empty": "상자: 요소를 추가하세요"
+    },
+    "button": {
+      "label": "버튼 링크"
+    },
+    "calendar": {
+      "notSelected": "선택된 캘린더가 없습니다. 이 요소를 설정해 주세요.",
+      "unknownType": "알 수 없는 캘린더 유형: {}"
+    },
+    "campaign": {
+      "donation": "기부 {}건",
+      "donations": "기부 {}건",
+      "empty": "캠페인 진행 상황: 기금을 선택하고 목표를 설정하세요",
+      "give": "기부하기",
+      "raised": "목표 {goal} 중 {raised} 모금됨"
+    },
+    "carousel": {
+      "drop": "여기에 놓아 슬라이드 추가"
+    },
+    "countdown": {
+      "days": "일",
+      "hours": "시간",
+      "minutes": "분",
+      "seconds": "초",
+      "starting": "지금 시작합니다!"
+    },
+    "donateLink": {
+      "custom": "직접 입력한 금액 기부",
+      "donateAmount": "${} 기부",
+      "donateNow": "지금 기부하기",
+      "options": "기부 옵션",
+      "other": "기타"
+    },
+    "donation": {
+      "form": "기부 양식",
+      "missingCaptchaKey": "기부 양식을 불러올 수 없습니다: reCAPTCHA 사이트 키가 없습니다",
+      "previewNote": "미리보기는 게시된 페이지에서 볼 수 있습니다"
+    },
+    "dropHere": "여기에 놓아 추가",
+    "dropZone": "놓기 영역: {}",
+    "form": {
+      "fillAgain": "다시 작성",
+      "submitted": "양식이 성공적으로 제출되었습니다."
+    },
+    "gallery": {
+      "empty": "갤러리: 사진을 추가하여 시작하세요",
+      "next": "다음",
+      "previous": "이전"
+    },
+    "groups": {
+      "allCategories": "모든 카테고리",
+      "category": "범주",
+      "noDescription": "설명이 제공되지 않았습니다.",
+      "noGroups": "그룹을 찾을 수 없습니다",
+      "noMatches": "필터와 일치하는 그룹이 없습니다.",
+      "search": "이름 또는 설명으로 그룹 검색"
+    },
+    "image": {
+      "closeLightbox": "라이트박스 닫기",
+      "lightbox": "이미지 라이트박스"
+    },
+    "launcher": {
+      "close": "메뉴 닫기",
+      "open": "메뉴 열기"
+    },
+    "podcast": {
+      "artwork": "팟캐스트 아트워크",
+      "downloadEpisode": "{} 다운로드",
+      "durationHours": "{hours}시간 {minutes}분",
+      "empty": "팟캐스트: 에피소드를 표시하려면 팟캐스트 RSS 피드 URL을 입력하세요",
+      "episode": "에피소드",
+      "episodeNumber": "에피소드 {}",
+      "loadError": "팟캐스트 피드를 불러올 수 없습니다",
+      "noEpisodes": "아직 에피소드가 없습니다.",
+      "shareEpisode": "{} 공유",
+      "shareText": "이 에피소드를 확인해 보세요: \"{title}\" {url}",
+      "unavailable": "현재 이 팟캐스트를 이용할 수 없습니다."
+    },
+    "row": {
+      "drop": "여기에 놓아 행에 추가"
+    },
+    "serviceTimes": {
+      "empty": "예배 시간: 게시된 예배를 찾을 수 없습니다",
+      "title": "예배 시간"
+    },
+    "socialIcons": {
+      "empty": "소셜 아이콘: 프로필 URL을 하나 이상 추가하세요"
+    },
+    "staffGrid": {
+      "empty": "스태프 그리드: 명단이 공개된 그룹을 선택하세요"
+    },
+    "stats": {
+      "empty": "통계: 항목을 추가하여 시작하세요"
+    },
+    "stream": {
+      "offline": "오프라인 비디오 플레이스홀더"
+    },
+    "testimonial": {
+      "empty": "추천글: 인용문을 추가하여 시작하세요"
+    },
+    "unknownType": "알 수 없는 요소 유형: {}",
+    "video": {
+      "ended": "현재 예배가 종료되었습니다.",
+      "nextService": "다음 예배 시간",
+      "sermonVideo": "설교 영상"
+    }
+  },
   "wrapper": {
     "allCaughtUp": "모두 확인했습니다!",
+    "back": "뒤로",
     "chatWith": "Chat with",
     "clearAll": "모두 지우기",
     "clearAllNotificationsConfirm": "모든 알림을 지우시겠습니까?",
+    "confirmDeleteConversation": "이 대화를 삭제하시겠습니까?",
+    "conversationCount": "대화 {}개",
+    "conversationsCount": "대화 {}개",
+    "conversationsIntro": "커뮤니티 구성원들과 의미 있는 대화를 시작하세요. 메시지가 여기에 표시됩니다.",
     "currentChurch": "현재 교회",
     "deleteChurch": "Delete",
+    "deleteConversation": "대화 삭제",
+    "deleteItem": "항목 삭제",
     "deleteNotification": "알림 삭제",
     "editAccount": "계정 편집",
     "editChurchProfile": "교회 프로필 편집",
     "editProfile": "프로필 편집",
+    "invalidChurchData": "오류: 교회 데이터 형식이 잘못되었습니다",
+    "loadingChurches": "교회를 불러오는 중...",
     "logout": "Logout",
     "messages": "Messages",
     "newBadge": "새 알림",
+    "newConversationHint": "위의 + 버튼을 클릭하여 첫 대화를 시작하세요",
     "newPrivateMessage": "새 비공개 메시지",
+    "noChurches": "이용 가능한 교회가 없습니다",
+    "noConversations": "대화 없음",
+    "noConversationsYet": "아직 대화가 없습니다",
+    "noMessagePreview": "메시지 미리보기를 사용할 수 없습니다",
     "noNotifications": "알림이 없습니다",
+    "noPeopleFound": "사람을 찾을 수 없습니다",
     "notifications": "Notifications",
+    "peopleFound": "{}명을 찾았습니다",
+    "personFound": "{}명을 찾았습니다",
+    "primaryMenu": "기본 메뉴",
     "privateConversation": "Private Conversation",
     "privateMessage": "사신",
     "profile": "Profile",
+    "searchByName": "이름으로 검색...",
     "searchForPerson": "사람 검색",
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
     "switchChurch": "Switch Church",
-    "viewDetails": "세부 정보 보기"
+    "tryDifferentName": "다른 이름으로 검색해 보세요",
+    "unknown": "알 수 없음",
+    "unknownUser": "알 수 없는 사용자",
+    "viewDetails": "세부 정보 보기",
+    "you": "나:"
   }
 }

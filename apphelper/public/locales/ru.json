@@ -20,6 +20,8 @@
     "delete": "Удалить",
     "edit": "Edit",
     "error": "Error",
+    "loading": "Загрузка",
+    "no": "Нет",
     "optional": "Необязательно",
     "pleaseWait": "Пожалуйста, подождите...",
     "remove": "Удалить",
@@ -27,7 +29,8 @@
     "save": "Сохранять",
     "search": "Поиск",
     "submit": "Submit",
-    "update": "Обновлять"
+    "update": "Обновлять",
+    "yes": "Да"
   },
   "createPerson": {
     "addNewPerson": "Add a New Person",
@@ -38,28 +41,58 @@
   "donation": {
     "bankForm": {
       "accountNumber": "Номер счета",
+      "addNew": "Добавить новый банковский счет",
       "added": "Добавлен банковский счет. ",
+      "bothDepositsRequired": "Необходимо указать обе суммы депозитов.",
       "company": "Компания",
+      "confirmFailed": "Не удалось подтвердить банковский счет",
+      "connect": "Подключить банковский счет",
+      "connectError": "Ошибка при подключении банковского счета",
+      "connectSecurely": "Безопасно подключите свой банковский счет через Stripe Financial Connections.",
+      "connectSecurelyNote": "Вы будете перенаправлены для входа в свой банк и авторизации подключения. Ваши банковские учетные данные никогда не передаются нам.",
+      "connecting": "Подключение к вашему банку...",
       "firstDeposit": "Первый депозит",
+      "guestConnectNote": "Вы войдете в свой банк, чтобы авторизовать подключение. Ваши учетные данные никогда не передаются.",
       "holderName": "Account holder name is required.",
       "individual": "Индивидуальный",
+      "microDeposits": "Банковский счет добавлен. Проверьте банковскую выписку на наличие микродепозитов для подтверждения.",
       "name": "имя владельца счета",
       "needVerified": "Банковские счета необходимо будет подтвердить, прежде чем делать какие-либо пожертвования. ",
+      "notCompleted": "Подключение банковского счета не завершено. Пожалуйста, попробуйте ещё раз.",
+      "notVerifiedInstantly": "Не удалось мгновенно подтвердить этот банковский счет. Пожертвуйте картой или войдите и добавьте банковский счет в своём профиле пожертвований.",
+      "padConnect": "Безопасно добавьте свой канадский банковский счет для предварительно авторизованного списания.",
+      "padConnectNote": "Вы укажете номер учреждения, транзитный номер и номер счета и примете согласие на списание. Ваши данные обрабатывает Stripe.",
       "routingNumber": "Номер маршрута",
       "secondDeposit": "Второй депозит",
+      "tokenError": "Ошибка при создании банковского токена",
+      "tokenFailed": "Не удалось создать токен",
       "twoDeposits": "Введите два депозита, которые вы получили, на свой счет, чтобы завершить проверку своего банковского счета.",
+      "unexpectedStatus": "Неожиданный статус: {}",
+      "updateError": "Ошибка при обновлении банковского счета",
       "updated": "Банковский счет обновлен.",
       "validate": {
         "accountNumber": "Требуется маршрут и номер счета.",
         "holderName": "Требуется имя владельца счета."
       },
-      "verified": "Банковский счет подтвержден."
+      "verified": "Банковский счет подтвержден.",
+      "verifyError": "Ошибка при проверке банковского счета"
+    },
+    "captcha": {
+      "error": "Ошибка проверки reCAPTCHA. Пожалуйста, попробуйте ещё раз.",
+      "robot": "Проверка reCAPTCHA не пройдена: обнаружен робот. Пожалуйста, попробуйте ещё раз.",
+      "unexpected": "Неожиданный ответ проверки reCAPTCHA: {}"
     },
     "cardForm": {
       "addNew": "Добавить новую карту",
       "added": "Карта успешно добавлена.",
+      "createError": "Ошибка при создании карты",
+      "createFailed": "Не удалось создать карту",
+      "elementNotFound": "Элемент карты не найден",
       "expirationMonth": "Срок годности: Месяц:",
+      "expirationRequired": "Месяц и год окончания срока действия не могут быть пустыми.",
       "expirationYear": "Год истечения срока действия:",
+      "methodFailed": "Не удалось создать способ оплаты",
+      "updateError": "Ошибка при обновлении карты",
       "updated": "Карта успешно обновлена."
     },
     "common": {
@@ -80,11 +113,14 @@
       "frequency": "Частота",
       "fund": "Фонд",
       "funds": "Фонды",
+      "loadingSettings": "Загрузка настроек пожертвований…",
       "loginToManage": "Войдите, чтобы управлять существующими пожертвованиями",
       "make": "Сделать пожертвование",
       "makeRecurring": "Сделайте регулярное пожертвование",
       "method": "Метод",
       "monthly": "Ежемесячно",
+      "newCard": "Новая карта",
+      "noFunds": "Для этой церкви не настроены фонды пожертвований. Обратитесь к администратору.",
       "notes": "Notes",
       "orPayWith": "Or pay with",
       "preview": "Предварительный просмотр пожертвования",
@@ -95,6 +131,7 @@
       "thankYou": "Благодарим за пожертвование!",
       "tooLow": "Сумма пожертвования должна быть больше 0,50 доллара США.",
       "total": "Общая сумма пожертвования",
+      "useSaved": "Использовать сохранённый способ оплаты",
       "validate": {
         "amount": "Сумма не может быть 0 долларов США.",
         "email": "Пожалуйста, введите Ваш адрес электронной почты.",
@@ -111,6 +148,16 @@
       "amount": "Количество",
       "fund": "Фонд"
     },
+    "interval": {
+      "day": "{} день",
+      "days": "{} дн.",
+      "month": "{} месяц",
+      "months": "{} мес.",
+      "week": "{} неделя",
+      "weeks": "{} нед.",
+      "year": "{} год",
+      "years": "{} г."
+    },
     "kingdomFunding": {
       "enterBankDetails": "Enter your bank account details",
       "enterCardDetails": "Enter card details",
@@ -123,6 +170,7 @@
       "loadingPaymentForm": "Loading payment form...",
       "memo": "Memo (optional)",
       "missingTokenizationKey": "Missing tokenization key",
+      "nameOnAccount": "Имя владельца счета",
       "payWithBank": "Bank (ACH)",
       "payWithCard": "Card",
       "paymentFormNotAvailable": "Payment form not available",
@@ -145,22 +193,74 @@
       "method": "Method",
       "willAppear": "Donations will appear once a donation has been entered."
     },
+    "payment": {
+      "authError": "Произошла ошибка при аутентификации.",
+      "authFailed": "Аутентификация не удалась.",
+      "authFailedRetry": "Аутентификация не удалась. Пожалуйста, попробуйте ещё раз.",
+      "authNotCompleted": "Аутентификация платежа не завершена.",
+      "bankError": "Ошибка при обработке банковского пожертвования",
+      "cardSaveError": "Произошла ошибка при сохранении карты.",
+      "failed": "Платёж не прошёл",
+      "gatewayUnsupported": "Обработка платежей Stripe недоступна для этого платёжного шлюза",
+      "loadingOptions": "Загрузка вариантов оплаты...",
+      "methodError": "Ошибка способа оплаты",
+      "methodProcessError": "Произошла ошибка при обработке вашего способа оплаты.",
+      "noGateways": "Для этой церкви нет доступных платёжных шлюзов.",
+      "notSuccessful": "Платёж не был выполнен.",
+      "onlineUnavailable": "Онлайн-оплата недоступна для этой церкви.",
+      "processError": "Произошла ошибка при обработке вашего платежа.",
+      "processingFailed": "Не удалось обработать платёж",
+      "processorUnavailable": "Платёжная система недоступна. Пожалуйста, попробуйте ещё раз.",
+      "saveError": "Произошла ошибка при сохранении вашего платежа.",
+      "stripeUnavailable": "Stripe недоступен",
+      "unavailable": "Обработка платежей недоступна",
+      "unexpectedErrorShort": "Произошла непредвиденная ошибка",
+      "unknownError": "Неизвестная ошибка"
+    },
     "paymentMethods": {
       "addBank": "Добавить банковский счет",
       "addCard": "Добавить карту",
+      "addMethod": "Добавить способ оплаты",
+      "bank": "Банк",
+      "bankAccount": "Банковский счет",
+      "bankAccountAch": "Банковский счет (ACH)",
+      "bankAccountPad": "Банковский счет (PAD)",
+      "card": "Карта",
+      "cardSaved": "Карта успешно сохранена.",
       "confirmDelete": "Вы уверены, что хотите удалить этот способ оплаты?",
+      "creditDebitCard": "Кредитная/дебетовая карта",
       "deleteFailed": "Не удалось удалить способ оплаты. Пожалуйста, попробуйте ещё раз.",
       "deleted": "Способ оплаты удален.",
+      "formNotReady": "Форма карты не готова.",
+      "formNotReadyRetry": "Форма карты не готова. Подождите и попробуйте ещё раз.",
+      "gatewayNotConfigured": "Платёжный шлюз не настроен для добавления способов оплаты.",
       "inUse": "Этот способ оплаты используется для регулярного пожертвования. Перенесите пожертвование на другой способ оплаты, затем удалите этот.",
       "noSavedMethods": "Нет сохранённых способов оплаты.",
+      "saveCard": "Сохранить карту",
+      "saveFailed": "Не удалось сохранить способ оплаты",
+      "title": "Способы оплаты",
+      "type": "Тип: {}",
       "verify": "подтвердить учетную запись"
     },
     "paypal": {
       "approved": "PayPal payment approved. Choose Donate to finish your gift.",
-      "captchaRequired": "Please complete the reCAPTCHA verification"
+      "captchaRequired": "Please complete the reCAPTCHA verification",
+      "cardFieldsUnavailable": "Поля карты PayPal недоступны. Для них требуется HTTPS и активный аккаунт продавца PayPal.",
+      "cardFieldsUnavailableRetry": "Поля карты PayPal недоступны. Убедитесь, что используется HTTPS и включены PayPal Hosted Fields.",
+      "cardNumber": "Номер карты",
+      "checkoutFailed": "Не удалось выполнить оплату через PayPal",
+      "checkoutUnavailable": "Оплата через PayPal недоступна",
+      "cvv": "CVV",
+      "donateWithPayPal": "Пожертвовать через PayPal",
+      "enterCard": "Введите полные данные карты, чтобы продолжить.",
+      "expiry": "Срок действия",
+      "fieldsNotAvailable": "PayPal Hosted Fields недоступны",
+      "invalidCard": "Укажите действительные данные карты",
+      "loadingFields": "Загрузка защищённых полей карты PayPal…"
     },
     "paystack": {
       "emailRequired": "An email address is required to pay with Paystack.",
+      "loadFailed": "Не удалось загрузить Paystack",
       "paymentFailed": "Payment was not completed.",
       "popupHint": "You'll complete payment in a secure Paystack window. Card, mobile money and bank transfer are accepted.",
       "saveOnlyWithGift": "Payment methods are saved when you give — check \"Save this card\" while making a gift."
@@ -173,13 +273,21 @@
       "funds": "Фонды",
       "method": "Метод пожертвования",
       "notes": "Примечания",
+      "oneTimeDonation": "Разовое пожертвование",
+      "recurringCreated": "Регулярное пожертвование создано. Спасибо за ваше пожертвование.",
+      "recurringDonation": "Регулярное пожертвование",
       "startingOn": "Начиная с",
+      "thankYou": "Спасибо за ваше пожертвование.",
+      "title": "Предпросмотр пожертвования",
       "total": "Общий",
       "type": "Тип пожертвования",
       "weekly": "Weekly"
     },
     "recurring": {
       "amount": "Количество",
+      "cancelFailed": "Не удалось отменить регулярное пожертвование. Пожалуйста, попробуйте ещё раз.",
+      "cancelTooltip": "Отменить регулярное пожертвование",
+      "confirmCancel": "Вы уверены, что хотите отменить это регулярное пожертвование?",
       "confirmPause": "Вы уверены, что хотите приостановить это регулярное пожертвование?",
       "every": "Каждый",
       "interval": "Интервал",
@@ -193,10 +301,37 @@
       "resumeFailed": "Не удалось возобновить регулярное пожертвование. Пожалуйста, попробуйте ещё раз.",
       "resumeTooltip": "Возобновить регулярное пожертвование",
       "resumedMessage": "Регулярное пожертвование возобновлено.",
-      "startDate": "Дата начала"
+      "startDate": "Дата начала",
+      "title": "Регулярные пожертвования"
     }
   },
   "eventCalendar": {
+    "addAllGroupEvents": "Добавить все события группы",
+    "addEvent": "Добавить событие",
+    "addGroup": "Добавить группу",
+    "addSpecificEvents": "Добавить конкретные события",
+    "allDates": "Все даты",
+    "allDay": "Весь день",
+    "allDayAria": "Отметить событие как событие на весь день",
+    "cancelLower": "отмена",
+    "clickEventToAdd": "*Нажмите на событие, чтобы добавить его в сводный календарь.*",
+    "confirmDelete": "Вы уверены, что хотите удалить это событие?",
+    "copied": "Скопировано в буфер обмена!",
+    "copyIcsLink": "Копировать ссылку ICS",
+    "deleteEvent": "Удалить событие",
+    "deleteRecurringEvent": "Удалить повторяющееся событие",
+    "downloadIcsFile": "Скачать файл ICS",
+    "editEvent": "Редактировать мероприятие",
+    "editRecurringEvent": "Редактировать повторяющееся событие",
+    "endDateAria": "Дата окончания события",
+    "endDateTimeAria": "Дата и время окончания события",
+    "endTime": "Время окончания",
+    "followingDates": "Эта и все последующие даты",
+    "justThisDate": "Только эта дата",
+    "noEventsToAdd": "*События не найдены. Добавьте события в отдельную группу, прежде чем добавлять их в сводный календарь.*",
+    "noGroups": "Группы не найдены.",
+    "private": "Приватное: ",
+    "privateAria": "Переключить приватность события",
     "recurring": {
       "day": {
         "friday": "Пятница",
@@ -235,7 +370,36 @@
         "third": "третий"
       },
       "toggleWeekday": "Переключить {} для еженедельного повторения"
-    }
+    },
+    "recurringAria": "Отметить событие как повторяющееся",
+    "recurringLabel": "Повторяющееся",
+    "saveEvent": "Сохранить событие",
+    "selectGroup": "Выберите группу",
+    "startDateAria": "Дата начала события",
+    "startDateTimeAria": "Дата и время начала события",
+    "startTime": "Время начала",
+    "subscribe": "Подписаться",
+    "subscribeTitle": "Подписаться на календарь",
+    "subscribeTooltip": "Скопируйте URL и добавьте его в Google Календарь (или другой)",
+    "title": "Название",
+    "titleAria": "Название мероприятия",
+    "titleRequired": "Введите название",
+    "toolbar": {
+      "agenda": "Расписание",
+      "allDay": "Весь день",
+      "back": "Назад",
+      "date": "Дата",
+      "day": "День",
+      "event": "Событие",
+      "month": "Месяц",
+      "more": "ещё {}",
+      "next": "Далее",
+      "noEvents": "В этом диапазоне нет событий.",
+      "time": "Время",
+      "today": "Сегодня",
+      "week": "Неделя"
+    },
+    "viewEvent": "Просмотреть событие"
   },
   "fileUpload": {
     "file": "File",
@@ -249,10 +413,12 @@
     "confirmDelete": "Вы уверены, что хотите удалить данные этой формы?",
     "continue": "Продолжить",
     "editForm": "Редактировать форму",
+    "field": "Поле",
     "fileHelp": "PDF, JPG или PNG, до 10 МБ.",
     "fileTooLarge": "Размер файла не должен превышать 10 МБ.",
     "fileTypeError": "Выберите файл PDF, JPG или PNG.",
     "isRequired": "требуется",
+    "paymentUnsupported": "Для обработки платежей требуется интеграция с платёжным провайдером",
     "removeFile": "Удалить",
     "stepProgress": "{current} из {total}",
     "submit": "Представлять на рассмотрение",
@@ -264,10 +430,96 @@
   "gallery": {
     "aspectRatio": "Соотношение сторон",
     "confirmDelete": "Вы уверены, что хотите удалить это изображение из галереи?",
-    "freeForm": "Свободная форма"
+    "deleteImage": "Удалить изображение",
+    "freeForm": "Свободная форма",
+    "gallery": "Галерея",
+    "selectImage": "Выбрать изображение",
+    "selectPhoto": "Выберите фото",
+    "stockPhotos": "Стоковые фото",
+    "upload": "Загрузить",
+    "uploadFailed": "Обработка изображения завершена, но загрузить его не удалось. Возможно, API недоступен в этой среде."
   },
   "htmlEditor": {
-    "customHtml": "В этом письме используется пользовательский HTML. Для редактирования используйте HTML Source."
+    "alignCenter": "По центру",
+    "alignLeft": "По левому краю",
+    "alignRight": "По правому краю",
+    "appearance": "Оформление",
+    "backgroundColor": "Цвет фона",
+    "bold": "Жирный",
+    "bulletList": "Маркированный список",
+    "bulletedList": "Маркированный список",
+    "button": "Кнопка",
+    "clearFormatting": "Очистить форматирование",
+    "code": "Код",
+    "codeBlock": "Блок кода",
+    "customHtml": "В этом письме используется пользовательский HTML. Для редактирования используйте HTML Source.",
+    "customHtmlTitle": "Пользовательский HTML",
+    "editLink": "Изменить ссылку",
+    "enterHtml": "Введите HTML-код...",
+    "fontSize": "Размер шрифта",
+    "formatBold": "Сделать текст жирным",
+    "formatItalic": "Сделать текст курсивом",
+    "formatStrikethrough": "Сделать текст зачёркнутым",
+    "formatSubscript": "Сделать текст подстрочным",
+    "formatSuperscript": "Сделать текст надстрочным",
+    "formatUnderline": "Сделать текст подчёркнутым",
+    "fullWidthButton": "Кнопка на всю ширину",
+    "heading": "Заголовок",
+    "heading1": "Заголовок 1",
+    "heading2": "Заголовок 2",
+    "heading3": "Заголовок 3",
+    "heading4": "Заголовок 4",
+    "heading5": "Заголовок 5",
+    "heading6": "Заголовок 6",
+    "horizontalRule": "Горизонтальная линия",
+    "htmlEditor": "HTML-редактор",
+    "htmlSource": "Исходный код HTML",
+    "insertCodeBlock": "Вставить блок кода",
+    "insertLink": "Вставить ссылку",
+    "italic": "Курсив",
+    "justify": "По ширине",
+    "normal": "Обычный",
+    "numberedList": "Нумерованный список",
+    "openNewWindow": "Открыть в новом окне",
+    "preview": "Предпросмотр",
+    "quote": "Цитата",
+    "redo": "Повторить",
+    "size": "Размер",
+    "sizes": {
+      "large": "Большой",
+      "medium": "Средний",
+      "small": "Маленький"
+    },
+    "standardLink": "Обычная ссылка",
+    "startTyping": "Начните вводить текст...",
+    "startTypingHtml": "Начните вводить HTML-содержимое...",
+    "strikethrough": "Зачёркнутый",
+    "subscript": "Подстрочный",
+    "superscript": "Надстрочный",
+    "textColor": "Цвет текста",
+    "underline": "Подчёркнутый",
+    "undo": "Отменить",
+    "url": "URL",
+    "variant": "Вариант",
+    "variants": {
+      "accent": "Акцент",
+      "danger": "Опасность",
+      "dark": "Тёмный",
+      "darkAccent": "Тёмный акцент",
+      "info": "Информация",
+      "light": "Светлый",
+      "lightAccent": "Светлый акцент",
+      "primary": "Основной",
+      "secondary": "Вторичный",
+      "success": "Успех",
+      "transparentAccent": "Прозрачный акцент",
+      "transparentDark": "Прозрачный тёмный",
+      "transparentDarkAccent": "Прозрачный тёмный акцент",
+      "transparentLight": "Прозрачный светлый",
+      "transparentLightAccent": "Прозрачный светлый акцент",
+      "warning": "Предупреждение"
+    },
+    "visualEditor": "Визуальный редактор"
   },
   "iconPicker": {
     "iconsAvailable": "icons available",
@@ -275,19 +527,32 @@
     "search": "Search icons..."
   },
   "login": {
+    "accessChurch": "Введите адрес электронной почты и пароль, чтобы получить доступ к своей церкви",
     "accountExists": "У вас уже есть учётная запись ChurchApps. Войдите с её помощью.",
+    "alreadyHaveAccount": "Уже есть аккаунт?",
+    "backToSignIn": "Вернуться ко входу",
+    "churchLogo": "Логотип церкви",
+    "churchNameLogo": "Логотип {}",
+    "codeSentTo": "Мы отправили 6-значный код на {}.",
     "continueGoogle": "Continue with Google",
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
+    "createAccountIntro": "Создайте новый аккаунт, чтобы получить доступ к своей церкви",
+    "createAccountTitle": "Создать аккаунт",
+    "donate": "Пожертвовать",
     "email": "Электронная почта",
     "emailCode": "Отправить код на почту",
     "emailCodeInstructions": "Введите адрес электронной почты, и мы отправим вам 6-значный код для входа.",
     "emailCodeTitle": "Вход с помощью кода",
+    "emailForCode": "Введите адрес электронной почты, чтобы получить код подтверждения",
     "enterCode": "Введите код подтверждения",
     "enterCodeInstructions": "Введите 6-значный код, который мы только что отправили вам по электронной почте.",
     "expiredLink": "Текущая ссылка устарела.",
     "forgot": "Забыли пароль",
     "goLogin": "Go to Login",
+    "invalidCode": "Неверный код",
+    "linkExpired": "Срок действия вашей ссылки истёк",
+    "loggedOut": "Вы успешно вышли из системы.",
     "login": "Авторизоваться",
     "mfaCode": "Код",
     "mfaInstructions": "Введите 6-значный код из приложения-аутентификатора или один из резервных кодов.",
@@ -297,18 +562,30 @@
     "noAccountFound": "Учетная запись с таким адресом электронной почты не найдена. Пожалуйста, зарегистрируйтесь, чтобы продолжить.",
     "or": "or",
     "password": "Пароль",
+    "recordFound": "Мы нашли вашу запись в {}. Завершите регистрацию, чтобы привязать свой аккаунт.",
     "register": "регистр",
     "registerThankYou": "Спасибо за регистрацию! ",
+    "reportBug": "Сообщить об ошибке",
     "requestLink": "Запросить новую ссылку для сброса",
     "resendCode": "Отправить код повторно",
+    "resendCodeFailed": "Не удалось отправить код повторно",
+    "resendCodeIn": "Отправить код повторно через {} с",
     "reset": "Перезагрузить",
+    "resetFailed": "Не удалось сбросить ваш пароль. Проверьте подключение и попробуйте ещё раз.",
     "resetInstructions": "Введите свой адрес электронной почты, чтобы запросить сброс пароля.",
     "resetPassword": "Сброс пароля",
     "resetSent": "Password reset email sent!",
     "sendCode": "Отправить код",
+    "sending": "Отправка...",
     "setPassword": "Установка пароля",
+    "setPasswordPrompt": "Пожалуйста, задайте пароль.",
+    "setPasswordWelcome": "С возвращением, {}. Пожалуйста, задайте пароль.",
     "signIn": "Войти",
+    "signInLink": "Войти",
     "signInTitle": "Пожалуйста войдите",
+    "tagline": "Служение, которое поддерживают, а не продают",
+    "togglePassword": "переключить видимость пароля",
+    "tooManyRequests": "Слишком много запросов",
     "usePassword": "Войти с паролем",
     "validate": {
       "code": "Пожалуйста, введите 6-значный код.",
@@ -329,8 +606,21 @@
   },
   "markdownEditor": {
     "content": "Содержание",
+    "enterText": "Введите текст...",
+    "formatBold": "Сделать жирным",
+    "formatCode": "Оформить как код",
+    "formatItalics": "Сделать курсивом",
+    "formatUnderline": "Сделать подчёркнутым",
+    "formattingOptions": "Параметры форматирования",
+    "fullScreen": "Полный экран",
+    "insertImage": "Вставить изображение",
+    "largeHeading": "Крупный заголовок",
     "markdownEditor": "Markdown Editor",
-    "markdownGuide": "Руководство по уценке"
+    "markdownGuide": "Руководство по уценке",
+    "openNewWindow": "- Открыть в новом окне",
+    "smallHeading": "Мелкий заголовок",
+    "textFormat": "Формат текста",
+    "url": "URL"
   },
   "month": {
     "april": "April",
@@ -347,21 +637,36 @@
     "september": "September"
   },
   "notes": {
+    "addNote": "Добавить заметку",
+    "cantEditOthers": "Вы не можете редактировать сообщения, отправленные другими.",
     "comment": "комментарий",
     "comments": "Комментарии",
     "confirmDelete": "Удалить эту заметку? Это действие нельзя отменить.",
     "deletedNote": "Удалённая заметка",
     "deletedNoteBy": "Заметка от {name}, {posted} · удалена {deleted}",
+    "editMessage": "Измените сообщение...",
+    "editNote": "Изменить заметку",
+    "edited": "(изменено)",
     "editedViewHistory": "(изменено · посмотреть историю)",
+    "emoji": {
+      "gestures": "Жесты",
+      "hearts": "Сердца и символы",
+      "objects": "Предметы",
+      "smileys": "Смайлики"
+    },
+    "enableNotifications": "Включить уведомления",
     "formatBold": "Жирный",
     "formatBullets": "Маркированный список",
     "formatItalic": "Курсив",
     "formatNumbered": "Нумерованный список",
+    "muteNotifications": "Отключить уведомления",
     "notes": "Примечания",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
     "openFile": "Open file",
+    "saveFailed": "Не удалось сохранить сообщение. Пожалуйста, попробуйте ещё раз.",
     "startConversation": "Start a conversation",
+    "typeMessage": "Введите сообщение...",
     "validate": {
       "content": "Пожалуйста, введите примечание."
     },
@@ -369,6 +674,7 @@
     "viewHistory": "Посмотреть историю"
   },
   "person": {
+    "avatar": "Аватар пользователя",
     "email": "Электронная почта",
     "firstName": "Имя",
     "lastName": "Фамилия",
@@ -426,15 +732,23 @@
     "linkCopied": "Ссылка скопирована",
     "playlists": "Плейлисты",
     "share": "Поделиться",
+    "shareText": "Посмотрите эту проповедь: \"{title}\" {url}",
     "unableToShare": "Не удалось поделиться"
   },
   "stockPhotos": {
     "photoBy": "Фото:",
-    "providedBy": "Стоковые фотографии предоставлены"
+    "providedBy": "Стоковые фотографии предоставлены",
+    "searchTerm": "Поисковый запрос"
   },
   "support": {
     "discussions": "Форум поддержки",
-    "documentation": "Документация"
+    "documentation": "Документация",
+    "featuresTour": "Обзор возможностей",
+    "forum": "Форум",
+    "getSupport": "Получить поддержку",
+    "openHelp": "Открыть справку поддержки",
+    "reportIssue": "Сообщить о проблеме",
+    "viewDocumentation": "Просмотреть документацию"
   },
   "validation": {
     "date": "Введите действительную дату",
@@ -447,31 +761,169 @@
     "phone": "Введите действительный номер телефона",
     "required": "Это поле обязательно для заполнения"
   },
+  "websiteElement": {
+    "announcement": {
+      "dismiss": "Закрыть объявление",
+      "label": "Объявление",
+      "learnMore": "Подробнее"
+    },
+    "box": {
+      "drop": "Перетащите сюда, чтобы добавить в блок",
+      "empty": "Блок: добавьте элементы"
+    },
+    "button": {
+      "label": "Ссылка-кнопка"
+    },
+    "calendar": {
+      "notSelected": "Календарь не выбран. Настройте этот элемент.",
+      "unknownType": "Неизвестный тип календаря: {}"
+    },
+    "campaign": {
+      "donation": "{} пожертвование",
+      "donations": "Пожертвований: {}",
+      "empty": "Ход кампании: выберите фонд и задайте цель",
+      "give": "Пожертвовать",
+      "raised": "Собрано {raised} из {goal}"
+    },
+    "carousel": {
+      "drop": "Перетащите сюда, чтобы добавить слайд"
+    },
+    "countdown": {
+      "days": "Дни",
+      "hours": "Часы",
+      "minutes": "Минуты",
+      "seconds": "Секунды",
+      "starting": "Начинаем!"
+    },
+    "donateLink": {
+      "custom": "Пожертвовать другую сумму",
+      "donateAmount": "Пожертвовать ${}",
+      "donateNow": "ПОЖЕРТВОВАТЬ СЕЙЧАС",
+      "options": "Варианты пожертвования",
+      "other": "Другое"
+    },
+    "donation": {
+      "form": "Форма пожертвования",
+      "missingCaptchaKey": "Не удалось загрузить форму пожертвования: отсутствует ключ сайта reCAPTCHA",
+      "previewNote": "Предпросмотр доступен на опубликованной странице"
+    },
+    "dropHere": "Перетащите сюда, чтобы добавить",
+    "dropZone": "Область перетаскивания: {}",
+    "form": {
+      "fillAgain": "Заполнить снова",
+      "submitted": "Ваша форма успешно отправлена."
+    },
+    "gallery": {
+      "empty": "Галерея: добавьте фото, чтобы начать",
+      "next": "Далее",
+      "previous": "Назад"
+    },
+    "groups": {
+      "allCategories": "Все категории",
+      "category": "Категория",
+      "noDescription": "Описание не указано.",
+      "noGroups": "Группы не найдены",
+      "noMatches": "Нет групп, соответствующих вашим фильтрам.",
+      "search": "Поиск групп по названию или описанию"
+    },
+    "image": {
+      "closeLightbox": "Закрыть просмотр изображения",
+      "lightbox": "Просмотр изображения"
+    },
+    "launcher": {
+      "close": "Закрыть меню",
+      "open": "Открыть меню"
+    },
+    "podcast": {
+      "artwork": "Обложка подкаста",
+      "downloadEpisode": "Скачать {}",
+      "durationHours": "{hours} ч {minutes} мин",
+      "empty": "Подкаст: введите URL RSS-ленты подкаста, чтобы показать выпуски",
+      "episode": "выпуск",
+      "episodeNumber": "Выпуск {}",
+      "loadError": "Не удалось загрузить ленту подкаста",
+      "noEpisodes": "Выпусков пока нет.",
+      "shareEpisode": "Поделиться: {}",
+      "shareText": "Послушайте этот выпуск: \"{title}\" {url}",
+      "unavailable": "Этот подкаст сейчас недоступен."
+    },
+    "row": {
+      "drop": "Перетащите сюда, чтобы добавить в строку"
+    },
+    "serviceTimes": {
+      "empty": "Время служений: опубликованные служения не найдены",
+      "title": "Время служений"
+    },
+    "socialIcons": {
+      "empty": "Значки соцсетей: добавьте хотя бы один URL профиля"
+    },
+    "staffGrid": {
+      "empty": "Сетка сотрудников: выберите группу с открытым списком участников"
+    },
+    "stats": {
+      "empty": "Статистика: добавьте элементы, чтобы начать"
+    },
+    "stream": {
+      "offline": "Заполнитель видео офлайн"
+    },
+    "testimonial": {
+      "empty": "Отзывы: добавьте цитаты, чтобы начать"
+    },
+    "unknownType": "Неизвестный тип элемента: {}",
+    "video": {
+      "ended": "Текущее служение завершилось.",
+      "nextService": "Время следующего служения",
+      "sermonVideo": "Видео проповеди"
+    }
+  },
   "wrapper": {
     "allCaughtUp": "Вы всё просмотрели!",
+    "back": "Назад",
     "chatWith": "Chat with",
     "clearAll": "Очистить все",
     "clearAllNotificationsConfirm": "Очистить все уведомления?",
+    "confirmDeleteConversation": "Удалить эту беседу?",
+    "conversationCount": "{} беседа",
+    "conversationsCount": "Бесед: {}",
+    "conversationsIntro": "Начните содержательные беседы с участниками вашей общины. Ваши сообщения появятся здесь.",
     "currentChurch": "Текущая церковь",
     "deleteChurch": "Delete",
+    "deleteConversation": "Удалить беседу",
+    "deleteItem": "Удалить элемент",
     "deleteNotification": "Удалить уведомление",
     "editAccount": "Редактировать аккаунт",
     "editChurchProfile": "Редактировать профиль в церкви",
     "editProfile": "Редактировать профиль",
+    "invalidChurchData": "Ошибка: неверный формат данных церкви",
+    "loadingChurches": "Загрузка церквей...",
     "logout": "Logout",
     "messages": "Messages",
     "newBadge": "Новое",
+    "newConversationHint": "Нажмите кнопку + выше, чтобы начать первую беседу",
     "newPrivateMessage": "Новое личное сообщение",
+    "noChurches": "Нет доступных церквей",
+    "noConversations": "Нет бесед",
+    "noConversationsYet": "Бесед пока нет",
+    "noMessagePreview": "Предпросмотр сообщения недоступен",
     "noNotifications": "Нет уведомлений",
+    "noPeopleFound": "Люди не найдены",
     "notifications": "Notifications",
+    "peopleFound": "Найдено людей: {}",
+    "personFound": "Найден {} человек",
+    "primaryMenu": "Главное меню",
     "privateConversation": "Private Conversation",
     "privateMessage": "Личное сообщение",
     "profile": "Profile",
+    "searchByName": "Поиск по имени...",
     "searchForPerson": "Поиск человека",
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
     "switchChurch": "Switch Church",
-    "viewDetails": "Подробнее"
+    "tryDifferentName": "Попробуйте поискать другое имя",
+    "unknown": "Неизвестно",
+    "unknownUser": "Неизвестный пользователь",
+    "viewDetails": "Подробнее",
+    "you": "Вы:"
   }
 }

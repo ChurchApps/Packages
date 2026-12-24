@@ -20,6 +20,8 @@
     "delete": "Törlés",
     "edit": "Edit",
     "error": "Error",
+    "loading": "Betöltés",
+    "no": "Nem",
     "optional": "Nem kötelező",
     "pleaseWait": "Kérjük, várjon...",
     "remove": "Eltávolítás",
@@ -27,7 +29,8 @@
     "save": "Mentés",
     "search": "Keresés",
     "submit": "Submit",
-    "update": "Frissítés"
+    "update": "Frissítés",
+    "yes": "Igen"
   },
   "createPerson": {
     "addNewPerson": "Add a New Person",
@@ -38,28 +41,58 @@
   "donation": {
     "bankForm": {
       "accountNumber": "Számlaszám",
+      "addNew": "Új bankszámla hozzáadása",
       "added": "Bankszámla hozzáadva. Ellenőrizze bankszámlájá egy adományozáshoz.",
+      "bothDepositsRequired": "Mindkét jóváírás összegét meg kell adni.",
       "company": "Vállalat",
+      "confirmFailed": "Nem sikerült megerősíteni a bankszámlát",
+      "connect": "Bankszámla összekapcsolása",
+      "connectError": "Hiba a bankszámla összekapcsolásakor",
+      "connectSecurely": "Kapcsolja össze biztonságosan bankszámláját a Stripe Financial Connections segítségével.",
+      "connectSecurelyNote": "Átirányítjuk a bankjához, ahol bejelentkezhet és engedélyezheti a kapcsolatot. Banki belépési adatait soha nem osztják meg velünk.",
+      "connecting": "Kapcsolódás a bankjához...",
       "firstDeposit": "Első letét",
+      "guestConnectNote": "A kapcsolat engedélyezéséhez be kell jelentkeznie a bankjába. Belépési adatait soha nem osztják meg.",
       "holderName": "Account holder name is required.",
       "individual": "Egyéni",
+      "microDeposits": "Bankszámla hozzáadva. Az ellenőrzéshez keresse meg a kis összegű jóváírásokat a bankszámlakivonatán.",
       "name": "Számlahostor név",
       "needVerified": "A bankszámlákat ellenőrizni kell, mielőtt bármilyen adományt tenne. Az Ön számlája körülbelül 1-3 munkanapon belül két kis letétet fog kapni. El kell végezni a depószt összegeit ezekké, hogy befejezze a számlájá ellenőrzésé a a banki számlájá melletti verifikáció link kiválasztásásé a fizetési módszer seckió anak.",
+      "notCompleted": "A bankszámla összekapcsolása nem fejeződött be. Kérjük, próbálja újra.",
+      "notVerifiedInstantly": "Ezt a bankszámlát nem sikerült azonnal ellenőrizni. Kérjük, adományozzon kártyával, vagy jelentkezzen be, és adja hozzá a bankszámlát az adományozási profiljához.",
+      "padConnect": "Adja hozzá biztonságosan kanadai bankszámláját az előre engedélyezett terheléshez.",
+      "padConnectNote": "Meg kell adnia az intézményi, a tranzit- és a számlaszámát, és el kell fogadnia a terhelési megbízást. Adatait a Stripe kezeli.",
       "routingNumber": "Útválasztási szám",
       "secondDeposit": "Második letét",
+      "tokenError": "Hiba a banki token létrehozásakor",
+      "tokenFailed": "Nem sikerült létrehozni a tokent",
       "twoDeposits": "Adja meg a két letétet, amelyet Ön kapott a számlájábol, hogy befejezze a bankszámla ellenőrzésé.",
+      "unexpectedStatus": "Váratlan állapot: {}",
+      "updateError": "Hiba a bankszámla frissítésekor",
       "updated": "Bankszámla frissítve.",
       "validate": {
         "accountNumber": "Az útválasztási és számlaszám kötelező.",
         "holderName": "A számlahostor név szükséges."
       },
-      "verified": "Bankszámla ellenőrizve."
+      "verified": "Bankszámla ellenőrizve.",
+      "verifyError": "Hiba a bankszámla ellenőrzésekor"
+    },
+    "captcha": {
+      "error": "reCAPTCHA-ellenőrzési hiba. Kérjük, próbálja újra.",
+      "robot": "A reCAPTCHA-ellenőrzés sikertelen – a rendszer robotnak észlelte. Kérjük, próbálja újra.",
+      "unexpected": "Váratlan válasz a reCAPTCHA-ellenőrzéstől: {}"
     },
     "cardForm": {
       "addNew": "Új kártya hozzáadása",
       "added": "Kártya sikeresen hozzáadva.",
+      "createError": "Hiba a kártya létrehozásakor",
+      "createFailed": "A kártya létrehozása sikertelen",
+      "elementNotFound": "A kártyaelem nem található",
       "expirationMonth": "Lejárat hónapja:",
+      "expirationRequired": "A lejárat hónapja és éve nem lehet üres.",
       "expirationYear": "Lejárat éve:",
+      "methodFailed": "Nem sikerült létrehozni a fizetési módot",
+      "updateError": "Hiba a kártya frissítésekor",
       "updated": "Kártya sikeresen frissítve."
     },
     "common": {
@@ -80,11 +113,14 @@
       "frequency": "Gyakorisá",
       "fund": "Alap",
       "funds": "Alapok",
+      "loadingSettings": "Adományozási beállítások betöltése…",
       "loginToManage": "Jelentkezzen be a meglévő adományok kezeléséhez",
       "make": "Adományzás",
       "makeRecurring": "Ismétlődő adományzás",
       "method": "Módszer",
       "monthly": "Havonta",
+      "newCard": "Új kártya",
+      "noFunds": "Ehhez a gyülekezethez nincs beállítva adományozási alap. Kérjük, forduljon a rendszergazdához.",
       "notes": "Notes",
       "orPayWith": "Or pay with",
       "preview": "Adományzás előnézete",
@@ -95,6 +131,7 @@
       "thankYou": "Köszönjük az adományzást!",
       "tooLow": "Az adományzás összegének több mint 0,50 dollárnak kell lennie",
       "total": "Teljes adományzási összeg",
+      "useSaved": "Inkább mentett fizetési mód használata",
       "validate": {
         "amount": "Az összeg nem lehet 0 dollár.",
         "email": "Kérjük, adja meg az e-mail címét.",
@@ -111,6 +148,16 @@
       "amount": "Összeg",
       "fund": "Alap"
     },
+    "interval": {
+      "day": "{} nap",
+      "days": "{} nap",
+      "month": "{} hónap",
+      "months": "{} hónap",
+      "week": "{} hét",
+      "weeks": "{} hét",
+      "year": "{} év",
+      "years": "{} év"
+    },
     "kingdomFunding": {
       "enterBankDetails": "Enter your bank account details",
       "enterCardDetails": "Enter card details",
@@ -123,6 +170,7 @@
       "loadingPaymentForm": "Loading payment form...",
       "memo": "Memo (optional)",
       "missingTokenizationKey": "Missing tokenization key",
+      "nameOnAccount": "A számlán szereplő név",
       "payWithBank": "Bank (ACH)",
       "payWithCard": "Card",
       "paymentFormNotAvailable": "Payment form not available",
@@ -145,22 +193,74 @@
       "method": "Method",
       "willAppear": "Donations will appear once a donation has been entered."
     },
+    "payment": {
+      "authError": "Hiba történt a hitelesítés során.",
+      "authFailed": "A hitelesítés sikertelen.",
+      "authFailedRetry": "A hitelesítés sikertelen. Kérjük, próbálja újra.",
+      "authNotCompleted": "A fizetés hitelesítése nem fejeződött be.",
+      "bankError": "Hiba a banki adomány feldolgozásakor",
+      "cardSaveError": "Hiba történt a kártya mentése közben.",
+      "failed": "A fizetés sikertelen",
+      "gatewayUnsupported": "A Stripe-fizetés nem érhető el ennél a fizetési átjárónál",
+      "loadingOptions": "Fizetési lehetőségek betöltése...",
+      "methodError": "Hiba a fizetési móddal",
+      "methodProcessError": "Hiba történt a fizetési mód feldolgozása közben.",
+      "noGateways": "Ehhez a gyülekezethez nem érhető el fizetési átjáró.",
+      "notSuccessful": "A fizetés nem sikerült.",
+      "onlineUnavailable": "Ennél a gyülekezetnél nem érhető el az online fizetés.",
+      "processError": "Hiba történt a fizetés feldolgozása közben.",
+      "processingFailed": "A fizetés feldolgozása sikertelen",
+      "processorUnavailable": "A fizetésfeldolgozó nem érhető el. Kérjük, próbálja újra.",
+      "saveError": "Hiba történt a fizetés mentése közben.",
+      "stripeUnavailable": "A Stripe nem érhető el",
+      "unavailable": "A fizetés feldolgozása nem érhető el",
+      "unexpectedErrorShort": "Váratlan hiba történt",
+      "unknownError": "Ismeretlen hiba"
+    },
     "paymentMethods": {
       "addBank": "Bankszámla hozzáadása",
       "addCard": "Kártya hozzáadása",
+      "addMethod": "Fizetési mód hozzáadása",
+      "bank": "Bank",
+      "bankAccount": "Bankszámla",
+      "bankAccountAch": "Bankszámla (ACH)",
+      "bankAccountPad": "Bankszámla (PAD)",
+      "card": "Kártya",
+      "cardSaved": "Kártya sikeresen mentve.",
       "confirmDelete": "Biztosan szeretné törölni ezt a fizetési módszert?",
+      "creditDebitCard": "Hitel-/betéti kártya",
       "deleteFailed": "Nem sikerült törölni a fizetési módot. Kérjük, próbálja újra.",
       "deleted": "Fizetési módszer törlésre.",
+      "formNotReady": "A kártyaűrlap még nem áll készen.",
+      "formNotReadyRetry": "A kártyaűrlap még nem áll készen. Kérjük, várjon, majd próbálja újra.",
+      "gatewayNotConfigured": "A fizetési átjáró nincs beállítva fizetési módok hozzáadásához.",
       "inUse": "Ezt a fizetési módot egy ismétlődő adomány használja. Helyezze át az adományt egy másik fizetési módra, majd törölje ezt.",
       "noSavedMethods": "Nincsenek mentett fizetési módok.",
+      "saveCard": "Kártya mentése",
+      "saveFailed": "Nem sikerült menteni a fizetési módot",
+      "title": "Fizetési módok",
+      "type": "Típus: {}",
       "verify": "Számla ellenőrzése"
     },
     "paypal": {
       "approved": "PayPal payment approved. Choose Donate to finish your gift.",
-      "captchaRequired": "Please complete the reCAPTCHA verification"
+      "captchaRequired": "Please complete the reCAPTCHA verification",
+      "cardFieldsUnavailable": "A PayPal kártyamezői nem érhetők el. Ehhez HTTPS és engedélyezett PayPal-kereskedő szükséges.",
+      "cardFieldsUnavailableRetry": "A PayPal kártyamezői nem érhetők el. Győződjön meg róla, hogy a HTTPS és a PayPal Hosted Fields engedélyezve van.",
+      "cardNumber": "Kártyaszám",
+      "checkoutFailed": "A PayPal-fizetés sikertelen",
+      "checkoutUnavailable": "A PayPal-fizetés nem érhető el",
+      "cvv": "CVV",
+      "donateWithPayPal": "Adományozás PayPallal",
+      "enterCard": "A folytatáshoz adja meg a kártya összes adatát.",
+      "expiry": "Lejárat",
+      "fieldsNotAvailable": "A PayPal Hosted Fields nem érhető el",
+      "invalidCard": "Kérjük, érvényes kártyaadatokat adjon meg",
+      "loadingFields": "A PayPal biztonságos kártyamezőinek betöltése…"
     },
     "paystack": {
       "emailRequired": "An email address is required to pay with Paystack.",
+      "loadFailed": "Nem sikerült betölteni a Paystacket",
       "paymentFailed": "Payment was not completed.",
       "popupHint": "You'll complete payment in a secure Paystack window. Card, mobile money and bank transfer are accepted.",
       "saveOnlyWithGift": "Payment methods are saved when you give — check \"Save this card\" while making a gift."
@@ -173,13 +273,21 @@
       "funds": "Alapok",
       "method": "Adományzási módszer",
       "notes": "Megjegyzések",
+      "oneTimeDonation": "Egyszeri adomány",
+      "recurringCreated": "Ismétlődő adomány létrehozva. Köszönjük az adományát.",
+      "recurringDonation": "Ismétlődő adomány",
       "startingOn": "Kezdete: ",
+      "thankYou": "Köszönjük az adományát.",
+      "title": "Adomány előnézete",
       "total": "Összesen",
       "type": "Adományzási típus",
       "weekly": "Weekly"
     },
     "recurring": {
       "amount": "Összeg",
+      "cancelFailed": "Nem sikerült lemondani az ismétlődő adományt. Kérjük, próbálja újra.",
+      "cancelTooltip": "Ismétlődő adomány lemondása",
+      "confirmCancel": "Biztosan le szeretné mondani ezt az ismétlődő adományt?",
       "confirmPause": "Biztosan szeretné szüneteltetni ezt az ismétlődő adományozást?",
       "every": "Minden",
       "interval": "Intervallum",
@@ -193,10 +301,37 @@
       "resumeFailed": "Nem sikerült folytatni az ismétlődő adományozást. Kérjük, próbálja újra.",
       "resumeTooltip": "Ismétlődő adományozás folytatása",
       "resumedMessage": "Ismétlődő adományozás folytatva.",
-      "startDate": "Kezdés dátuma"
+      "startDate": "Kezdés dátuma",
+      "title": "Ismétlődő adományok"
     }
   },
   "eventCalendar": {
+    "addAllGroupEvents": "A csoport összes eseményének hozzáadása",
+    "addEvent": "Esemény hozzáadása",
+    "addGroup": "Csoport hozzáadása",
+    "addSpecificEvents": "Adott események hozzáadása",
+    "allDates": "Minden időpont",
+    "allDay": "Egész nap",
+    "allDayAria": "Esemény megjelölése egész naposként",
+    "cancelLower": "mégse",
+    "clickEventToAdd": "*Kattintson egy eseményre, hogy hozzáadja az összeállított naptárhoz.*",
+    "confirmDelete": "Biztosan törölni szeretné ezt az eseményt?",
+    "copied": "Vágólapra másolva!",
+    "copyIcsLink": "ICS-hivatkozás másolása",
+    "deleteEvent": "Esemény törlése",
+    "deleteRecurringEvent": "Ismétlődő esemény törlése",
+    "downloadIcsFile": "ICS-fájl letöltése",
+    "editEvent": "Esemény szerkesztése",
+    "editRecurringEvent": "Ismétlődő esemény szerkesztése",
+    "endDateAria": "Az esemény befejezésének dátuma",
+    "endDateTimeAria": "Az esemény befejezésének dátuma és ideje",
+    "endTime": "Befejezés ideje",
+    "followingDates": "Ez és az összes következő időpont",
+    "justThisDate": "Csak ez az időpont",
+    "noEventsToAdd": "*Nem található esemény. Kérjük, előbb adjon eseményeket az adott csoporthoz, mielőtt hozzáadná őket az összeállított naptárhoz.*",
+    "noGroups": "Nem található csoport.",
+    "private": "Privát: ",
+    "privateAria": "Az esemény láthatóságának váltása",
     "recurring": {
       "day": {
         "friday": "Péntek",
@@ -235,7 +370,36 @@
         "third": "harmadik"
       },
       "toggleWeekday": "{} váltása heti ismétlődéshez"
-    }
+    },
+    "recurringAria": "Esemény megjelölése ismétlődőként",
+    "recurringLabel": "Ismétlődő",
+    "saveEvent": "Esemény mentése",
+    "selectGroup": "Válasszon csoportot",
+    "startDateAria": "Az esemény kezdésének dátuma",
+    "startDateTimeAria": "Az esemény kezdésének dátuma és ideje",
+    "startTime": "Kezdés ideje",
+    "subscribe": "Feliratkozás",
+    "subscribeTitle": "Feliratkozás a naptárra",
+    "subscribeTooltip": "Másolja ki az URL-t, és adja hozzá a Google Naptárhoz (vagy máshoz)",
+    "title": "Cím",
+    "titleAria": "Esemény címe",
+    "titleRequired": "Kérjük, adjon meg egy címet",
+    "toolbar": {
+      "agenda": "Napirend",
+      "allDay": "Egész nap",
+      "back": "Vissza",
+      "date": "Dátum",
+      "day": "Nap",
+      "event": "Esemény",
+      "month": "Hónap",
+      "more": "+{} további",
+      "next": "Következő",
+      "noEvents": "Ebben az időszakban nincsenek események.",
+      "time": "Időpont",
+      "today": "Ma",
+      "week": "Hét"
+    },
+    "viewEvent": "Esemény megtekintése"
   },
   "fileUpload": {
     "file": "File",
@@ -249,10 +413,12 @@
     "confirmDelete": "Biztosan szeretné törölni az adatokat?",
     "continue": "Tovább",
     "editForm": "Nyomtatvány szerkesztése",
+    "field": "Mező",
     "fileHelp": "PDF, JPG vagy PNG, legfeljebb 10 MB.",
     "fileTooLarge": "A fájl legfeljebb 10 MB lehet.",
     "fileTypeError": "Kérjük, válasszon PDF, JPG vagy PNG fájlt.",
     "isRequired": "szükséges",
+    "paymentUnsupported": "A fizetés feldolgozásához fizetési szolgáltató integrációja szükséges",
     "removeFile": "Eltávolítás",
     "stepProgress": "{current} / {total}",
     "submit": "Beküldés",
@@ -264,10 +430,96 @@
   "gallery": {
     "aspectRatio": "Oldalarány",
     "confirmDelete": "Biztosan szeretné törölni ezt a képet a katalógusból?",
-    "freeForm": "Szabad forma"
+    "deleteImage": "Kép törlése",
+    "freeForm": "Szabad forma",
+    "gallery": "Galéria",
+    "selectImage": "Kép kiválasztása",
+    "selectPhoto": "Válasszon fotót",
+    "stockPhotos": "Stockfotók",
+    "upload": "Feltöltés",
+    "uploadFailed": "A kép feldolgozása befejeződött, de a feltöltés sikertelen. Lehet, hogy az API nem érhető el ebben a környezetben."
   },
   "htmlEditor": {
-    "customHtml": "Ez az e-mail egyéni HTML-t használ. A szerkesztéshez használja a HTML Source nézetet."
+    "alignCenter": "Középre igazítás",
+    "alignLeft": "Balra igazítás",
+    "alignRight": "Jobbra igazítás",
+    "appearance": "Megjelenés",
+    "backgroundColor": "Háttérszín",
+    "bold": "Félkövér",
+    "bulletList": "Felsorolás",
+    "bulletedList": "Felsorolás",
+    "button": "Gomb",
+    "clearFormatting": "Formázás törlése",
+    "code": "Kód",
+    "codeBlock": "Kódblokk",
+    "customHtml": "Ez az e-mail egyéni HTML-t használ. A szerkesztéshez használja a HTML Source nézetet.",
+    "customHtmlTitle": "Egyéni HTML",
+    "editLink": "Hivatkozás szerkesztése",
+    "enterHtml": "Írja be a HTML-kódot...",
+    "fontSize": "Betűméret",
+    "formatBold": "Szöveg formázása félkövérként",
+    "formatItalic": "Szöveg formázása dőltként",
+    "formatStrikethrough": "Szöveg formázása áthúzottként",
+    "formatSubscript": "Szöveg formázása alsó indexként",
+    "formatSuperscript": "Szöveg formázása felső indexként",
+    "formatUnderline": "Szöveg formázása aláhúzottként",
+    "fullWidthButton": "Teljes szélességű gomb",
+    "heading": "Címsor",
+    "heading1": "1. címsor",
+    "heading2": "2. címsor",
+    "heading3": "3. címsor",
+    "heading4": "4. címsor",
+    "heading5": "5. címsor",
+    "heading6": "6. címsor",
+    "horizontalRule": "Vízszintes vonal",
+    "htmlEditor": "HTML-szerkesztő",
+    "htmlSource": "HTML-forrás",
+    "insertCodeBlock": "Kódblokk beszúrása",
+    "insertLink": "Hivatkozás beszúrása",
+    "italic": "Dőlt",
+    "justify": "Sorkizárt",
+    "normal": "Normál",
+    "numberedList": "Számozott lista",
+    "openNewWindow": "Megnyitás új ablakban",
+    "preview": "Előnézet",
+    "quote": "Idézet",
+    "redo": "Mégis",
+    "size": "Méret",
+    "sizes": {
+      "large": "Nagy",
+      "medium": "Közepes",
+      "small": "Kicsi"
+    },
+    "standardLink": "Normál hivatkozás",
+    "startTyping": "Kezdjen el írni...",
+    "startTypingHtml": "Kezdje el írni a HTML-tartalmat...",
+    "strikethrough": "Áthúzott",
+    "subscript": "Alsó index",
+    "superscript": "Felső index",
+    "textColor": "Szövegszín",
+    "underline": "Aláhúzott",
+    "undo": "Visszavonás",
+    "url": "URL",
+    "variant": "Változat",
+    "variants": {
+      "accent": "Kiemelő",
+      "danger": "Veszély",
+      "dark": "Sötét",
+      "darkAccent": "Sötét kiemelő",
+      "info": "Információ",
+      "light": "Világos",
+      "lightAccent": "Világos kiemelő",
+      "primary": "Elsődleges",
+      "secondary": "Másodlagos",
+      "success": "Siker",
+      "transparentAccent": "Átlátszó kiemelő",
+      "transparentDark": "Átlátszó sötét",
+      "transparentDarkAccent": "Átlátszó sötét kiemelő",
+      "transparentLight": "Átlátszó világos",
+      "transparentLightAccent": "Átlátszó világos kiemelő",
+      "warning": "Figyelmeztetés"
+    },
+    "visualEditor": "Vizuális szerkesztő"
   },
   "iconPicker": {
     "iconsAvailable": "icons available",
@@ -275,19 +527,32 @@
     "search": "Search icons..."
   },
   "login": {
+    "accessChurch": "Adja meg e-mail-címét és jelszavát, hogy elérje gyülekezetét",
     "accountExists": "Már van ChurchApps-fiókja. Kérjük, azzal jelentkezzen be.",
+    "alreadyHaveAccount": "Már van fiókod?",
+    "backToSignIn": "Vissza a bejelentkezéshez",
+    "churchLogo": "A gyülekezet logója",
+    "churchNameLogo": "{} logója",
+    "codeSentTo": "Elküldtünk egy 6 jegyű kódot ide: {}.",
     "continueGoogle": "Continue with Google",
     "continueMicrosoft": "Continue with Microsoft",
     "createAccount": "Create an Account",
+    "createAccountIntro": "Hozzon létre új fiókot, hogy elérje gyülekezetét",
+    "createAccountTitle": "Fiók létrehozása",
+    "donate": "Adományozás",
     "email": "E-mail",
     "emailCode": "Kód küldése e-mailben",
     "emailCodeInstructions": "Adja meg e-mail-címét, és küldünk egy 6 jegyű kódot a bejelentkezéshez.",
     "emailCodeTitle": "Bejelentkezés kóddal",
+    "emailForCode": "Adja meg e-mail-címét az ellenőrző kód fogadásához",
     "enterCode": "Adja meg az ellenőrző kódot",
     "enterCodeInstructions": "Adja meg a 6 jegyű kódot, amelyet most küldtünk e-mailben.",
     "expiredLink": "A jelenlegi link lejárt.",
     "forgot": "Elfelejtette a jelszavát",
     "goLogin": "Go to Login",
+    "invalidCode": "Érvénytelen kód",
+    "linkExpired": "A hivatkozás lejárt",
+    "loggedOut": "Sikeresen kijelentkezett.",
     "login": "Bejelentkezés",
     "mfaCode": "Kód",
     "mfaInstructions": "Adja meg a hitelesítő alkalmazás 6 jegyű kódját vagy valamelyik tartalékkódját.",
@@ -297,18 +562,30 @@
     "noAccountFound": "Ezzel az e-mail címmel nem található fiók. Regisztráljon a folytatáshoz.",
     "or": "or",
     "password": "Jelszó",
+    "recordFound": "Megtaláltuk az adatait itt: {}. Fejezze be a regisztrációt a fiókja összekapcsolásához.",
     "register": "Regisztrálás",
     "registerThankYou": "Köszönjük a regisztrálást! Ellenőrizze az e-mailét a fiók megerősítéséhez.",
+    "reportBug": "Hiba bejelentése",
     "requestLink": "Új zurückszerzési link kérelmezése",
     "resendCode": "Kód újraküldése",
+    "resendCodeFailed": "Nem sikerült újraküldeni a kódot",
+    "resendCodeIn": "Kód újraküldése {} mp múlva",
     "reset": "Alaphelyzetbe állítás",
+    "resetFailed": "Nem sikerült visszaállítani a jelszavát. Kérjük, ellenőrizze a kapcsolatot, és próbálja újra.",
     "resetInstructions": "Adja meg az e-mail címét a jelszó alaphelyzetbe állítása kéréséhez.",
     "resetPassword": "Jelszó alaphelyzetbe állítása",
     "resetSent": "Password reset email sent!",
     "sendCode": "Kód küldése",
+    "sending": "Küldés...",
     "setPassword": "Jelszó beállítása",
+    "setPasswordPrompt": "Kérjük, állítsa be a jelszavát.",
+    "setPasswordWelcome": "Üdvözöljük újra, {}! Kérjük, állítsa be a jelszavát.",
     "signIn": "Bejelentkezés",
+    "signInLink": "Bejelentkezés",
     "signInTitle": "Kérjük, jelentkezzen be",
+    "tagline": "Szolgálat, amelyet támogatnak, nem árulnak",
+    "togglePassword": "jelszó láthatóságának váltása",
+    "tooManyRequests": "Túl sok kérés",
     "usePassword": "Bejelentkezés jelszóval",
     "validate": {
       "code": "Adja meg a 6 jegyű kódot.",
@@ -329,8 +606,21 @@
   },
   "markdownEditor": {
     "content": "Tartalom",
+    "enterText": "Írjon be szöveget...",
+    "formatBold": "Félkövér formázás",
+    "formatCode": "Kódformázás",
+    "formatItalics": "Dőlt formázás",
+    "formatUnderline": "Aláhúzott formázás",
+    "formattingOptions": "Formázási lehetőségek",
+    "fullScreen": "Teljes képernyő",
+    "insertImage": "Kép beszúrása",
+    "largeHeading": "Nagy címsor",
     "markdownEditor": "Markdown Editor",
-    "markdownGuide": "Markdown útmutató"
+    "markdownGuide": "Markdown útmutató",
+    "openNewWindow": "- Megnyitás új ablakban",
+    "smallHeading": "Kis címsor",
+    "textFormat": "Szövegformátum",
+    "url": "URL"
   },
   "month": {
     "april": "April",
@@ -347,21 +637,36 @@
     "september": "September"
   },
   "notes": {
+    "addNote": "Jegyzet hozzáadása",
+    "cantEditOthers": "Mások által küldött üzenetet nem szerkeszthet.",
     "comment": "hozzászólás",
     "comments": "hozzászólások",
     "confirmDelete": "Törli ezt a jegyzetet? Ez nem vonható vissza.",
     "deletedNote": "Törölt jegyzet",
     "deletedNoteBy": "{name} jegyzete, {posted} · törölve {deleted}",
+    "editMessage": "Szerkessze az üzenetét...",
+    "editNote": "Jegyzet szerkesztése",
+    "edited": "(szerkesztve)",
     "editedViewHistory": "(szerkesztve · előzmények megtekintése)",
+    "emoji": {
+      "gestures": "Gesztusok",
+      "hearts": "Szívek és szimbólumok",
+      "objects": "Tárgyak",
+      "smileys": "Hangulatjelek"
+    },
+    "enableNotifications": "Értesítések bekapcsolása",
     "formatBold": "Félkövér",
     "formatBullets": "Felsorolás",
     "formatItalic": "Dőlt",
     "formatNumbered": "Számozott lista",
+    "muteNotifications": "Értesítések némítása",
     "notes": "Megjegyzések",
     "notifyOff": "Notify Off",
     "notifyOn": "Notify On",
     "openFile": "Open file",
+    "saveFailed": "Nem sikerült menteni az üzenetet. Kérjük, próbálja újra.",
     "startConversation": "Start a conversation",
+    "typeMessage": "Írjon üzenetet...",
     "validate": {
       "content": "Kérjük, adjon meg egy megjegyzést."
     },
@@ -369,6 +674,7 @@
     "viewHistory": "Előzmények megtekintése"
   },
   "person": {
+    "avatar": "Felhasználó profilképe",
     "email": "E-mail",
     "firstName": "Keresztnév",
     "lastName": "Vezetéknév",
@@ -426,15 +732,23 @@
     "linkCopied": "Link másolva",
     "playlists": "Lejátszási listák",
     "share": "Megosztás",
+    "shareText": "Nézze meg ezt a prédikációt: \"{title}\" {url}",
     "unableToShare": "A megosztás nem sikerült"
   },
   "stockPhotos": {
     "photoBy": "Foto által:",
-    "providedBy": "Készletfotók által biztosítva"
+    "providedBy": "Készletfotók által biztosítva",
+    "searchTerm": "Keresőkifejezés"
   },
   "support": {
     "discussions": "Támogatás fórum",
-    "documentation": "Dokumentáció"
+    "documentation": "Dokumentáció",
+    "featuresTour": "Funkciók bemutatása",
+    "forum": "Fórum",
+    "getSupport": "Segítségkérés",
+    "openHelp": "Súgó megnyitása",
+    "reportIssue": "Probléma bejelentése",
+    "viewDocumentation": "Dokumentáció megtekintése"
   },
   "validation": {
     "date": "Adjon meg egy érvényes dátumot",
@@ -447,31 +761,169 @@
     "phone": "Adjon meg egy érvényes telefonszámot",
     "required": "Ez a mező kötelező"
   },
+  "websiteElement": {
+    "announcement": {
+      "dismiss": "Közlemény elrejtése",
+      "label": "Közlemény",
+      "learnMore": "További információ"
+    },
+    "box": {
+      "drop": "Húzza ide a dobozhoz való hozzáadáshoz",
+      "empty": "Doboz: adjon hozzá elemeket"
+    },
+    "button": {
+      "label": "Gomb hivatkozása"
+    },
+    "calendar": {
+      "notSelected": "Nincs kiválasztva naptár. Kérjük, állítsd be ezt az elemet.",
+      "unknownType": "Ismeretlen naptártípus: {}"
+    },
+    "campaign": {
+      "donation": "{} adomány",
+      "donations": "{} adomány",
+      "empty": "Kampány állása: válasszon alapot, és állítson be célt",
+      "give": "Adakozás",
+      "raised": "{raised} összegyűlt a(z) {goal} célból"
+    },
+    "carousel": {
+      "drop": "Húzza ide a dia hozzáadásához"
+    },
+    "countdown": {
+      "days": "Nap",
+      "hours": "Óra",
+      "minutes": "Perc",
+      "seconds": "Másodperc",
+      "starting": "Most kezdődik!"
+    },
+    "donateLink": {
+      "custom": "Egyéni összeg adományozása",
+      "donateAmount": "${} adományozása",
+      "donateNow": "ADOMÁNYOZZON MOST",
+      "options": "Adományozási lehetőségek",
+      "other": "Egyéb"
+    },
+    "donation": {
+      "form": "Adományozási űrlap",
+      "missingCaptchaKey": "Nem sikerült betölteni az adományozási űrlapot: hiányzik a reCAPTCHA webhelykulcsa",
+      "previewNote": "Az előnézet a közzétett oldalon érhető el"
+    },
+    "dropHere": "Húzza ide a hozzáadáshoz",
+    "dropZone": "Ejtési terület: {}",
+    "form": {
+      "fillAgain": "Kitöltés újra",
+      "submitted": "Az űrlapod sikeresen elküldve."
+    },
+    "gallery": {
+      "empty": "Galéria: a kezdéshez adjon hozzá fotókat",
+      "next": "Következő",
+      "previous": "Előző"
+    },
+    "groups": {
+      "allCategories": "Összes kategória",
+      "category": "Kategória",
+      "noDescription": "Nincs leírás megadva.",
+      "noGroups": "Nem található csoport",
+      "noMatches": "Egyetlen csoport sem felel meg a szűrőknek.",
+      "search": "Csoportok keresése név vagy leírás alapján"
+    },
+    "image": {
+      "closeLightbox": "Képnézegető bezárása",
+      "lightbox": "Képnézegető"
+    },
+    "launcher": {
+      "close": "Menü bezárása",
+      "open": "Menü megnyitása"
+    },
+    "podcast": {
+      "artwork": "Podcast borítóképe",
+      "downloadEpisode": "{} letöltése",
+      "durationHours": "{hours} ó {minutes} p",
+      "empty": "Podcast: adja meg egy podcast RSS-hírcsatornájának URL-jét az epizódok megjelenítéséhez",
+      "episode": "epizód",
+      "episodeNumber": "{}. epizód",
+      "loadError": "Nem sikerült betölteni a podcast hírcsatornáját",
+      "noEpisodes": "Még nincsenek epizódok.",
+      "shareEpisode": "{} megosztása",
+      "shareText": "Hallgassa meg ezt az epizódot: \"{title}\" {url}",
+      "unavailable": "Ez a podcast jelenleg nem érhető el."
+    },
+    "row": {
+      "drop": "Húzza ide a sorhoz való hozzáadáshoz"
+    },
+    "serviceTimes": {
+      "empty": "Istentiszteletek időpontjai: nem található közzétett istentisztelet",
+      "title": "Istentiszteletek időpontjai"
+    },
+    "socialIcons": {
+      "empty": "Közösségi ikonok: adjon meg legalább egy profil-URL-t"
+    },
+    "staffGrid": {
+      "empty": "Munkatársak rácsa: válasszon nyilvános névsorral rendelkező csoportot"
+    },
+    "stats": {
+      "empty": "Statisztika: a kezdéshez adjon hozzá elemeket"
+    },
+    "stream": {
+      "offline": "Offline videó helyőrző"
+    },
+    "testimonial": {
+      "empty": "Vélemények: a kezdéshez adjon hozzá idézeteket"
+    },
+    "unknownType": "Ismeretlen elemtípus: {}",
+    "video": {
+      "ended": "A jelenlegi alkalom véget ért.",
+      "nextService": "Következő alkalom időpontja",
+      "sermonVideo": "Prédikáció videó"
+    }
+  },
   "wrapper": {
     "allCaughtUp": "Mindent megnézett!",
+    "back": "Vissza",
     "chatWith": "Chat with",
     "clearAll": "Összes törlése",
     "clearAllNotificationsConfirm": "Törli az összes értesítést?",
+    "confirmDeleteConversation": "Törli ezt a beszélgetést?",
+    "conversationCount": "{} beszélgetés",
+    "conversationsCount": "{} beszélgetés",
+    "conversationsIntro": "Kezdjen tartalmas beszélgetéseket közössége tagjaival. Üzenetei itt jelennek meg.",
     "currentChurch": "Jelenlegi gyülekezet",
     "deleteChurch": "Delete",
+    "deleteConversation": "Beszélgetés törlése",
+    "deleteItem": "Elem törlése",
     "deleteNotification": "Értesítés törlése",
     "editAccount": "Fiók szerkesztése",
     "editChurchProfile": "Gyülekezeti profil szerkesztése",
     "editProfile": "Profil szerkesztése",
+    "invalidChurchData": "Hiba: érvénytelen gyülekezeti adatformátum",
+    "loadingChurches": "Gyülekezetek betöltése...",
     "logout": "Logout",
     "messages": "Messages",
     "newBadge": "Új",
+    "newConversationHint": "Kattintson a fenti + gombra az első beszélgetés elindításához",
     "newPrivateMessage": "Új személyes üzenet",
+    "noChurches": "Nincs elérhető gyülekezet",
+    "noConversations": "Nincsenek beszélgetések",
+    "noConversationsYet": "Még nincsenek beszélgetések",
+    "noMessagePreview": "Az üzenet előnézete nem érhető el",
     "noNotifications": "Nincsenek értesítések",
+    "noPeopleFound": "Nem található személy",
     "notifications": "Notifications",
+    "peopleFound": "{} személy található",
+    "personFound": "{} személy található",
+    "primaryMenu": "Főmenü",
     "privateConversation": "Private Conversation",
     "privateMessage": "Személyes üzenet",
     "profile": "Profile",
+    "searchByName": "Keresés név szerint...",
     "searchForPerson": "Személy keresése",
     "support": "Support",
     "sureRemoveChurch": "Are you sure you wish to delete this church? You no longer will be a member of {}.",
     "switchApp": "Switch App",
     "switchChurch": "Switch Church",
-    "viewDetails": "Részletek megtekintése"
+    "tryDifferentName": "Próbáljon másik névre keresni",
+    "unknown": "Ismeretlen",
+    "unknownUser": "Ismeretlen felhasználó",
+    "viewDetails": "Részletek megtekintése",
+    "you": "Ön:"
   }
 }

@@ -399,7 +399,8 @@ export class Locale {
     const resources: TranslationResources = {};
     let lang = "en";
 
-    if (typeof navigator !== "undefined") {
+    // Files without {{lng}} are one fixed language (English), so the reader's language is not loaded yet.
+    if (typeof navigator !== "undefined" && backends.some((b) => b.includes("{{lng}}"))) {
       const mappedLang = this.mapBrowserLanguage(navigator.language);
       if (this.supportedLanguages.indexOf(mappedLang) > -1) lang = mappedLang;
     }

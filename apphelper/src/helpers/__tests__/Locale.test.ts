@@ -1,7 +1,8 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
+import i18n from "i18next";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { Locale } from "../Locale";
 
 const map = (tag: string) => (Locale as any).mapBrowserLanguage(tag);
@@ -111,5 +112,28 @@ describe("Locale.label English fallbacks", () => {
   it("resolves the SSO button labels instead of returning the raw keys", () => {
     expect(Locale.label("login.continueGoogle")).toBe("Continue with Google");
     expect(Locale.label("login.continueMicrosoft")).toBe("Continue with Microsoft");
+  });
+});
+
+describe("Locale.init language", () => {
+  afterEach(() => { vi.unstubAllGlobals(); });
+
+  const initIn = async (language: string, backends: string[]) => {
+    const load = vi.fn(async (_url: string) => ({ json: async () => ({}) }));
+    vi.stubGlobal("navigator", { language });
+    vi.stubGlobal("fetch", load);
+    await Locale.init(backends);
+    return load.mock.calls.map(([url]) => url);
+  };
+
+  it("uses the browser's language when the files come per language", async () => {
+    expect(await initIn("es-ES", ["/locales/{{lng}}.json"])).toEqual(["/locales/en.json", "/locales/es.json"]);
+    expect(i18n.language).toBe("es");
+  });
+
+  // A page that starts from the English files alone must render English dates too, or it won't match the server's.
+  it("stays in English when only fixed files are given", async () => {
+    expect(await initIn("es-ES", ["/locales/en.json"])).toEqual(["/locales/en.json"]);
+    expect(i18n.language).toBe("en");
   });
 });

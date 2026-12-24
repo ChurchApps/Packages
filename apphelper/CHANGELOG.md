@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.20.11
+
+### Patch Changes
+
+- 2733980: Keep `Locale.init` in English when it is only given fixed files, so a page's first render matches the server for readers using another language.
+
 ## 1.20.10
 
 ### Patch Changes

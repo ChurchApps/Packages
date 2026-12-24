@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.20.12
+
+### Patch Changes
+
+- 55b1cb2: Giving, sign-in, messages, notes, forms, the photo gallery, the event calendar, website elements and the text editors are now translated in 28 more languages (390 labels each).
+
 ## 1.20.11
 
 ### Patch Changes

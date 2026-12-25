@@ -7,7 +7,7 @@ import { RichTextPlugin } from "@lexical/react/LexicalRichTextPlugin";
 import { ContentEditable } from "@lexical/react/LexicalContentEditable";
 import { HistoryPlugin } from "@lexical/react/LexicalHistoryPlugin";
 import { OnChangePlugin } from "@lexical/react/LexicalOnChangePlugin";
-import { AutoFocusPlugin } from "@lexical/react/LexicalAutoFocusPlugin";
+import { InitialFocusPlugin } from "../InitialFocusPlugin";
 import { LexicalErrorBoundary } from "@lexical/react/LexicalErrorBoundary";
 import { ListPlugin } from "@lexical/react/LexicalListPlugin";
 import { MarkdownShortcutPlugin } from "@lexical/react/LexicalMarkdownShortcutPlugin";
@@ -134,7 +134,7 @@ function Editor({ value, onChange = () => {}, mode = "interactive", textAlign = 
             <EmojisPlugin />
             {showFloatingEditor && <FloatingTextFormatToolbarPlugin />}
             <OnChangePlugin onChange={handleChange} />
-            {mode !== "preview" && <AutoFocusPlugin />}
+            {mode !== "preview" && <InitialFocusPlugin />}
             <HistoryPlugin />
             <ListPlugin />
             <CustomAutoLinkPlugin />

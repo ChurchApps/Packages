@@ -5,7 +5,7 @@ import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext
 import { ContentEditable } from "@lexical/react/LexicalContentEditable";
 import { HistoryPlugin } from "@lexical/react/LexicalHistoryPlugin";
 import { RichTextPlugin } from "@lexical/react/LexicalRichTextPlugin";
-import { AutoFocusPlugin } from "@lexical/react/LexicalAutoFocusPlugin";
+import { InitialFocusPlugin } from "../InitialFocusPlugin";
 import { LexicalErrorBoundary } from "@lexical/react/LexicalErrorBoundary";
 import { ListPlugin } from "@lexical/react/LexicalListPlugin";
 // import { CheckListPlugin } from '@lexical/react/LexicalCheckListPlugin'; // Checklist removed
@@ -143,7 +143,7 @@ export default function HtmlEditorInner({ value, onChange, style, placeholder = 
           />
           {!isCustom && !(preserveHtml && isSourceMode) && <HtmlOnChangePlugin onChange={onChange} />}
           <HistoryPlugin />
-          <AutoFocusPlugin />
+          <InitialFocusPlugin />
           <ListPlugin />
           {/* <CheckListPlugin /> */}
           <TabIndentationPlugin />

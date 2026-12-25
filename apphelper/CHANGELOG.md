@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.20.13
+
+### Patch Changes
+
+- 4b61752: The text editors no longer take the cursor when they finish loading while someone is typing in another field.
+
 ## 1.20.12
 
 ### Patch Changes

@@ -1,5 +1,5 @@
 import { SESClient, SendEmailCommand, SendRawEmailCommand } from "@aws-sdk/client-ses";
-import nodemailer from "nodemailer";
+import nodemailer, { type Transporter } from "nodemailer";
 // Removed nodemailer-direct-transport due to security vulnerabilities
 import { EnvironmentBase } from "./EnvironmentBase.js";
 import { IEmailPayload } from "./Interfaces.js";
@@ -105,7 +105,7 @@ export class EmailHelper {
   public static async sendEmail({ from, to, subject, body, replyTo, headers }: IEmailPayload): Promise<void> {
     try {
       // Use a safer fallback - streamline transport (for testing/dev) or require proper SMTP config
-      let transporter: nodemailer.Transporter = nodemailer.createTransport({
+      let transporter: Transporter = nodemailer.createTransport({
         streamTransport: true,
         newline: "unix",
         buffer: true

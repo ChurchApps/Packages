@@ -1,5 +1,11 @@
 # @churchapps/texting
 
+## 0.7.0
+
+### Minor Changes
+
+- e8906ff: Add WhatsApp as a bring-your-own texting provider (Meta Cloud API with approved message templates), including registering the number with Meta.
+
 ## 0.6.1
 
 ### Patch Changes

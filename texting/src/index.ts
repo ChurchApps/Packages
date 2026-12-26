@@ -19,3 +19,6 @@ export { ClearstreamProvider } from "./providers/clearstream/index.js";
 export { MutualMinistryProvider } from "./providers/mutualMinistry/index.js";
 export { NaloProvider } from "./providers/nalo/index.js";
 export { TwilioProvider } from "./providers/twilio/index.js";
+export { WhatsAppProvider } from "./providers/whatsApp/index.js";
+export type { WhatsAppTemplate, WhatsAppStarter } from "./providers/whatsApp/index.js";
+export { getLocalForms } from "./phone.js";

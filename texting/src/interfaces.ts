@@ -11,6 +11,8 @@ export interface TextingProviderConfig {
   fromNumber?: string;
   /** Override the provider's default API base URL (useful for proxying in browser environments). */
   baseUrl?: string;
+  /** "notice" for reminders and requests about something the person signed up for; anything else is an announcement. WhatsApp treats the two differently. */
+  purpose?: "notice" | "announcement";
 }
 
 export interface SubscriberResult {

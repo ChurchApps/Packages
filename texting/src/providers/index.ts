@@ -5,6 +5,7 @@ import { MutualMinistryProvider } from "./mutualMinistry/index.js";
 import { MinistryStuffProvider } from "./ministryStuff/index.js";
 import { NaloProvider } from "./nalo/index.js";
 import { TwilioProvider } from "./twilio/index.js";
+import { WhatsAppProvider } from "./whatsApp/index.js";
 
 const providers = new Map<string, ITextingProvider>();
 
@@ -15,6 +16,7 @@ providers.set("mutualministry", new MutualMinistryProvider());
 providers.set("ministrystuff", new MinistryStuffProvider());
 providers.set("nalo", new NaloProvider());
 providers.set("twilio", new TwilioProvider());
+providers.set("whatsapp", new WhatsAppProvider());
 
 const providerMeta: Record<string, Omit<ProviderInfo, "id">> = {
   clearstream: {
@@ -58,6 +60,13 @@ const providerMeta: Record<string, Omit<ProviderInfo, "id">> = {
     requiresSecret: true,
     settingsUrl: "https://console.twilio.com",
     helpText: "Enter the Account SID and Auth Token from your Twilio Console and a Twilio phone number (or Messaging Service SID) registered for A2P 10DLC."
+  },
+  whatsapp: {
+    name: "WhatsApp",
+    requiresApiKey: true,
+    requiresSecret: true,
+    settingsUrl: "https://business.facebook.com/wa/manage/home/",
+    helpText: "Enter a permanent access token, the WhatsApp Business Account ID and the phone number ID from your church's own Meta business account. Messages go out as templates that Meta has approved."
   }
 };
 

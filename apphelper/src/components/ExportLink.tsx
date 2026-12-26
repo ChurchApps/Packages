@@ -6,6 +6,15 @@ import React, { Suspense, lazy } from "react";
 // Lazy load the CSVLink component
 const CSVLink = lazy(() => import("react-csv").then(module => ({ default: module.CSVLink })));
 
+// A cell starting with = or @ (or + / - before anything but a number) runs as a formula in Excel and Sheets,
+// and people outside the church can type these values. A leading quote makes it plain text.
+export const plainCsvValue = (value: any): any => {
+  if (typeof value === "string") return /^[=@\t\r]|^[+-](?![\d\s().-]*$)/.test(value) ? "'" + value : value;
+  if (Array.isArray(value)) return value.map(plainCsvValue);
+  if (value && Object.getPrototypeOf(value) === Object.prototype) return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, plainCsvValue(v)]));
+  return value;
+};
+
 interface Props {
   data: any[],
   spaceAfter?: boolean,
@@ -69,7 +78,7 @@ export const ExportLink: React.FC<Props> = (props) => {
     if (props.spaceBefore) items.push(" ");
     items.push(
       <Suspense key={props.filename} fallback={<Button disabled><Icon sx={{ marginRight: props.text ? 1 : 0 }}>{props.icon || "file_download"}</Icon>{props.text || ""}</Button>}>
-        <CSVLink data={people} headers={props.customHeaders || getHeaders()} filename={props.filename || "export.csv"}>
+        <CSVLink data={people.map(plainCsvValue)} headers={props.customHeaders || getHeaders()} filename={props.filename || "export.csv"}>
           <Button><Icon sx={{ marginRight: props.text ? 1 : 0 }}>{props.icon || "file_download"}</Icon>{props.text || ""}</Button>
         </CSVLink>
       </Suspense>

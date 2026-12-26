@@ -129,6 +129,7 @@ export const ProviderFormPayment = forwardRef<FormPaymentHandle, Props>((props, 
     }
     if (!token?.id) return fail([Locale.label("donation.paystack.paymentFailed")]);
 
+    if (token.captchaPass) captchaPass.current = token.captchaPass;
     const { endpoint, body } = provider.buildChargeRequest(getContext(), token);
     let results: any;
     try {

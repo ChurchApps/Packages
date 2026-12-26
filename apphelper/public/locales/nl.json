@@ -185,6 +185,32 @@
         "routingNumber": "Voer een geldig bankroutenummer in"
       }
     },
+    "mobileMoney": {
+      "code": "Code van je netwerk",
+      "codeHelp": "Dit netwerk vraagt eerst om een eenmalige code:",
+      "codeRequired": "Vul de code van je netwerk in.",
+      "failed": "De betaling is niet gelukt. Probeer het opnieuw.",
+      "hint": "Je krijgt op deze telefoon de vraag om de betaling goed te keuren.",
+      "keepOpen": "Wachten op je goedkeuring. Houd deze pagina open.",
+      "network": "Netwerk voor mobiel geld",
+      "networkDown": "nu niet beschikbaar",
+      "networkRequired": "Kies je netwerk voor mobiel geld.",
+      "open": "{} openen",
+      "phone": "Telefoonnummer voor mobiel geld",
+      "phoneRequired": "Vul je telefoonnummer voor mobiel geld in.",
+      "redirectHint": "Je keurt de betaling goed met {}.",
+      "redirectWaiting": "Open {} om de betaling goed te keuren en kom daarna terug naar deze pagina.",
+      "startFailed": "De betaling kon niet worden gestart. Probeer het opnieuw.",
+      "stop": "Stoppen met wachten",
+      "stopped": "De betaling is nog niet afgerond. Als je die op je telefoon goedkeurt, druk dan met dezelfde gegevens nogmaals op de knop om af te ronden.",
+      "title": "Mobiel geld",
+      "tooHigh": "De hoogste betaling die dit netwerk accepteert is {}.",
+      "tooLow": "De laagste betaling die dit netwerk accepteert is {}.",
+      "unavailable": "Mobiel geld is nu niet beschikbaar. Probeer het later opnieuw.",
+      "waiting": "Kijk op de telefoon {} en vul je pincode voor mobiel geld in om de betaling goed te keuren.",
+      "waitingTitle": "Keur de betaling goed",
+      "wholeAmount": "{} accepteert alleen hele bedragen."
+    },
     "page": {
       "amount": "Bedrag",
       "batch": "Batch",

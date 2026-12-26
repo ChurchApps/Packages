@@ -143,6 +143,26 @@ test("createStarter submits a body with the church name, text at both ends and a
   assert.equal(post.mock.callCount(), 1);
 });
 
+test("getNumber reads the number's name and status", async (t) => {
+  const get = t.mock.method(axios, "get", async () => ({ data: { display_phone_number: "+234 803 000 0000", verified_name: "Grace Church", status: "PENDING" } }) as any);
+  assert.deepEqual(await provider.getNumber(config), { displayNumber: "+234 803 000 0000", verifiedName: "Grace Church", status: "PENDING" });
+  assert.equal(get.mock.calls[0].arguments[0], "https://graph.facebook.com/v26.0/PHONE1");
+});
+
+test("registerNumber sends the PIN once, and never a malformed one", async (t) => {
+  const post = t.mock.method(axios, "post", async () => ({ data: { success: true } }) as any);
+  assert.deepEqual(await provider.registerNumber(config, "012345"), { success: true });
+  const [url, body] = post.mock.calls[0].arguments as any[];
+  assert.equal(url, "https://graph.facebook.com/v26.0/PHONE1/register");
+  assert.deepEqual(body, { messaging_product: "whatsapp", pin: "012345" });
+  for (const pin of ["12345", "1234567", "12a456", undefined, 123456]) assert.equal((await provider.registerNumber(config, pin as string)).success, false);
+  assert.equal(post.mock.callCount(), 1);
+
+  const failing = t.mock.method(axios, "post", async () => { throw { response: { data: { error: { code: 133005, message: "Two-step verification PIN mismatch" } } }, message: "400" }; });
+  assert.deepEqual(await provider.registerNumber(config, "012345"), { success: false, error: "133005: Two-step verification PIN mismatch" });
+  assert.equal(failing.mock.callCount(), 1);
+});
+
 test("validateCredentials needs all three fields and a readable account", async (t) => {
   mockMeta(t, []);
   assert.equal(await provider.validateCredentials(config), true);

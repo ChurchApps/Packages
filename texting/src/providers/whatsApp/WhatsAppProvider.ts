@@ -21,6 +21,13 @@ export interface WhatsAppTemplate {
   rejectedReason?: string;
 }
 
+export interface WhatsAppNumber {
+  displayNumber: string;
+  verifiedName: string;
+  /** Meta only sends from a number that is CONNECTED. */
+  status: string;
+}
+
 /** General templates with one free-text blank, for messages that match none of the church's own templates. */
 export type WhatsAppStarter = "notice" | "announcement";
 
@@ -146,6 +153,25 @@ export class WhatsAppProvider implements ITextingProvider {
   async subscribeWebhooks(config: TextingProviderConfig): Promise<{ success: boolean; error?: string }> {
     try {
       await axios.post(`${this.baseUrl(config)}/${config.apiSecret}/subscribed_apps`, {}, this.options(config));
+      return { success: true };
+    } catch (error: any) {
+      return { success: false, error: this.errorText(error) };
+    }
+  }
+
+  async getNumber(config: TextingProviderConfig): Promise<WhatsAppNumber> {
+    const { data } = await axios.get(`${this.baseUrl(config)}/${config.fromNumber}`, { ...this.options(config), params: { fields: "display_phone_number,verified_name,status" } });
+    return { displayNumber: data?.display_phone_number || "", verifiedName: data?.verified_name || "", status: data?.status || "" };
+  }
+
+  /**
+   * Turns the number on for sending, which Meta only allows through its API. The PIN must be the number's two-step
+   * verification PIN, or becomes it if there is none. Never retry: Meta blocks a number for 72 hours after 10 tries.
+   */
+  async registerNumber(config: TextingProviderConfig, pin: string): Promise<{ success: boolean; error?: string }> {
+    if (typeof pin !== "string" || !/^\d{6}$/.test(pin)) return { success: false, error: "The PIN must be 6 digits" };
+    try {
+      await axios.post(`${this.baseUrl(config)}/${config.fromNumber}/register`, { messaging_product: "whatsapp", pin }, this.options(config));
       return { success: true };
     } catch (error: any) {
       return { success: false, error: this.errorText(error) };

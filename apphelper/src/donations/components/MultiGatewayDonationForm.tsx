@@ -73,6 +73,8 @@ const MultiGatewayDonationInner: React.FC<Props> = (props) => {
     getPaymentProvider(props?.paymentGateways?.find(g => g.enabled !== false)?.provider).key
   );
   const paymentProvider = useMemo(() => getPaymentProvider(selectedGateway), [selectedGateway]);
+  const isMobileMoney = paymentProvider.descriptor.feeFields.includes("mobile");
+  const canRecur = !isMobileMoney;
   const selectedGatewayObj = useMemo(() => {
     return (
       props.paymentGateways.find((g) => DonationHelper.normalizeProvider(g.provider) === selectedGateway) || null
@@ -366,6 +368,7 @@ const MultiGatewayDonationInner: React.FC<Props> = (props) => {
 
   // ?recurring=1 on a giving link starts on Recurring; the donor still sees both buttons and can switch.
   useEffect(() => {
+    if (!canRecur) return;
     if (DonationHelper.isRecurringLink()) setDonationType("recurring");
   }, []);
 
@@ -409,6 +412,9 @@ const MultiGatewayDonationInner: React.FC<Props> = (props) => {
   const showInlineEntry = !!paymentProvider.MemberEntry
     && (!paymentProvider.capabilities.savedCard || useNewCard || availablePaymentMethods.length === 0);
 
+  // Mobile money has no fee until the church sets one, so there is nothing to offer to cover.
+  const noMobileFee = isMobileMoney && transactionFee <= 0;
+
   if (!fundsLoaded) {
     return <Alert severity="info">{Locale.label("donation.donationForm.loadingSettings", "Loading donation settings…")}</Alert>;
   }
@@ -437,7 +443,7 @@ const MultiGatewayDonationInner: React.FC<Props> = (props) => {
           } as any}
           donationType={donationType || ""}
           payFee={payFee}
-          paymentMethodName={paymentMethodName}
+          paymentMethodName={paymentMethodName || (paymentProvider.entryLabelKey ? Locale.label(paymentProvider.entryLabelKey) : "")}
           funds={funds}
         />
         <InputBox
@@ -451,7 +457,7 @@ const MultiGatewayDonationInner: React.FC<Props> = (props) => {
           saveText={Locale.label("donation.donationForm.preview")}
         >
           <Grid id="donation-type-selector" container spacing={3}>
-            <Grid size={{ xs: 12, md: 6 }}>
+            <Grid size={{ xs: 12, md: canRecur ? 6 : 12 }}>
               <Button
                 id="single-donation-button"
                 aria-label="single-donation"
@@ -464,7 +470,7 @@ const MultiGatewayDonationInner: React.FC<Props> = (props) => {
                 {Locale.label("donation.donationForm.make")}
               </Button>
             </Grid>
-            <Grid size={{ xs: 12, md: 6 }}>
+            {canRecur && <Grid size={{ xs: 12, md: 6 }}>
               <Button
                 id="recurring-donation-button"
                 aria-label="recurring-donation"
@@ -476,7 +482,7 @@ const MultiGatewayDonationInner: React.FC<Props> = (props) => {
               >
                 {Locale.label("donation.donationForm.makeRecurring")}
               </Button>
-            </Grid>
+            </Grid>}
           </Grid>
           {donationType && (
             <div id="donation-details" style={{ marginTop: "20px" }}>
@@ -521,9 +527,9 @@ const MultiGatewayDonationInner: React.FC<Props> = (props) => {
                   </Grid>
                 ) : (
                   <Grid size={{ xs: 12 }}>
-                    {selectedGatewayObj?.publicKey && MemberEntry ? (
+                    {selectedGatewayObj && (selectedGatewayObj.publicKey || !paymentProvider.descriptor.keyLabels.public) && MemberEntry ? (
                       <>
-                        <Typography variant="subtitle1" sx={{ mb: 1 }}>{Locale.label("donation.kingdomFunding.enterCardDetails")}</Typography>
+                        <Typography variant="subtitle1" sx={{ mb: 1 }}>{Locale.label(paymentProvider.entryLabelKey || "donation.kingdomFunding.enterCardDetails")}</Typography>
                         <MemberEntry ref={entryRef} gateway={selectedGatewayObj} getContext={buildContext} />
                         {/* Providers that save implicitly at tokenize get no toggle; it would mislead. */}
                         {paymentProvider.capabilities.savedCard && props.person?.id && !paymentProvider.capabilities.implicitSaveOnTokenize && (
@@ -599,7 +605,7 @@ const MultiGatewayDonationInner: React.FC<Props> = (props) => {
                 )}
                 {fundsTotal > 0 && (
                   <>
-                    {(gateway?.payFees === true) ? (
+                    {noMobileFee ? null : (gateway?.payFees === true) ? (
                       <Typography fontSize={14} fontStyle="italic">
                         *{Locale.label("donation.donationForm.fees").replace("{}", CurrencyHelper.formatCurrencyWithLocale(transactionFee, gateway?.currency || "USD"))}
                       </Typography>

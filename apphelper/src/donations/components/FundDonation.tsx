@@ -2,7 +2,7 @@
 
 import React from "react";
 import { FundDonationInterface, FundInterface, CurrencyHelper } from "@churchapps/helpers";
-import { FormControl, Grid, Icon, InputLabel, MenuItem, Select, TextField, Typography, IconButton } from "@mui/material";
+import { FormControl, Grid, Icon, InputAdornment, InputLabel, MenuItem, Select, TextField, Typography, IconButton } from "@mui/material";
 import type { SelectChangeEvent } from "@mui/material";
 import { Locale } from "../helpers";
 
@@ -47,7 +47,7 @@ export const FundDonation: React.FC<Props> = (props) => {
     <>
       <Grid container spacing={1} alignItems="center" sx={{ mb: description ? 1 : 2 }}>
         <Grid size={{ xs: (props.removeFunction && props.hideFundSelect) ? 10 : 12, md: props.hideFundSelect ? (props.removeFunction ? 11 : 12) : 5 }}>
-          <TextField fullWidth name="amount" label={Locale.label("donation.fundDonations.amount")} type="number" disabled={props.params?.amount && props.params.amount !== ""} aria-label="amount" lang="en-150" value={props.fundDonation.amount || ""} onChange={handleChange} InputProps={{ startAdornment: <Icon><Typography>{props.currency ? CurrencyHelper.getCurrencySymbol(props.currency) : "$"}</Typography></Icon> }} />
+          <TextField fullWidth name="amount" label={Locale.label("donation.fundDonations.amount")} type="number" disabled={props.params?.amount && props.params.amount !== ""} aria-label="amount" lang="en-150" value={props.fundDonation.amount || ""} onChange={handleChange} InputProps={{ startAdornment: <InputAdornment position="start">{props.currency ? CurrencyHelper.getCurrencySymbol(props.currency) : "$"}</InputAdornment> }} />
         </Grid>
         {!props.hideFundSelect && (
           <Grid size={{ xs: props.removeFunction ? 10 : 12, md: 6 }}>

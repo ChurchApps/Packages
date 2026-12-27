@@ -102,6 +102,7 @@ export const PaymentMethods: React.FC<Props> = (props) => {
   };
 
   const getNewContent = () => {
+    if (!canSaveCard && !canSaveBank) return null;
     if (!UserHelper.checkAccess(Permissions.givingApi.settings.edit) &&
         props.person?.id !== UserHelper.currentUserChurch?.person?.id) return null;
     return <MenuIcon />;

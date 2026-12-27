@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.20.14
+
+### Patch Changes
+
+- eddc097: CSV exports keep cell text from running as spreadsheet formulas, and analytics skips addresses that carry a sign-in token
+
 ## 1.20.13
 
 ### Patch Changes

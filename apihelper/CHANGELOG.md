@@ -1,5 +1,11 @@
 # @churchapps/apihelper
 
+## 1.3.1
+
+### Patch Changes
+
+- 4dfce39: Update nodemailer to version 10
+
 ## 1.3.0
 
 ### Minor Changes

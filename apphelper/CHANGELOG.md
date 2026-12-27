@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.21.0
+
+### Minor Changes
+
+- 20b3235: PawaPay can be used as a giving provider: donors pay with mobile money (M-Pesa, MTN MoMo, Airtel Money, Orange Money and others) by approving the payment on their phone. Currency symbols longer than one letter are no longer cut off in the gift amount box.
+
 ## 1.20.14
 
 ### Patch Changes

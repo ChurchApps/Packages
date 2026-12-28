@@ -1,8 +1,19 @@
-import dotenv from "dotenv";
-import mysql from "mysql2";
+import { createRequire } from "module";
+import type mysql from "mysql2";
 import { EnvironmentBase } from "./EnvironmentBase.js";
+import { loadEnvFile } from "./loadEnvFile.js";
 
-dotenv.config();
+loadEnvFile();
+
+// mysql2 is an optional peer dependency: only apps that use Pool, DB or DBCreator install it.
+const loadDriver = (): typeof mysql => {
+  try {
+    return createRequire(import.meta.url)("mysql2");
+  } catch (e) {
+    if ((e as { code?: string }).code !== "MODULE_NOT_FOUND") throw e;
+    throw new Error("Pool needs the mysql2 package. Add it to this app's dependencies.");
+  }
+};
 
 export class Pool {
   public static current: mysql.Pool;
@@ -10,7 +21,7 @@ export class Pool {
   public static initPool() {
     const config = this.getConfig(EnvironmentBase.connectionString);
 
-    Pool.current = mysql.createPool({
+    Pool.current = loadDriver().createPool({
       connectionLimit: 3,
       host: config.host,
       port: config.port,

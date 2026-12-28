@@ -1,6 +1,6 @@
-import dotenv from "dotenv";
 import fs from "fs";
 import { DB } from "./DB.js";
+import { loadEnvFile } from "./loadEnvFile.js";
 
 export class DBCreator {
 
@@ -11,7 +11,7 @@ export class DBCreator {
   ];
 
   public static async init(selectedTables: string[]) {
-    dotenv.config();
+    loadEnvFile();
 
     const todo: { title: string, file: string }[] = [];
     selectedTables.forEach(async st => {

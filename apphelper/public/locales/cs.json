@@ -185,6 +185,32 @@
         "routingNumber": "Zadejte platný směrovací kód banky"
       }
     },
+    "mobileMoney": {
+      "code": "Kód od vašeho operátora",
+      "codeHelp": "Tato síť nejprve vyžaduje jednorázový kód:",
+      "codeRequired": "Zadejte prosím kód od svého operátora.",
+      "failed": "Platba neproběhla. Zkuste to prosím znovu.",
+      "hint": "Na tomto telefonu budete vyzváni ke schválení platby.",
+      "keepOpen": "Čekáme na vaše schválení. Nechte prosím tuto stránku otevřenou.",
+      "network": "Síť mobilních peněz",
+      "networkDown": "momentálně nedostupné",
+      "networkRequired": "Vyberte prosím svou síť mobilních peněz.",
+      "open": "Otevřít {}",
+      "phone": "Telefonní číslo pro mobilní peníze",
+      "phoneRequired": "Zadejte prosím své telefonní číslo pro mobilní peníze.",
+      "redirectHint": "Platbu schválíte přes {}.",
+      "redirectWaiting": "Otevřete {}, schvalte platbu a poté se vraťte na tuto stránku.",
+      "startFailed": "Platbu se nepodařilo zahájit. Zkuste to prosím znovu.",
+      "stop": "Přestat čekat",
+      "stopped": "Platba ještě není dokončena. Pokud ji schválíte v telefonu, dokončete ji opětovným stisknutím tlačítka se stejnými údaji.",
+      "title": "Mobilní peníze",
+      "tooHigh": "Nejvyšší platba, kterou tato síť přijímá, je {}.",
+      "tooLow": "Nejnižší platba, kterou tato síť přijímá, je {}.",
+      "unavailable": "Mobilní peníze nejsou momentálně dostupné. Zkuste to prosím později.",
+      "waiting": "Podívejte se na telefon {} a zadejte svůj PIN pro mobilní peníze, abyste platbu schválili.",
+      "waitingTitle": "Schvalte platbu",
+      "wholeAmount": "{} přijímá pouze celé částky."
+    },
     "page": {
       "amount": "Amount",
       "batch": "Batch",

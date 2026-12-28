@@ -185,6 +185,32 @@
         "routingNumber": "Inserisci un codice di instradamento bancario valido"
       }
     },
+    "mobileMoney": {
+      "code": "Codice della tua rete",
+      "codeHelp": "Questa rete richiede prima un codice monouso:",
+      "codeRequired": "Inserisci il codice della tua rete.",
+      "failed": "Il pagamento non è andato a buon fine. Riprova.",
+      "hint": "Ti verrà chiesto di approvare il pagamento su questo telefono.",
+      "keepOpen": "In attesa della tua approvazione. Tieni aperta questa pagina.",
+      "network": "Rete di mobile money",
+      "networkDown": "non disponibile al momento",
+      "networkRequired": "Scegli la tua rete di mobile money.",
+      "open": "Apri {}",
+      "phone": "Numero di telefono mobile money",
+      "phoneRequired": "Inserisci il tuo numero di telefono mobile money.",
+      "redirectHint": "Approverai il pagamento con {}.",
+      "redirectWaiting": "Apri {} per approvare il pagamento, poi torna a questa pagina.",
+      "startFailed": "Impossibile avviare il pagamento. Riprova.",
+      "stop": "Smetti di attendere",
+      "stopped": "Il pagamento non è ancora completato. Se lo approvi sul telefono, premi di nuovo il pulsante con gli stessi dati per completarlo.",
+      "title": "Mobile money",
+      "tooHigh": "Il pagamento massimo accettato da questa rete è {}.",
+      "tooLow": "Il pagamento minimo accettato da questa rete è {}.",
+      "unavailable": "Il mobile money non è disponibile al momento. Riprova più tardi.",
+      "waiting": "Controlla il telefono {} e inserisci il PIN del tuo mobile money per approvare il pagamento.",
+      "waitingTitle": "Approva il pagamento",
+      "wholeAmount": "{} accetta solo importi interi."
+    },
     "page": {
       "amount": "Amount",
       "batch": "Batch",

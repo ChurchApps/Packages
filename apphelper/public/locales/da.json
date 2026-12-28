@@ -185,6 +185,32 @@
         "routingNumber": "Indtast et gyldigt registreringsnummer"
       }
     },
+    "mobileMoney": {
+      "code": "Kode fra dit netværk",
+      "codeHelp": "Dette netværk kræver først en engangskode:",
+      "codeRequired": "Indtast venligst koden fra dit netværk.",
+      "failed": "Betalingen gik ikke igennem. Prøv igen.",
+      "hint": "Du bliver bedt om at godkende betalingen på denne telefon.",
+      "keepOpen": "Venter på din godkendelse. Hold denne side åben.",
+      "network": "Netværk til mobilpenge",
+      "networkDown": "ikke tilgængeligt lige nu",
+      "networkRequired": "Vælg venligst dit netværk til mobilpenge.",
+      "open": "Åbn {}",
+      "phone": "Telefonnummer til mobilpenge",
+      "phoneRequired": "Indtast venligst dit telefonnummer til mobilpenge.",
+      "redirectHint": "Du godkender betalingen med {}.",
+      "redirectWaiting": "Åbn {} for at godkende betalingen, og vend derefter tilbage til denne side.",
+      "startFailed": "Betalingen kunne ikke startes. Prøv igen.",
+      "stop": "Stop med at vente",
+      "stopped": "Betalingen er ikke gennemført endnu. Hvis du godkender den på din telefon, skal du trykke på knappen igen med de samme oplysninger for at afslutte.",
+      "title": "Mobilpenge",
+      "tooHigh": "Den største betaling, dette netværk accepterer, er {}.",
+      "tooLow": "Den mindste betaling, dette netværk accepterer, er {}.",
+      "unavailable": "Mobilpenge er ikke tilgængeligt lige nu. Prøv igen senere.",
+      "waiting": "Tjek telefonen {}, og indtast din pinkode til mobilpenge for at godkende betalingen.",
+      "waitingTitle": "Godkend betalingen",
+      "wholeAmount": "{} accepterer kun hele beløb."
+    },
     "page": {
       "amount": "Amount",
       "batch": "Batch",

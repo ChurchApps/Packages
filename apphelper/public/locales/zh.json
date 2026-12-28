@@ -185,6 +185,32 @@
         "routingNumber": "请输入有效的银行路由号码"
       }
     },
+    "mobileMoney": {
+      "code": "您的网络提供的验证码",
+      "codeHelp": "此网络需要先输入一次性验证码：",
+      "codeRequired": "请输入您的网络提供的验证码。",
+      "failed": "付款未成功。请重试。",
+      "hint": "系统将要求您在此手机上批准付款。",
+      "keepOpen": "正在等待您的批准。请保持此页面打开。",
+      "network": "移动支付网络",
+      "networkDown": "目前不可用",
+      "networkRequired": "请选择您的移动支付网络。",
+      "open": "打开 {}",
+      "phone": "移动支付手机号码",
+      "phoneRequired": "请输入您的移动支付手机号码。",
+      "redirectHint": "您将通过 {} 批准付款。",
+      "redirectWaiting": "打开 {} 批准付款，然后返回此页面。",
+      "startFailed": "无法发起付款。请重试。",
+      "stop": "停止等待",
+      "stopped": "付款尚未完成。如果您在手机上批准了付款，请使用相同的信息再次按下按钮以完成付款。",
+      "title": "移动支付",
+      "tooHigh": "此网络接受的最高付款金额为 {}。",
+      "tooLow": "此网络接受的最低付款金额为 {}。",
+      "unavailable": "移动支付目前不可用。请稍后重试。",
+      "waiting": "请查看手机 {}，并输入您的移动支付 PIN 码以批准付款。",
+      "waitingTitle": "批准付款",
+      "wholeAmount": "{} 仅接受整数金额。"
+    },
     "page": {
       "amount": "Amount",
       "batch": "Batch",

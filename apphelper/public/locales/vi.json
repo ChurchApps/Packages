@@ -185,6 +185,32 @@
         "routingNumber": "Vui lòng nhập số định tuyến ngân hàng hợp lệ"
       }
     },
+    "mobileMoney": {
+      "code": "Mã từ nhà mạng của bạn",
+      "codeHelp": "Nhà mạng này cần mã dùng một lần trước:",
+      "codeRequired": "Vui lòng nhập mã từ nhà mạng của bạn.",
+      "failed": "Thanh toán không thành công. Vui lòng thử lại.",
+      "hint": "Bạn sẽ được yêu cầu phê duyệt thanh toán trên điện thoại này.",
+      "keepOpen": "Đang chờ bạn phê duyệt. Vui lòng giữ trang này mở.",
+      "network": "Nhà mạng tiền di động",
+      "networkDown": "hiện không khả dụng",
+      "networkRequired": "Vui lòng chọn nhà mạng tiền di động của bạn.",
+      "open": "Mở {}",
+      "phone": "Số điện thoại tiền di động",
+      "phoneRequired": "Vui lòng nhập số điện thoại tiền di động của bạn.",
+      "redirectHint": "Bạn sẽ phê duyệt thanh toán bằng {}.",
+      "redirectWaiting": "Mở {} để phê duyệt thanh toán, sau đó quay lại trang này.",
+      "startFailed": "Không thể bắt đầu thanh toán. Vui lòng thử lại.",
+      "stop": "Ngừng chờ",
+      "stopped": "Thanh toán chưa hoàn tất. Nếu bạn phê duyệt trên điện thoại, hãy nhấn lại nút với cùng thông tin để hoàn tất.",
+      "title": "Tiền di động",
+      "tooHigh": "Khoản thanh toán lớn nhất mà nhà mạng này chấp nhận là {}.",
+      "tooLow": "Khoản thanh toán nhỏ nhất mà nhà mạng này chấp nhận là {}.",
+      "unavailable": "Tiền di động hiện không khả dụng. Vui lòng thử lại sau.",
+      "waiting": "Kiểm tra điện thoại {} và nhập mã PIN tiền di động của bạn để phê duyệt thanh toán.",
+      "waitingTitle": "Phê duyệt thanh toán",
+      "wholeAmount": "{} chỉ chấp nhận số tiền chẵn, không có phần lẻ."
+    },
     "page": {
       "amount": "Amount",
       "batch": "Batch",

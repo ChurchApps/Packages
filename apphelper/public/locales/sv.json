@@ -185,6 +185,32 @@
         "routingNumber": "Ange ett giltigt clearingnummer"
       }
     },
+    "mobileMoney": {
+      "code": "Kod från ditt nätverk",
+      "codeHelp": "Det här nätverket kräver först en engångskod:",
+      "codeRequired": "Vänligen ange koden från ditt nätverk.",
+      "failed": "Betalningen gick inte igenom. Försök igen.",
+      "hint": "Du blir ombedd att godkänna betalningen på den här telefonen.",
+      "keepOpen": "Väntar på ditt godkännande. Håll den här sidan öppen.",
+      "network": "Nätverk för mobilpengar",
+      "networkDown": "inte tillgängligt just nu",
+      "networkRequired": "Vänligen välj ditt nätverk för mobilpengar.",
+      "open": "Öppna {}",
+      "phone": "Telefonnummer för mobilpengar",
+      "phoneRequired": "Vänligen ange ditt telefonnummer för mobilpengar.",
+      "redirectHint": "Du godkänner betalningen med {}.",
+      "redirectWaiting": "Öppna {} för att godkänna betalningen och kom sedan tillbaka till den här sidan.",
+      "startFailed": "Betalningen kunde inte startas. Försök igen.",
+      "stop": "Sluta vänta",
+      "stopped": "Betalningen är inte klar ännu. Om du godkänner den på telefonen trycker du på knappen igen med samma uppgifter för att slutföra.",
+      "title": "Mobilpengar",
+      "tooHigh": "Den största betalning som det här nätverket accepterar är {}.",
+      "tooLow": "Den minsta betalning som det här nätverket accepterar är {}.",
+      "unavailable": "Mobilpengar är inte tillgängligt just nu. Försök igen senare.",
+      "waiting": "Titta på telefonen {} och ange din PIN-kod för mobilpengar för att godkänna betalningen.",
+      "waitingTitle": "Godkänn betalningen",
+      "wholeAmount": "{} accepterar bara hela belopp."
+    },
     "page": {
       "amount": "Amount",
       "batch": "Batch",

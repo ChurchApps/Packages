@@ -185,6 +185,32 @@
         "routingNumber": "Skriv inn et gyldig bankregistreringsnummer"
       }
     },
+    "mobileMoney": {
+      "code": "Kode fra nettverket ditt",
+      "codeHelp": "Dette nettverket krever en engangskode først:",
+      "codeRequired": "Vennligst skriv inn koden fra nettverket ditt.",
+      "failed": "Betalingen gikk ikke gjennom. Vennligst prøv igjen.",
+      "hint": "Du blir bedt om å godkjenne betalingen på denne telefonen.",
+      "keepOpen": "Venter på godkjenningen din. Vennligst hold denne siden åpen.",
+      "network": "Nettverk for mobilpenger",
+      "networkDown": "ikke tilgjengelig akkurat nå",
+      "networkRequired": "Vennligst velg nettverket ditt for mobilpenger.",
+      "open": "Åpne {}",
+      "phone": "Telefonnummer for mobilpenger",
+      "phoneRequired": "Vennligst skriv inn telefonnummeret ditt for mobilpenger.",
+      "redirectHint": "Du godkjenner betalingen med {}.",
+      "redirectWaiting": "Åpne {} for å godkjenne betalingen, og kom deretter tilbake til denne siden.",
+      "startFailed": "Betalingen kunne ikke startes. Vennligst prøv igjen.",
+      "stop": "Slutt å vente",
+      "stopped": "Betalingen er ikke fullført ennå. Hvis du godkjenner den på telefonen, trykker du på knappen igjen med de samme opplysningene for å fullføre.",
+      "title": "Mobilpenger",
+      "tooHigh": "Den største betalingen dette nettverket godtar, er {}.",
+      "tooLow": "Den minste betalingen dette nettverket godtar, er {}.",
+      "unavailable": "Mobilpenger er ikke tilgjengelig akkurat nå. Vennligst prøv igjen senere.",
+      "waiting": "Sjekk telefonen {} og skriv inn PIN-koden din for mobilpenger for å godkjenne betalingen.",
+      "waitingTitle": "Godkjenn betalingen",
+      "wholeAmount": "{} godtar bare hele beløp."
+    },
     "page": {
       "amount": "Amount",
       "batch": "Batch",

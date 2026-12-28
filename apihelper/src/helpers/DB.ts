@@ -1,5 +1,5 @@
 import { Pool } from "./Pool.js";
-import { PoolConnection, QueryError } from "mysql2";
+import type { PoolConnection, QueryError } from "mysql2";
 import { LoggingHelper } from "./LoggingHelper.js";
 
 export class DB {

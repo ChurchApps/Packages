@@ -9,8 +9,8 @@ This is the `@churchapps/apihelper` package - a Node.js/Express.js server-side u
 ## Key Dependencies
 
 - **Core**: Express.js with Inversify for dependency injection
-- **AWS SDK v3**: S3, SES, CloudWatch Logs, SSM Parameter Store
-- **Database**: MySQL2 with connection pooling
+- **AWS SDK v3**: S3, SES, SSM Parameter Store
+- **Database**: MySQL2 with connection pooling (optional peer; apps that use `Pool`, `DB` or `DBCreator` install `mysql2` themselves)
 - **Authentication**: JSON Web Tokens (JWT)
 - **Depends on**: `@churchapps/helpers` (base utilities package)
 
@@ -60,7 +60,7 @@ npm publish --access=public
    - `AwsHelper`: S3 operations, SSM parameter reading, presigned URLs
    - `FileStorageHelper`: Abstraction for file storage operations
    - `EmailHelper`: Dual support for SMTP and AWS SES
-   - `LoggingHelper`: Winston logging with CloudWatch integration
+   - `LoggingHelper`: one JSON line per message on stdout (Lambda sends it to CloudWatch)
 
 4. **Database Layer** (`/helpers`)
    - `DB`: Promise-based MySQL query wrapper

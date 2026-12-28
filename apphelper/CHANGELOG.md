@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.21.1
+
+### Patch Changes
+
+- ecc0ed6: The mobile money giving screens are now translated in 28 more languages.
+
 ## 1.21.0
 
 ### Minor Changes

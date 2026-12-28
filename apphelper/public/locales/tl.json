@@ -185,6 +185,32 @@
         "routingNumber": "Mangyaring maglagay ng wastong routing number ng bangko"
       }
     },
+    "mobileMoney": {
+      "code": "Code mula sa iyong network",
+      "codeHelp": "Kailangan muna ng network na ito ng one-time code:",
+      "codeRequired": "Pakilagay ang code mula sa iyong network.",
+      "failed": "Hindi natuloy ang bayad. Pakisubukang muli.",
+      "hint": "Hihilingin sa iyo na aprubahan ang bayad sa teleponong ito.",
+      "keepOpen": "Hinihintay ang iyong pag-apruba. Panatilihing bukas ang page na ito.",
+      "network": "Network ng mobile money",
+      "networkDown": "hindi available ngayon",
+      "networkRequired": "Pakipili ang iyong network ng mobile money.",
+      "open": "Buksan ang {}",
+      "phone": "Numero ng telepono para sa mobile money",
+      "phoneRequired": "Pakilagay ang iyong numero ng telepono para sa mobile money.",
+      "redirectHint": "Aaprubahan mo ang bayad gamit ang {}.",
+      "redirectWaiting": "Buksan ang {} para aprubahan ang bayad, pagkatapos ay bumalik sa page na ito.",
+      "startFailed": "Hindi masimulan ang bayad. Pakisubukang muli.",
+      "stop": "Itigil ang paghihintay",
+      "stopped": "Hindi pa tapos ang bayad. Kung aaprubahan mo ito sa iyong telepono, pindutin muli ang button gamit ang parehong mga detalye para matapos.",
+      "title": "Mobile money",
+      "tooHigh": "Ang pinakamalaking bayad na tinatanggap ng network na ito ay {}.",
+      "tooLow": "Ang pinakamaliit na bayad na tinatanggap ng network na ito ay {}.",
+      "unavailable": "Hindi available ang mobile money ngayon. Pakisubukang muli mamaya.",
+      "waiting": "Tingnan ang teleponong {} at ilagay ang iyong mobile money PIN para aprubahan ang bayad.",
+      "waitingTitle": "Aprubahan ang bayad",
+      "wholeAmount": "Buong halaga lang ang tinatanggap ng {}."
+    },
     "page": {
       "amount": "Amount",
       "batch": "Batch",

@@ -185,6 +185,32 @@
         "routingNumber": "Wprowadź prawidłowy numer rozliczeniowy banku"
       }
     },
+    "mobileMoney": {
+      "code": "Kod od Twojej sieci",
+      "codeHelp": "Ta sieć wymaga najpierw jednorazowego kodu:",
+      "codeRequired": "Proszę podaj kod od swojej sieci.",
+      "failed": "Płatność nie powiodła się. Spróbuj ponownie.",
+      "hint": "Na tym telefonie pojawi się prośba o zatwierdzenie płatności.",
+      "keepOpen": "Oczekiwanie na Twoje zatwierdzenie. Nie zamykaj tej strony.",
+      "network": "Sieć pieniądza mobilnego",
+      "networkDown": "obecnie niedostępna",
+      "networkRequired": "Proszę wybierz swoją sieć pieniądza mobilnego.",
+      "open": "Otwórz {}",
+      "phone": "Numer telefonu pieniądza mobilnego",
+      "phoneRequired": "Proszę podaj swój numer telefonu pieniądza mobilnego.",
+      "redirectHint": "Zatwierdzisz płatność przez {}.",
+      "redirectWaiting": "Otwórz {}, aby zatwierdzić płatność, a następnie wróć na tę stronę.",
+      "startFailed": "Nie udało się rozpocząć płatności. Spróbuj ponownie.",
+      "stop": "Przestań czekać",
+      "stopped": "Płatność nie została jeszcze zakończona. Jeśli zatwierdzisz ją na telefonie, naciśnij przycisk ponownie z tymi samymi danymi, aby ją dokończyć.",
+      "title": "Pieniądz mobilny",
+      "tooHigh": "Najwyższa płatność akceptowana przez tę sieć to {}.",
+      "tooLow": "Najniższa płatność akceptowana przez tę sieć to {}.",
+      "unavailable": "Pieniądz mobilny jest obecnie niedostępny. Spróbuj ponownie później.",
+      "waiting": "Sprawdź telefon {} i wprowadź swój PIN pieniądza mobilnego, aby zatwierdzić płatność.",
+      "waitingTitle": "Zatwierdź płatność",
+      "wholeAmount": "{} akceptuje tylko pełne kwoty."
+    },
     "page": {
       "amount": "Amount",
       "batch": "Batch",

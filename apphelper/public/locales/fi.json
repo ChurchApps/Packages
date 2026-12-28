@@ -185,6 +185,32 @@
         "routingNumber": "Anna kelvollinen pankin reititysnumero"
       }
     },
+    "mobileMoney": {
+      "code": "Verkkosi antama koodi",
+      "codeHelp": "Tämä verkko vaatii ensin kertakäyttöisen koodin:",
+      "codeRequired": "Syötä verkkosi antama koodi.",
+      "failed": "Maksu ei onnistunut. Yritä uudelleen.",
+      "hint": "Sinua pyydetään hyväksymään maksu tässä puhelimessa.",
+      "keepOpen": "Odotetaan hyväksyntääsi. Pidä tämä sivu avoinna.",
+      "network": "Mobiilirahaverkko",
+      "networkDown": "ei käytettävissä juuri nyt",
+      "networkRequired": "Valitse mobiilirahaverkkosi.",
+      "open": "Avaa {}",
+      "phone": "Mobiilirahan puhelinnumero",
+      "phoneRequired": "Syötä mobiilirahan puhelinnumerosi.",
+      "redirectHint": "Maksun hyväksymiseen käytetään palvelua {}.",
+      "redirectWaiting": "Avaa {} ja hyväksy maksu, ja palaa sitten tälle sivulle.",
+      "startFailed": "Maksua ei voitu aloittaa. Yritä uudelleen.",
+      "stop": "Lopeta odottaminen",
+      "stopped": "Maksu ei ole vielä valmis. Jos hyväksyt sen puhelimessasi, viimeistele maksu painamalla painiketta uudelleen samoilla tiedoilla.",
+      "title": "Mobiiliraha",
+      "tooHigh": "Suurin maksu, jonka tämä verkko hyväksyy, on {}.",
+      "tooLow": "Pienin maksu, jonka tämä verkko hyväksyy, on {}.",
+      "unavailable": "Mobiiliraha ei ole juuri nyt käytettävissä. Yritä myöhemmin uudelleen.",
+      "waiting": "Katso puhelinta {} ja hyväksy maksu syöttämällä mobiilirahan PIN-koodisi.",
+      "waitingTitle": "Hyväksy maksu",
+      "wholeAmount": "{} hyväksyy vain kokonaisia summia."
+    },
     "page": {
       "amount": "Amount",
       "batch": "Batch",

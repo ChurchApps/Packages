@@ -185,6 +185,32 @@
         "routingNumber": "Įveskite galiojantį banko maršruto numerį"
       }
     },
+    "mobileMoney": {
+      "code": "Kodas iš jūsų tinklo",
+      "codeHelp": "Šiam tinklui pirmiausia reikia vienkartinio kodo:",
+      "codeRequired": "Prašome įvesti kodą iš savo tinklo.",
+      "failed": "Mokėjimas nepavyko. Bandykite dar kartą.",
+      "hint": "Šiame telefone būsite paprašyti patvirtinti mokėjimą.",
+      "keepOpen": "Laukiama jūsų patvirtinimo. Neuždarykite šio puslapio.",
+      "network": "Mobiliųjų pinigų tinklas",
+      "networkDown": "šiuo metu nepasiekiamas",
+      "networkRequired": "Prašome pasirinkti savo mobiliųjų pinigų tinklą.",
+      "open": "Atidaryti {}",
+      "phone": "Mobiliųjų pinigų telefono numeris",
+      "phoneRequired": "Prašome įvesti savo mobiliųjų pinigų telefono numerį.",
+      "redirectHint": "Mokėjimą patvirtinsite per {}.",
+      "redirectWaiting": "Atidarykite {}, patvirtinkite mokėjimą ir grįžkite į šį puslapį.",
+      "startFailed": "Nepavyko pradėti mokėjimo. Bandykite dar kartą.",
+      "stop": "Nebelaukti",
+      "stopped": "Mokėjimas dar nebaigtas. Jei patvirtinsite jį telefone, dar kartą paspauskite mygtuką su tais pačiais duomenimis, kad užbaigtumėte.",
+      "title": "Mobilieji pinigai",
+      "tooHigh": "Didžiausias šio tinklo priimamas mokėjimas yra {}.",
+      "tooLow": "Mažiausias šio tinklo priimamas mokėjimas yra {}.",
+      "unavailable": "Mobilieji pinigai šiuo metu nepasiekiami. Bandykite vėliau.",
+      "waiting": "Patikrinkite telefoną {} ir įveskite savo mobiliųjų pinigų PIN kodą, kad patvirtintumėte mokėjimą.",
+      "waitingTitle": "Patvirtinkite mokėjimą",
+      "wholeAmount": "{} priima tik sveikąsias sumas."
+    },
     "page": {
       "amount": "Amount",
       "batch": "Batch",

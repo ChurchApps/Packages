@@ -185,6 +185,32 @@
         "routingNumber": "Introduceți un cod de rutare bancară valid"
       }
     },
+    "mobileMoney": {
+      "code": "Codul de la rețeaua dvs.",
+      "codeHelp": "Această rețea necesită mai întâi un cod de unică folosință:",
+      "codeRequired": "Vă rugăm să introduceți codul de la rețeaua dvs.",
+      "failed": "Plata nu a fost efectuată. Vă rugăm să încercați din nou.",
+      "hint": "Vi se va cere să aprobați plata pe acest telefon.",
+      "keepOpen": "Se așteaptă aprobarea dvs. Vă rugăm să păstrați această pagină deschisă.",
+      "network": "Rețea de bani mobili",
+      "networkDown": "indisponibilă momentan",
+      "networkRequired": "Vă rugăm să alegeți rețeaua dvs. de bani mobili.",
+      "open": "Deschideți {}",
+      "phone": "Număr de telefon pentru bani mobili",
+      "phoneRequired": "Vă rugăm să introduceți numărul dvs. de telefon pentru bani mobili.",
+      "redirectHint": "Veți aproba plata cu {}.",
+      "redirectWaiting": "Deschideți {} pentru a aproba plata, apoi reveniți la această pagină.",
+      "startFailed": "Plata nu a putut fi inițiată. Vă rugăm să încercați din nou.",
+      "stop": "Opriți așteptarea",
+      "stopped": "Plata nu este încă finalizată. Dacă o aprobați pe telefon, apăsați din nou butonul cu aceleași date pentru a finaliza.",
+      "title": "Bani mobili",
+      "tooHigh": "Cea mai mare plată acceptată de această rețea este {}.",
+      "tooLow": "Cea mai mică plată acceptată de această rețea este {}.",
+      "unavailable": "Serviciul de bani mobili este indisponibil momentan. Vă rugăm să încercați din nou mai târziu.",
+      "waiting": "Verificați telefonul {} și introduceți codul PIN pentru bani mobili pentru a aproba plata.",
+      "waitingTitle": "Aprobați plata",
+      "wholeAmount": "{} acceptă doar sume întregi."
+    },
     "page": {
       "amount": "Sumă",
       "batch": "Lot",

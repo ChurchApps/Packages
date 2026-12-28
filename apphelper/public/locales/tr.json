@@ -185,6 +185,32 @@
         "routingNumber": "Lütfen geçerli bir banka yönlendirme numarası girin"
       }
     },
+    "mobileMoney": {
+      "code": "Operatörünüzden gelen kod",
+      "codeHelp": "Bu ağ için önce tek kullanımlık bir kod gerekiyor:",
+      "codeRequired": "Lütfen operatörünüzden gelen kodu girin.",
+      "failed": "Ödeme gerçekleşmedi. Lütfen tekrar deneyin.",
+      "hint": "Bu telefonda ödemeyi onaylamanız istenecek.",
+      "keepOpen": "Onayınız bekleniyor. Lütfen bu sayfayı açık tutun.",
+      "network": "Mobil para ağı",
+      "networkDown": "şu anda kullanılamıyor",
+      "networkRequired": "Lütfen mobil para ağınızı seçin.",
+      "open": "{} uygulamasını aç",
+      "phone": "Mobil para telefon numarası",
+      "phoneRequired": "Lütfen mobil para telefon numaranızı girin.",
+      "redirectHint": "Ödemeyi {} ile onaylayacaksınız.",
+      "redirectWaiting": "Ödemeyi onaylamak için {} uygulamasını açın, ardından bu sayfaya geri dönün.",
+      "startFailed": "Ödeme başlatılamadı. Lütfen tekrar deneyin.",
+      "stop": "Beklemeyi durdur",
+      "stopped": "Ödeme henüz tamamlanmadı. Telefonunuzda onaylarsanız, tamamlamak için aynı bilgilerle düğmeye tekrar basın.",
+      "title": "Mobil para",
+      "tooHigh": "Bu ağın kabul ettiği en yüksek ödeme: {}.",
+      "tooLow": "Bu ağın kabul ettiği en düşük ödeme: {}.",
+      "unavailable": "Mobil para şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
+      "waiting": "{} numaralı telefonu kontrol edin ve ödemeyi onaylamak için mobil para PIN'inizi girin.",
+      "waitingTitle": "Ödemeyi onaylayın",
+      "wholeAmount": "{} yalnızca tam tutarları kabul eder."
+    },
     "page": {
       "amount": "Amount",
       "batch": "Batch",

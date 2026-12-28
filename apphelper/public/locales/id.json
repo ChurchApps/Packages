@@ -185,6 +185,32 @@
         "routingNumber": "Masukkan nomor routing bank yang valid"
       }
     },
+    "mobileMoney": {
+      "code": "Kode dari jaringan Anda",
+      "codeHelp": "Jaringan ini memerlukan kode sekali pakai terlebih dahulu:",
+      "codeRequired": "Silakan masukkan kode dari jaringan Anda.",
+      "failed": "Pembayaran tidak berhasil. Silakan coba lagi.",
+      "hint": "Anda akan diminta menyetujui pembayaran di ponsel ini.",
+      "keepOpen": "Menunggu persetujuan Anda. Harap biarkan halaman ini tetap terbuka.",
+      "network": "Jaringan uang seluler",
+      "networkDown": "tidak tersedia saat ini",
+      "networkRequired": "Silakan pilih jaringan uang seluler Anda.",
+      "open": "Buka {}",
+      "phone": "Nomor telepon uang seluler",
+      "phoneRequired": "Silakan masukkan nomor telepon uang seluler Anda.",
+      "redirectHint": "Anda akan menyetujui pembayaran dengan {}.",
+      "redirectWaiting": "Buka {} untuk menyetujui pembayaran, lalu kembali ke halaman ini.",
+      "startFailed": "Pembayaran tidak dapat dimulai. Silakan coba lagi.",
+      "stop": "Berhenti menunggu",
+      "stopped": "Pembayaran belum selesai. Jika Anda menyetujuinya di ponsel, tekan tombol lagi dengan data yang sama untuk menyelesaikannya.",
+      "title": "Uang seluler",
+      "tooHigh": "Pembayaran terbesar yang diterima jaringan ini adalah {}.",
+      "tooLow": "Pembayaran terkecil yang diterima jaringan ini adalah {}.",
+      "unavailable": "Uang seluler tidak tersedia saat ini. Silakan coba lagi nanti.",
+      "waiting": "Periksa ponsel {} dan masukkan PIN uang seluler Anda untuk menyetujui pembayaran.",
+      "waitingTitle": "Setujui pembayaran",
+      "wholeAmount": "{} hanya menerima jumlah bulat."
+    },
     "page": {
       "amount": "Amount",
       "batch": "Batch",

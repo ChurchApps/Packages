@@ -185,6 +185,32 @@
         "routingNumber": "Bitte geben Sie eine gültige Bankleitzahl ein"
       }
     },
+    "mobileMoney": {
+      "code": "Code von Ihrem Netzwerk",
+      "codeHelp": "Dieses Netzwerk benötigt zuerst einen Einmalcode:",
+      "codeRequired": "Bitte geben Sie den Code von Ihrem Netzwerk ein.",
+      "failed": "Die Zahlung war nicht erfolgreich. Bitte versuchen Sie es erneut.",
+      "hint": "Sie werden auf diesem Telefon aufgefordert, die Zahlung zu bestätigen.",
+      "keepOpen": "Warten auf Ihre Bestätigung. Bitte lassen Sie diese Seite geöffnet.",
+      "network": "Mobile-Money-Netzwerk",
+      "networkDown": "derzeit nicht verfügbar",
+      "networkRequired": "Bitte wählen Sie Ihr Mobile-Money-Netzwerk.",
+      "open": "{} öffnen",
+      "phone": "Mobile-Money-Telefonnummer",
+      "phoneRequired": "Bitte geben Sie Ihre Mobile-Money-Telefonnummer ein.",
+      "redirectHint": "Sie bestätigen die Zahlung mit {}.",
+      "redirectWaiting": "Öffnen Sie {}, um die Zahlung zu bestätigen, und kehren Sie dann zu dieser Seite zurück.",
+      "startFailed": "Die Zahlung konnte nicht gestartet werden. Bitte versuchen Sie es erneut.",
+      "stop": "Nicht mehr warten",
+      "stopped": "Die Zahlung ist noch nicht abgeschlossen. Wenn Sie sie auf Ihrem Telefon bestätigen, drücken Sie die Schaltfläche mit denselben Angaben erneut, um sie abzuschließen.",
+      "title": "Mobile Money",
+      "tooHigh": "Die höchste Zahlung, die dieses Netzwerk akzeptiert, ist {}.",
+      "tooLow": "Die niedrigste Zahlung, die dieses Netzwerk akzeptiert, ist {}.",
+      "unavailable": "Mobile Money ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.",
+      "waiting": "Schauen Sie auf das Telefon {} und geben Sie Ihre Mobile-Money-PIN ein, um die Zahlung zu bestätigen.",
+      "waitingTitle": "Zahlung bestätigen",
+      "wholeAmount": "{} akzeptiert nur ganze Beträge."
+    },
     "page": {
       "amount": "Amount",
       "batch": "Batch",

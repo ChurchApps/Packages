@@ -185,6 +185,32 @@
         "routingNumber": "Adjon meg egy érvényes banki irányítószámot"
       }
     },
+    "mobileMoney": {
+      "code": "A hálózatától kapott kód",
+      "codeHelp": "Ehhez a hálózathoz először egy egyszer használatos kód szükséges:",
+      "codeRequired": "Kérjük, adja meg a hálózatától kapott kódot.",
+      "failed": "A fizetés nem sikerült. Kérjük, próbálja újra.",
+      "hint": "Ezen a telefonon kell majd jóváhagynia a fizetést.",
+      "keepOpen": "Várakozás a jóváhagyására. Kérjük, hagyja nyitva ezt az oldalt.",
+      "network": "Mobilpénz-hálózat",
+      "networkDown": "jelenleg nem érhető el",
+      "networkRequired": "Kérjük, válassza ki a mobilpénz-hálózatát.",
+      "open": "{} megnyitása",
+      "phone": "Mobilpénzhez tartozó telefonszám",
+      "phoneRequired": "Kérjük, adja meg a mobilpénzhez tartozó telefonszámát.",
+      "redirectHint": "A fizetést a következővel hagyja jóvá: {}.",
+      "redirectWaiting": "A fizetés jóváhagyásához nyissa meg a következőt: {}, majd térjen vissza erre az oldalra.",
+      "startFailed": "A fizetést nem sikerült elindítani. Kérjük, próbálja újra.",
+      "stop": "Várakozás leállítása",
+      "stopped": "A fizetés még nem fejeződött be. Ha jóváhagyja a telefonján, a befejezéshez nyomja meg újra a gombot ugyanazokkal az adatokkal.",
+      "title": "Mobilpénz",
+      "tooHigh": "A hálózat által elfogadott legnagyobb fizetés: {}.",
+      "tooLow": "A hálózat által elfogadott legkisebb fizetés: {}.",
+      "unavailable": "A mobilpénz jelenleg nem érhető el. Kérjük, próbálja újra később.",
+      "waiting": "Nézze meg a(z) {} számú telefont, és a fizetés jóváhagyásához adja meg a mobilpénzhez tartozó PIN-kódját.",
+      "waitingTitle": "Hagyja jóvá a fizetést",
+      "wholeAmount": "A(z) {} csak egész összegeket fogad el."
+    },
     "page": {
       "amount": "Amount",
       "batch": "Batch",

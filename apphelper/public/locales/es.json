@@ -185,6 +185,32 @@
         "routingNumber": "Ingrese un número de ruta bancaria válido"
       }
     },
+    "mobileMoney": {
+      "code": "Código de su red",
+      "codeHelp": "Esta red necesita primero un código de un solo uso:",
+      "codeRequired": "Por favor ingrese el código de su red.",
+      "failed": "El pago no se realizó. Inténtelo de nuevo.",
+      "hint": "Se le pedirá que apruebe el pago en este teléfono.",
+      "keepOpen": "Esperando su aprobación. Mantenga esta página abierta.",
+      "network": "Red de dinero móvil",
+      "networkDown": "no disponible en este momento",
+      "networkRequired": "Por favor elija su red de dinero móvil.",
+      "open": "Abrir {}",
+      "phone": "Número de teléfono de dinero móvil",
+      "phoneRequired": "Por favor ingrese su número de teléfono de dinero móvil.",
+      "redirectHint": "Aprobará el pago con {}.",
+      "redirectWaiting": "Abra {} para aprobar el pago y luego vuelva a esta página.",
+      "startFailed": "No se pudo iniciar el pago. Inténtelo de nuevo.",
+      "stop": "Dejar de esperar",
+      "stopped": "El pago aún no ha finalizado. Si lo aprueba en su teléfono, vuelva a presionar el botón con los mismos datos para finalizar.",
+      "title": "Dinero móvil",
+      "tooHigh": "El pago máximo que acepta esta red es {}.",
+      "tooLow": "El pago mínimo que acepta esta red es {}.",
+      "unavailable": "El dinero móvil no está disponible en este momento. Inténtelo de nuevo más tarde.",
+      "waiting": "Revise el teléfono {} e ingrese su PIN de dinero móvil para aprobar el pago.",
+      "waitingTitle": "Apruebe el pago",
+      "wholeAmount": "{} solo acepta importes enteros."
+    },
     "page": {
       "amount": "Amount",
       "batch": "Batch",

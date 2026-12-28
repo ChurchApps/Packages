@@ -185,6 +185,32 @@
         "routingNumber": "Vnesite veljavno usmerjevalno številko banke"
       }
     },
+    "mobileMoney": {
+      "code": "Koda vašega omrežja",
+      "codeHelp": "To omrežje najprej zahteva enkratno kodo:",
+      "codeRequired": "Prosim vnesite kodo svojega omrežja.",
+      "failed": "Plačilo ni uspelo. Prosim poskusite znova.",
+      "hint": "Na tem telefonu boste pozvani, da odobrite plačilo.",
+      "keepOpen": "Čakamo na vašo odobritev. Prosim pustite to stran odprto.",
+      "network": "Omrežje za mobilni denar",
+      "networkDown": "trenutno ni na voljo",
+      "networkRequired": "Prosim izberite svoje omrežje za mobilni denar.",
+      "open": "Odpri {}",
+      "phone": "Telefonska številka za mobilni denar",
+      "phoneRequired": "Prosim vnesite svojo telefonsko številko za mobilni denar.",
+      "redirectHint": "Plačilo boste odobrili prek {}.",
+      "redirectWaiting": "Odprite {}, odobrite plačilo in se nato vrnite na to stran.",
+      "startFailed": "Plačila ni bilo mogoče začeti. Prosim poskusite znova.",
+      "stop": "Prenehaj čakati",
+      "stopped": "Plačilo še ni dokončano. Če ga odobrite na telefonu, znova pritisnite gumb z istimi podatki, da ga dokončate.",
+      "title": "Mobilni denar",
+      "tooHigh": "Najvišje plačilo, ki ga to omrežje sprejme, je {}.",
+      "tooLow": "Najnižje plačilo, ki ga to omrežje sprejme, je {}.",
+      "unavailable": "Mobilni denar trenutno ni na voljo. Prosim poskusite znova pozneje.",
+      "waiting": "Preverite telefon {} in vnesite svoj PIN za mobilni denar, da odobrite plačilo.",
+      "waitingTitle": "Odobrite plačilo",
+      "wholeAmount": "{} sprejema samo cele zneske."
+    },
     "page": {
       "amount": "Amount",
       "batch": "Batch",

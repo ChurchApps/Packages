@@ -7,6 +7,7 @@ import { ApiHelper } from "@churchapps/helpers";
 import { UserHelper } from "@churchapps/helpers";
 import { NavItem } from "./NavItem";
 import { Locale } from "../../helpers";
+import { sortUserChurches } from "../../helpers/sortUserChurches";
 
 export interface Props { userChurches: LoginUserChurchInterface[], currentUserChurch: LoginUserChurchInterface, context: UserContextInterface, onDelete?: () => void, onChurchChange?: () => void }
 
@@ -121,7 +122,7 @@ export const ChurchList: React.FC<Props> = props => {
 
   const result: React.ReactElement[] = [];
 
-  userChurches.forEach(uc => {
+  sortUserChurches(userChurches).forEach(uc => {
     const userChurch = uc;
     const churchName = uc.church.name;
     result.push(<NavItem

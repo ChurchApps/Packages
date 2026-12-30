@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.21.2
+
+### Patch Changes
+
+- af87632: Keep the cursor in the field being typed in while an HTML editor loads its text
+
 ## 1.21.1
 
 ### Patch Changes

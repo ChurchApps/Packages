@@ -9,6 +9,7 @@ import { ErrorMessages } from "../..";
 import { Dialog, DialogContent, DialogTitle, IconButton, Tooltip, Box } from "@mui/material";
 import { Logout } from "@mui/icons-material";
 import { Locale } from "../helpers";
+import { sortUserChurches } from "../../helpers/sortUserChurches";
 
 interface Props {
 	appName: string,
@@ -23,10 +24,7 @@ interface Props {
 export const SelectChurchModal: React.FC<Props> = (props) => {
   const [showSearch, setShowSearch] = React.useState(false);
   const [logos, setLogos] = React.useState<Map<string, string>>(() => new Map());
-  const churches = React.useMemo(() => {
-    const order = new Intl.Collator(undefined, { sensitivity: "base", numeric: true });
-    return [...(props.userChurches || [])].sort((a, b) => order.compare(a.church.name || "", b.church.name || "") || (a.church.id || "").localeCompare(b.church.id || ""));
-  }, [props.userChurches]);
+  const churches = React.useMemo(() => sortUserChurches(props.userChurches || []), [props.userChurches]);
 
   React.useEffect(() => {
     if (!props.show || showSearch) return;

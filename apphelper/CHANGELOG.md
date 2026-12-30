@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.21.3
+
+### Patch Changes
+
+- 61d4077: Show the Switch Church list in the user menu in alphabetical order, the same as the church picker at login.
+
 ## 1.21.2
 
 ### Patch Changes

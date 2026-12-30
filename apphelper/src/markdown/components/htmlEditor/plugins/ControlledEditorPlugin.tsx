@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
-import { $getRoot } from "lexical";
+import { $getRoot, $setSelection } from "lexical";
 import { $importHtml } from "../utils/importHtml";
+import { isAnotherFieldInUse } from "../../InitialFocusPlugin";
 
 interface Props {
   value: string;
@@ -27,6 +28,8 @@ export default function ControlledEditorPlugin({ value, skipImport = false }: Pr
         if (!isInitialized.current) {
           $getRoot().clear();
           $importHtml(editor, value);
+          // Importing selects the end of the text, and the browser moves the focus along with a selection.
+          if (isAnotherFieldInUse(editor)) $setSelection(null);
         }
       });
       isInitialized.current = true;

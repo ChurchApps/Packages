@@ -8,7 +8,9 @@ import HtmlEditorInner from "../components/htmlEditor/HtmlEditorInner";
 
 const editors: [string, React.ReactElement][] = [
   ["markdown", <MarkdownEditorInner value="" onChange={() => {}} />],
-  ["html", <HtmlEditorInner value="" onChange={() => {}} />]
+  ["html", <HtmlEditorInner value="" onChange={() => {}} />],
+  ["markdown with text", <MarkdownEditorInner value="Hello" onChange={() => {}} />],
+  ["html with text", <HtmlEditorInner value="<p>Hello</p>" onChange={() => {}} />]
 ];
 
 describe.each(editors)("%s editor focus on load", (_name, element) => {
@@ -36,6 +38,8 @@ describe.each(editors)("%s editor focus on load", (_name, element) => {
     title.focus();
     await load();
     expect(document.activeElement).toBe(title);
+    // jsdom leaves the focus alone here, but in a browser a selection inside the editor takes it.
+    expect(host.contains(document.getSelection()?.anchorNode ?? null)).toBe(false);
   });
 
   it("takes the cursor when no field is in use", async () => {

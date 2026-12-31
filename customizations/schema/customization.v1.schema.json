@@ -1126,6 +1126,14 @@
           },
           "additionalProperties": false
         },
+        "memberApp": {
+          "type": "string",
+          "enum": [
+            "view",
+            "edit"
+          ],
+          "description": "Person fields only: show the field on the member's own profile in the member app, view-only or editable"
+        },
         "sort": {
           "type": "number"
         }

@@ -168,6 +168,7 @@ export function buildSchema(): Schema {
           required: bool,
           validation: ref("fieldValidation"),
           permissions: obj({ view: ref("permission"), edit: ref("permission") }),
+          memberApp: strEnum(["view", "edit"], "Person fields only: show the field on the member's own profile in the member app, view-only or editable"),
           sort: num
         },
         ["key", "label", "type"],

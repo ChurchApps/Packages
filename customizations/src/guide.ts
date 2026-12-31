@@ -109,9 +109,10 @@ reporting each problem with its exact JSON path. Fix every error and warning bef
 13. fieldOverrides only work on edit screens (person.edit, group.edit, ...); on overview screens they are errors. sections only work on screens that list sections below.
 14. triggerWebhook posts a "customization.action" event with the current record to the webhook whose id or name is "webhookKey" (Settings → Developer → Webhooks). It needs a record, so it isn't allowed on the dashboard.
 15. Display widgets: "percent" shows percentage points (42 → 42%); "file" fields show as a link to the uploaded file; "age" shows whole years since a date.
+16. "memberApp" on a person field puts it on the member's own profile in the member app: "view" shows it, "edit" also lets the member change it (through the church's approval group when it has one). Leave it out for staff-only fields; a member with a marked field sees it whatever the field's "permissions" say. It can't be set on personRef, groupRef, fundRef or file fields, or on other objects.
 
 ## Shapes
-- Custom field: { key, label, type, choices?, placeholder?, helperText?, defaultValue?, required?, validation?: { min?, max?, minLength?, maxLength?, pattern? (regex source, ≤200 chars, no nested repeats like (a+)+), message? }, permissions?: { view?, edit? }, sort? }
+- Custom field: { key, label, type, choices?, placeholder?, helperText?, defaultValue?, required?, validation?: { min?, max?, minLength?, maxLength?, pattern? (regex source, ≤200 chars, no nested repeats like (a+)+), message? }, permissions?: { view?, edit? }, memberApp?: "view"|"edit" (person fields only), sort? }
 - Choice: "Text" or { value, label?, color? }
 - Screen: { sections?: { order?, hidden?, labels? }, fieldOverrides?: { "<objectType>.<path>" | "custom.<key>": { hidden?, required?, readOnly?, label?, placeholder?, helperText?, defaultValue?, showIf? } }, slots?: { "<slot>": [blocks] }, customViews?: [{ id, label, icon?, permissions?, blocks }] }
 - Common block keys: id?, showIf?, permissions?, grid?: { xs?, sm?, md?, lg? } (1-12)

@@ -43,8 +43,11 @@ const TOP_KEYS = [
   "$schema", "engine", "id", "name", "description", "version", "allowedHosts", "objects", "screens", "tables"
 ];
 const FIELD_KEYS = [
-  "key", "label", "type", "choices", "placeholder", "helperText", "defaultValue", "required", "validation", "permissions", "sort"
+  "key", "label", "type", "choices", "placeholder", "helperText", "defaultValue", "required", "validation", "permissions", "memberApp", "sort"
 ];
+const MEMBER_APP_MODES = ["view", "edit"];
+/** Types the member app's profile page doesn't draw. */
+const MEMBER_APP_UNSUPPORTED_TYPES = ["personRef", "groupRef", "fundRef", "file"];
 const VALIDATION_KEYS = ["min", "max", "minLength", "maxLength", "pattern", "message"];
 const SCREEN_KEYS = ["sections", "fieldOverrides", "slots", "customViews"];
 const SECTION_KEYS = ["order", "hidden", "labels"];
@@ -911,6 +914,12 @@ function checkObjects(c: Checker, objects: unknown) {
       if (field.permissions !== undefined && c.obj(pathKey(fat, "permissions"), field.permissions, ["view", "edit"])) {
         c.permission(pathKey(pathKey(fat, "permissions"), "view"), field.permissions.view);
         c.permission(pathKey(pathKey(fat, "permissions"), "edit"), field.permissions.edit);
+      }
+      if (field.memberApp !== undefined) {
+        const mat = pathKey(fat, "memberApp");
+        c.oneOf(mat, field.memberApp, MEMBER_APP_MODES, "member app mode");
+        if (entity !== "person") c.error(mat, "only applies to person fields");
+        if (MEMBER_APP_UNSUPPORTED_TYPES.includes(field.type as string)) c.error(mat, `${String(field.type)} fields can't be shown in the member app`);
       }
       c.num(pathKey(fat, "sort"), field.sort);
       if (field.defaultValue !== undefined) {

@@ -80,6 +80,8 @@ export interface CustomFieldDefinition {
   required?: boolean;
   validation?: CustomFieldValidation;
   permissions?: CustomFieldPermissions;
+  /** Person fields only: puts the field on the member's own profile in the member app, view-only or editable. Absent means not shown. */
+  memberApp?: "view" | "edit";
   sort?: number;
 }
 

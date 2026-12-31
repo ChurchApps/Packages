@@ -100,6 +100,7 @@
       "error": "Error"
     },
     "donationForm": {
+      "acceptedCards": "Carte accettate",
       "annually": "Annualmente",
       "anonymous": "Give anonymously (one-time gifts only)",
       "biWeekly": "Bisettimanale",

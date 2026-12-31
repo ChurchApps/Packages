@@ -100,6 +100,7 @@
       "error": "Error"
     },
     "donationForm": {
+      "acceptedCards": "사용 가능한 카드",
       "annually": "매년",
       "anonymous": "Give anonymously (one-time gifts only)",
       "biWeekly": "격주 간행물",

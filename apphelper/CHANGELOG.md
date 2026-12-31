@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.21.5
+
+### Patch Changes
+
+- a74b455: The "Accepted cards" label on the giving form is now translated in 28 more languages.
+
 ## 1.21.4
 
 ### Patch Changes

@@ -1,5 +1,11 @@
 # @churchapps/apphelper
 
+## 1.21.4
+
+### Patch Changes
+
+- 7311f63: The giving form shows the Visa, Mastercard, American Express and Discover logos under the card fields.
+
 ## 1.21.3
 
 ### Patch Changes

@@ -100,6 +100,7 @@
       "error": "Error"
     },
     "donationForm": {
+      "acceptedCards": "स्वीकृत कार्ड",
       "annually": "हर साल",
       "anonymous": "Give anonymously (one-time gifts only)",
       "biWeekly": "द्वि-साप्ताहिक",

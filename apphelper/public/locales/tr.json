@@ -100,6 +100,7 @@
       "error": "Error"
     },
     "donationForm": {
+      "acceptedCards": "Kabul edilen kartlar",
       "annually": "Yıllık",
       "anonymous": "Give anonymously (one-time gifts only)",
       "biWeekly": "İki haftada bir",

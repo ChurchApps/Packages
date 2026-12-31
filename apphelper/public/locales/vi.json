@@ -100,6 +100,7 @@
       "error": "Error"
     },
     "donationForm": {
+      "acceptedCards": "Các loại thẻ được chấp nhận",
       "annually": "Hàng năm",
       "anonymous": "Give anonymously (one-time gifts only)",
       "biWeekly": "Mỗi hai tuần",

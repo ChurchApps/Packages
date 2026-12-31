@@ -100,6 +100,7 @@
       "error": "Error"
     },
     "donationForm": {
+      "acceptedCards": "Sprejete kartice",
       "annually": "Letno",
       "anonymous": "Give anonymously (one-time gifts only)",
       "biWeekly": "Vsaki dve tedni",

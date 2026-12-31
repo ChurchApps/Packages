@@ -100,6 +100,7 @@
       "error": "Error"
     },
     "donationForm": {
+      "acceptedCards": "Принимаемые карты",
       "annually": "Ежегодно",
       "anonymous": "Give anonymously (one-time gifts only)",
       "biWeekly": "Раз в две недели",

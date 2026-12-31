@@ -100,6 +100,7 @@
       "error": "Error"
     },
     "donationForm": {
+      "acceptedCards": "البطاقات المقبولة",
       "annually": "سنويا",
       "anonymous": "Give anonymously (one-time gifts only)",
       "biWeekly": "كل أسبوعين",

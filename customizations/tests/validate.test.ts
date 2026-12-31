@@ -569,3 +569,28 @@ describe("summarizeManifestImpact", () => {
     assert.deepEqual(summarizeManifestImpact(reordered, v1).fieldsUpdated, []);
   });
 });
+
+describe("memberApp", () => {
+  const withField = (field: Record<string, unknown>, entity = "person") => validateCustomizationManifest(base({ objects: { [entity]: { fields: [{ key: "f", label: "F", type: "text", ...field }] } } }));
+  const at = (entity = "person") => `objects.${entity}.fields[0].memberApp`;
+
+  test("accepts view and edit on a person field", () => {
+    clean(withField({ memberApp: "view" }));
+    clean(withField({ memberApp: "edit" }));
+    clean(withField({ type: "multiSelect", choices: ["A", "B"], memberApp: "edit" }));
+  });
+
+  test("rejects any other value", () => {
+    has(withField({ memberApp: "hidden" }), at(), /view/);
+    has(withField({ memberApp: true }), at(), /view/);
+  });
+
+  test("rejects it on other objects", () => {
+    has(withField({ memberApp: "view" }, "group"), at("group"), /person fields/);
+    has(withField({ memberApp: "edit" }, "task"), at("task"), /person fields/);
+  });
+
+  test("rejects types the member app can't show", () => {
+    for (const type of ["personRef", "groupRef", "fundRef", "file"]) has(withField({ type, memberApp: "view" }), at(), new RegExp(type));
+  });
+});

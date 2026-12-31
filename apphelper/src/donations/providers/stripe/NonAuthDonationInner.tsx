@@ -5,6 +5,7 @@ import React, { useState, useRef, useEffect } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 import { ErrorMessages, InputBox } from "../../../index";
 import { FundDonations } from "../../components";
+import { AcceptedCards } from "../../components/AcceptedCards";
 import { ApiHelper, DateHelper, CurrencyHelper } from "@churchapps/helpers";
 import { Locale, DonationHelper, StripePaymentMethod } from "../../helpers";
 import { GuestCaptcha } from "../../helpers/GuestCaptcha";
@@ -618,6 +619,9 @@ export const NonAuthDonationInner: React.FC<Props> = ({ mainContainerCssProps, s
               <div style={{ padding: 10, border: "1px solid #CCC", borderRadius: 5 }}>
                 <CardCvcElement options={formStyling} />
               </div>
+            </Grid>
+            <Grid size={12}>
+              <AcceptedCards />
             </Grid>
           </Grid>
         )}

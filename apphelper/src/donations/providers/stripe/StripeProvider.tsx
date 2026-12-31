@@ -9,6 +9,7 @@ import { NonAuthDonationInner } from "./NonAuthDonationInner";
 import { CardForm } from "./CardForm";
 import { BankForm } from "./BankForm";
 import { FormCardPayment } from "./FormCardPayment";
+import { AcceptedCards } from "../../components/AcceptedCards";
 import { handle3DSIfRequired } from "./stripe3DS";
 import { GuestCaptcha } from "../../helpers/GuestCaptcha";
 import { StripeInstanceContext, setCurrentStripe, getCurrentStripe } from "./StripeInstanceContext";
@@ -125,7 +126,12 @@ const StripeMemberEntry = forwardRef<MemberEntryHandle, MemberEntryProps>(({ gat
       return { id: pm?.id, type: "card", saved: true, customerId: result?.customerId, last4: pm?.last4, brand: pm?.name };
     }
   }));
-  return <CardElement options={{ style: { base: { fontSize: "18px" } } }} />;
+  return (
+    <>
+      <CardElement options={{ style: { base: { fontSize: "18px" } } }} />
+      <Box sx={{ mt: 1.5 }}><AcceptedCards /></Box>
+    </>
+  );
 });
 StripeMemberEntry.displayName = "StripeMemberEntry";
 

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState, useCallback, forwardRef, useImperativeHandle } from "react";
 import { Box, CircularProgress, Typography } from "@mui/material";
 import { Locale } from "../../helpers";
+import { AcceptedCards } from "../../components/AcceptedCards";
 
 export interface KingdomFundingTokenResult {
   nonce: string;
@@ -230,6 +231,7 @@ export const KingdomFundingTokenForm = forwardRef<KingdomFundingTokenFormHandle,
               <Box id="kf-ccexp" sx={{ ...fieldBoxSx, flex: 1 }} />
               <Box id="kf-cvv" sx={{ ...fieldBoxSx, flex: 1 }} />
             </Box>
+            <AcceptedCards />
           </Box>
         )}
       </Box>

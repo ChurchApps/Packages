@@ -14,6 +14,8 @@ Shared `@churchapps/*` npm packages, managed as a single Yarn workspace and rele
 | `@churchapps/integration-sdk` | leaf | B1.church integration toolkit: webhooks, REST client, OAuth (zero runtime deps). |
 | `@churchapps/texting` | leaf | SMS provider abstraction. |
 
+The card brand marks in apphelper's giving form are trademarks of their owners and are not covered by the MIT licence.
+
 Dependency direction is strictly downward: apps → layer 1 → helpers. Layer-1 packages declare `@churchapps/helpers` as a **peerDependency** so each app resolves exactly one copy (ApiHelper config state is a singleton); never move it back to `dependencies`.
 
 ## What earns a spot in a shared package

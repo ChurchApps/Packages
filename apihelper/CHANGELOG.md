@@ -1,5 +1,11 @@
 # @churchapps/apihelper
 
+## 2.0.1
+
+### Patch Changes
+
+- 7feb1bc: Body text in emails is dark instead of pale gray.
+
 ## 2.0.0
 
 ### Major Changes

@@ -55,7 +55,7 @@
       "guestConnectNote": "Přihlásíte se do své banky a autorizujete připojení. Vaše přihlašovací údaje nejsou nikdy sdíleny.",
       "holderName": "Account holder name is required.",
       "individual": "Fyzická osoba",
-      "microDeposits": "Bankovní účet byl přidán. Zkontrolujte prosím na výpisu z účtu mikrovklady potřebné k ověření.",
+      "microDeposits": "Z tohoto bankovního účtu zatím nelze darovat. Stripe na něj posílá malý vklad, což trvá 1 až 2 pracovní dny. Potvrďte jej pomocí odkazu v e-mailu od Stripe.",
       "name": "Jméno majitele účtu",
       "needVerified": "Bankovní účty musí být ověřeny před provedením jakýchkoli darů. Na váš účet budou připsány dva malé vklady přibližně za 1–3 pracovní dny. Pro dokončení ověření účtu budete muset zadat částky těchto vkladů kliknutím na odkaz pro ověření účtu vedle vašeho bankovního účtu v sekci platebních metod.",
       "notCompleted": "Připojení bankovního účtu nebylo dokončeno. Zkuste to prosím znovu.",

@@ -55,7 +55,7 @@
       "guestConnectNote": "Sie melden sich bei Ihrer Bank an, um die Verbindung zu autorisieren. Ihre Zugangsdaten werden niemals weitergegeben.",
       "holderName": "Account holder name is required.",
       "individual": "Individuell",
-      "microDeposits": "Bankkonto hinzugefügt. Bitte prüfen Sie Ihren Kontoauszug auf Kleinstbeträge, um das Konto zu verifizieren.",
+      "microDeposits": "Mit diesem Bankkonto können Sie noch nicht spenden. Stripe überweist einen kleinen Betrag darauf, das dauert 1 bis 2 Werktage. Folgen Sie dem Link in der E-Mail von Stripe, um das Konto zu bestätigen.",
       "name": "Name des Kontoinhabers",
       "needVerified": "Bankkonten müssen vor jeder Spende überprüft werden. ",
       "notCompleted": "Die Verbindung zum Bankkonto wurde nicht abgeschlossen. Bitte versuchen Sie es erneut.",

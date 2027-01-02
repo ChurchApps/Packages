@@ -55,7 +55,7 @@
       "guestConnectNote": "Prijavili se boste v svojo banko in odobrili povezavo. Vaši prijavni podatki se nikoli ne delijo.",
       "holderName": "Account holder name is required.",
       "individual": "Oseba",
-      "microDeposits": "Bančni račun dodan. Za preverjanje poiščite majhni vplati na svojem bančnem izpisku.",
+      "microDeposits": "S tega bančnega računa še ni mogoče darovati. Stripe nanj pošilja majhno nakazilo, kar traja 1 do 2 delovna dneva. Za potrditev odprite povezavo v e-pošti družbe Stripe.",
       "name": "Ime imetnika računa",
       "needVerified": "Bančni računi se morajo preveriti pred darovanjem. Vaš račun bo prejel dve majhni vplati v približno 1-3 delovnih dneh. Vnesti morate zneska teh vlog, da dokončate preverjanje računa z izbiro povezave za preverjanje računa ob vašem bančnem računu v razdelku način plačila.",
       "notCompleted": "Povezovanje bančnega računa ni bilo dokončano. Prosim poskusite znova.",

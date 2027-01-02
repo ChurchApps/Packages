@@ -55,7 +55,7 @@
       "guestConnectNote": "U logt in bij uw bank om de koppeling goed te keuren. Uw inloggegevens worden nooit gedeeld.",
       "holderName": "Naam van rekeninghouder is verplicht.",
       "individual": "Individueel",
-      "microDeposits": "Bankrekening toegevoegd. Controleer uw bankafschrift op kleine stortingen om de rekening te verifiëren.",
+      "microDeposits": "U kunt nog niet geven met deze bankrekening. Stripe stort er een klein bedrag op, wat 1 tot 2 werkdagen duurt. Volg de link in de e-mail van Stripe om de rekening te bevestigen.",
       "name": "Naam van rekeninghouder",
       "needVerified": "Bankrekeningen moeten geverifieerd worden voordat u een donatie kunt doen. Uw rekening ontvangt twee kleine stortingen binnen ongeveer 1-3 werkdagen. U moet deze stortingsbedragen invoeren om uw rekening te verifiëren via de verificatielink naast uw bankrekening onder de sectie betaalmethoden.",
       "notCompleted": "Het koppelen van de bankrekening is niet voltooid. Probeer het opnieuw.",

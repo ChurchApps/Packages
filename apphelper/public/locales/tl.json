@@ -55,7 +55,7 @@
       "guestConnectNote": "Magla-log in ka sa iyong bangko para pahintulutan ang koneksyon. Hindi kailanman ibinabahagi ang iyong mga kredensyal.",
       "holderName": "Account holder name is required.",
       "individual": "Indibidwal",
-      "microDeposits": "Naidagdag ang bank account. Pakitingnan ang iyong bank statement para sa maliliit na deposito upang ma-verify ito.",
+      "microDeposits": "Hindi pa magagamit sa pagbibigay ang bank account na ito. Nagpapadala ang Stripe ng maliit na deposito rito, na inaabot ng 1 hanggang 2 araw ng trabaho. Sundan ang link sa email ng Stripe para kumpirmahin ito.",
       "name": "Pangalan ng May-ari ng Account",
       "needVerified": "Ang mga bank account ay kailangang ma-verify bago gumawa ng anumang mga donasyon. ",
       "notCompleted": "Hindi nakumpleto ang pagkonekta ng bank account. Pakisubukang muli.",

@@ -55,7 +55,7 @@
       "guestConnectNote": "您将登录您的银行以授权关联。您的登录凭据绝不会被共享。",
       "holderName": "Account holder name is required.",
       "individual": "个人",
-      "microDeposits": "银行账户已添加。请查看您的银行对账单，找到小额存款以完成验证。",
+      "microDeposits": "此银行账户暂时还不能用于奉献。Stripe 正在向该账户存入一笔小额款项，需要 1 至 2 个工作日。请点击 Stripe 邮件中的链接进行确认。",
       "name": "账户持有人姓名",
       "needVerified": "在进行任何捐赠之前，需要验证银行账户。",
       "notCompleted": "银行账户关联未完成。请重试。",

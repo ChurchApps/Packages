@@ -55,7 +55,7 @@
       "guestConnectNote": "은행에 로그인하여 연결을 승인합니다. 로그인 정보는 절대 공유되지 않습니다.",
       "holderName": "Account holder name is required.",
       "individual": "개인",
-      "microDeposits": "은행 계좌가 추가되었습니다. 확인을 위해 은행 거래 내역에서 소액 입금을 확인하세요.",
+      "microDeposits": "이 은행 계좌로는 아직 헌금할 수 없습니다. Stripe에서 소액을 입금하고 있으며 영업일 기준 1~2일이 걸립니다. Stripe가 보낸 이메일의 링크를 눌러 계좌를 확인하세요.",
       "name": "계좌 소유자 이름",
       "needVerified": "기부하기 전에 은행 계좌를 확인해야 합니다. ",
       "notCompleted": "은행 계좌 연결이 완료되지 않았습니다. 다시 시도하세요.",

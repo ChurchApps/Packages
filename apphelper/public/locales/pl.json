@@ -55,7 +55,7 @@
       "guestConnectNote": "Zalogujesz się do swojego banku, aby autoryzować połączenie. Twoje dane logowania nigdy nie są udostępniane.",
       "holderName": "Account holder name is required.",
       "individual": "Osoba fizyczna",
-      "microDeposits": "Konto bankowe dodane. Sprawdź na wyciągu bankowym małe wpłaty weryfikacyjne, aby je zweryfikować.",
+      "microDeposits": "Z tego konta bankowego nie można jeszcze przekazywać darowizn. Stripe wysyła na nie niewielką wpłatę, co trwa 1–2 dni robocze. Aby potwierdzić konto, kliknij link w e-mailu od Stripe.",
       "name": "Nazwa posiadacza konta",
       "needVerified": "Konta bankowe będą musiały być zweryfikowane przed dokonaniem darowizn. Twoje konto otrzyma dwie małe wpłaty w ciągu około 1-3 dni roboczych. Będziesz musiał podać kwoty tych wpłat, aby ukończyć weryfikację konta, wybierając link weryfikacji konta obok swojego konta bankowego w sekcji metod płatności.",
       "notCompleted": "Łączenie konta bankowego nie zostało ukończone. Spróbuj ponownie.",

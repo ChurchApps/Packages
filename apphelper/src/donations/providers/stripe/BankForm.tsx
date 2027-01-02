@@ -104,7 +104,7 @@ export const BankForm: React.FC<Props> = (props) => {
         props.setMode("display");
       } else if (setupIntent?.status === "requires_action" || setupIntent?.next_action?.type === "verify_with_microdeposits") {
         // Bank requires micro-deposit verification (for some banks that don't support instant verification)
-        props.updateList(Locale.label("donation.bankForm.microDeposits", "Bank account added. Please check your bank statement for micro-deposits to verify."));
+        props.updateList(Locale.label("donation.bankForm.microDeposits", "This bank account is not ready to give from yet. Stripe is sending it a small deposit, which takes 1 to 2 business days. Follow the link in Stripe's email to confirm it."));
         props.setMode("display");
       } else {
         setErrorMessage(Locale.label("donation.bankForm.unexpectedStatus", "Unexpected status: {}").replace("{}", String(setupIntent?.status)));

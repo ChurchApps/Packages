@@ -55,7 +55,7 @@
       "guestConnectNote": "Iniciará sesión en su banco para autorizar la conexión. Sus credenciales nunca se comparten.",
       "holderName": "Account holder name is required.",
       "individual": "Individual",
-      "microDeposits": "Cuenta bancaria agregada. Revise su estado de cuenta para encontrar los microdepósitos y verificarla.",
+      "microDeposits": "Todavía no puede donar desde esta cuenta bancaria. Stripe le está enviando un pequeño depósito, que tarda de 1 a 2 días hábiles. Siga el enlace del correo electrónico de Stripe para confirmarla.",
       "name": "Nombre del Titular de la Cuenta",
       "needVerified": "Las cuentas bancarias deberán ser verificadas antes de hacer cualquier donación. Su cuenta recibirá dos pequeños depósitos en aproximadamente 1-3 días hábiles. Deberá ingresar esos montos de depósito para finalizar la verificación de su cuenta seleccionando el enlace de verificación de cuenta junto a su cuenta bancaria en la sección de métodos de pago.",
       "notCompleted": "La conexión de la cuenta bancaria no se completó. Inténtelo de nuevo.",

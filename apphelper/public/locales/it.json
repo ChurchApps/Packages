@@ -55,7 +55,7 @@
       "guestConnectNote": "Accederai alla tua banca per autorizzare il collegamento. Le tue credenziali non vengono mai condivise.",
       "holderName": "Account holder name is required.",
       "individual": "Individuale",
-      "microDeposits": "Conto bancario aggiunto. Controlla l'estratto conto per trovare i micro-depositi da verificare.",
+      "microDeposits": "Non è ancora possibile donare da questo conto bancario. Stripe sta inviando un piccolo deposito, che richiede da 1 a 2 giorni lavorativi. Segui il link nell'e-mail di Stripe per confermarlo.",
       "name": "Nome del titolare",
       "needVerified": "I conti bancari dovranno essere verificati prima di effettuare qualsiasi donazione. ",
       "notCompleted": "Il collegamento del conto bancario non è stato completato. Riprova.",

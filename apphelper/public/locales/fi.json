@@ -55,7 +55,7 @@
       "guestConnectNote": "Kirjaudut pankkiisi hyväksyäksesi yhteyden. Tunnuksiasi ei koskaan jaeta.",
       "holderName": "Account holder name is required.",
       "individual": "Yksityishenkilö",
-      "microDeposits": "Pankkitili lisätty. Tarkista tiliotteeltasi mikrotalletukset vahvistusta varten.",
+      "microDeposits": "Tältä pankkitililtä ei voi vielä lahjoittaa. Stripe lähettää tilille pienen talletuksen, mikä kestää 1–2 arkipäivää. Vahvista tili Stripen sähköpostissa olevasta linkistä.",
       "name": "Tilinomistajan nimi",
       "needVerified": "Pankkitilit on vahvistettava ennen lahjoitusten tekemistä. Tilillesi saapuu kaksi pientä talletusta noin 1–3 arkipäivän kuluessa. Sinun on syötettävä nämä talletussummat tilisi vahvistuksen suorittamiseksi valitsemalla vahvistuslinkin pankkitilisi vierestä maksutapakohdan alla.",
       "notCompleted": "Pankkitilin yhdistämistä ei viety loppuun. Yritä uudelleen.",

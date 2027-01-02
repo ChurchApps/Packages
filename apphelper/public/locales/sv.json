@@ -55,7 +55,7 @@
       "guestConnectNote": "Du loggar in på din bank för att godkänna anslutningen. Dina inloggningsuppgifter delas aldrig.",
       "holderName": "Account holder name is required.",
       "individual": "Privatperson",
-      "microDeposits": "Bankkontot har lagts till. Kontrollera ditt kontoutdrag efter mikroinsättningar för att verifiera.",
+      "microDeposits": "Du kan inte ge från det här bankkontot ännu. Stripe skickar en liten insättning till det, vilket tar 1 till 2 bankdagar. Följ länken i e-postmeddelandet från Stripe för att bekräfta kontot.",
       "name": "Kontoinnehavarens namn",
       "needVerified": "Bankkonton måste verifieras innan donationer kan göras. Ditt konto kommer att ta emot två små insättningar inom cirka 1–3 arbetsdagar. Du behöver ange dessa insättningsbelopp för att slutföra verifieringen av ditt konto genom att välja länken för kontoverifiering bredvid ditt bankkonto under avsnittet betalningsmetoder.",
       "notCompleted": "Anslutningen av bankkontot slutfördes inte. Försök igen.",

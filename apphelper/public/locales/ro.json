@@ -55,7 +55,7 @@
       "guestConnectNote": "Vă veți conecta la bancă pentru a autoriza conexiunea. Datele de autentificare nu sunt niciodată comunicate.",
       "holderName": "Numele titularului contului este obligatoriu.",
       "individual": "Persoană fizică",
-      "microDeposits": "Cont bancar adăugat. Verificați extrasul de cont pentru micile depuneri necesare verificării.",
+      "microDeposits": "Nu puteți dona încă din acest cont bancar. Stripe trimite o mică depunere în cont, ceea ce durează 1-2 zile lucrătoare. Urmați linkul din e-mailul de la Stripe pentru a-l confirma.",
       "name": "Numele titularului contului",
       "needVerified": "Conturile bancare vor trebui verificate înainte de a face donații. Contul dumneavoastră va primi două mici depuneri în aproximativ 1-3 zile lucrătoare. Va trebui să introduceți acele sume de depunere pentru a termina verificarea contului selectând link-ul de verificare a contului lângă contul bancar din secțiunea metodelor de plată.",
       "notCompleted": "Conectarea contului bancar nu a fost finalizată. Vă rugăm să încercați din nou.",

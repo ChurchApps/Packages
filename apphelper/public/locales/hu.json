@@ -55,7 +55,7 @@
       "guestConnectNote": "A kapcsolat engedélyezéséhez be kell jelentkeznie a bankjába. Belépési adatait soha nem osztják meg.",
       "holderName": "Account holder name is required.",
       "individual": "Egyéni",
-      "microDeposits": "Bankszámla hozzáadva. Az ellenőrzéshez keresse meg a kis összegű jóváírásokat a bankszámlakivonatán.",
+      "microDeposits": "Erről a bankszámláról még nem lehet adakozni. A Stripe egy kis összeget utal rá, ami 1-2 munkanapot vesz igénybe. A megerősítéshez kövesse a Stripe e-mailjében található hivatkozást.",
       "name": "Számlahostor név",
       "needVerified": "A bankszámlákat ellenőrizni kell, mielőtt bármilyen adományt tenne. Az Ön számlája körülbelül 1-3 munkanapon belül két kis letétet fog kapni. El kell végezni a depószt összegeit ezekké, hogy befejezze a számlájá ellenőrzésé a a banki számlájá melletti verifikáció link kiválasztásásé a fizetési módszer seckió anak.",
       "notCompleted": "A bankszámla összekapcsolása nem fejeződött be. Kérjük, próbálja újra.",

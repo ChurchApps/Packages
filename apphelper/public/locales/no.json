@@ -55,7 +55,7 @@
       "guestConnectNote": "Du logger inn i banken din for å godkjenne tilkoblingen. Innloggingsopplysningene dine deles aldri.",
       "holderName": "Account holder name is required.",
       "individual": "Individuell",
-      "microDeposits": "Bankkonto lagt til. Se etter små innskudd på kontoutskriften din for å bekrefte kontoen.",
+      "microDeposits": "Du kan ikke gi fra denne bankkontoen ennå. Stripe sender et lite innskudd til den, noe som tar 1 til 2 virkedager. Følg lenken i e-posten fra Stripe for å bekrefte den.",
       "name": "Navn på kontoinnehaver",
       "needVerified": "Bankkontoer må bekreftes før du kan gi noen donasjoner. Kontoen din vil motta to små innskudd i løpet av ca. 1-3 virkedager. Du må angi disse innskuddsbeløpene for å fullføre verifiseringen av kontoen din, ved å velge koblingen for kontobekreftelse ved siden av bankkontoen din under delen med betalingsmetoder.",
       "notCompleted": "Tilkoblingen av bankkontoen ble ikke fullført. Vennligst prøv igjen.",

@@ -55,7 +55,7 @@
       "guestConnectNote": "Prisijungsite prie savo banko, kad patvirtintumėte susiejimą. Jūsų prisijungimo duomenys niekada nebendrinami.",
       "holderName": "Account holder name is required.",
       "individual": "Asmeninis",
-      "microDeposits": "Banko sąskaita pridėta. Patikrinkite banko išrašą, ar gavote mažus indėlius, skirtus patvirtinimui.",
+      "microDeposits": "Iš šios banko sąskaitos dar negalima aukoti. „Stripe“ siunčia į ją nedidelę sumą, tai užtrunka 1–2 darbo dienas. Norėdami patvirtinti sąskaitą, spustelėkite nuorodą „Stripe“ el. laiške.",
       "name": "Sąskaitos savininko vardas",
       "needVerified": "Banko sąskaitos turi būti patvirtintos prieš atliekant aukas. Jūsų sąskaita per maždaug 1-3 darbo dienas gaus du mažus indėlius. Turėsite įvesti šias indėlio sumas, kad baigtusite sąskaitos patvirtinimą, pasirinkdami patvirtinimo saitą šalia banko sąskaitos mokėjimo būdų skyriuje.",
       "notCompleted": "Banko sąskaitos susiejimas nebaigtas. Bandykite dar kartą.",

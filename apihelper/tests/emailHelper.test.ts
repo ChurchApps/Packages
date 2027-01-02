@@ -29,6 +29,15 @@ test("sendTemplatedEmail still escapes HTML in the app name and drops unsafe log
   assert.ok(!body.includes("<img"));
 });
 
+for (const template of ["ChurchEmailTemplate.html", "EmailTemplate.html"]) {
+  test(`${template} prints body text dark enough to read`, async () => {
+    const body = await renderBody("from@x.com", "to@x.com", "Grace Church", "https://grace.b1.church", "Thanks", "<p>Hi</p>", template);
+    assert.match(body, /<div class="text" style="[^"]*color: #222222;[^"]*">\s*<p>Hi<\/p>/);
+    assert.match(body, /\.hero \.text \{\s*color: #222222;/);
+    assert.ok(!body.includes("rgba(0, 0, 0, .3)"));
+  });
+}
+
 test("extra headers go out on a raw SES message", async (t) => {
   const { SESClient } = await import("@aws-sdk/client-ses");
   const { EnvironmentBase } = await import("../src/helpers/EnvironmentBase");
